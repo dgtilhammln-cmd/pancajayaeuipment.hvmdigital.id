@@ -2866,28 +2866,28 @@
         $aboutLiftImg = file_exists(public_path('images/pje-about-lift.png'))
             ? asset('images/pje-about-lift.png')
             : asset('images/pje-about-lift.jpg');
-        $aboutInset1 = asset('storage/services/pje/spooring-wheel-alignment-8-sensor-wire-heshbon-ha-8000-2019956.jpg');
-        $aboutInset2 = asset('storage/services/pje/mesin-pembuka-ban-tyre-changer-heshbon-ht-200-2019961.jpg');
+        $aboutInset1 = asset('images/pje-inset-1.jpg');
+        $aboutInset2 = asset('images/pje-inset-2.jpg');
     @endphp
 
     @if(($settings['section_show_about'] ?? '1') === '1')
         <section id="tentang" class="pje-who-section">
-            <svg class="pje-who-wave" viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true">
+            <svg class="pje-who-wave" viewBox="0 0 1440 340" preserveAspectRatio="none" aria-hidden="true">
                 <defs>
                     <linearGradient id="pjeWave1" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.75"/>
-                        <stop offset="60%" stop-color="#F1F5F9" stop-opacity="0.5"/>
+                        <stop offset="0%" stop-color="#CBD5E1" stop-opacity="0.78"/>
+                        <stop offset="50%" stop-color="#E2E8F0" stop-opacity="0.48"/>
                         <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
                     </linearGradient>
                     <linearGradient id="pjeWave2" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#CBD5E1" stop-opacity="0.45"/>
-                        <stop offset="70%" stop-color="#E2E8F0" stop-opacity="0.25"/>
+                        <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.35"/>
+                        <stop offset="65%" stop-color="#CBD5E1" stop-opacity="0.2"/>
                         <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
                     </linearGradient>
                 </defs>
-                <path fill="url(#pjeWave2)" d="M0,130 C240,40 480,220 820,145 C1100,82 1280,165 1440,195 L1440,280 L0,280 Z"></path>
-                <path fill="url(#pjeWave1)" d="M0,175 C280,95 540,245 900,175 C1160,124 1310,185 1440,220 L1440,280 L0,280 Z"></path>
-                <path fill="#FFFFFF" fill-opacity="0.7" d="M0,220 C320,160 620,270 980,215 C1200,180 1340,225 1440,245 L1440,280 L0,280 Z"></path>
+                <path fill="url(#pjeWave2)" d="M0,110 C220,10 460,235 800,130 C1060,50 1260,150 1440,210 L1440,340 L0,340 Z"></path>
+                <path fill="url(#pjeWave1)" d="M0,168 C280,65 540,260 900,165 C1140,102 1300,185 1440,235 L1440,340 L0,340 Z"></path>
+                <path fill="#FFFFFF" fill-opacity="0.88" d="M0,245 C320,170 620,295 980,225 C1200,182 1340,235 1440,265 L1440,340 L0,340 Z"></path>
             </svg>
 
             <div class="pje-who-inner">
@@ -2957,7 +2957,7 @@
                 bottom: 0;
                 left: 0;
                 width: 100%;
-                height: 230px;
+                height: 310px;
                 pointer-events: none;
                 z-index: 0;
             }
@@ -3053,8 +3053,9 @@
             .pje-who-card-partner {
                 grid-column: 2 / 3;
                 grid-row: 2 / 3;
-                margin-top: -1.5rem;
-                margin-right: -2.25rem;
+                margin-top: -2rem;
+                margin-right: -3.5rem;
+                z-index: 4;
             }
             .pje-who-visual {
                 grid-column: 3 / 4;
@@ -3079,26 +3080,27 @@
             .pje-who-img-frame {
                 position: relative;
                 z-index: 1;
-                width: 86%;
-                aspect-ratio: 4 / 3;
-                background: #FFFFFF;
-                border-radius: 18px;
-                border: 1px solid #E2E8F0;
-                box-shadow: 0 20px 48px rgba(15, 23, 42, 0.1);
-                overflow: hidden;
+                width: 112%;
+                max-width: 520px;
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                overflow: visible;
+                margin-right: -1rem;
             }
             .pje-who-img-frame img {
                 width: 100%;
-                height: 100%;
-                object-fit: cover;
+                height: auto;
+                object-fit: contain;
                 display: block;
+                filter: drop-shadow(0 22px 34px rgba(15, 23, 42, 0.16));
             }
             .pje-who-circle {
                 position: absolute;
-                top: -28px;
-                right: -10px;
-                width: 225px;
-                height: 225px;
+                top: -12px;
+                right: 8px;
+                width: 178px;
+                height: 178px;
                 border-radius: 50%;
                 background: linear-gradient(145deg, #0084ff 0%, #005ec4 100%);
                 color: #FFFFFF;
@@ -3112,14 +3114,14 @@
                 z-index: 4;
             }
             .pje-who-circle-num {
-                font-size: 3.1rem;
+                font-size: 2.6rem;
                 font-weight: 700;
                 line-height: 1;
                 letter-spacing: -0.04em;
                 margin-bottom: 0.45rem;
             }
             .pje-who-circle-text {
-                font-size: 0.74rem;
+                font-size: 0.68rem;
                 line-height: 1.45;
                 color: rgba(255, 255, 255, 0.92);
                 font-weight: 500;
