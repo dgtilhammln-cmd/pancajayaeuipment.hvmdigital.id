@@ -17,6 +17,14 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // ── Clean broken image settings from previous project ───────
+        foreach (['logo', 'logo_white', 'favicon', 'og_image_default', 'hero_featured_image', 'about_featured_image', 'edukasi_center_image', 'hero_bg_image_1', 'hero_bg_image_2', 'hero_bg_image_3', 'hero_model2_slide_1', 'hero_model2_slide_2', 'hero_model2_slide_3', 'hero_model2_slide_4'] as $imgKey) {
+            $s = Setting::where('key', $imgKey)->first();
+            if ($s && !empty($s->value) && !file_exists(storage_path('app/public/' . ltrim($s->value, '/')))) {
+                $s->delete();
+            }
+        }
+
         // ── Call Other Seeders ──────────────────────────────────────
         $this->call([
             AdminUserSeeder::class,
@@ -143,6 +151,57 @@ class DatabaseSeeder extends Seeder
             // SEO
             ['key'=>'meta_title_home',   'value'=>'Panca Jaya Equipment | Distributor Alat Bengkel Otomotif Indonesia',  'type'=>'text','group'=>'seo','label'=>'Meta Title Home'],
             ['key'=>'meta_desc_home',    'value'=>'Distributor alat bengkel otomotif terpercaya di Indonesia sejak 2004. Panca Jaya Equipment menyediakan car lift, tyre changer, wheel balancer, wheel alignment, nitrogen generator, parts & tools.','type'=>'text','group'=>'seo','label'=>'Meta Desc Home'],
+            // Home Hero & About & Section Overrides
+            ['key'=>'page_home_hero_title',       'value'=>"Solusi Lengkap Peralatan Bengkel\nModern untuk Bisnis Otomotif Anda", 'type'=>'text','group'=>'page_hero'],
+            ['key'=>'page_home_hero_desc',        'value'=>'Panca Jaya Equipment (PJE) adalah distributor peralatan bengkel otomotif, peralatan teknik, dan suku cadang terpercaya di Indonesia sejak 2004.', 'type'=>'text','group'=>'page_hero'],
+            ['key'=>'hero_model2_line1',          'value'=>'Solusi Lengkap Peralatan', 'type'=>'text','group'=>'hero'],
+            ['key'=>'hero_model2_prefix',         'value'=>'Bengkel Modern', 'type'=>'text','group'=>'hero'],
+            ['key'=>'hero_model2_highlight',      'value'=>'Indonesia', 'type'=>'text','group'=>'hero'],
+            ['key'=>'about_desc',                 'value'=>'Berdiri sejak tahun 2004 di Surabaya, Panca Jaya Equipment (PJE) merupakan distributor peralatan bengkel otomotif, peralatan teknik, dan suku cadang dengan pengalaman lebih dari 20 tahun melayani bengkel umum, dealer resmi ATPM, dan institusi pendidikan di seluruh Indonesia.', 'type'=>'textarea','group'=>'about'],
+            ['key'=>'about_client_tagline',       'value'=>'Dipercaya ratusan bengkel umum, dealer resmi ATPM, dan institusi pendidikan di seluruh Indonesia', 'type'=>'text','group'=>'about'],
+            ['key'=>'about_floating_badge_text',  'value'=>'Distributor Alat Bengkel Sejak 2004', 'type'=>'text','group'=>'about'],
+            ['key'=>'about_stat1_val',            'value'=>'20+', 'type'=>'text','group'=>'stats'],
+            ['key'=>'about_stat1_label',          'value'=>'Tahun Pengalaman', 'type'=>'text','group'=>'stats'],
+            ['key'=>'about_stat2_val',            'value'=>'165+', 'type'=>'text','group'=>'stats'],
+            ['key'=>'about_stat2_label',          'value'=>'Varian Peralatan', 'type'=>'text','group'=>'stats'],
+            ['key'=>'about_stat3_val',            'value'=>'500+', 'type'=>'text','group'=>'stats'],
+            ['key'=>'about_stat3_label',          'value'=>'Bengkel & Klien', 'type'=>'text','group'=>'stats'],
+            ['key'=>'product_section_title',      'value'=>"Katalog Peralatan\nBengkel Otomotif", 'type'=>'text','group'=>'section'],
+            ['key'=>'product_section_desc',       'value'=>'Menyediakan two post lift, four post lift, scissor lift, tyre changer, wheel balancer, wheel alignment (spooring), nitrogen generator, engine scanner, car wash, dan workshop tools.', 'type'=>'textarea','group'=>'section'],
+            ['key'=>'kota_stat_1_title',          'value'=>'Berdiri Sejak 2004', 'type'=>'text','group'=>'section'],
+            ['key'=>'kota_stat_1_sub',            'value'=>'Berpengalaman lebih dari 20 tahun melayani bengkel umum, dealer resmi ATPM, dan industri.', 'type'=>'text','group'=>'section'],
+            ['key'=>'kota_stat_2_title',          'value'=>'500+ Bengkel & Dealer', 'type'=>'text','group'=>'section'],
+            ['key'=>'kota_stat_2_sub',            'value'=>'Dipercaya oleh bengkel umum, dealer resmi ATPM (Toyota, Mitsubishi, Suzuki, Daihatsu, Honda AHASS), hingga institusi pendidikan kejuruan.', 'type'=>'text','group'=>'section'],
+            ['key'=>'kota_stat_3_title',          'value'=>'Principal Standar Internasional', 'type'=>'text','group'=>'section'],
+            ['key'=>'kota_stat_3_sub',            'value'=>'Mendistribusikan produk berstandar ISO 9001 & KSA 9001 dari HESHBON, CEMB, Lawrence, HANATECH, EAE, dan TOOLS SPERO.', 'type'=>'text','group'=>'section'],
+            // Edukasi / Layanan Terpadu Section
+            ['key'=>'edukasi_badge',              'value'=>'Layanan Terpadu PJE', 'type'=>'text','group'=>'section'],
+            ['key'=>'edukasi_title',              'value'=>'Solusi Lengkap Bengkel Modern & Layanan Purna Jual', 'type'=>'text','group'=>'section'],
+            ['key'=>'edukasi_desc',               'value'=>'Mulai dari konsultasi pemilihan produk, pengadaan, instalasi, pelatihan mekanik, perawatan berkala, hingga ketersediaan suku cadang asli.', 'type'=>'textarea','group'=>'section'],
+            ['key'=>'edukasi_center_badge',       'value'=>'HESHBON · CEMB · LAWRENCE', 'type'=>'text','group'=>'section'],
+            ['key'=>'edukasi_center_quote',       'value'=>'Investasi peralatan bengkel yang tepat meningkatkan efisiensi servis, akurasi pengerjaan, dan kepercayaan pelanggan bengkel Anda.', 'type'=>'textarea','group'=>'section'],
+            ['key'=>'edukasi_center_name',        'value'=>'Tim Teknis PJE', 'type'=>'text','group'=>'section'],
+            ['key'=>'edukasi_center_role',        'value'=>'Instalasi & Training Spesialis', 'type'=>'text','group'=>'section'],
+            ['key'=>'edukasi_c1_quote',           'value'=>'Pemilihan two post lift, four post lift, dan scissor lift yang sesuai kapasitas menjamin keamanan kerja mekanik dan daya tahan jangka panjang.', 'type'=>'textarea','group'=>'section'],
+            ['key'=>'edukasi_c1_name',            'value'=>'Lift Equipment', 'type'=>'text','group'=>'section'],
+            ['key'=>'edukasi_c1_role',            'value'=>'Automotive Lifting', 'type'=>'text','group'=>'section'],
+            ['key'=>'edukasi_c2_quote',           'value'=>'Kombinasi tyre changer, wheel balancer, dan spooring 3D mempercepat servis ban sekaligus menghasilkan presisi penyetelan roda yang optimal.', 'type'=>'textarea','group'=>'section'],
+            ['key'=>'edukasi_c2_name',            'value'=>'Tire & Spooring', 'type'=>'text','group'=>'section'],
+            ['key'=>'edukasi_c2_role',            'value'=>'Wheel Service Division', 'type'=>'text','group'=>'section'],
+            ['key'=>'edukasi_c3_quote',           'value'=>'Didukung tenaga teknis andal untuk instalasi, pelatihan pengoperasian alat, perawatan berkala, dan ketersediaan suku cadang resmi.', 'type'=>'textarea','group'=>'section'],
+            ['key'=>'edukasi_c3_name',            'value'=>'After Sales PJE', 'type'=>'text','group'=>'section'],
+            ['key'=>'edukasi_c3_role',            'value'=>'Maintenance & Sparepart', 'type'=>'text','group'=>'section'],
+            ['key'=>'edukasi_c4_quote',           'value'=>'Peralatan diagnostik seperti engine scanner, uji emisi, dan ATF changer membantu bengkel menangani kendaraan modern secara akurat.', 'type'=>'textarea','group'=>'section'],
+            ['key'=>'edukasi_c4_name',            'value'=>'Diagnostic & Tune-Up', 'type'=>'text','group'=>'section'],
+            ['key'=>'edukasi_c4_role',            'value'=>'Workshop Equipment', 'type'=>'text','group'=>'section'],
+            // Footer Overrides
+            ['key'=>'footer_contact_address',     'value'=>'Jl. Ambengan 1P-Q, Kompleks Pertokoan Ambengan Indah, Kel. Ketabang, Kec. Genteng, Surabaya 60272, Jawa Timur', 'type'=>'text','group'=>'footer'],
+            ['key'=>'footer_contact_hours',       'value'=>"Senin - Jumat: 08:00 - 17:00 WIB\nSabtu: 08:00 - 15:00 WIB", 'type'=>'textarea','group'=>'footer'],
+            ['key'=>'footer_brand_bio',           'value'=>'Distributor peralatan bengkel otomotif, peralatan teknik, industrial, dan suku cadang terpercaya di Indonesia sejak 2004.', 'type'=>'textarea','group'=>'footer'],
+            ['key'=>'footer_col_1_title',         'value'=>'Tautan Penting', 'type'=>'text','group'=>'footer'],
+            ['key'=>'footer_col_1_links',         'value'=>"Tentang Kami | /about\nKatalog Produk | /product\nGaleri Proyek | /gallery\nArtikel & Panduan | /articles\nHubungi Kami | /contact", 'type'=>'textarea','group'=>'footer'],
+            ['key'=>'footer_col_2_title',         'value'=>'Kategori Utama', 'type'=>'text','group'=>'footer'],
+            ['key'=>'footer_col_2_links',         'value'=>"Two Post Lift | /k/two-post-lift-545654\nFour Post Lift | /k/four-post-lift-545657\nMesin Pembuka Ban | /k/mesin-pembuka-ban-545646\nMesin Balancing | /k/mesin-balancing-545650\nMesin Spooring | /k/mesin-spooring-545649", 'type'=>'textarea','group'=>'footer'],
         ];
         foreach ($settings as $s) {
             Setting::updateOrCreate(['key' => $s['key']], array_merge($s, ['created_at'=>now(),'updated_at'=>now()]));

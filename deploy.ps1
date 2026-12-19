@@ -1,4 +1,4 @@
-# ============================================================
+﻿# ============================================================
 # DEPLOY SCRIPT — pancajayaequipment.hvmdigital.id
 # Cara pakai: ./deploy
 # ============================================================
@@ -126,7 +126,7 @@ EOF
     if [ -d "$TARGET_DIR/.git" ]; then
         cd "$TARGET_DIR"
         php artisan migrate --force 2>/dev/null || true
-        # php artisan db:seed --class=DatabaseSeeder --force 2>/dev/null || true
+        php artisan db:seed --class=DatabaseSeeder --force 2>/dev/null || true
         # Remove any static sitemap.xml so Laravel dynamically generates /sitemap.xml from DB
         rm -f "$TARGET_DIR/public/sitemap.xml" "$TARGET_DIR/public_html/sitemap.xml" "$TARGET_DIR/public_html/sitemap.xsl"
         mkdir -p "$TARGET_DIR/public_html"
@@ -159,7 +159,7 @@ echo ""
 echo "--- Menjalankan artisan commands..."
 cd "$DEPLOY_DIR"
 php artisan migrate --force
-# php artisan db:seed --class=DatabaseSeeder --force
+php artisan db:seed --class=DatabaseSeeder --force
 
 echo "--- Fix storage symlink & sync public_html..."
 mkdir -p "$DEPLOY_DIR/public_html"
