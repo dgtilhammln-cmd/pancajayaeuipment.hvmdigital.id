@@ -140,7 +140,7 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
     $contactHours = !empty($s['footer_contact_hours']) ? $s['footer_contact_hours'] : "Senin - Jumat: 08:00 - 17:00 WIB\nSabtu: 08:00 - 15:00 WIB";
 
     // 6. Footer Colors & Bottom Bar
-    $footerBgColor = !empty($s['footer_bg_color']) ? $s['footer_bg_color'] : '#0A0A0C';
+    $footerBgColor = !empty($s['footer_bg_color']) ? $s['footer_bg_color'] : '#FFFFFF';
     $bottomBgColor = !empty($s['footer_bottom_bg']) ? $s['footer_bottom_bg'] : '#0084ff';
     $footerCopyright = !empty($s['footer_copyright']) ? $s['footer_copyright'] : ('© 2004-' . date('Y') . ' Panca Jaya Equipment (PJE Group). All rights reserved.');
 
@@ -406,9 +406,9 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 
     .mse-footer-bio {
         font-family: 'Montserrat', sans-serif;
-        font-size: 0.85rem;
+        font-size: 0.875rem;
         line-height: 1.7;
-        color: #94A3B8;
+        color: #475569;
         margin: 0 0 1.5rem 0;
         max-width: 320px;
         font-weight: 400;
@@ -424,12 +424,12 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
     .mse-footer-soc-circle {
         width: 38px;
         height: 38px;
-        border: 1.5px solid rgba(255, 255, 255, 0.35);
+        border: 1.5px solid #CBD5E1;
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #ffffff;
+        color: #0F172A;
         text-decoration: none;
         transition: all 0.25s ease;
     }
@@ -462,9 +462,9 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
     /* Col Headings */
     .mse-footer-col-title {
         font-family: 'Montserrat', sans-serif;
-        font-size: 1.1rem;
-        font-weight: 600;
-        color: #ffffff;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #0F172A;
         margin: 0 0 1.5rem 0;
         letter-spacing: -0.01em;
     }
@@ -481,16 +481,16 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 
     .mse-footer-link-list a {
         font-family: 'Montserrat', sans-serif;
-        color: #94A3B8;
+        color: #475569;
         text-decoration: none;
-        font-size: 0.85rem;
-        font-weight: 400;
+        font-size: 0.875rem;
+        font-weight: 500;
         transition: all 0.2s ease;
         display: inline-block;
     }
 
     .mse-footer-link-list a:hover {
-        color: #ffffff;
+        color: #0084ff;
         transform: translateX(4px);
     }
 
@@ -499,14 +499,14 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
         display: flex;
         gap: 1.25rem;
         margin-bottom: 1.35rem;
-        font-size: 0.85rem;
+        font-size: 0.875rem;
         align-items: flex-start;
     }
 
     .mse-footer-contact-lbl {
         font-family: 'Montserrat', sans-serif;
-        color: #94A3B8;
-        font-weight: 500;
+        color: #64748B;
+        font-weight: 600;
         min-width: 65px;
         flex-shrink: 0;
         padding-top: 1px;
@@ -514,8 +514,8 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 
     .mse-footer-contact-val {
         font-family: 'Montserrat', sans-serif;
-        color: #F1F5F9;
-        font-weight: 400;
+        color: #0F172A;
+        font-weight: 500;
         line-height: 1.6;
         word-break: break-word;
     }

@@ -135,6 +135,11 @@ class SeoSeeder extends Seeder
                 'answer'   => 'Anda dapat menghubungi tim kami melalui WhatsApp Bp. Yulius (0821-3400-0565) atau Bp. David (0811-3295-456), atau mengunjungi office & showroom kami di Jl. Ambengan 1P-Q, Surabaya.',
                 'show'     => '1',
             ],
+            [
+                'question' => 'Apakah Panca Jaya Equipment menyediakan garansi dan suku cadang resmi?',
+                'answer'   => 'Ya, seluruh produk yang didistribusikan oleh Panca Jaya Equipment dilengkapi jaminan kualitas, layanan perawatan berkala, perbaikan teknis, serta ketersediaan suku cadang dan aksesori pengganti resmi.',
+                'show'     => '1',
+            ],
         ];
 
         $faqJson = json_encode($faqs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);

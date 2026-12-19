@@ -199,6 +199,9 @@ class DatabaseSeeder extends Seeder
             ['key'=>'footer_col_2_links',         'value'=>"Two Post Lift | /k/two-post-lift-545654\nFour Post Lift | /k/four-post-lift-545657\nMesin Pembuka Ban | /k/mesin-pembuka-ban-545646\nMesin Balancing | /k/mesin-balancing-545650\nMesin Spooring | /k/mesin-spooring-545649", 'type'=>'textarea','group'=>'footer'],
             ['key'=>'footer_cta_bg',              'value'=>'#0084ff', 'type'=>'text','group'=>'footer'],
             ['key'=>'footer_bottom_bg',           'value'=>'#0084ff', 'type'=>'text','group'=>'footer'],
+            ['key'=>'footer_bg_color',            'value'=>'#FFFFFF', 'type'=>'text','group'=>'footer'],
+            ['key'=>'footer_copyright',           'value'=>'© 2004-2026 Panca Jaya Equipment (PJE Group). All rights reserved.', 'type'=>'text','group'=>'footer'],
+            ['key'=>'maps_embed',                 'value'=>'https://www.google.com/maps?q=-7.2559626,112.7495876&hl=id&z=17&output=embed', 'type'=>'text','group'=>'footer'],
         ];
         foreach ($settings as $s) {
             Setting::updateOrCreate(['key' => $s['key']], array_merge($s, ['created_at'=>now(),'updated_at'=>now()]));

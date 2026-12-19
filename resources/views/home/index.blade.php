@@ -6069,6 +6069,11 @@
                     'question' => 'Bagaimana cara konsultasi atau meminta penawaran harga?',
                     'answer'   => 'Untuk konsultasi gratis dan penawaran harga, silakan klik tombol WhatsApp untuk terhubung dengan tim kami (Bp. Yulius 0821-3400-0565 / Bp. David 0811-3295-456) atau kunjungi <a href="/contact" style="color:#0084ff;font-weight:700;text-decoration:underline;">Halaman Kontak</a> kami.',
                     'show'     => '1'
+                ],
+                [
+                    'question' => 'Apakah Panca Jaya Equipment menyediakan garansi dan suku cadang resmi?',
+                    'answer'   => 'Ya, seluruh produk yang didistribusikan oleh Panca Jaya Equipment dilengkapi jaminan kualitas, layanan perawatan berkala, perbaikan teknis, serta ketersediaan suku cadang dan aksesori pengganti resmi.',
+                    'show'     => '1'
                 ]
             ];
         }
