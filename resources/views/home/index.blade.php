@@ -4560,7 +4560,7 @@
                 .pje-prod-left-copy {
                     position: relative;
                     z-index: 2;
-                    text-align: center;
+                    text-align: left;
                     padding: 1.5rem 2.25rem 0;
                     max-width: 340px;
                 }
