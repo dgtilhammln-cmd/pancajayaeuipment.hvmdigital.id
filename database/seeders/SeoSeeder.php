@@ -17,7 +17,7 @@ class SeoSeeder extends Seeder
         // 1. Meta Titles, Descriptions, and Keywords per Page
         $seo = [
             'home' => [
-                'title'    => $companyName . ' | Distributor Alat Bengkel Otomotif Terpercaya',
+                'title'    => $companyName . ' | Distributor Alat Bengkel Otomotif Indonesia',
                 'desc'     => 'Distributor alat bengkel otomotif terpercaya di Indonesia sejak 2004. Panca Jaya Equipment menyediakan car lift, tyre changer, wheel balancer, wheel alignment, nitrogen generator, parts & tools.',
                 'keywords' => 'panca jaya equipment, alat bengkel otomotif, car lift, tyre changer, wheel balancer, wheel alignment, spooring, nitrogen generator, alat bengkel surabaya',
             ],

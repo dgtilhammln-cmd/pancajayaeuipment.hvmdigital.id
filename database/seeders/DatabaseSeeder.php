@@ -141,7 +141,7 @@ class DatabaseSeeder extends Seeder
             ['key'=>'page_contact_hero_title', 'value'=>'Hubungi Panca Jaya Equipment', 'type'=>'text','group'=>'page_hero','label'=>'Contact Hero Title'],
             ['key'=>'page_contact_hero_desc',  'value'=>'Kunjungi office & showroom kami di Jl. Ambengan 1P-Q Surabaya atau hubungi tim kami via WhatsApp untuk konsultasi gratis dan penawaran harga.', 'type'=>'text','group'=>'page_hero','label'=>'Contact Hero Description'],
             // SEO
-            ['key'=>'meta_title_home',   'value'=>'Panca Jaya Equipment | Distributor Alat Bengkel Otomotif Terpercaya',  'type'=>'text','group'=>'seo','label'=>'Meta Title Home'],
+            ['key'=>'meta_title_home',   'value'=>'Panca Jaya Equipment | Distributor Alat Bengkel Otomotif Indonesia',  'type'=>'text','group'=>'seo','label'=>'Meta Title Home'],
             ['key'=>'meta_desc_home',    'value'=>'Distributor alat bengkel otomotif terpercaya di Indonesia sejak 2004. Panca Jaya Equipment menyediakan car lift, tyre changer, wheel balancer, wheel alignment, nitrogen generator, parts & tools.','type'=>'text','group'=>'seo','label'=>'Meta Desc Home'],
         ];
         foreach ($settings as $s) {
