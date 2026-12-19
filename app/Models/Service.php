@@ -65,21 +65,43 @@ class Service extends Model
     public function scopeActive(Builder $query): Builder { return $query->where('is_active', true); }
     public function scopeOrdered(Builder $query): Builder { return $query->orderBy('order')->orderBy('id'); }
 
+    /**
+     * Resolve custom HD transparent studio PNG path by product category/name.
+     */
+    public function getHdStudioPngPath(): string
+    {
+        $haystack = strtolower(($this->category?->name ?? '') . ' ' . ($this->name ?? ''));
+        if (str_contains($haystack, 'spooring') || str_contains($haystack, 'alignment')) {
+            return 'images/prod-spooring.png';
+        }
+        if (str_contains($haystack, 'balanc')) {
+            return 'images/prod-wheel-balancer.png';
+        }
+        if (str_contains($haystack, 'pembuka ban') || str_contains($haystack, 'tyre') || str_contains($haystack, 'tire') || str_contains($haystack, 'perbaikan ban')) {
+            return 'images/prod-tyre-changer.png';
+        }
+        if (str_contains($haystack, 'nitrogen')) {
+            return 'images/prod-nitrogen.png';
+        }
+        if (str_contains($haystack, 'compressor') || str_contains($haystack, 'kompresor')) {
+            return 'images/prod-compressor.png';
+        }
+        if (str_contains($haystack, 'air conditioning') || str_contains($haystack, 'refrigerant') || str_contains($haystack, 'freon')) {
+            return 'images/prod-ac-recycler.png';
+        }
+        return 'images/pje-about-lift.png';
+    }
+
     public function getImageUrlAttribute(): string
     {
-        // 1. Product has its own image
+        $pngPath = $this->getHdStudioPngPath();
+        $fullPath = public_path($pngPath);
+        if (file_exists($fullPath)) {
+            return asset($pngPath) . '?v=' . filemtime($fullPath);
+        }
         if ($this->image) {
-            return asset('storage/'.$this->image);
+            return asset('storage/' . $this->image);
         }
-        // 2. Fallback to category image
-        if ($this->category && $this->category->image) {
-            return asset('storage/'.$this->category->image);
-        }
-        // 3. Return brand-based SVG placeholder URL
-        $name = strtolower($this->name ?? '');
-        if (str_contains($name, 'cap gunung'))  return asset('images/brand-cap-gunung.svg');
-        if (str_contains($name, 'kaibon'))      return asset('images/brand-kaibon.svg');
-        if (str_contains($name, 'toyoki'))      return asset('images/brand-toyoki.svg');
         return asset('images/brand-default.svg');
     }
     public function getAltTextAttribute($v): string
@@ -89,26 +111,32 @@ class Service extends Model
     }
     public function getOgImageUrlAttribute(): string
     {
-        return $this->og_image ? asset('storage/'.$this->og_image) : $this->image_url;
+        if ($this->og_image) {
+            return asset('storage/' . $this->og_image);
+        }
+        if ($this->image) {
+            return asset('storage/' . $this->image);
+        }
+        return $this->image_url;
     }
     public function getGalleryUrlsAttribute(): array
     {
         $urls = [];
+        if ($this->image) {
+            $urls[] = asset('storage/' . $this->image);
+        }
         if (is_array($this->gallery)) {
             foreach ($this->gallery as $img) {
-                $urls[] = asset('storage/' . $img);
+                $url = asset('storage/' . $img);
+                if (!in_array($url, $urls, true)) {
+                    $urls[] = $url;
+                }
             }
         }
         return $urls;
     }
     public function getSecondaryImageUrlAttribute(): ?string
     {
-        if (is_array($this->gallery) && count($this->gallery) > 0 && !empty($this->gallery[0])) {
-            return asset('storage/' . $this->gallery[0]);
-        }
-        if ($this->category && $this->category->image && $this->image !== $this->category->image) {
-            return asset('storage/' . $this->category->image);
-        }
         return null;
     }
     public function getMetaTitleAttribute($v): string

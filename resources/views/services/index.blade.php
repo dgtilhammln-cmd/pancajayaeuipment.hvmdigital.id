@@ -566,19 +566,22 @@
             gap: 2rem;
         }
 
-        /* SERVICE CARD: GEOMETRIC INDUSTRIAL */
+        /* SERVICE CARD: WHITE EDITORIAL + BLUE CIRCLE + HD PNG (SERAGAM HOME) */
         .sv-card {
             display: flex;
             flex-direction: column;
-            background: var(--c-card);
-            border: 1.5px solid #E2E8F0 !important;
-            border-radius: 0 !important;
+            justify-content: space-between;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0 !important;
+            border-radius: 16px !important;
+            padding: 1.5rem 1.35rem 0;
+            min-height: 410px;
             overflow: hidden;
             text-decoration: none !important;
-            transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.25s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.25s ease;
             position: relative;
             outline: none !important;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
         }
 
         .sv-card * {
@@ -589,146 +592,54 @@
         .sv-card:focus {
             border-color: #0084ff !important;
             outline: none !important;
-            transform: translateY(-6px) !important;
-            box-shadow: 0 12px 24px rgba(0, 132, 255, 0.15) !important;
+            transform: translateY(-5px) !important;
+            box-shadow: 0 18px 40px rgba(0, 132, 255, 0.14) !important;
         }
 
-        .sv-card-img {
-            width: 100%;
-            aspect-ratio: 1 / 1 !important;
-            overflow: hidden;
+        .sv-card-top {
             position: relative;
-            background: var(--c-surface);
-            border-radius: 0 !important;
-            border-bottom: 1.5px solid #E2E8F0;
-        }
-
-        .sv-card-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 0 !important;
-            image-rendering: -webkit-optimize-contrast;
-            image-rendering: crisp-edges;
-            transition: opacity 0.4s ease-in-out;
-        }
-
-        .sv-card-main-img {
-            position: relative;
-            z-index: 1;
-            opacity: 1;
-        }
-
-        .sv-card-hover-img {
-            position: absolute;
-            inset: 0;
-            z-index: 2;
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .sv-card:has(.sv-card-hover-img):hover .sv-card-main-img {
-            opacity: 0;
-        }
-
-        .sv-card:hover .sv-card-hover-img {
-            opacity: 1;
-        }
-
-        .sv-card:hover .sv-card-img img {
-            transform: none !important;
-        }
-
-        /* CARD OVERLAY BADGES - GEOMETRIC INDUSTRIAL */
-        .sv-card-badge-top {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            right: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 6px;
             z-index: 3;
-            pointer-events: none;
         }
 
-        .sv-card-rating-badge {
-            background: #0F172A;
-            color: #ffffff;
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 4px 8px;
-            border-radius: 0 !important;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            border: 1px solid #334155;
+        .sv-card-arrow {
+            position: absolute;
+            top: 0;
+            right: 0;
+            color: #CBD5E1;
+            transition: color 0.25s ease, transform 0.25s ease;
         }
 
-        .sv-rating-star {
-            color: #F59E0B;
-        }
-
-        .sv-rating-sep {
-            opacity: 0.4;
-            margin: 0 1px;
-        }
-
-        .sv-sold-val {
-            color: #E2E8F0;
-            font-weight: 500;
-        }
-
-        .sv-card-price-badge {
-            background: #0084ff;
-            color: #ffffff;
-            font-size: 0.78rem;
-            font-weight: 800;
-            padding: 4px 8px;
-            border-radius: 0 !important;
-            margin-left: auto;
-        }
-
-        .sv-card-body {
-            padding: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
+        .sv-card:hover .sv-card-arrow {
+            color: #0084ff;
+            transform: translate(2px, -2px);
         }
 
         .sv-card-cat {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            background: #0F172A;
-            color: #ffffff;
-            font-size: 0.65rem;
-            font-weight: 800;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            padding: 0.35rem 0.75rem;
-            border-radius: 0 !important;
-            border-left: 3px solid #0084ff;
-            margin-bottom: 0.875rem;
-            align-self: flex-start;
-            font-family: var(--font);
-        }
-
-        .sv-card-cat svg {
-            width: 10px;
-            height: 10px;
+            display: inline-block;
+            background: rgba(0, 132, 255, 0.08);
             color: #0084ff;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 0.28rem 0.7rem;
+            border-radius: 99px !important;
+            margin-bottom: 0.7rem;
+            font-family: var(--font);
         }
 
         .sv-card-name {
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: var(--c-text);
-            margin-bottom: 0.6rem;
-            line-height: 1.4;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #0F172A;
+            margin: 0 1.25rem 0.55rem 0;
+            line-height: 1.38;
             font-family: var(--font);
-            transition: color 0.3s;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            transition: color 0.25s ease;
         }
 
         .sv-card:hover .sv-card-name {
@@ -736,54 +647,60 @@
         }
 
         .sv-card-desc {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 400;
-            color: var(--c-muted);
-            line-height: 1.6;
-            margin-bottom: 1.25rem;
+            color: #475569;
+            line-height: 1.58;
+            margin: 0;
             font-family: var(--font);
-            flex-grow: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
-        .sv-card-link {
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            color: #0084ff !important;
-            background: transparent !important;
-            border: none !important;
-            box-shadow: none !important;
-            border-top: 1px solid #F1F5F9 !important;
+        .sv-card-visual {
+            position: relative;
+            height: 225px;
+            margin-top: 0.75rem;
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-family: var(--font);
-            transition: all 0.25s ease;
-            padding: 0.7rem 0 0 0 !important;
-            margin-top: auto;
-            border-radius: 0 !important;
-            width: 100%;
-            box-sizing: border-box;
-            text-decoration: none !important;
+            align-items: flex-end;
+            justify-content: flex-end;
         }
 
-        .sv-card-link svg {
-            transition: transform 0.25s ease;
-            color: #0084ff;
-            flex-shrink: 0;
+        .sv-card-circle {
+            position: absolute;
+            left: -16px;
+            bottom: 24px;
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #0084ff 0%, #004ea8 100%);
+            z-index: 1;
+            transition: transform 0.35s ease;
         }
 
-        .sv-card:hover .sv-card-link {
-            background: transparent !important;
-            box-shadow: none !important;
-            color: #0084ff !important;
-            transform: none !important;
+        .sv-card:hover .sv-card-circle {
+            transform: scale(1.06);
         }
 
-        .sv-card:hover .sv-card-link svg {
-            transform: translateX(4px);
-            color: #0084ff;
+        .sv-card-main-img {
+            position: relative;
+            z-index: 2;
+            height: 215px;
+            max-height: 215px;
+            width: 96%;
+            max-width: 104%;
+            object-fit: contain;
+            object-position: right bottom;
+            display: block;
+            margin-right: -0.85rem;
+            filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.16));
+            transition: transform 0.35s ease;
+        }
+
+        .sv-card:hover .sv-card-main-img {
+            transform: scale(1.04) translateY(-3px);
         }
 
         /* EMPTY STATE */
