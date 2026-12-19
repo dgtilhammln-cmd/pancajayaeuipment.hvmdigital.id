@@ -5031,9 +5031,6 @@
         </section>
     @endif
 
-    {{-- ════ TESTIMONIALS (PREMIUM) ════ --}}
-    @include('components.testimonials')
-
     {{-- ════ PREMIUM COVERAGE CSS ════ --}}
     <style>
         .cv-coverage-premium {
@@ -5537,6 +5534,9 @@
         </script>
     @endif
 
+    {{-- ════ TESTIMONIALS (BELOW COVERAGE AREA) ════ --}}
+    @include('components.testimonials')
+
     {{-- ════ PREMIUM CTA & ARTICLES CSS ════ --}}
     <style>
         /* ── CTA PREMIUM (Dark Theme) ────────────────────────── */
@@ -5965,63 +5965,193 @@
     @endphp
 
         {{-- ═════════════════════════════════════════════════════════════════════ --}}
-    {{-- SECTION: FAQ (PERTANYAAN UMUM & SCHEMA FAQPAGE)                       --}}
+    {{-- SECTION: FAQ (LIGHT OVERLAPPING CARD GRID MATCHING SEGMENT STYLE)     --}}
     {{-- ═════════════════════════════════════════════════════════════════════ --}}
-    <section class="mse-faq-section" id="faq" style="background: #FFFFFF; padding: 5rem 0; border-top: 1px solid #E2E8F0;">
-        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;">
-            
-            <div class="mse-faq-container" data-aos="fade-up">
-                <div style="text-align: center; max-width: 760px; margin: 0 auto 3rem;">
-                    <div style="display: inline-block; font-size: 0.75rem; font-weight: 800; color: #0084ff; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem;">
-                        Tanya Jawab Teknis
-                    </div>
-                    <h2 style="font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 500; color: #0F172A; margin: 0 0 1rem; line-height: 1.15; letter-spacing: -0.025em;">
-                        Pertanyaan Umum Seputar Panca Jaya Equipment (FAQ)
-                    </h2>
-                    <p style="font-size: 1rem; color: #64748B; line-height: 1.6; margin: 0;">
-                        Pelajari jawaban atas pertanyaan yang paling sering diajukan pelanggan mengenai produk peralatan bengkel, instalasi, pelatihan, hingga layanan purna jual Panca Jaya Equipment.
-                    </p>
-                </div>
+    <section class="pje-faq-section" id="faq">
+        <div class="pje-faq-inner">
+            <h2 class="pje-faq-watermark" aria-label="Pertanyaan Umum">FAQ</h2>
+            <p class="pje-faq-subdesc">
+                Pertanyaan yang paling sering diajukan seputar produk peralatan bengkel, instalasi, pelatihan, dan layanan purna jual Panca Jaya Equipment.
+            </p>
 
-                <div class="mse-faq-list" style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem;">
-                    @foreach($homeFaqs as $fIndex => $faq)
-                        @php
-                            $qText = $faq['question'] ?? ($faq['q'] ?? '');
-                            $aText = $faq['answer'] ?? ($faq['a'] ?? '');
-                        @endphp
-                        @if(!empty($qText) && !empty($aText))
-                            <details class="mse-faq-item" style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 0; overflow: hidden; transition: all 0.25s ease;" {{ $fIndex === 0 ? 'open' : '' }}>
-                                <summary style="padding: 1.25rem 1.75rem; font-size: 1.05rem; font-weight: 700; color: #0F172A; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none;">
-                                    <span>{{ $qText }}</span>
-                                    <svg class="mse-faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0084ff" stroke-width="2.5" style="transition: transform 0.25s ease; flex-shrink: 0; margin-left: 1rem;">
+            <div class="pje-faq-grid" data-aos="fade-up">
+                @foreach($homeFaqs as $fIndex => $faq)
+                    @php
+                        $qText = $faq['question'] ?? ($faq['q'] ?? '');
+                        $aText = $faq['answer'] ?? ($faq['a'] ?? '');
+                    @endphp
+                    @if(!empty($qText) && !empty($aText))
+                        <details class="pje-faq-card" {{ $fIndex === 0 ? 'open' : '' }}>
+                            <summary class="pje-faq-summary">
+                                <span class="pje-faq-num">{{ str_pad($fIndex + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                <span class="pje-faq-q">{{ $qText }}</span>
+                                <span class="pje-faq-chevron" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                                         <polyline points="6 9 12 15 18 9"></polyline>
                                     </svg>
-                                </summary>
-                                <div style="padding: 0 1.75rem 1.35rem; font-size: 0.98rem; line-height: 1.75; color: #475569; border-top: 1px solid #F1F5F9; padding-top: 1rem;">
-                                    {!! nl2br(strip_tags($aText, '<a><strong><em><br>')) !!}
-                                </div>
-                            </details>
-                        @endif
-                    @endforeach
-                </div>
+                                </span>
+                            </summary>
+                            <div class="pje-faq-answer">
+                                {!! nl2br(strip_tags($aText, '<a><strong><em><br>')) !!}
+                            </div>
+                        </details>
+                    @endif
+                @endforeach
             </div>
-
         </div>
     </section>
 
     <style>
-        .mse-faq-item summary::-webkit-details-marker {
+        .pje-faq-section {
+            background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+            padding: 5.5rem 0;
+            border-top: 1px solid #E2E8F0;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+        .pje-faq-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            position: relative;
+        }
+        .pje-faq-watermark {
+            text-align: center;
+            font-size: clamp(3.25rem, 9vw, 6.5rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 0.92;
+            margin: 0;
+            color: #0F172A;
+            user-select: none;
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 20%, rgba(0, 0, 0, 0.1) 95%);
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 20%, rgba(0, 0, 0, 0.1) 95%);
+        }
+        .pje-faq-subdesc {
+            text-align: center;
+            max-width: 640px;
+            margin: 0.5rem auto 0;
+            font-size: 0.95rem;
+            color: #64748B;
+            line-height: 1.6;
+        }
+        .pje-faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.15rem;
+            margin-top: 2.25rem;
+            align-items: start;
+        }
+        .pje-faq-card {
+            position: relative;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+        }
+        .pje-faq-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(0, 132, 255, 0.07) 0%, transparent 65%);
+            pointer-events: none;
+        }
+        .pje-faq-card[open] {
+            border-color: #0084ff;
+            box-shadow: 0 14px 32px rgba(0, 132, 255, 0.1);
+        }
+        .pje-faq-summary {
+            position: relative;
+            z-index: 1;
+            padding: 1.25rem 1.35rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            list-style: none;
+            user-select: none;
+        }
+        .pje-faq-summary::-webkit-details-marker {
             display: none;
         }
-        .mse-faq-item[open] {
-            border-color: #0084ff !important;
-            box-shadow: 0 8px 24px rgba(0, 132, 255, 0.08);
-        }
-        .mse-faq-item[open] summary .mse-faq-icon {
-            transform: rotate(180deg);
-        }
-        .mse-faq-item summary:hover {
+        .pje-faq-num {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(0, 132, 255, 0.1);
             color: #0084ff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+        .pje-faq-card[open] .pje-faq-num {
+            background: #0084ff;
+            color: #FFFFFF;
+            box-shadow: 0 0 14px rgba(0, 132, 255, 0.35);
+        }
+        .pje-faq-q {
+            flex: 1;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #0F172A;
+            line-height: 1.45;
+        }
+        .pje-faq-summary:hover .pje-faq-q {
+            color: #0084ff;
+        }
+        .pje-faq-chevron {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #F1F5F9;
+            color: #475569;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+        }
+        .pje-faq-card[open] .pje-faq-chevron {
+            transform: rotate(180deg);
+            background: rgba(0, 132, 255, 0.12);
+            color: #0084ff;
+        }
+        .pje-faq-answer {
+            position: relative;
+            z-index: 1;
+            padding: 0.9rem 1.35rem 1.35rem 4.1rem;
+            font-size: 0.875rem;
+            line-height: 1.7;
+            color: #475569;
+            border-top: 1px solid #F1F5F9;
+        }
+
+        @media (max-width: 768px) {
+            .pje-faq-section {
+                padding: 3.75rem 0;
+            }
+            .pje-faq-grid {
+                grid-template-columns: 1fr;
+                gap: 0.9rem;
+            }
+            .pje-faq-summary {
+                padding: 1.1rem 1.1rem;
+                gap: 0.75rem;
+            }
+            .pje-faq-q {
+                font-size: 0.9rem;
+            }
+            .pje-faq-answer {
+                padding: 0.85rem 1.1rem 1.15rem 1.1rem;
+                font-size: 0.85rem;
+            }
         }
     </style>
 

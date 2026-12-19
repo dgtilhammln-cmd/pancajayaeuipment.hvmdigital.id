@@ -50,12 +50,12 @@
 
     <style>
         .pje-testi-section {
-            background: #06090F;
+            background: linear-gradient(180deg, #0084ff 0%, #005ec4 55%, #003b82 100%) !important;
             padding: 5.5rem 0 4.5rem;
             position: relative;
             overflow: hidden;
             font-family: 'Montserrat', sans-serif;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
         }
         .pje-testi-inner {
             max-width: 1280px;
@@ -96,8 +96,10 @@
             min-width: 265px;
             scroll-snap-align: start;
             position: relative;
-            background: rgba(15, 23, 42, 0.68);
-            border: 1px solid rgba(255, 255, 255, 0.09);
+            background: rgba(0, 32, 74, 0.42);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 14px;
             padding: 3.25rem 1.5rem 2rem;
             display: flex;
@@ -105,18 +107,19 @@
             align-items: center;
             text-align: center;
             min-height: 310px;
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
         }
         .pje-testi-card:hover {
             transform: translateY(-4px);
-            border-color: rgba(0, 132, 255, 0.45);
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(0, 132, 255, 0.12);
+            background: rgba(0, 32, 74, 0.58);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 18px 40px rgba(0, 25, 65, 0.45), 0 0 26px rgba(255, 255, 255, 0.14);
         }
         .pje-testi-glow {
             position: absolute;
             inset: 0;
             border-radius: 14px;
-            background: radial-gradient(ellipse at 50% 0%, rgba(0, 132, 255, 0.22) 0%, rgba(0, 132, 255, 0.04) 45%, transparent 72%);
+            background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 48%, transparent 75%);
             pointer-events: none;
         }
         .pje-testi-icon-wrap {
@@ -127,9 +130,9 @@
             width: 44px;
             height: 44px;
             border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, #0084ff, #0F172A 85%);
-            border: 1px solid rgba(0, 132, 255, 0.55);
-            box-shadow: 0 0 20px rgba(0, 132, 255, 0.45);
+            background: radial-gradient(circle at 30% 30%, #38bdf8, #0058b8 85%);
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -166,13 +169,13 @@
         }
         .pje-testi-role {
             font-size: 0.72rem;
-            color: #94A3B8;
+            color: rgba(255, 255, 255, 0.75);
             line-height: 1.4;
         }
         .pje-testi-progress-wrap {
             width: 100%;
             height: 2px;
-            background: rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.2);
             margin-top: 2rem;
             position: relative;
             overflow: hidden;
@@ -181,7 +184,7 @@
         .pje-testi-progress-bar {
             width: 28%;
             height: 100%;
-            background: linear-gradient(90deg, #0084ff, #FFFFFF);
+            background: #FFFFFF;
             border-radius: 99px;
             transform: translateX(0%);
             transition: transform 0.15s ease-out;
