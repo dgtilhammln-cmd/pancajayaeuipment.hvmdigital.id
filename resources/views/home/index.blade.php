@@ -4515,6 +4515,45 @@
                 $catalogBtnUrl = route('products');
             }
             $catalogBtnText = !empty(trim($settings['product_cta1_text'] ?? '')) ? trim($settings['product_cta1_text']) : 'Lihat Semua';
+
+            $curatedProducts = [
+                [
+                    'title' => 'Lift Equipment',
+                    'desc'  => 'Two post lift, four post lift, dan scissor lift hidrolik berstandar internasional untuk bengkel umum hingga dealer resmi ATPM.',
+                    'img'   => asset('images/pje-about-lift.png') . '?v=' . (file_exists(public_path('images/pje-about-lift.png')) ? filemtime(public_path('images/pje-about-lift.png')) : '1'),
+                    'slug'  => 'two-post-lift-545654',
+                ],
+                [
+                    'title' => 'Tyre Changer',
+                    'desc'  => 'Mesin pembuka dan pasang ban mobil otomatis dengan assist arm presisi untuk mempercepat layanan bengkel ban modern.',
+                    'img'   => asset('images/prod-tyre-changer.png') . '?v=' . (file_exists(public_path('images/prod-tyre-changer.png')) ? filemtime(public_path('images/prod-tyre-changer.png')) : '1'),
+                    'slug'  => 'mesin-pembuka-ban-545646',
+                ],
+                [
+                    'title' => 'Wheel Balancer',
+                    'desc'  => 'Mesin balancing roda komputerisasi dari brand terpercaya HESHBON dan CEMB dengan akurasi tinggi dan pengoperasian mudah.',
+                    'img'   => asset('images/prod-wheel-balancer.png') . '?v=' . (file_exists(public_path('images/prod-wheel-balancer.png')) ? filemtime(public_path('images/prod-wheel-balancer.png')) : '1'),
+                    'slug'  => 'mesin-balancing-545650',
+                ],
+                [
+                    'title' => '3D Wheel Alignment',
+                    'desc'  => 'Mesin spooring 3D dan 8-sensor wireless untuk penyetelan geometri roda kendaraan penumpang maupun niaga secara cepat dan presisi.',
+                    'img'   => asset('images/prod-spooring.png') . '?v=' . (file_exists(public_path('images/prod-spooring.png')) ? filemtime(public_path('images/prod-spooring.png')) : '1'),
+                    'slug'  => 'mesin-spooring-545649',
+                ],
+                [
+                    'title' => 'Nitrogen Generator',
+                    'desc'  => 'Pompa dan generator nitrogen otomatis untuk pengisian ban dengan kemurnian tinggi, menjaga tekanan dan usia pakai ban.',
+                    'img'   => asset('images/prod-nitrogen.png') . '?v=' . (file_exists(public_path('images/prod-nitrogen.png')) ? filemtime(public_path('images/prod-nitrogen.png')) : '1'),
+                    'slug'  => 'pompa-nitrogen-545647',
+                ],
+                [
+                    'title' => 'Air Compressor',
+                    'desc'  => 'Kompresor udara heavy-duty berkapasitas andal untuk menyuplai tenaga alat pneumatik, tyre changer, dan bengkel otomotif.',
+                    'img'   => asset('images/prod-compressor.png') . '?v=' . (file_exists(public_path('images/prod-compressor.png')) ? filemtime(public_path('images/prod-compressor.png')) : '1'),
+                    'slug'  => 'air-compressor-135739',
+                ],
+            ];
         @endphp
 
         <section class="pje-prod-section" id="produk">
@@ -4531,7 +4570,7 @@
                     margin: 0 auto;
                     padding: 0 0 0 1.5rem;
                     display: grid;
-                    grid-template-columns: 440px minmax(0, 1fr);
+                    grid-template-columns: 400px minmax(0, 1fr);
                     gap: 2.25rem;
                     align-items: center;
                 }
@@ -4568,14 +4607,13 @@
                     text-shadow: 0 2px 10px rgba(0, 25, 70, 0.45);
                 }
                 .pje-prod-subdesc {
-                    font-size: 0.84rem;
-                    line-height: 1.6;
-                    color: rgba(255, 255, 255, 0.94);
+                    font-size: 0.85rem;
+                    line-height: 1.65;
+                    color: rgba(255, 255, 255, 0.92);
                     margin: 0;
-                    text-shadow: 0 2px 10px rgba(0, 25, 70, 0.45);
                 }
 
-                /* Right: Top Link + Horizontal Product Carousel + Progress Bar */
+                /* Right: Top Link + White Editorial Cards + Progress Bar */
                 .pje-prod-right {
                     min-width: 0;
                     display: flex;
@@ -4619,104 +4657,88 @@
                 .pje-prod-card {
                     flex: 0 0 285px;
                     min-width: 285px;
+                    min-height: 390px;
                     scroll-snap-align: start;
                     position: relative;
-                    background: rgba(0, 32, 74, 0.44);
-                    backdrop-filter: blur(10px);
-                    -webkit-backdrop-filter: blur(10px);
-                    border: 1px solid rgba(255, 255, 255, 0.2);
-                    border-radius: 14px;
-                    padding: 1.1rem;
+                    background: #FFFFFF;
+                    border-radius: 16px;
+                    padding: 1.5rem 1.35rem 0;
                     display: flex;
                     flex-direction: column;
+                    justify-content: space-between;
                     text-decoration: none;
                     overflow: hidden;
-                    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+                    box-shadow: 0 16px 38px rgba(0, 20, 60, 0.2);
+                    transition: transform 0.3s ease, box-shadow 0.3s ease;
                 }
                 .pje-prod-card:hover {
-                    transform: translateY(-4px);
-                    background: rgba(0, 32, 74, 0.62);
-                    border-color: rgba(255, 255, 255, 0.5);
-                    box-shadow: 0 18px 40px rgba(0, 25, 65, 0.45);
+                    transform: translateY(-5px);
+                    box-shadow: 0 22px 46px rgba(0, 20, 60, 0.32);
                 }
-                .pje-prod-glow {
+                .pje-prod-card-top {
+                    position: relative;
+                    z-index: 3;
+                }
+                .pje-prod-card-arrow {
                     position: absolute;
-                    inset: 0;
-                    border-radius: 14px;
-                    background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.16) 0%, transparent 65%);
-                    pointer-events: none;
+                    top: 0;
+                    right: 0;
+                    color: #CBD5E1;
+                    transition: color 0.25s ease, transform 0.25s ease;
                 }
-                .pje-prod-img-box {
-                    position: relative;
-                    z-index: 1;
-                    width: 100%;
-                    aspect-ratio: 4 / 3;
-                    background: #FFFFFF;
-                    border-radius: 10px;
-                    overflow: hidden;
-                    margin-bottom: 0.95rem;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                }
-                .pje-prod-img-box img {
-                    width: 100%;
-                    height: 100%;
-                    object-fit: cover;
-                    transition: transform 0.4s ease;
-                }
-                .pje-prod-card:hover .pje-prod-img-box img {
-                    transform: scale(1.05);
-                }
-                .pje-prod-cat {
-                    position: relative;
-                    z-index: 1;
-                    display: inline-block;
-                    align-self: flex-start;
-                    font-size: 0.68rem;
-                    font-weight: 600;
-                    color: #FFFFFF;
-                    background: rgba(255, 255, 255, 0.16);
-                    border: 1px solid rgba(255, 255, 255, 0.25);
-                    border-radius: 99px;
-                    padding: 0.2rem 0.65rem;
-                    margin-bottom: 0.55rem;
+                .pje-prod-card:hover .pje-prod-card-arrow {
+                    color: #0084ff;
+                    transform: translate(2px, -2px);
                 }
                 .pje-prod-title {
-                    position: relative;
-                    z-index: 1;
-                    font-size: 0.92rem;
-                    font-weight: 600;
-                    color: #FFFFFF;
-                    line-height: 1.38;
-                    margin: 0 0 0.45rem;
-                    display: -webkit-box;
-                    -webkit-line-clamp: 2;
-                    -webkit-box-orient: vertical;
-                    overflow: hidden;
+                    font-size: 1.05rem;
+                    font-weight: 700;
+                    color: #0F172A;
+                    line-height: 1.35;
+                    margin: 0 1.25rem 0.65rem 0;
                 }
                 .pje-prod-desc {
-                    position: relative;
-                    z-index: 1;
-                    font-size: 0.78rem;
-                    line-height: 1.5;
-                    color: rgba(255, 255, 255, 0.82);
-                    margin: 0 0 0.9rem;
-                    display: -webkit-box;
-                    -webkit-line-clamp: 2;
-                    -webkit-box-orient: vertical;
-                    overflow: hidden;
+                    font-size: 0.8rem;
+                    line-height: 1.58;
+                    color: #475569;
+                    margin: 0;
                 }
-                .pje-prod-link {
+                .pje-prod-visual {
                     position: relative;
+                    height: 205px;
+                    margin-top: 1rem;
+                    display: flex;
+                    align-items: flex-end;
+                    justify-content: flex-end;
+                }
+                .pje-prod-circle {
+                    position: absolute;
+                    left: -10px;
+                    bottom: 22px;
+                    width: 140px;
+                    height: 140px;
+                    border-radius: 50%;
+                    background: linear-gradient(145deg, #0084ff 0%, #004ea8 100%);
                     z-index: 1;
-                    margin-top: auto;
-                    font-size: 0.78rem;
-                    font-weight: 600;
-                    color: #FFFFFF;
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 0.4rem;
+                    transition: transform 0.35s ease;
+                }
+                .pje-prod-card:hover .pje-prod-circle {
+                    transform: scale(1.06);
+                }
+                .pje-prod-visual img {
+                    position: relative;
+                    z-index: 2;
+                    max-height: 190px;
+                    max-width: 92%;
+                    width: auto;
+                    object-fit: contain;
+                    display: block;
+                    margin-right: -0.5rem;
+                    filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.16));
+                    transition: transform 0.35s ease;
+                }
+                .pje-prod-card:hover .pje-prod-visual img {
+                    transform: scale(1.04) translateY(-3px);
                 }
                 .pje-prod-progress-wrap {
                     margin-right: 2rem;
@@ -4768,6 +4790,7 @@
                     .pje-prod-card {
                         flex: 0 0 78vw;
                         min-width: 78vw;
+                        min-height: 360px;
                     }
                 }
             </style>
@@ -4785,7 +4808,7 @@
                     </div>
                 </div>
 
-                {{-- Right Column: Lihat Semua -> + Horizontal Product Carousel + Progress Bar --}}
+                {{-- Right Column: Lihat Semua -> + White Editorial Cards + Progress Bar --}}
                 <div class="pje-prod-right" data-aos="fade-left">
                     <div class="pje-prod-top-bar">
                         <a href="{{ $catalogBtnUrl }}" class="pje-prod-all-link">
@@ -4795,32 +4818,21 @@
                     </div>
 
                     <div class="pje-prod-track" id="pjeProdTrack">
-                        @forelse($products as $product)
-                            @php
-                                $shortDesc = !empty($product->short_desc)
-                                    ? $product->short_desc
-                                    : Str::limit(strip_tags($product->description ?? ''), 120);
-                            @endphp
-                            <a href="{{ route('products.show', $product->slug) }}" class="pje-prod-card">
-                                <div class="pje-prod-glow"></div>
-                                <div class="pje-prod-img-box">
-                                    <img src="{{ $product->image_url }}" alt="{{ $product->alt_text }}" loading="lazy">
+                        @foreach($curatedProducts as $cp)
+                            <a href="{{ route('products.category', $cp['slug']) }}" class="pje-prod-card">
+                                <div class="pje-prod-card-top">
+                                    <span class="pje-prod-card-arrow" aria-hidden="true">
+                                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                                    </span>
+                                    <h3 class="pje-prod-title">{{ $cp['title'] }}</h3>
+                                    <p class="pje-prod-desc">{{ $cp['desc'] }}</p>
                                 </div>
-                                @if($product->category)
-                                    <span class="pje-prod-cat">{{ $product->category->name }}</span>
-                                @endif
-                                <h3 class="pje-prod-title">{{ $product->name }}</h3>
-                                <p class="pje-prod-desc">{{ $shortDesc }}</p>
-                                <span class="pje-prod-link">
-                                    Lihat Detail
-                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                                </span>
+                                <div class="pje-prod-visual">
+                                    <div class="pje-prod-circle" aria-hidden="true"></div>
+                                    <img src="{{ $cp['img'] }}" alt="{{ $cp['title'] }} - Panca Jaya Equipment" loading="lazy">
+                                </div>
                             </a>
-                        @empty
-                            <div style="color:#FFFFFF;padding:2rem;">
-                                Katalog produk sedang disiapkan.
-                            </div>
-                        @endforelse
+                        @endforeach
                     </div>
 
                     <div class="pje-prod-progress-wrap" aria-hidden="true">
