@@ -4422,218 +4422,268 @@
     </style>
 
     @if(($settings['section_show_product'] ?? '1') === '1')
-        <section class="cv-catalog-section" id="produk">
+        @php
+            $catalogBtnUrl = trim($settings['product_cta1_url'] ?? '');
+            if (empty($catalogBtnUrl) || $catalogBtnUrl === '/produk' || $catalogBtnUrl === '#') {
+                $catalogBtnUrl = route('products');
+            }
+            $catalogBtnText = !empty(trim($settings['product_cta1_text'] ?? '')) ? trim($settings['product_cta1_text']) : 'Lihat Semua Katalog';
+        @endphp
 
-            {{-- Header: Title left, description and CTA button right --}}
-            <div class="cv-catalog-header">
-                <div class="cv-catalog-header-left">
-                    <div class="mse-badge cv-catalog-badge">
-                        <span class="mse-badge-dot"></span>
-                        {{ $settings['product_badge_text'] ?? 'Layanan Unggulan' }}
-                    </div>
-                    @php
-                        $rawProductTitle = trim($settings['product_section_title'] ?? "Katalog Peralatan\nBengkel Otomotif");
-                        $productTitleHtml = '';
-                        if (str_contains($rawProductTitle, "\n")) {
-                            $lines = preg_split("/\r\n|\n|\r/", $rawProductTitle);
-                            $lastIdx = count($lines) - 1;
-                            foreach ($lines as $idx => $line) {
-                                $escapedLine = e(trim($line));
-                                $productTitleHtml .= ($idx === $lastIdx ? '<strong>' . $escapedLine . '</strong>' : $escapedLine . '<br>');
-                            }
-                        } else {
-                            $words = preg_split('/\s+/', $rawProductTitle);
-                            if (count($words) > 1) {
-                                $lastWord = e(array_pop($words));
-                                $productTitleHtml = e(implode(' ', $words)) . ' <strong>' . $lastWord . '</strong>';
-                            } else {
-                                $productTitleHtml = '<strong>' . e($rawProductTitle) . '</strong>';
-                            }
-                        }
-                    @endphp
-                    <h2 class="cv-catalog-title">
-                        {!! $productTitleHtml !!}
-                    </h2>
-                </div>
-                <div class="cv-catalog-header-right">
-                    <div class="cv-catalog-right-info">
-                        <p>{{ !empty($settings['product_section_desc']) && !str_contains(strtolower($settings['product_section_desc']), 'coating') && !str_contains(strtolower($settings['product_section_desc']), 'solusi cat') && !str_contains(strtolower($settings['product_section_desc']), 'piring') ? $settings['product_section_desc'] : 'Distributor peralatan bengkel modern: car lift, tyre changer, wheel balancer, spooring 3D, nitrogen generator, dan workshop tools.' }}
-                        </p>
-                        <small>{{ $settings['product_section_note'] ?? 'Tersedia berbagai varian dan spesifikasi' }}</small>
-                    </div>
-                    @php
-                        $catalogBtnUrl = trim($settings['product_cta1_url'] ?? '');
-                        if (empty($catalogBtnUrl) || $catalogBtnUrl === '/produk' || $catalogBtnUrl === '#') {
-                            $catalogBtnUrl = route('products');
-                        }
-                        $catalogBtnText = !empty(trim($settings['product_cta1_text'] ?? '')) ? trim($settings['product_cta1_text']) : 'Lihat Semua Layanan';
-                    @endphp
-                    <div class="cv-catalog-header-action">
-                        <a href="{{ $catalogBtnUrl }}" class="cv-catalog-btn-single" aria-label="{{ $catalogBtnText }}" title="{{ $catalogBtnText }}">
-                            <span class="cv-catalog-btn-text">{{ $catalogBtnText }}</span>
-                            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5"
-                                viewBox="0 0 24 24" aria-hidden="true">
-                                <line x1="4" y1="12" x2="20" y2="12"></line>
-                                <polyline points="14 6 20 12 14 18"></polyline>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
+        <section class="pje-prod-section" id="produk">
+            <style>
+                .pje-prod-section {
+                    background: linear-gradient(180deg, #0084ff 0%, #005ec4 55%, #003b82 100%) !important;
+                    padding: 5.5rem 0 4.5rem;
+                    position: relative;
+                    overflow: hidden;
+                    font-family: 'Montserrat', sans-serif;
+                }
+                .pje-prod-inner {
+                    max-width: 1280px;
+                    margin: 0 auto;
+                    padding: 0 1.5rem;
+                    position: relative;
+                }
+                .pje-prod-watermark {
+                    text-align: center;
+                    font-size: clamp(3rem, 9vw, 6.5rem);
+                    font-weight: 700;
+                    letter-spacing: -0.04em;
+                    line-height: 0.92;
+                    margin: 0;
+                    color: #FFFFFF !important;
+                    user-select: none;
+                    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0.15) 95%);
+                    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0.15) 95%);
+                }
+                .pje-prod-subhead {
+                    text-align: center;
+                    font-size: 1.15rem;
+                    font-weight: 600;
+                    color: #FFFFFF;
+                    margin: 0.65rem 0 0.35rem;
+                }
+                .pje-prod-subdesc {
+                    text-align: center;
+                    max-width: 660px;
+                    margin: 0 auto;
+                    font-size: 0.94rem;
+                    color: rgba(255, 255, 255, 0.85);
+                    line-height: 1.6;
+                }
+                .pje-prod-grid {
+                    display: grid;
+                    grid-template-columns: repeat(4, 1fr);
+                    gap: 1.25rem;
+                    margin-top: 2.5rem;
+                    position: relative;
+                    z-index: 2;
+                }
+                .pje-prod-card {
+                    position: relative;
+                    background: rgba(0, 32, 74, 0.42);
+                    backdrop-filter: blur(10px);
+                    -webkit-backdrop-filter: blur(10px);
+                    border: 1px solid rgba(255, 255, 255, 0.2);
+                    border-radius: 14px;
+                    padding: 1.15rem;
+                    display: flex;
+                    flex-direction: column;
+                    text-decoration: none;
+                    overflow: hidden;
+                    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+                }
+                .pje-prod-card:hover {
+                    transform: translateY(-4px);
+                    background: rgba(0, 32, 74, 0.58);
+                    border-color: rgba(255, 255, 255, 0.5);
+                    box-shadow: 0 18px 40px rgba(0, 25, 65, 0.45), 0 0 26px rgba(255, 255, 255, 0.14);
+                }
+                .pje-prod-glow {
+                    position: absolute;
+                    inset: 0;
+                    border-radius: 14px;
+                    background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.18) 0%, transparent 65%);
+                    pointer-events: none;
+                }
+                .pje-prod-img-box {
+                    position: relative;
+                    z-index: 1;
+                    width: 100%;
+                    aspect-ratio: 4 / 3;
+                    background: #FFFFFF;
+                    border-radius: 10px;
+                    overflow: hidden;
+                    margin-bottom: 1rem;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+                .pje-prod-img-box img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    transition: transform 0.4s ease;
+                }
+                .pje-prod-card:hover .pje-prod-img-box img {
+                    transform: scale(1.05);
+                }
+                .pje-prod-cat {
+                    position: relative;
+                    z-index: 1;
+                    display: inline-block;
+                    align-self: flex-start;
+                    font-size: 0.68rem;
+                    font-weight: 600;
+                    color: #FFFFFF;
+                    background: rgba(255, 255, 255, 0.16);
+                    border: 1px solid rgba(255, 255, 255, 0.25);
+                    border-radius: 99px;
+                    padding: 0.2rem 0.65rem;
+                    margin-bottom: 0.55rem;
+                }
+                .pje-prod-title {
+                    position: relative;
+                    z-index: 1;
+                    font-size: 0.95rem;
+                    font-weight: 600;
+                    color: #FFFFFF;
+                    line-height: 1.38;
+                    margin: 0 0 0.5rem;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 2;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                }
+                .pje-prod-desc {
+                    position: relative;
+                    z-index: 1;
+                    font-size: 0.8rem;
+                    line-height: 1.55;
+                    color: rgba(255, 255, 255, 0.8);
+                    margin: 0 0 1rem;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 2;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                }
+                .pje-prod-link {
+                    position: relative;
+                    z-index: 1;
+                    margin-top: auto;
+                    font-size: 0.78rem;
+                    font-weight: 600;
+                    color: #FFFFFF;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.4rem;
+                }
+                .pje-prod-cta-wrap {
+                    text-align: center;
+                    margin-top: 2.5rem;
+                    position: relative;
+                    z-index: 2;
+                }
+                .pje-prod-cta-btn {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.6rem;
+                    padding: 0.85rem 2rem;
+                    border-radius: 99px;
+                    background: #FFFFFF;
+                    color: #005ec4;
+                    font-size: 0.88rem;
+                    font-weight: 700;
+                    text-decoration: none;
+                    box-shadow: 0 10px 28px rgba(0, 20, 60, 0.25);
+                    transition: transform 0.25s ease, box-shadow 0.25s ease;
+                }
+                .pje-prod-cta-btn:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 14px 34px rgba(0, 20, 60, 0.35);
+                    color: #003b82;
+                }
 
-            {{-- Cards Track --}}
-            {{-- Cards Grid (Configurable Rows & Columns & Styles) --}}
-            @php
-                $cardStyle = $settings['product_card_style'] ?? 'style1';
-                $industrialIcons = [
-                    '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
-                    '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l8-4v18M13 7l6 4v10M9 9v.01M9 13v.01M9 17v.01M17 13v.01M17 17v.01"/></svg>',
-                    '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6a2 2 0 0 0-2 2z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/><polyline points="9 9 10 9 11 9"/></svg>',
-                    '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-                    '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
-                    '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>',
-                    '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>',
-                    '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
-                ];
-            @endphp
+                @media (max-width: 1024px) {
+                    .pje-prod-grid {
+                        grid-template-columns: repeat(2, 1fr);
+                    }
+                }
+                @media (max-width: 640px) {
+                    .pje-prod-section {
+                        padding: 3.75rem 0 3.25rem;
+                    }
+                    .pje-prod-watermark {
+                        font-size: 2.65rem;
+                    }
+                    .pje-prod-subhead {
+                        font-size: 1rem;
+                    }
+                    .pje-prod-grid {
+                        display: flex;
+                        overflow-x: auto;
+                        scroll-snap-type: x mandatory;
+                        gap: 1rem;
+                        padding-bottom: 0.75rem;
+                        -webkit-overflow-scrolling: touch;
+                        scrollbar-width: none;
+                    }
+                    .pje-prod-grid::-webkit-scrollbar {
+                        display: none;
+                    }
+                    .pje-prod-card {
+                        flex: 0 0 78vw;
+                        min-width: 78vw;
+                        scroll-snap-align: start;
+                    }
+                }
+            </style>
 
-            <div class="cv-catalog-grid {{ $cardStyle === 'style2' ? 'is-style2' : '' }}">
-                @if($products->count())
-                    @foreach($products as $product)
+            <div class="pje-prod-inner">
+                <h2 class="pje-prod-watermark" aria-label="Produk">Produk</h2>
+                <p class="pje-prod-subhead">{{ str_replace(["\r\n", "\n", "
+"], ' ', $settings['product_section_title'] ?? 'Katalog Peralatan Bengkel Otomotif') }}</p>
+                <p class="pje-prod-subdesc">
+                    {{ !empty($settings['product_section_desc']) && !str_contains(strtolower($settings['product_section_desc']), 'coating') && !str_contains(strtolower($settings['product_section_desc']), 'piring') ? $settings['product_section_desc'] : 'Menyediakan two post lift, four post lift, scissor lift, tyre changer, wheel balancer, spooring 3D, nitrogen generator, engine scanner, car wash, dan workshop tools.' }}
+                </p>
+
+                <div class="pje-prod-grid">
+                    @forelse($products as $product)
                         @php
                             $shortDesc = !empty($product->short_desc)
                                 ? $product->short_desc
-                                : Str::limit(strip_tags($product->description ?? ''), 141);
-                            if (mb_strlen($shortDesc) > 141) {
-                                $shortDesc = mb_substr($shortDesc, 0, 138) . '...';
-                            }
-
-                            $nameLower = strtolower($product->name ?? '');
-                            if (str_contains($nameLower, 'sipil') || str_contains($nameLower, 'gedung') || str_contains($nameLower, 'bangunan')) {
-                                $curIcon = $industrialIcons[1];
-                            } elseif (str_contains($nameLower, 'listrik') || str_contains($nameLower, 'instalasi') || str_contains($nameLower, 'gardu') || str_contains($nameLower, 'panel')) {
-                                $curIcon = $industrialIcons[2];
-                            } elseif (str_contains($nameLower, 'oli') || str_contains($nameLower, 'minyak') || str_contains($nameLower, 'purifikasi') || str_contains($nameLower, 'filtrasi')) {
-                                $curIcon = $industrialIcons[0];
-                            } elseif (str_contains($nameLower, 'test') || str_contains($nameLower, 'dga') || str_contains($nameLower, 'uji')) {
-                                $curIcon = $industrialIcons[5];
-                            } elseif (str_contains($nameLower, 'tegangan') || str_contains($nameLower, 'trafo') || str_contains($nameLower, 'transformator')) {
-                                $curIcon = $industrialIcons[3];
-                            } else {
-                                $curIcon = $industrialIcons[$loop->index % count($industrialIcons)];
-                            }
+                                : Str::limit(strip_tags($product->description ?? ''), 120);
                         @endphp
-
-                        @if($cardStyle === 'style2')
-                            {{-- ═══ STYLE 2: LANDSCAPE POLYGON CARD (SESUAI GAMBAR REFERENSI) ═══ --}}
-                            <a href="{{ route('products.show', $product->slug) }}" class="cv-card2">
-                                {{-- Red Number Badge 01, 02, 03.. --}}
-                                <div class="cv-card2-badge">{{ sprintf('%02d', $loop->iteration) }}</div>
-
-                                {{-- Chamfered Shape Container --}}
-                                <div class="cv-card2-inner">
-                                    {{-- Top: Title & Description --}}
-                                    <div class="cv-card2-content">
-                                        <h3 class="cv-card2-title">{{ $product->name }}</h3>
-                                        <p class="cv-card2-desc">{{ $shortDesc }}</p>
-                                    </div>
-
-                                    {{-- Bottom: Landscape 16:9 Image (1280x720) + Floating Icon + Red Arrow Button --}}
-                                    <div class="cv-card2-media">
-                                        <div class="cv-card2-icon-badge" aria-hidden="true">
-                                            {!! $curIcon !!}
-                                        </div>
-
-                                        <div class="cv-card2-img-box">
-                                            <img src="{{ $product->image_url }}" alt="{{ $product->alt_text }}" loading="lazy">
-                                        </div>
-
-                                        <div class="cv-card2-arrow-btn" aria-hidden="true" title="Lihat Detail Layanan">
-                                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"
-                                                viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
-                                            </svg>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        @else
-                            {{-- ═══ STYLE 1: KOTAK INDUSTRIAL 1:1 ═══ --}}
-                            <a href="{{ route('products.show', $product->slug) }}" class="cv-cat-card">
-                                <div class="cv-cat-card-img-wrap">
-                                    <img src="{{ $product->image_url }}" alt="{{ $product->alt_text }}" loading="lazy">
-
-                                    @if(($product->rating && $product->rating > 0) || !empty($product->sold_count) || ($product->price && $product->price > 0))
-                                        <div class="cv-cat-card-badge-top">
-                                            @if(($product->rating && $product->rating > 0) || !empty($product->sold_count))
-                                                <div
-                                                    style="background:#0F172A; color:#ffffff; font-size:0.7rem; font-weight:700; padding:3px 8px; border-radius:0 !important; display:inline-flex; align-items:center; gap:4px; border:1px solid #334155;">
-                                                    @if($product->rating && $product->rating > 0)
-                                                        <span style="color:#F59E0B;">★</span>
-                                                        <span>{{ number_format($product->rating, 1) }}</span>
-                                                    @endif
-                                                    @if(($product->rating && $product->rating > 0) && !empty($product->sold_count))
-                                                        <span style="opacity:0.4; margin:0 1px;">•</span>
-                                                    @endif
-                                                    @if(!empty($product->sold_count))
-                                                        <span style="color:#E2E8F0;">{{ $product->sold_count }} terjual</span>
-                                                    @endif
-                                                </div>
-                                            @endif
-                                            @if($product->price && $product->price > 0)
-                                                <div
-                                                    style="background:#0084ff; color:#ffffff; font-size:0.75rem; font-weight:800; padding:3px 8px; border-radius:0 !important; margin-left:auto;">
-                                                    {{ $product->formatted_price }}
-                                                </div>
-                                            @endif
-                                        </div>
-                                    @endif
-                                </div>
-
-                                <div class="cv-cat-card-body">
-                                    <div>
-                                        <div class="cv-cat-card-name">{{ $product->name }}</div>
-                                        <div class="cv-cat-card-desc">{{ $shortDesc }}</div>
-                                    </div>
-                                    <div class="cv-cat-card-footer">
-                                        <span class="cv-cat-card-arrow-btn" aria-hidden="true" title="Lihat Detail Layanan">
-                                            {{-- Arrow kanan --}}
-                                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"
-                                                viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6" />
-                                            </svg>
-                                        </span>
-                                    </div>
-                                </div>
-                            </a>
-                        @endif
-                    @endforeach
-                @else
-                    <div style="grid-column: 1 / -1; text-align: center; color: #94A3B8; padding: 3rem 0; font-size: 0.95rem;">
-                        Belum ada produk yang dipilih atau tersedia.
-                    </div>
-                @endif
-            </div>
-
-            @if($products->count() > 1)
-                <div class="cv-catalog-mobile-nav">
-                    <button type="button" class="cv-cat-mob-arrow cv-cat-mob-prev" aria-label="Sebelumnya">
-                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path d="M15 19l-7-7 7-7" />
-                        </svg>
-                    </button>
-                    <div class="cv-cat-mob-dots">
-                        @foreach($products as $p)
-                            <span class="cv-cat-mob-dot {{ $loop->first ? 'active' : '' }}" data-idx="{{ $loop->index }}"></span>
-                        @endforeach
-                    </div>
-                    <button type="button" class="cv-cat-mob-arrow cv-cat-mob-next" aria-label="Selanjutnya">
-                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path d="M9 5l7 7-7 7" />
-                        </svg>
-                    </button>
+                        <a href="{{ route('products.show', $product->slug) }}" class="pje-prod-card" data-aos="fade-up" data-aos-delay="{{ ($loop->index % 4) * 70 }}">
+                            <div class="pje-prod-glow"></div>
+                            <div class="pje-prod-img-box">
+                                <img src="{{ $product->image_url }}" alt="{{ $product->alt_text }}" loading="lazy">
+                            </div>
+                            @if($product->category)
+                                <span class="pje-prod-cat">{{ $product->category->name }}</span>
+                            @endif
+                            <h3 class="pje-prod-title">{{ $product->name }}</h3>
+                            <p class="pje-prod-desc">{{ $shortDesc }}</p>
+                            <span class="pje-prod-link">
+                                Lihat Detail
+                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </span>
+                        </a>
+                    @empty
+                        <div style="grid-column:1/-1;text-align:center;color:#FFFFFF;padding:2rem;">
+                            Katalog produk sedang disiapkan.
+                        </div>
+                    @endforelse
                 </div>
-            @endif
+
+                <div class="pje-prod-cta-wrap">
+                    <a href="{{ $catalogBtnUrl }}" class="pje-prod-cta-btn">
+                        {{ $catalogBtnText }}
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
         </section>
     @endif
 
