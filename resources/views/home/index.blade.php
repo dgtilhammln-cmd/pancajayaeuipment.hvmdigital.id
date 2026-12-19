@@ -3079,14 +3079,15 @@
             }
             .pje-who-img-frame {
                 position: relative;
-                z-index: 1;
-                width: 122%;
-                max-width: 580px;
+                z-index: 2;
+                width: 165%;
+                max-width: 780px;
                 background: transparent;
                 border: none;
                 box-shadow: none;
                 overflow: visible;
-                margin-right: -1.5rem;
+                margin-right: -4rem;
+                margin-bottom: -1rem;
             }
             .pje-who-img-frame img {
                 width: 100%;
