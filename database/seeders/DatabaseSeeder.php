@@ -98,7 +98,11 @@ class DatabaseSeeder extends Seeder
             ['key'=>'wa2',                'value'=>'08113295456',                                             'type'=>'text','group'=>'contact','label'=>'WhatsApp 2'],
             ['key'=>'email',              'value'=>'info@pancajayaequipment.hvmdigital.id',                    'type'=>'text','group'=>'contact','label'=>'Email'],
             ['key'=>'contact_email',      'value'=>'info@pancajayaequipment.hvmdigital.id',                    'type'=>'text','group'=>'contact','label'=>'Contact Email'],
+            ['key'=>'company_email',      'value'=>'info@pancajayaequipment.hvmdigital.id',                    'type'=>'text','group'=>'contact','label'=>'Company Email'],
+            ['key'=>'header_topbar_email','value'=>'info@pancajayaequipment.hvmdigital.id',                    'type'=>'text','group'=>'header','label'=>'Topbar Email'],
             ['key'=>'address',            'value'=>'Jl. Ambengan 1P-Q, Kompleks Pertokoan Ambengan Indah, Kel. Ketabang, Kec. Genteng, Surabaya 60272, Jawa Timur', 'type'=>'text','group'=>'contact','label'=>'Alamat'],
+            ['key'=>'company_address',    'value'=>'Jl. Ambengan 1P-Q, Surabaya.',                              'type'=>'text','group'=>'contact','label'=>'Company Address'],
+            ['key'=>'header_topbar_address','value'=>'Jl. Ambengan 1P-Q, Surabaya.',                            'type'=>'text','group'=>'header','label'=>'Topbar Address'],
             // Footer
             ['key'=>'footer_desc',        'value'=>'Distributor peralatan bengkel otomotif, peralatan teknik, industrial, dan suku cadang terpercaya di Indonesia sejak 2004.','type'=>'text','group'=>'footer','label'=>'Footer Description'],
             ['key'=>'copyright',          'value'=>'© 2004-2026 Panca Jaya Equipment (PJE Group). All rights reserved.','type'=>'text','group'=>'footer','label'=>'Copyright'],

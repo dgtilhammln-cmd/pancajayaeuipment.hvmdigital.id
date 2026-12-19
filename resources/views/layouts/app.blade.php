@@ -84,6 +84,30 @@
         @if(($preloaderEnable ?? '1') == '0')
         #cv-preloader { display: none !important; }
         @endif
+        /* Critical Preloader CSS (prevents FOUC before app.css loads) */
+        #cv-preloader { position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center; justify-content: center; transition: opacity 0.4s ease, visibility 0.4s ease; }
+        body.loaded #cv-preloader { opacity: 0; visibility: hidden; pointer-events: none; }
+        .cv-preloader-op1 { background: #ffffff; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .cv-op1-logo-wrap { position: relative; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; }
+        .cv-op1-logo { max-width: 170px; max-height: 85px; object-fit: contain; }
+        .cv-op1-bar { width: 180px; height: 3px; background: #F1F5F9; position: relative; overflow: hidden; }
+        .cv-op1-bar-fill { position: absolute; left: 0; top: 0; height: 100%; width: 50%; background: var(--preloader-accent, #0084ff); }
+        .cv-preloader-op2 { background: #090E17; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; font-family: 'Montserrat', sans-serif; }
+        .cv-op2-grid { position: absolute; inset: 0; background-size: 36px 36px; background-image: linear-gradient(to right, rgba(0, 132, 255, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 132, 255, 0.05) 1px, transparent 1px); pointer-events: none; }
+        .cv-op2-box { position: relative; z-index: 2; background: rgba(15, 23, 42, 0.85); border: 1.5px solid rgba(0, 132, 255, 0.35); padding: 2.25rem 2.5rem; width: 90%; max-width: 440px; box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 132, 255, 0.12); backdrop-filter: blur(10px); text-align: center; box-sizing: border-box; }
+        .cv-op2-corner { position: absolute; width: 10px; height: 10px; border-color: #0084ff; border-style: solid; }
+        .cv-op2-corner-tl { top: -1px; left: -1px; border-width: 2.5px 0 0 2.5px; }
+        .cv-op2-corner-tr { top: -1px; right: -1px; border-width: 2.5px 2.5px 0 0; }
+        .cv-op2-corner-bl { bottom: -1px; left: -1px; border-width: 0 0 2.5px 2.5px; }
+        .cv-op2-corner-br { bottom: -1px; right: -1px; border-width: 0 2.5px 2.5px 0; }
+        .cv-op2-badge { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.7rem; font-weight: 800; color: #0084ff; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem; }
+        .cv-op2-badge-dot { width: 7px; height: 7px; background: #0084ff; }
+        .cv-op2-logo { max-width: 170px; max-height: 70px; object-fit: contain; margin: 0 auto 1.25rem; display: block; }
+        .cv-op2-wave { width: 100%; height: 26px; margin: 0.75rem auto 1.25rem; stroke: #0084ff; fill: none; stroke-width: 2; }
+        .cv-op2-telemetry { font-size: 0.72rem; font-family: monospace, 'Courier New', sans-serif; color: #94A3B8; letter-spacing: 0.05em; line-height: 1.5; margin-bottom: 1.25rem; }
+        .cv-op2-telemetry strong { color: #F8FAFC; }
+        .cv-op2-track { width: 100%; height: 4px; background: rgba(255, 255, 255, 0.08); position: relative; overflow: hidden; }
+        .cv-op2-fill { position: absolute; left: 0; top: 0; height: 100%; width: 40%; background: linear-gradient(90deg, transparent, #0084ff, #0084ff); }
         @if($breadcrumbBg)
         .page-hero {
             background-image: url('{{ asset('storage/'.$breadcrumbBg) }}') !important;
@@ -142,7 +166,7 @@
 
                     <div class="cv-op2-badge">
                         <span class="cv-op2-badge-dot"></span>
-                        HIGH-VOLTAGE ENGINEERING TELEMETRY
+                        AUTOMOTIVE WORKSHOP EQUIPMENT
                     </div>
 
                     @if($preloaderLogo)

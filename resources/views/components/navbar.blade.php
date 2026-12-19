@@ -11,8 +11,8 @@
     $waNav = \App\Models\WaSetting::primary();
 
     $headerModel = \App\Models\Setting::get('header_model', 'model_1');
-    $topbarEmail = \App\Models\Setting::get('header_topbar_email') ?: (\App\Models\Setting::get('company_email') ?: 'office@mse.co.id');
-    $topbarAddress = \App\Models\Setting::get('header_topbar_address') ?: (\App\Models\Setting::get('company_address') ?: 'Jl. Tenggilis Lama IV No 54, Surabaya.');
+    $topbarEmail = \App\Models\Setting::get('header_topbar_email') ?: (\App\Models\Setting::get('company_email') ?: 'info@pancajayaequipment.hvmdigital.id');
+    $topbarAddress = \App\Models\Setting::get('header_topbar_address') ?: (\App\Models\Setting::get('company_address') ?: 'Jl. Ambengan 1P-Q, Surabaya.');
     $topbarSocial = \App\Models\Setting::get('header_topbar_social_text', 'Follow us:');
     $model2SearchShow = \App\Models\Setting::get('header_model2_search_show', '1');
 
