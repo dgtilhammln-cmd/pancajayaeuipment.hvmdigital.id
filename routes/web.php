@@ -38,6 +38,26 @@ Route::middleware(['track.pageview'])->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
     Route::get('/about', [AboutController::class, 'index'])->name('about');
 
+    // 301 Redirects for consolidated duplicate/thin-content product slugs (Indonetwork migration)
+    $productSlugRedirects = [
+        'lift-perbaikan-sepeda-motor-motorcycle-lift-westco-6230152' => 'lift-perbaikan-sepeda-motor-motorcycle-lift-heshbon-hl10m-1356768',
+        'truck-tire-changer-kernel-alat-ganti-ban-truk-bus-4998195' => 'truck-tire-changer-kernel-alat-ganti-ban-truk-bus-4998175',
+        'air-operated-oil-suction-yamataka-alat-sedot-oli-mesin-3629130' => 'air-operated-oil-drain-suction-yamataka-alat-sedot-oli-mesin-3629185',
+        'daftar-peralatan-bengkel-otomotif-7153841' => 'jual-peralatan-bengkel-dan-otomotif-7118227',
+        'peralatan-bengkel-otomotif-komplit-7153844' => 'jual-peralatan-bengkel-dan-otomotif-7118227',
+        'harga-peralatan-bengkel-otomotif-7153848' => 'jual-peralatan-bengkel-dan-otomotif-7118227',
+        'peralatan-bengkel-otomotif-hand-tools-7153838' => 'peralatan-tangan-bengkel-otomotif-7153861',
+        'tire-changer-truck-heshon-ht300b-7409198' => 'truck-tire-changer-heshbon-ht300-alat-ganti-ban-truk-bus-1356821',
+    ];
+    foreach ($productSlugRedirects as $oldSlug => $targetSlug) {
+        Route::get('/product/' . $oldSlug, function () use ($targetSlug) {
+            return redirect()->route('products.show', $targetSlug, 301);
+        });
+        Route::get('/products/' . $oldSlug, function () use ($targetSlug) {
+            return redirect()->route('products.show', $targetSlug, 301);
+        });
+    }
+
     // Products & Categories
     Route::get('/product', [ServiceController::class, 'index'])->name('products');
     Route::get('/k/{slug}', [ServiceController::class, 'category'])->name('products.category');
