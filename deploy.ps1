@@ -1,4 +1,4 @@
-# ============================================================
+﻿# ============================================================
 # DEPLOY SCRIPT — pancajayaeuipment.hvmdigital.id
 # Cara pakai: ./deploy
 # ============================================================
@@ -61,7 +61,7 @@ deploy_target() {
     if [ ! -f "$TARGET_DIR/.env" ]; then
         echo "--- Membuat file .env baru di $TARGET_DIR..."
         cat << 'EOF' > "$TARGET_DIR/.env"
-APP_NAME="Jasa Maintenance Trafo"
+APP_NAME="Panca Jaya Equipment"
 APP_ENV=production
 APP_KEY=base64:8v7nZVLpqpXmf3DacvEgc4/ohLjd4ABdBqOc5hTG5rg=
 APP_DEBUG=true
@@ -83,8 +83,8 @@ LOG_LEVEL=debug
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=u664715641_NEWMSE2
-DB_USERNAME=u664715641_NEWMSE2
+DB_DATABASE=u664715641_PJE
+DB_USERNAME=u664715641_PJE
 DB_PASSWORD="#Ilhammaulana23"
 
 SESSION_DRIVER=file
@@ -113,8 +113,8 @@ EOF
     else
         sed -i 's/APP_DEBUG=false/APP_DEBUG=true/g' "$TARGET_DIR/.env"
         sed -i 's|APP_URL=.*|APP_URL=https://pancajayaeuipment.hvmdigital.id|g' "$TARGET_DIR/.env"
-        sed -i 's|DB_DATABASE=.*|DB_DATABASE=u664715641_NEWMSE2|g' "$TARGET_DIR/.env"
-        sed -i 's|DB_USERNAME=.*|DB_USERNAME=u664715641_NEWMSE2|g' "$TARGET_DIR/.env"
+        sed -i 's|DB_DATABASE=.*|DB_DATABASE=u664715641_PJE|g' "$TARGET_DIR/.env"
+        sed -i 's|DB_USERNAME=.*|DB_USERNAME=u664715641_PJE|g' "$TARGET_DIR/.env"
         sed -i 's|DB_PASSWORD=.*|DB_PASSWORD="#Ilhammaulana23"|g' "$TARGET_DIR/.env"
     fi
 
