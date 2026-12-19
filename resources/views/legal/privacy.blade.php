@@ -88,28 +88,28 @@
         </div>
 
         <div class="legal-content">
-            <p><strong>{{ $comp }}</strong> (selanjutnya disebut "Perusahaan", "Kami", atau "MSE") sangat menghargai privasi Anda dan berkomitmen melindungi setiap data pribadi atau informasi proyek bisnis yang Anda percayakan kepada kami.</p>
+            <p><strong>{{ $comp }}</strong> (selanjutnya disebut "Perusahaan", "Kami", atau "PJE") sangat menghargai privasi Anda dan berkomitmen melindungi setiap data pribadi atau informasi bisnis yang Anda percayakan kepada kami.</p>
 
             <h2>1. Informasi yang Kami Kumpulkan</h2>
-            <p>Kami mengumpulkan data ketika Anda mengisi formulir kontak, melakukan permohonan penawaran harga (RFQ), berkonsultasi via WhatsApp, atau menjalin kontrak kerja dengan kami:</p>
+            <p>Kami mengumpulkan data ketika Anda mengisi formulir kontak, melakukan permohonan penawaran harga (RFQ), berkonsultasi via WhatsApp, atau melakukan transaksi pengadaan peralatan dengan kami:</p>
             <ul>
-                <li><strong>Informasi Kontak:</strong> Nama lengkap, nama perusahaan/instansi, alamat email resmi, nomor telepon/WhatsApp, dan alamat proyek.</li>
-                <li><strong>Informasi Teknis:</strong> Data transformator, kapasitas (kVA/MVA), tegangan (kV), volume minyak trafo, riwayat uji laboratorium, dan spesifikasi gardu induk yang relevan untuk analisis pekerjaan.</li>
+                <li><strong>Informasi Kontak:</strong> Nama lengkap, nama bengkel/perusahaan/instansi, alamat email, nomor telepon/WhatsApp, dan alamat pengiriman/instalasi.</li>
+                <li><strong>Informasi Kebutuhan Peralatan:</strong> Jenis peralatan bengkel, kapasitas bengkel, spesifikasi teknis yang dibutuhkan, serta lokasi instalasi untuk analisis rekomendasi produk dan layanan purna jual.</li>
                 <li><strong>Data Kunjungan Situs:</strong> Data statistik anonim melalui log server (IP address anonim, tipe peramban, halaman yang dikunjungi) semata-mata untuk analitik kinerja dan keamanan situs.</li>
             </ul>
 
             <h2>2. Penggunaan Informasi</h2>
             <p>Informasi yang terkumpul digunakan untuk tujuan:</p>
             <ul>
-                <li>Menyusun rancangan teknis dan penawaran harga layanan maintenance trafo.</li>
-                <li>Koordinasi survei lapangan, jadwal mobilisasi armada teknis, dan perizinan kerja HSE.</li>
-                <li>Mengirimkan laporan hasil uji laboratorium dan sertifikat commissioning.</li>
-                <li>Meningkatkan kualitas pelayanan pelanggan serta keandalan sistem teknis kami.</li>
+                <li>Menyusun rekomendasi produk dan penawaran harga peralatan bengkel.</li>
+                <li>Koordinasi pengiriman, jadwal instalasi, dan pelatihan teknis oleh tim kami.</li>
+                <li>Layanan purna jual, perawatan berkala, perbaikan, dan penyediaan suku cadang.</li>
+                <li>Meningkatkan kualitas pelayanan pelanggan serta keandalan sistem kami.</li>
             </ul>
 
-            <h2>3. Kerahasiaan Data Industri (Non-Disclosure)</h2>
+            <h2>3. Kerahasiaan Data Pelanggan</h2>
             <div class="legal-highlight">
-                <strong>Komitmen Kerahasiaan Mutlak:</strong> Kami tidak pernah menjual, menyewakan, atau menyebarkan data teknis, denah gardu, hasil pengujian minyak, maupun informasi bisnis klien kepada pihak ketiga mana pun tanpa persetujuan tertulis resmi.
+                <strong>Komitmen Kerahasiaan:</strong> Kami tidak pernah menjual, menyewakan, atau menyebarkan data kontak, data pengadaan, maupun informasi bisnis klien kepada pihak ketiga mana pun tanpa persetujuan tertulis resmi.
             </div>
 
             <h2>4. Keamanan Data</h2>

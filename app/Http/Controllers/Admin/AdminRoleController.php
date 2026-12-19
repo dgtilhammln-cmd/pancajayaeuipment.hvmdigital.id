@@ -13,7 +13,7 @@ class AdminRoleController extends Controller
     public static array $availableModules = [
         'dashboard'          => 'Dashboard Overview',
         'analytics'          => 'Analytics Website',
-        'services'           => 'Manajemen Layanan Trafo',
+        'services'           => 'Manajemen Produk & Layanan',
         'service_categories' => 'Kategori Layanan',
         'gallery'            => 'Galeri & Portofolio',
         'articles'           => 'Artikel & Blog',

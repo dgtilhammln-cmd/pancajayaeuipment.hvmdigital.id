@@ -350,7 +350,7 @@
                     <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
                 </div>
                 <h3 class="ab-vm-heading">Visi</h3>
-                <p class="ab-vm-text">{{ $settings['visi'] ?? 'Menjadi perusahaan penyedia jasa konstruksi kelistrikan dan maintenance transformator terkemuka di Indonesia yang mengutamakan mutu, keandalan, dan keselamatan kerja.' }}</p>
+                <p class="ab-vm-text">{{ $settings['visi'] ?? 'Menjadi partner peralatan bengkel terpercaya di Indonesia dengan menyediakan produk berkualitas, solusi tepat, serta layanan purna jual yang profesional dan dapat diandalkan untuk mendukung pertumbuhan bisnis pelanggan.' }}</p>
             </div>
             <div class="ab-vm-card" data-aos="fade-up" data-aos-delay="100">
                 <div class="ab-vm-icon">

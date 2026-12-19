@@ -1438,10 +1438,10 @@
 
                 // Collect Slider Images with descriptive per-slide alt attributes
                 $h2DefaultAlts = [
-                    'Layanan Maintenance Transformator & Purifikasi Minyak Trafo — ' . ($companyName ?? 'PT. Mardika Sarana Engineering'),
-                    'Unit High Vacuum Oil Purifier & Pengujian Minyak Isolasi — ' . ($companyName ?? 'PT. Mardika Sarana Engineering'),
-                    'Testing & Commissioning Gardu Induk Standar PLN & IEC — ' . ($companyName ?? 'PT. Mardika Sarana Engineering'),
-                    'Overhaul & Inspeksi Transformator Daya Tegangan Tinggi — ' . ($companyName ?? 'PT. Mardika Sarana Engineering'),
+                    'Distributor Peralatan Bengkel Otomotif — ' . ($companyName ?? 'Panca Jaya Equipment'),
+                    'Car Lift, Two Post Lift & Four Post Lift — ' . ($companyName ?? 'Panca Jaya Equipment'),
+                    'Tyre Changer, Wheel Balancer & Spooring 3D — ' . ($companyName ?? 'Panca Jaya Equipment'),
+                    'Workshop Tools, Compressor & Car Wash Equipment — ' . ($companyName ?? 'Panca Jaya Equipment'),
                 ];
                 $h2SliderImages = [];
                 for ($si = 1; $si <= 4; $si++) {
@@ -1893,11 +1893,11 @@
                 // 1. Data Teks Hero
                 $heroTitle = !empty($settings['page_home_hero_title'])
                     ? $settings['page_home_hero_title']
-                    : "Solusi Jasa Maintenance Trafo\n& Purifikasi Oli Surabaya";
+                    : "Solusi Lengkap Peralatan Bengkel\nModern untuk Bisnis Otomotif Anda";
 
                 $heroDesc = !empty($settings['page_home_hero_desc'])
                     ? $settings['page_home_hero_desc']
-                    : "PT. Mardika Sarana Engineering menyediakan layanan profesional uji lab oli trafo, purifikasi, overhaul, dan instalasi gardu listrik berstandar keselamatan tinggi untuk efisiensi sistem industri Anda.";
+                    : "Panca Jaya Equipment (PJE) menyediakan car lift, tyre changer, wheel balancer, wheel alignment (spooring), nitrogen generator, engine scanner, car wash equipment, dan workshop tools sejak 2004.";
 
                 $heroBadgeText = $settings['page_home_hero_badge_text'] ?? 'Konsultasi Cepat';
 
@@ -2459,7 +2459,7 @@
                     <div class="mse-hero-cards-row">
                         {{-- Kolom Kiri: Foto Utama / vBanner --}}
                         <div class="mse-hero-banner-card">
-                            <img src="{{ $heroFeatImg }}" alt="Layanan Pemeliharaan dan Purifikasi Transformator Surabaya - PT Mardika Sarana Engineering" class="mse-hero-banner-img"
+                            <img src="{{ $heroFeatImg }}" alt="Distributor Peralatan Bengkel Otomotif Surabaya - Panca Jaya Equipment" class="mse-hero-banner-img"
                                 loading="eager" fetchpriority="high" width="600" height="450">
                         </div>
 
@@ -2513,7 +2513,7 @@
                                                 <circle cx="12" cy="10" r="3" />
                                             </svg>
                                             <input type="text" name="lokasi" id="hero_f_lokasi" required
-                                                placeholder="Kota Trafo (mis. Surabaya)" class="mse-hero-input">
+                                                placeholder="Kota / Lokasi Bengkel (mis. Surabaya)" class="mse-hero-input">
                                         </div>
                                     </div>
                                     <div class="mse-form-group">
@@ -2531,7 +2531,7 @@
 
                                 {{-- 5. Kebutuhan Layanan (Wajib) --}}
                                 <div class="mse-form-group">
-                                    <label class="mse-form-label">Kebutuhan Layanan Trafo <span class="mse-req">*</span></label>
+                                    <label class="mse-form-label">Kebutuhan Peralatan Bengkel <span class="mse-req">*</span></label>
                                     <div class="mse-input-wrap is-textarea">
                                         <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
                                             viewBox="0 0 24 24">
@@ -2541,7 +2541,7 @@
                                             <line x1="16" y1="17" x2="8" y2="17" />
                                         </svg>
                                         <textarea name="kebutuhan" id="hero_f_kebutuhan" required rows="2"
-                                            placeholder="Uraikan kebutuhan Anda (misal: Uji DGA & Purifikasi Trafo 1000 kVA)..."
+                                            placeholder="Uraikan kebutuhan Anda (misal: Two Post Lift, Tyre Changer, Spooring 3D)..."
                                             class="mse-hero-input"></textarea>
                                     </div>
                                 </div>
@@ -2615,7 +2615,7 @@
                                             <circle cx="12" cy="10" r="3" />
                                         </svg>
                                         <input type="text" name="lokasi" id="hero_m_lokasi" required
-                                            placeholder="Kota Trafo (mis. Surabaya)" class="mse-hero-input">
+                                            placeholder="Kota / Lokasi Bengkel (mis. Surabaya)" class="mse-hero-input">
                                     </div>
                                 </div>
                                 <div class="mse-form-group">
@@ -2633,7 +2633,7 @@
 
                             {{-- 5. Kebutuhan Layanan (Wajib) --}}
                             <div class="mse-form-group">
-                                <label class="mse-form-label">Kebutuhan Layanan Trafo <span class="mse-req">*</span></label>
+                                <label class="mse-form-label">Kebutuhan Peralatan Bengkel <span class="mse-req">*</span></label>
                                 <div class="mse-input-wrap is-textarea">
                                     <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
                                         viewBox="0 0 24 24">
@@ -2643,7 +2643,7 @@
                                         <line x1="16" y1="17" x2="8" y2="17" />
                                     </svg>
                                     <textarea name="kebutuhan" id="hero_m_kebutuhan" required rows="2"
-                                        placeholder="Uraikan kebutuhan Anda (misal: Uji DGA & Purifikasi Trafo)..."
+                                        placeholder="Uraikan kebutuhan Anda (misal: Two Post Lift, Tyre Changer, Spooring 3D)..."
                                         class="mse-hero-input"></textarea>
                                 </div>
                             </div>
@@ -2719,7 +2719,7 @@
                             btn.disabled = true;
                             btn.innerHTML = '<span>Mengirim Permintaan...</span>';
 
-                            var waText = "Halo PT. Mardika Sarana Engineering | " + window.location.hostname + "\n\n" +
+                            var waText = "Halo Panca Jaya Equipment | " + window.location.hostname + "\n\n" +
                                 "Nama: " + nama + "\n" +
                                 "Perusahaan: " + perusahaan + "\n" +
                                 "Lokasi: " + lokasi + "\n" +
@@ -2741,7 +2741,7 @@
                                     company: perusahaan,
                                     location: lokasi,
                                     phone: noWa,
-                                    product: "Request Penawaran Trafo (" + lokasi + ")",
+                                    product: "Request Penawaran Peralatan (" + lokasi + ")",
                                     message: kebutuhan + " | Lokasi: " + lokasi,
                                     source: "Hero Section Form Penawaran"
                                 })
@@ -2782,7 +2782,7 @@
                             mBtn.disabled = true;
                             mBtn.innerHTML = '<span>Mengirim Permintaan...</span>';
 
-                            var waText = "Halo PT. Mardika Sarana Engineering | " + window.location.hostname + "\n\n" +
+                            var waText = "Halo Panca Jaya Equipment | " + window.location.hostname + "\n\n" +
                                 "Nama: " + mNama + "\n" +
                                 "Perusahaan: " + mPerusahaan + "\n" +
                                 "Lokasi: " + mLokasi + "\n" +
@@ -2804,7 +2804,7 @@
                                     company: mPerusahaan,
                                     location: mLokasi,
                                     phone: mNoWa,
-                                    product: "Request Penawaran Trafo (" + mLokasi + ")",
+                                    product: "Request Penawaran Peralatan (" + mLokasi + ")",
                                     message: mKebutuhan + " | Lokasi: " + mLokasi,
                                     source: "Hero Section Modal Mobile"
                                 })
@@ -2859,19 +2859,19 @@
 
     {{-- ════ ABOUT SECTION (INDUSTRIAL GEOMETRIC) ════ --}}
     @php
-        $yearsExp = (date('Y') - 1982) . '+';
+        $yearsExp = (date('Y') - 2004) . '+';
         $aboutBadgeText = $settings['about_badge_text'] ?? 'Who We Are';
-        $aboutHeadLine1 = $settings['about_heading_line1'] ?? 'Solusi Maintenance';
-        $aboutHeadLine2 = $settings['about_heading_line2'] ?? 'Transformator Profesional';
-        $aboutDesc = $settings['about_desc'] ?? ('PT. Mardika Sarana Engineering menyediakan layanan perawatan dan pemeliharaan transformator berkualitas tinggi, berpengalaman lebih dari ' . $yearsExp . ' tahun melayani industri dan utilitas di seluruh Indonesia.');
-        $aboutClientTagline = $settings['about_client_tagline'] ?? 'Dipercaya 300+ perusahaan industri dan utilitas di seluruh Indonesia';
+        $aboutHeadLine1 = $settings['about_heading_line1'] ?? 'Partner Peralatan';
+        $aboutHeadLine2 = $settings['about_heading_line2'] ?? 'Bengkel Terpercaya';
+        $aboutDesc = $settings['about_desc'] ?? ('Panca Jaya Equipment (PJE) adalah distributor peralatan bengkel otomotif, peralatan teknik, dan suku cadang berpengalaman lebih dari ' . $yearsExp . ' tahun melayani bengkel umum, dealer resmi ATPM, dan institusi pendidikan di seluruh Indonesia.');
+        $aboutClientTagline = $settings['about_client_tagline'] ?? 'Dipercaya ratusan bengkel umum, dealer resmi ATPM, dan institusi pendidikan di seluruh Indonesia';
         $aboutFeatImage = !empty($settings['about_featured_image']) ? asset('storage/' . $settings['about_featured_image']) : asset('images/about-featured-default.jpg');
-        $aboutFloatingBadge = $settings['about_floating_badge_text'] ?? 'Layanan Trafo Terpercaya Sejak 1982';
+        $aboutFloatingBadge = $settings['about_floating_badge_text'] ?? 'Distributor Alat Bengkel Sejak 2004';
         $stat1Val = $settings['about_stat1_val'] ?? $yearsExp;
         $stat1Label = $settings['about_stat1_label'] ?? 'Years Experience';
-        $stat2Val = $settings['about_stat2_val'] ?? '500+';
-        $stat2Label = $settings['about_stat2_label'] ?? 'Projects Completed';
-        $stat3Val = $settings['about_stat3_val'] ?? '300+';
+        $stat2Val = $settings['about_stat2_val'] ?? '165+';
+        $stat2Label = $settings['about_stat2_label'] ?? 'Products Available';
+        $stat3Val = $settings['about_stat3_val'] ?? '500+';
         $stat3Label = $settings['about_stat3_label'] ?? 'Total Clients';
         $stat4Val = $settings['about_stat4_val'] ?? '12+';
         $stat4Label = $settings['about_stat4_label'] ?? 'Projects On Going';
@@ -2921,7 +2921,7 @@
                                 @foreach($customAvatars as $idx => $av)
                                     <div class="mse-client-circle">
                                         <img src="{{ Str::startsWith($av, ['http', 'images/', 'storage/']) ? asset($av) : asset('storage/' . $av) }}"
-                                            alt="{{ !empty($settings['about_client_name_' . ($idx + 1)]) ? $settings['about_client_name_' . ($idx + 1)] : 'Klien Industri PT Mardika Sarana Engineering ' . ($idx + 1) }}" loading="lazy">
+                                            alt="{{ !empty($settings['about_client_name_' . ($idx + 1)]) ? $settings['about_client_name_' . ($idx + 1)] : 'Mitra & Klien Panca Jaya Equipment ' . ($idx + 1) }}" loading="lazy">
                                     </div>
                                 @endforeach
                             </div>
@@ -4431,7 +4431,7 @@
                         {{ $settings['product_badge_text'] ?? 'Layanan Unggulan' }}
                     </div>
                     @php
-                        $rawProductTitle = trim($settings['product_section_title'] ?? "Solusi Maintenance\nTransformator");
+                        $rawProductTitle = trim($settings['product_section_title'] ?? "Katalog Peralatan\nBengkel Otomotif");
                         $productTitleHtml = '';
                         if (str_contains($rawProductTitle, "\n")) {
                             $lines = preg_split("/\r\n|\n|\r/", $rawProductTitle);
@@ -4456,7 +4456,7 @@
                 </div>
                 <div class="cv-catalog-header-right">
                     <div class="cv-catalog-right-info">
-                        <p>{{ !empty($settings['product_section_desc']) && !str_contains(strtolower($settings['product_section_desc']), 'coating') && !str_contains(strtolower($settings['product_section_desc']), 'solusi cat') && !str_contains(strtolower($settings['product_section_desc']), 'piring') ? $settings['product_section_desc'] : 'Solusi komprehensif pemeliharaan transformator, filtrasi minyak trafo, dan pengadaan perlengkapan trafo industri.' }}
+                        <p>{{ !empty($settings['product_section_desc']) && !str_contains(strtolower($settings['product_section_desc']), 'coating') && !str_contains(strtolower($settings['product_section_desc']), 'solusi cat') && !str_contains(strtolower($settings['product_section_desc']), 'piring') ? $settings['product_section_desc'] : 'Distributor peralatan bengkel modern: car lift, tyre changer, wheel balancer, spooring 3D, nitrogen generator, dan workshop tools.' }}
                         </p>
                         <small>{{ $settings['product_section_note'] ?? 'Tersedia berbagai varian dan spesifikasi' }}</small>
                     </div>
@@ -5299,7 +5299,7 @@
                     {{-- Right: Description --}}
                     <div style="flex: 1; min-width: 300px; max-width: 500px; display: flex; align-items: center;" data-aos="fade-left">
                         <p style="color: {{ $kotaDescColor }}; font-size: 1.05rem; line-height: 1.65; margin: 0;">
-                            {{ $settings['kota_section_desc'] ?? $companyName . ' siap memobilisasi tim engineer, peralatan uji berstandar internasional, dan unit oil purifier ke lokasi gardu induk dan fasilitas industri Anda di seluruh Nusantara dan kawasan Asia Tenggara (Timor Leste, Vietnam, Malaysia, Singapura, Thailand, Filipina, dll).' }}
+                            {{ $settings['kota_section_desc'] ?? $companyName . ' berbasis di Surabaya dan siap mengirimkan peralatan bengkel, melakukan instalasi, pelatihan teknis, serta layanan purna jual untuk bengkel umum, dealer resmi ATPM, dan industri di seluruh Indonesia.' }}
                         </p>
                     </div>
                 </div>
@@ -5328,11 +5328,11 @@
                                 <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
                             </svg>
                             <span style="font-weight: 600; font-size: 1.05rem; color: {{ $kotaStatTitleColor }};">
-                                {{ $settings['kota_stat_2_title'] ?? '300+ Perusahaan Dilayani' }}
+                                {{ $settings['kota_stat_2_title'] ?? '500+ Bengkel & Dealer' }}
                             </span>
                         </div>
                         <p style="color: {{ $kotaStatSubColor }}; font-size: 0.9rem; line-height: 1.5; margin: 0;">
-                            {{ $settings['kota_stat_2_sub'] ?? 'Dipercaya oleh ratusan perusahaan utilitas, pembangkit listrik, dan industri berat di seluruh Indonesia.' }}
+                            {{ $settings['kota_stat_2_sub'] ?? 'Dipercaya oleh bengkel umum, dealer resmi ATPM (Toyota, Mitsubishi, Suzuki, Daihatsu, Honda AHASS), hingga institusi pendidikan kejuruan.' }}
                         </p>
                     </div>
                     {{-- Stat 3 --}}
@@ -5342,11 +5342,11 @@
                                 <circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
                             </svg>
                             <span style="font-weight: 600; font-size: 1.05rem; color: {{ $kotaStatTitleColor }};">
-                                {{ $settings['kota_stat_3_title'] ?? 'Standar Mutu ISO & PLN' }}
+                                {{ $settings['kota_stat_3_title'] ?? 'Principal Standar Internasional' }}
                             </span>
                         </div>
                         <p style="color: {{ $kotaStatSubColor }}; font-size: 0.9rem; line-height: 1.5; margin: 0;">
-                            {{ $settings['kota_stat_3_sub'] ?? 'Seluruh pekerjaan maintenance mengacu pada standar keselamatan kerja, ISO 9001, serta standar PLN dan IEC 60422.' }}
+                            {{ $settings['kota_stat_3_sub'] ?? 'Mendistribusikan produk berstandar ISO 9001 & KSA 9001 dari HESHBON, CEMB, Lawrence, HANATECH, EAE, dan TOOLS SPERO.' }}
                         </p>
                     </div>
                 </div>
@@ -5897,7 +5897,7 @@
                                             {{ $companyName }}</span>
                                     </div>
                                 @endif
-                                <div class="cv-article-cat-badge">{{ $article->category ?? 'Maintenance Trafo' }}</div>
+                                <div class="cv-article-cat-badge">{{ $article->category ?? 'Peralatan Bengkel' }}</div>
                             </div>
 
                             <div class="cv-article-content-v2">
@@ -5971,41 +5971,41 @@
     @if(($settings['section_show_edukasi'] ?? '1') === '1')
         @php
             $eduSectionBg = $settings['edukasi_section_bg'] ?? '#F8FAFC';
-            $eduBadge     = $settings['edukasi_badge'] ?? 'Edukasi & Standar Teknis';
-            $eduTitle     = $settings['edukasi_title'] ?? 'Standar Keandalan & Edukasi Teknis Transformator';
-            $eduDesc      = $settings['edukasi_desc'] ?? 'Penerapan standar internasional IEC 60422, IEEE, dan SPLN PLN oleh teknisi bersertifikasi menjamin trafo daya Anda beroperasi aman tanpa resiko pemadaman tak terduga.';
+            $eduBadge     = $settings['edukasi_badge'] ?? 'Layanan Terpadu PJE';
+            $eduTitle     = $settings['edukasi_title'] ?? 'Solusi Lengkap Bengkel Modern & Layanan Purna Jual';
+            $eduDesc      = $settings['edukasi_desc'] ?? 'Mulai dari konsultasi pemilihan produk, pengadaan, instalasi, pelatihan mekanik, perawatan berkala, hingga ketersediaan suku cadang asli.';
 
             // Center Hero Card
             $rawCenterImg = $settings['edukasi_center_image'] ?? '';
             $centerImg    = !empty($rawCenterImg)
                 ? (str_starts_with($rawCenterImg, 'images/') ? asset($rawCenterImg) : asset('storage/' . $rawCenterImg))
                 : asset('images/about-featured-default.jpg');
-            $centerBadge  = $settings['edukasi_center_badge'] ?? 'IEC 60422 & SPLN';
-            $centerQuote  = $settings['edukasi_center_quote'] ?? 'Purifikasi minyak trafo secara online menjaga kontinuitas listrik pabrik 24/7 dengan tegangan tembus minyak kembali optimal >60 kV.';
-            $centerName   = $settings['edukasi_center_name'] ?? 'Drs. Eko Prasetyo';
-            $centerRole   = $settings['edukasi_center_role'] ?? 'Field Engineering Director';
+            $centerBadge  = $settings['edukasi_center_badge'] ?? 'HESHBON · CEMB · LAWRENCE';
+            $centerQuote  = $settings['edukasi_center_quote'] ?? 'Investasi peralatan bengkel yang tepat meningkatkan efisiensi servis, akurasi pengerjaan, dan kepercayaan pelanggan bengkel Anda.';
+            $centerName   = $settings['edukasi_center_name'] ?? 'Tim Teknis PJE';
+            $centerRole   = $settings['edukasi_center_role'] ?? 'Instalasi & Training Spesialis';
             $centerAvatar = !empty($settings['edukasi_center_avatar']) ? asset('storage/' . $settings['edukasi_center_avatar']) : null;
 
             // Card 1
-            $c1Quote  = $settings['edukasi_c1_quote'] ?? 'Uji dielektrik minyak trafo wajib dilakukan berkala untuk mendeteksi kontaminasi kelembapan dan partikel sebelum terjadi breakdown isolasi listrik.';
-            $c1Name   = $settings['edukasi_c1_name'] ?? 'Ir. Hendra Kusuma';
-            $c1Role   = $settings['edukasi_c1_role'] ?? 'Lead High Voltage Specialist';
+            $c1Quote  = $settings['edukasi_c1_quote'] ?? 'Pemilihan two post lift, four post lift, dan scissor lift yang sesuai kapasitas menjamin keamanan kerja mekanik dan daya tahan jangka panjang.';
+            $c1Name   = $settings['edukasi_c1_name'] ?? 'Lift Equipment';
+            $c1Role   = $settings['edukasi_c1_role'] ?? 'Automotive Lifting';
             $c1Avatar = !empty($settings['edukasi_c1_avatar']) ? asset('storage/' . $settings['edukasi_c1_avatar']) : null;
 
             // Card 2
-            $c2Quote  = $settings['edukasi_c2_quote'] ?? 'Analisis Dissolved Gas Analysis (DGA) metode Duval Triangle membaca fenomena thermal fault dan partial discharge secara presisi tanpa memadamkan operasi.';
-            $c2Name   = $settings['edukasi_c2_name'] ?? 'Bambang Sutrisno';
-            $c2Role   = $settings['edukasi_c2_role'] ?? 'DGA Diagnostic Engineer';
+            $c2Quote  = $settings['edukasi_c2_quote'] ?? 'Kombinasi tyre changer, wheel balancer, dan spooring 3D mempercepat servis ban sekaligus menghasilkan presisi penyetelan roda yang optimal.';
+            $c2Name   = $settings['edukasi_c2_name'] ?? 'Tire & Spooring';
+            $c2Role   = $settings['edukasi_c2_role'] ?? 'Wheel Service Division';
             $c2Avatar = !empty($settings['edukasi_c2_avatar']) ? asset('storage/' . $settings['edukasi_c2_avatar']) : null;
 
             // Card 3
-            $c3Quote  = $settings['edukasi_c3_quote'] ?? 'Standar IEC 60422 menetapkan batas kritis kelembapan oli <15 ppm. Filtrasi vakum ganda kami mampu memurnikan kelembapan hingga level prima <10 ppm.';
-            $c3Name   = $settings['edukasi_c3_name'] ?? 'Faisal Rahman';
-            $c3Role   = $settings['edukasi_c3_role'] ?? 'Quality Assurance Tech';
+            $c3Quote  = $settings['edukasi_c3_quote'] ?? 'Didukung tenaga teknis andal untuk instalasi, pelatihan pengoperasian alat, perawatan berkala, dan ketersediaan suku cadang resmi.';
+            $c3Name   = $settings['edukasi_c3_name'] ?? 'After Sales PJE';
+            $c3Role   = $settings['edukasi_c3_role'] ?? 'Maintenance & Sparepart';
             $c3Avatar = !empty($settings['edukasi_c3_avatar']) ? asset('storage/' . $settings['edukasi_c3_avatar']) : null;
 
             // Card 4
-            $c4Quote  = $settings['edukasi_c4_quote'] ?? 'Penggantian packing & gasket NBR anti-bocor berkualitas tinggi mencegah rembesan oli dan degradasi oksidasi udara luar secara permanen.';
+            $c4Quote  = $settings['edukasi_c4_quote'] ?? 'Peralatan diagnostik seperti engine scanner, uji emisi, dan ATF changer membantu bengkel menangani kendaraan modern secara akurat.';
             $c4Name   = $settings['edukasi_c4_name'] ?? 'Andi Wijaya, S.T.';
             $c4Role   = $settings['edukasi_c4_role'] ?? 'Transformer Overhaul Lead';
             $c4Avatar = !empty($settings['edukasi_c4_avatar']) ? asset('storage/' . $settings['edukasi_c4_avatar']) : null;

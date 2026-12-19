@@ -158,8 +158,8 @@
                     </svg>
 
                     <div class="cv-op2-telemetry">
-                        <div>FREQUENCY: <strong>50.0 Hz AC</strong> &bull; STATUS: <strong style="color:#22C55E;">ACTIVE</strong></div>
-                        <div>CALIBRATION: <strong>IEC 60422 / SPLN</strong></div>
+                        <div>PJE GROUP &bull; STATUS: <strong style="color:#22C55E;">READY</strong></div>
+                        <div>STANDARD: <strong>ISO 9001 / WORKSHOP PRO</strong></div>
                     </div>
 
                     <div class="cv-op2-track">

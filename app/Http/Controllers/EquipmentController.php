@@ -105,11 +105,11 @@ class EquipmentController extends Controller
 
         // 3. Settings & Meta
         $settings = Setting::getAllAsArray();
-        $comp = Setting::get('company_name', config('app.name', 'PT. Mardika Sarana Engineering'));
-        $pageTitle = 'Peralatan Modern & Terkalibrasi - ' . $comp;
-        $pageDesc = 'Kami memiliki perangkat pengujian transformator milik sendiri yang terkalibrasi secara berkala untuk kecepatan, efisiensi biaya, dan hasil yang sangat akurat tanpa perlu menyewa alat.';
+        $comp = Setting::get('company_name', config('app.name', 'Panca Jaya Equipment'));
+        $pageTitle = 'Peralatan Bengkel & Workshop Modern - ' . $comp;
+        $pageDesc = 'Katalog peralatan bengkel otomotif dan industrial berkualitas tinggi dari Panca Jaya Equipment: car lift, tyre changer, wheel balancer, spooring, scanner, dan workshop tools.';
 
-        $ogImg = asset('images/equipment/machine-12a_Eart_Tester_-_Constant_25ER.webp');
+        $ogImg = asset('images/about-featured-default.jpg');
         if (!empty($settings['og_image_default'])) {
             $ogImg = asset('storage/' . $settings['og_image_default']);
         }
@@ -117,7 +117,7 @@ class EquipmentController extends Controller
         $seo = [
             'title'       => $pageTitle,
             'description' => $pageDesc,
-            'keywords'    => 'peralatan pengujian trafo, alat uji transformator, omicron, fluke, kyoritsu, megger, hioki, tettex, jasa maintenance trafo surabaya',
+            'keywords'    => 'peralatan bengkel otomotif, car lift, tyre changer, wheel balancer, spooring 3d, heshbon, cemb, lawrence, panca jaya equipment surabaya',
             'og_image'    => $ogImg,
             'canonical'   => route('equipment'),
         ];

@@ -680,13 +680,13 @@ a { text-decoration: none; color: inherit; }
     <div class="ar-service-cta-card">
         <div style="display:flex; align-items:center; gap:0.5rem; font-size:0.75rem; font-weight:700; color:#DC2626; text-transform:uppercase; letter-spacing:0.12em; margin-bottom:0.75rem;">
             <span style="display:inline-block; width:8px; height:8px; background:#DC2626;"></span>
-            Layanan Terkait & Konsultasi Engineering
+            Layanan Terkait & Konsultasi Gratis
         </div>
         <h3 style="font-size:1.35rem; font-weight:700; color:#0F172A; margin:0 0 0.75rem; letter-spacing:-0.02em;">
-            Butuh Layanan Maintenance Trafo & Uji Kelistrikan?
+            Butuh Peralatan Bengkel Modern & Berkualitas?
         </h3>
         <p style="font-size:0.95rem; color:#475569; line-height:1.65; margin:0 0 1.5rem;">
-            PT. Mardika Sarana Engineering siap memobilisasi armada unit purifier, tim engineer ahli, dan peralatan uji berstandar PLN & IEC untuk gardu induk serta industri Anda di seluruh Indonesia & Asia Tenggara.
+            Panca Jaya Equipment (PJE) siap membantu konsultasi pemilihan peralatan bengkel, pengadaan car lift, tyre changer, spooring, balancer, hingga layanan instalasi, pelatihan, dan purna jual di seluruh Indonesia.
         </p>
         <div style="display:flex; flex-wrap:wrap; gap:1rem; align-items:center;">
             <button type="button" onclick="openOrderModal('Artikel: ' + {{ json_encode($article->title) }})" class="order-submit-btn-light" style="width:auto; padding:0.875rem 1.75rem; background:#DC2626; font-size:0.875rem;">
@@ -694,7 +694,7 @@ a { text-decoration: none; color: inherit; }
                 <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </button>
             <a href="{{ route('products') }}" style="font-size:0.875rem; font-weight:700; color:#0F172A; text-decoration:none; padding:0.875rem 1.5rem; border:1.5px solid #CBD5E1; display:inline-flex; align-items:center; gap:0.5rem; transition:all 0.2s;">
-                Katalog Layanan & Alat Uji
+                Katalog Peralatan Bengkel
             </a>
         </div>
     </div>
@@ -709,12 +709,12 @@ a { text-decoration: none; color: inherit; }
             </div>
             <div>
                 <div style="font-size:0.75rem; font-weight:700; color:#DC2626; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.25rem;">Ditulis & Ditinjau Oleh Tim Ahli</div>
-                <div style="font-size:1.05rem; font-weight:700; color:#0F172A;">{{ $article->author ?? 'Tim Engineer ' . $companyName }}</div>
-                <div style="font-size:0.8125rem; color:#64748B;">Divisi Pengujian & Maintenance Transformator — {{ $companyName }}</div>
+                <div style="font-size:1.05rem; font-weight:700; color:#0F172A;">{{ $article->author ?? 'Tim Teknis ' . $companyName }}</div>
+                <div style="font-size:0.8125rem; color:#64748B;">Divisi Peralatan Bengkel & Layanan Teknis — {{ $companyName }}</div>
             </div>
         </div>
         <p class="ar-eeat-desc">
-            Informasi teknis pada artikel ini disusun dan ditinjau oleh tim engineer profesional PT. Mardika Sarana Engineering. Seluruh materi mengacu pada standar keselamatan kerja, sistem manajemen mutu ISO 9001:2015, standar PLN, serta pedoman internasional IEC 60422 dan IEEE C57 untuk keandalan aset kelistrikan industri.
+            Informasi teknis pada artikel ini disusun oleh tim teknis Panca Jaya Equipment (PJE) yang berpengalaman lebih dari 20 tahun sejak 2004 dalam pengadaan, instalasi, pelatihan, dan pemeliharaan peralatan bengkel otomotif serta industri di seluruh Indonesia.
         </p>
     </div>
 
@@ -807,7 +807,7 @@ a { text-decoration: none; color: inherit; }
         <div class="ar-related-header">
             <div>
                 <div class="ar-related-label">Solusi & Layanan Terkait</div>
-                <h2 class="ar-related-title">Layanan Trafo Terkait Topik Ini</h2>
+                <h2 class="ar-related-title">Produk Bengkel Terkait Topik Ini</h2>
             </div>
             <a href="{{ route('products') }}" class="ar-related-link">
                 Semua Layanan

@@ -88,32 +88,32 @@
         </div>
 
         <div class="legal-content">
-            <p>Selamat datang di situs resmi <strong>{{ $comp }}</strong> (selanjutnya disebut "Perusahaan", "Kami", atau "MSE"). Dengan mengakses, menelusuri situs ini, atau menggunakan jasa rekayasa kelistrikan dan maintenance transformator kami, Anda menyatakan setuju untuk terikat oleh Syarat dan Ketentuan berikut.</p>
+            <p>Selamat datang di situs resmi <strong>{{ $comp }}</strong> (selanjutnya disebut "Perusahaan", "Kami", atau "PJE"). Dengan mengakses, menelusuri situs ini, atau menggunakan layanan pengadaan peralatan bengkel kami, Anda menyatakan setuju untuk terikat oleh Syarat dan Ketentuan berikut.</p>
 
             <h2>1. Ruang Lingkup Layanan</h2>
-            <p>{{ $comp }} bergerak di bidang kontraktor rekayasa kelistrikan tegangan menengah dan tinggi, dengan fokus layanan:</p>
+            <p>{{ $comp }} bergerak di bidang distribusi peralatan bengkel otomotif, peralatan teknik, industrial, dan suku cadang, dengan fokus layanan:</p>
             <ul>
-                <li>Filtrasi, dehidrasi, degasifikasi, dan rekondisi minyak transformator online (tanpa padam) maupun offline.</li>
-                <li>Pengujian laboratorium minyak trafo (DGA, tegangan tembus, kadar air, interfacial tension, keasaman).</li>
-                <li>Testing, commissioning, dan overhaul gardu induk serta peralatan switchgear.</li>
-                <li>Pekerjaan konstruksi mekanikal dan elektrikal (M&amp;E) industri.</li>
+                <li>Konsultasi pemilihan dan pengadaan peralatan bengkel (car lift, tyre changer, wheel balancer, spooring, scanner, compressor, car wash, workshop tools).</li>
+                <li>Pemasangan/instalasi peralatan bengkel serta pelatihan operasional (training) untuk mekanik.</li>
+                <li>Perawatan berkala (maintenance) dan perbaikan (service) peralatan bengkel.</li>
+                <li>Penyediaan suku cadang (sparepart) resmi dan aksesori pendukung.</li>
             </ul>
 
-            <h2>2. Penawaran Harga &amp; Kontrak Kerja</h2>
-            <p>Semua penawaran teknis dan komersial (quotation) yang diterbitkan melalui situs web, email resmi, atau dokumen tercetak berlaku selama jangka waktu yang tertera pada masing-masing penawaran.</p>
+            <h2>2. Penawaran Harga &amp; Pemesanan</h2>
+            <p>Semua penawaran harga (quotation) yang diterbitkan melalui situs web, WhatsApp resmi, atau dokumen tercetak berlaku sesuai ketentuan dan masa berlaku yang tertera pada masing-masing penawaran.</p>
             <ul>
-                <li>Pekerjaan resmi dimulai setelah penerbitan Surat Pesanan Kerja (PO / SPK) atau penandatanganan kontrak bersama.</li>
-                <li>Jadwal pelaksanaan di lapangan disepakati bersama dengan mempertimbangkan kondisi operasional jaringan dan perizinan terkait.</li>
+                <li>Pengadaan dan instalasi diproses setelah konfirmasi pemesanan (PO / DP) disepakati bersama.</li>
+                <li>Jadwal pengiriman dan instalasi di lokasi disepakati bersama dengan mempertimbangkan kesiapan area bengkel.</li>
             </ul>
 
-            <h2>3. Keselamatan Kerja (K3 &amp; HSE)</h2>
+            <h2>3. Instalasi &amp; Keselamatan Kerja</h2>
             <div class="legal-highlight">
-                <strong>Standar HSE Mutlak:</strong> Seluruh personel MSE memegang sertifikasi K3 resmi dan bekerja sesuai protokol ISO 45001:2018, ISO 9001:2015, dan ISO 14001:2015 demi mewujudkan Zero Accident di lokasi kerja.
+                <strong>Standar Instalasi &amp; Keamanan:</strong> Seluruh tim teknis PJE bekerja sesuai prosedur standar instalasi pabrikan untuk memastikan peralatan bengkel beroperasi aman dan optimal.
             </div>
-            <p>Klien berkewajiban menyediakan akses aman, izin kerja (Working Permit), dan informasi kondisi gardu atau instalasi listrik sebelum pekerjaan dimulai di lapangan.</p>
+            <p>Klien berkewajiban menyediakan kesiapan lokasi (lantai beton, sumber daya listrik, dan akses kerja) sebelum tim teknis memulai instalasi di lapangan.</p>
 
-            <h2>4. Garansi &amp; Jaminan Kualitas</h2>
-            <p>Kami menjamin mutu pelaksanaan pekerjaan teknis sesuai standar internasional (IEEE, IEC, ASTM, SPLN) serta parameter uji kelayakan yang disepakati dalam spesifikasi teknis.</p>
+            <h2>4. Garansi &amp; Layanan Purna Jual</h2>
+            <p>Kami memberikan jaminan kualitas produk serta dukungan purna jual berupa instalasi, pelatihan, perawatan, perbaikan, dan ketersediaan suku cadang sesuai ketentuan masing-masing produk.</p>
 
             <h2>5. Hak Kekayaan Intelektual</h2>
             <p>Seluruh materi dalam situs web ini, termasuk logo, teks, grafis, dokumen teknis, gambar armada, dan artikel, merupakan hak milik intelektual {{ $comp }} dan dilindungi undang-undang hak cipta Republik Indonesia.</p>
