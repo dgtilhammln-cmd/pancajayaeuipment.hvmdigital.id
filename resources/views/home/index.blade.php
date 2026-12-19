@@ -5422,11 +5422,10 @@
                 .pje-cov-map-frame {
                     position: relative;
                     width: 100%;
-                    background: #FFFFFF;
-                    border-radius: 14px;
-                    border: 1px solid #E2E8F0;
-                    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
-                    overflow: hidden;
+                    background: transparent;
+                    border: none;
+                    box-shadow: none;
+                    overflow: visible;
                 }
                 @media (max-width: 768px) {
                     .pje-cov-section {
@@ -5506,9 +5505,9 @@
                     </div>
                 </div>
 
-                {{-- Framed Dot-Matrix Coverage Map (Light Theme) --}}
+                {{-- Transparent Dot-Matrix Coverage Map (Blue Dots, No Card) --}}
                 <div class="pje-cov-map-frame" data-aos="fade-up">
-                    <canvas id="mseIndonesiaMap" style="width: 100%; height: auto; display: block; max-width: 100%; background: #FFFFFF;"></canvas>
+                    <canvas id="mseIndonesiaMap" style="width: 100%; height: auto; display: block; max-width: 100%; background: transparent;"></canvas>
                 </div>
             </div>
         </section>
@@ -5546,9 +5545,8 @@
                 return [x, y];
             }
 
-            // Light white background (no black)
-            ctx.fillStyle = '#FFFFFF';
-            ctx.fillRect(0, 0, W, H);
+            // Transparent background (blends with light section, no black card)
+            ctx.clearRect(0, 0, W, H);
 
             fetch('{{ asset("data/seaGeo.json") }}')
                 .then(function(r) {
@@ -5595,16 +5593,16 @@
                             var isLand = imgData[idx] > 120;
 
                             if (isLand) {
-                                // Land dot: crisp #0084ff blue tint
+                                // Land dot: crisp #0084ff blue
                                 ctx.beginPath();
                                 ctx.arc(x, y, rLand, 0, Math.PI * 2);
-                                ctx.fillStyle = 'rgba(0, 132, 255, 0.35)';
+                                ctx.fillStyle = 'rgba(0, 132, 255, 0.55)';
                                 ctx.fill();
                             } else {
-                                // Subtle light sea grid dot
+                                // Subtle blue-tinted sea grid dot
                                 ctx.beginPath();
                                 ctx.arc(x, y, rSea, 0, Math.PI * 2);
-                                ctx.fillStyle = 'rgba(148, 163, 184, 0.22)';
+                                ctx.fillStyle = 'rgba(0, 132, 255, 0.08)';
                                 ctx.fill();
                             }
                         }
