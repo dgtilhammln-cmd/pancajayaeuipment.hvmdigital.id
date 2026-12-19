@@ -1,5 +1,5 @@
 ﻿# ============================================================
-# DEPLOY SCRIPT — jasamaintenancetrafo.hvmdigital.id
+# DEPLOY SCRIPT — pancajayaeuipment.hvmdigital.id
 # Cara pakai: ./deploy
 # ============================================================
 
@@ -9,7 +9,7 @@ $SSH_USER = "u664715641"
 
 Write-Host ""
 Write-Host "==============================================" -ForegroundColor Cyan
-Write-Host "  DEPLOY - jasamaintenancetrafo.hvmdigital.id" -ForegroundColor Cyan
+Write-Host "  DEPLOY - pancajayaeuipment.hvmdigital.id" -ForegroundColor Cyan
 Write-Host "==============================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -37,9 +37,8 @@ Write-Host "[3/3] Deploy ke Hosting..." -ForegroundColor Yellow
 # Semua $ di sini adalah milik bash, bukan PowerShell
 $bashScript = @'
 #!/bin/bash
-DEPLOY_DIR="/home/u664715641/domains/jasamaintenancetrafo.hvmdigital.id"
-ALT_DEPLOY_DIR="/home/u664715641/domains/jasamaintenancetrafo.com"
-REPO_URL="https://github.com/dgtilhammln-cmd/jasamaintenacerafo.com.git"
+DEPLOY_DIR="/home/u664715641/domains/pancajayaeuipment.hvmdigital.id"
+REPO_URL="https://github.com/dgtilhammln-cmd/pancajayaeuipment.hvmdigital.id.git"
 
 deploy_target() {
     TARGET_DIR="$1"
@@ -66,7 +65,7 @@ APP_NAME="Jasa Maintenance Trafo"
 APP_ENV=production
 APP_KEY=base64:8v7nZVLpqpXmf3DacvEgc4/ohLjd4ABdBqOc5hTG5rg=
 APP_DEBUG=true
-APP_URL=https://jasamaintenancetrafo.hvmdigital.id
+APP_URL=https://pancajayaeuipment.hvmdigital.id
 
 APP_LOCALE=id
 APP_FALLBACK_LOCALE=en
@@ -106,14 +105,14 @@ MAIL_HOST=127.0.0.1
 MAIL_PORT=2525
 MAIL_USERNAME=null
 MAIL_PASSWORD=null
-MAIL_FROM_ADDRESS="info@jasamaintenancetrafo.hvmdigital.id"
+MAIL_FROM_ADDRESS="info@pancajayaeuipment.hvmdigital.id"
 MAIL_FROM_NAME="${APP_NAME}"
 
 VITE_APP_NAME="${APP_NAME}"
 EOF
     else
         sed -i 's/APP_DEBUG=false/APP_DEBUG=true/g' "$TARGET_DIR/.env"
-        sed -i 's|APP_URL=.*|APP_URL=https://jasamaintenancetrafo.hvmdigital.id|g' "$TARGET_DIR/.env"
+        sed -i 's|APP_URL=.*|APP_URL=https://pancajayaeuipment.hvmdigital.id|g' "$TARGET_DIR/.env"
         sed -i 's|DB_DATABASE=.*|DB_DATABASE=u664715641_NEWMSE2|g' "$TARGET_DIR/.env"
         sed -i 's|DB_USERNAME=.*|DB_USERNAME=u664715641_NEWMSE2|g' "$TARGET_DIR/.env"
         sed -i 's|DB_PASSWORD=.*|DB_PASSWORD="#Ilhammaulana23"|g' "$TARGET_DIR/.env"
@@ -149,7 +148,6 @@ EOF
 }
 
 deploy_target "$DEPLOY_DIR"
-[ -d "$ALT_DEPLOY_DIR" ] && deploy_target "$ALT_DEPLOY_DIR"
 
 echo ""
 echo "--- Menjalankan artisan commands..."
@@ -207,7 +205,7 @@ echo "--- DEPLOY SELESAI! ---"
 $bashScript = $bashScript.Replace("`r`n", "`n").Replace("`r", "`n")
 
 # Tulis script ke file temp berformat Unix LF lalu pipe ke SSH bash -s
-$tmpScript = "$env:TEMP\deploy_jasamaintenancetrafo.sh"
+$tmpScript = "$env:TEMP\deploy_pancajayaeuipment.sh"
 [System.IO.File]::WriteAllText($tmpScript, $bashScript, (New-Object System.Text.UTF8Encoding($false)))
 
 Get-Content $tmpScript -Raw | & ssh -p $SSH_PORT -o ConnectTimeout=30 -o ServerAliveInterval=20 -o ServerAliveCountMax=6 -o StrictHostKeyChecking=no "${SSH_USER}@${SSH_HOST}" "tr -d '\r' | bash"
@@ -217,5 +215,5 @@ Remove-Item $tmpScript -ErrorAction SilentlyContinue
 Write-Host ""
 Write-Host "==============================================" -ForegroundColor Green
 Write-Host "  Deploy Berhasil!" -ForegroundColor Green
-Write-Host "  https://jasamaintenancetrafo.hvmdigital.id" -ForegroundColor Green
+Write-Host "  https://pancajayaeuipment.hvmdigital.id" -ForegroundColor Green
 Write-Host "==============================================" -ForegroundColor Green
