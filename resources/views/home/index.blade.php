@@ -5257,103 +5257,213 @@
         }
     </style>
 
-    {{-- ════ COVERAGE (PREMIUM REDESIGN) ════ --}}
+    {{-- ════ COVERAGE (LIGHT ELEGANT STYLE MATCHING FAQ) ════ --}}
     @php
-        $kotaBgType = $settings['kota_bg_type'] ?? 'solid';
-        $kotaBgSolid = $settings['page_home_kota_bg'] ?? '#0A0A0A';
-        if (in_array(strtolower(trim($kotaBgSolid)), ['#0f172a', '#1e293b', ''])) {
-            $kotaBgSolid = '#0A0A0A';
-        }
-        $kotaBgGradient = $settings['kota_bg_gradient'] ?? 'linear-gradient(135deg, #0A0A0A 0%, #141414 100%)';
-        $effectiveKotaBgStyle = ($kotaBgType === 'gradient') ? "background: {$kotaBgGradient};" : "background-color: {$kotaBgSolid};";
-
-        $kotaTitleColor = $settings['page_home_kota_title_color'] ?? '#FFFFFF';
-        $kotaDescColor = $settings['kota_desc_color'] ?? '#94A3B8';
-
-        $kotaStatIconColor = $settings['kota_stat_icon_color'] ?? '#E2E8F0';
-        $kotaStatTitleColor = $settings['kota_stat_title_color'] ?? '#FFFFFF';
-        $kotaStatSubColor = $settings['kota_stat_sub_color'] ?? '#64748B';
-
-        $foundingYear = \App\Models\Setting::get('founding_year') ?? '2013';
+        $foundingYear = \App\Models\Setting::get('founding_year') ?? '2004';
     @endphp
     @if(($settings['section_show_kota'] ?? '1') === '1')
-        <section class="cv-coverage-premium" id="jangkauan"
-            style="{{ $effectiveKotaBgStyle }} padding: 6rem 0 4rem 0; color: #fff; overflow: hidden; position: relative;">
-            <div class="cv-coverage-inner"
-                style="max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 2;">
+        <section class="pje-cov-section" id="jangkauan">
+            <style>
+                .pje-cov-section {
+                    background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+                    padding: 5.5rem 0;
+                    border-top: 1px solid #E2E8F0;
+                    font-family: 'Montserrat', sans-serif;
+                    position: relative;
+                    overflow: hidden;
+                }
+                .pje-cov-inner {
+                    max-width: 1200px;
+                    margin: 0 auto;
+                    padding: 0 1.5rem;
+                    position: relative;
+                    z-index: 2;
+                }
+                .pje-cov-header {
+                    text-align: center;
+                    max-width: 760px;
+                    margin: 0 auto 3rem;
+                }
+                .pje-cov-badge {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.45rem;
+                    padding: 0.35rem 0.9rem;
+                    border-radius: 99px;
+                    background: rgba(0, 132, 255, 0.08);
+                    color: #0084ff;
+                    font-size: 0.72rem;
+                    font-weight: 700;
+                    letter-spacing: 0.12em;
+                    text-transform: uppercase;
+                    margin-bottom: 0.9rem;
+                }
+                .pje-cov-title {
+                    font-size: clamp(2rem, 3.5vw, 3rem);
+                    font-weight: 500;
+                    line-height: 1.15;
+                    letter-spacing: -0.025em;
+                    color: #0F172A;
+                    margin: 0 0 1rem;
+                }
+                .pje-cov-desc {
+                    font-size: 0.98rem;
+                    color: #64748B;
+                    line-height: 1.65;
+                    margin: 0;
+                }
+                .pje-cov-stats {
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: 1.25rem;
+                    margin-bottom: 2.25rem;
+                }
+                .pje-cov-card {
+                    position: relative;
+                    background: #FFFFFF;
+                    border: 1px solid #E2E8F0;
+                    border-radius: 14px;
+                    padding: 1.65rem 1.5rem;
+                    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+                    overflow: hidden;
+                    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+                }
+                .pje-cov-card::before {
+                    content: '';
+                    position: absolute;
+                    inset: 0;
+                    background: radial-gradient(ellipse at 50% 0%, rgba(0, 132, 255, 0.07) 0%, transparent 65%);
+                    pointer-events: none;
+                }
+                .pje-cov-card:hover {
+                    transform: translateY(-4px);
+                    border-color: #0084ff;
+                    box-shadow: 0 14px 32px rgba(0, 132, 255, 0.1);
+                }
+                .pje-cov-card-top {
+                    position: relative;
+                    z-index: 1;
+                    display: flex;
+                    align-items: center;
+                    gap: 0.85rem;
+                    margin-bottom: 0.75rem;
+                }
+                .pje-cov-icon {
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 50%;
+                    background: rgba(0, 132, 255, 0.1);
+                    color: #0084ff;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+                }
+                .pje-cov-card-title {
+                    font-size: 1rem;
+                    font-weight: 600;
+                    color: #0F172A;
+                    margin: 0;
+                }
+                .pje-cov-card-sub {
+                    position: relative;
+                    z-index: 1;
+                    font-size: 0.86rem;
+                    line-height: 1.6;
+                    color: #475569;
+                    margin: 0;
+                }
+                .pje-cov-map-frame {
+                    position: relative;
+                    width: 100%;
+                    background: #0A0A0A;
+                    border-radius: 16px;
+                    border: 1px solid #E2E8F0;
+                    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+                    overflow: hidden;
+                }
+                @media (max-width: 768px) {
+                    .pje-cov-section {
+                        padding: 3.75rem 0;
+                    }
+                    .pje-cov-header {
+                        margin-bottom: 2rem;
+                    }
+                    .pje-cov-stats {
+                        grid-template-columns: 1fr;
+                        gap: 0.9rem;
+                        margin-bottom: 1.75rem;
+                    }
+                    .pje-cov-card {
+                        padding: 1.25rem;
+                    }
+                    .pje-cov-map-frame {
+                        border-radius: 12px;
+                    }
+                }
+            </style>
 
-                <div style="display: flex; flex-wrap: wrap; gap: 4rem; justify-content: space-between; margin-bottom: 2rem;">
-                    {{-- Left: Label + Heading (font Montserrat, sama dengan About) --}}
-                    <div style="flex: 1; min-width: 300px;" data-aos="fade-right">
-                        <div style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; color: #0084ff; text-transform: uppercase; margin-bottom: 0.9rem;">
-                            <span style="display: inline-block; width: 10px; height: 10px; background: #0084ff;"></span>
-                            Jangkauan Layanan Nasional
-                        </div>
-                        <h2 style="font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.025em; margin: 0; color: {{ $kotaTitleColor }};">
-                            {!! nl2br(e($settings['kota_section_title'] ?? 'Melayani Pengadaan di Seluruh Indonesia')) !!}
-                        </h2>
-                    </div>
-
-                    {{-- Right: Description --}}
-                    <div style="flex: 1; min-width: 300px; max-width: 500px; display: flex; align-items: center;" data-aos="fade-left">
-                        <p style="color: {{ $kotaDescColor }}; font-size: 1.05rem; line-height: 1.65; margin: 0;">
-                            {{ $settings['kota_section_desc'] ?? $companyName . ' berbasis di Surabaya dan siap mengirimkan peralatan bengkel, melakukan instalasi, pelatihan teknis, serta layanan purna jual untuk bengkel umum, dealer resmi ATPM, dan industri di seluruh Indonesia.' }}
-                        </p>
-                    </div>
+            <div class="pje-cov-inner">
+                <div class="pje-cov-header" data-aos="fade-up">
+                    <div class="pje-cov-badge">Jangkauan Layanan Nasional</div>
+                    <h2 class="pje-cov-title">
+                        {!! nl2br(e($settings['kota_section_title'] ?? 'Melayani Pengadaan di Seluruh Indonesia')) !!}
+                    </h2>
+                    <p class="pje-cov-desc">
+                        {{ $settings['kota_section_desc'] ?? $companyName . ' berbasis di Surabaya dan siap mengirimkan peralatan bengkel, melakukan instalasi, pelatihan teknis, serta layanan purna jual untuk bengkel umum, dealer resmi ATPM, dan industri di seluruh Indonesia.' }}
+                    </p>
                 </div>
 
-                {{-- Stats Grid --}}
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2.5rem; margin-bottom: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);">
-                    {{-- Stat 1 --}}
-                    <div data-aos="fade-up" data-aos-delay="0">
-                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; color: {{ $kotaStatIconColor }};">
-                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                                <rect x="3" y="4" width="18" height="18" rx="0" ry="0" />
-                                <line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" />
-                            </svg>
-                            <span style="font-weight: 600; font-size: 1.05rem; color: {{ $kotaStatTitleColor }};">
-                                {{ $settings['kota_stat_1_title'] ?? 'Berdiri Sejak ' . $foundingYear }}
+                {{-- 3 Light Stat Cards --}}
+                <div class="pje-cov-stats">
+                    <div class="pje-cov-card" data-aos="fade-up" data-aos-delay="0">
+                        <div class="pje-cov-card-top">
+                            <span class="pje-cov-icon" aria-hidden="true">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                    <line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" />
+                                </svg>
                             </span>
+                            <h3 class="pje-cov-card-title">{{ $settings['kota_stat_1_title'] ?? 'Berdiri Sejak ' . $foundingYear }}</h3>
                         </div>
-                        <p style="color: {{ $kotaStatSubColor }}; font-size: 0.9rem; line-height: 1.5; margin: 0;">
+                        <p class="pje-cov-card-sub">
                             {{ $settings['kota_stat_1_sub'] ?? ('Berpengalaman lebih dari ' . ((date('Y') - 2004) . '+') . ' tahun melayani bengkel umum, dealer resmi ATPM, dan industri.') }}
                         </p>
                     </div>
-                    {{-- Stat 2 --}}
-                    <div data-aos="fade-up" data-aos-delay="100">
-                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; color: {{ $kotaStatIconColor }};">
-                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
-                            </svg>
-                            <span style="font-weight: 600; font-size: 1.05rem; color: {{ $kotaStatTitleColor }};">
-                                {{ $settings['kota_stat_2_title'] ?? '500+ Bengkel & Dealer' }}
+
+                    <div class="pje-cov-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="pje-cov-card-top">
+                            <span class="pje-cov-icon" aria-hidden="true">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+                                </svg>
                             </span>
+                            <h3 class="pje-cov-card-title">{{ $settings['kota_stat_2_title'] ?? '500+ Bengkel & Dealer' }}</h3>
                         </div>
-                        <p style="color: {{ $kotaStatSubColor }}; font-size: 0.9rem; line-height: 1.5; margin: 0;">
+                        <p class="pje-cov-card-sub">
                             {{ $settings['kota_stat_2_sub'] ?? 'Dipercaya oleh bengkel umum, dealer resmi ATPM (Toyota, Mitsubishi, Suzuki, Daihatsu, Honda AHASS), hingga institusi pendidikan kejuruan.' }}
                         </p>
                     </div>
-                    {{-- Stat 3 --}}
-                    <div data-aos="fade-up" data-aos-delay="200">
-                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; color: {{ $kotaStatIconColor }};">
-                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
-                            </svg>
-                            <span style="font-weight: 600; font-size: 1.05rem; color: {{ $kotaStatTitleColor }};">
-                                {{ $settings['kota_stat_3_title'] ?? 'Principal Standar Internasional' }}
+
+                    <div class="pje-cov-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="pje-cov-card-top">
+                            <span class="pje-cov-icon" aria-hidden="true">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                                </svg>
                             </span>
+                            <h3 class="pje-cov-card-title">{{ $settings['kota_stat_3_title'] ?? 'Principal Standar Internasional' }}</h3>
                         </div>
-                        <p style="color: {{ $kotaStatSubColor }}; font-size: 0.9rem; line-height: 1.5; margin: 0;">
+                        <p class="pje-cov-card-sub">
                             {{ $settings['kota_stat_3_sub'] ?? 'Mendistribusikan produk berstandar ISO 9001 & KSA 9001 dari HESHBON, CEMB, Lawrence, HANATECH, EAE, dan TOOLS SPERO.' }}
                         </p>
                     </div>
                 </div>
 
-                {{-- Dot-Matrix Southeast Asia Map --}}
-                <div style="position: relative; width: 100%; background: #0A0A0A; border-radius: 0;" data-aos="fade-up">
+                {{-- Framed Dot-Matrix Coverage Map --}}
+                <div class="pje-cov-map-frame" data-aos="fade-up">
                     <canvas id="mseIndonesiaMap" style="width: 100%; height: auto; display: block; max-width: 100%; background: #0A0A0A;"></canvas>
                 </div>
-
             </div>
         </section>
 
