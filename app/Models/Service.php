@@ -13,12 +13,13 @@ class Service extends Model
         'service_category_id', 'name', 'slug', 'short_desc', 'description', 'image', 'brochure', 'og_image', 'gallery',
         'specifications', 'faqs',
         'price', 'rating', 'sold_count', 'shopee_link', 'tokopedia_link', 'tiktok_link',
-        'icon', 'order', 'is_active',
+        'icon', 'order', 'is_active', 'show_in_catalog',
         'meta_title', 'meta_desc', 'meta_keywords',
     ];
 
     protected $casts = [
-        'is_active'      => 'boolean',
+        'is_active'       => 'boolean',
+        'show_in_catalog' => 'boolean',
         'order'          => 'integer',
         'price'          => 'float',
         'rating'         => 'float',
@@ -63,13 +64,20 @@ class Service extends Model
     }
 
     public function scopeActive(Builder $query): Builder { return $query->where('is_active', true); }
+    public function scopeCatalog(Builder $query): Builder { return $query->where('show_in_catalog', true); }
     public function scopeOrdered(Builder $query): Builder { return $query->orderBy('order')->orderBy('id'); }
 
     /**
-     * Resolve custom HD transparent studio PNG path by product category/name.
+     * Resolve custom HD transparent studio PNG path by product slug first, then category/name.
      */
     public function getHdStudioPngPath(): string
     {
+        if (!empty($this->slug)) {
+            $perProduct = 'images/catalog/' . $this->slug . '.png';
+            if (file_exists(public_path($perProduct))) {
+                return $perProduct;
+            }
+        }
         $haystack = strtolower(($this->category?->name ?? '') . ' ' . ($this->name ?? ''));
         if (str_contains($haystack, 'spooring') || str_contains($haystack, 'alignment')) {
             return 'images/prod-spooring.png';

@@ -13,7 +13,7 @@ class ServiceController extends Controller
     public function index()
     {
         $categories = ServiceCategory::all();
-        $query = Service::active()->ordered();
+        $query = Service::active()->catalog()->ordered();
 
         // 1. Search filter
         $search = trim(request('q', ''));
@@ -85,7 +85,7 @@ class ServiceController extends Controller
     {
         $activeCategory = ServiceCategory::where('slug', $slug)->firstOrFail();
         $categories     = ServiceCategory::all();
-        $query          = Service::active()->ordered()
+        $query          = Service::active()->catalog()->ordered()
             ->whereHas('category', function($q) use ($slug) {
                 $q->where('slug', $slug);
             });

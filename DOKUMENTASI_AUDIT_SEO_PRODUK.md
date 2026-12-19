@@ -240,3 +240,13 @@ Ketiga produk Air Compressor sebelumnya memakai judul identik `AIR COMPRESSOR (K
 | 163 | REFRIGERANT IDENTIFIER PLUS (SPAREPART MOBIL) | `refrigerant-identifier-plus-robin-air--4010798` | Air Conditioning System | 776 | Tidak | Dipertahankan |
 | 164 | LIFT CUCI MOBIL (SINGLE POST LIFT) | `lift-cuci-mobil-single-post-lift-ford-smith-model-x-3293812` | Peralatan Cuci Mobil Motor | 1367 | Tidak | Dipertahankan |
 | 165 | CARBON ENGINE CLEANING FOR DIESEL - KERNEL (PERALATAN PEMBERSIH MESIN) | `carbon-engine-cleaning-for-diesel-kernel-1757676` | Peralatan Tune Up | 285 | Tidak | Dipertahankan + Dikuatkan |
+
+---
+
+## 6. Filter Tampilan `/product` Khusus Katalog Resmi (`PRODUK KATALOG PJE A5.pdf`)
+
+Agar pengunjung halaman `/product` dan `/k/{slug}` hanya melihat daftar produk resmi yang rapi tanpa duplikasi atau judul custom SEO:
+- Ditambahkan kolom `show_in_catalog` pada tabel `services` melalui migrasi `2026_12_19_000001_add_show_in_catalog_to_services_table.php`.
+- **76 produk** yang sesuai dengan `PRODUK KATALOG PJE A5.pdf` ditandai `show_in_catalog = true` (tampil di `/product` dan `/k/{slug}`).
+- **81 produk** custom/SEO Indonetwork lainnya ditandai `show_in_catalog = false` (disembunyikan dari `/product`, namun tetap aktif di `/product/{slug}` dan `sitemap.xml` untuk menjaga peringkat SEO Google).
+- **76 foto produk HD transparan (`900×900` PNG)** diekstrak dan dikonversi sesuai foto masing-masing unit pada `PRODUK KATALOG PJE A5.pdf` ke `public/images/catalog/{slug}.png`, dan diprioritaskan otomatis oleh `Service::getHdStudioPngPath()`.
