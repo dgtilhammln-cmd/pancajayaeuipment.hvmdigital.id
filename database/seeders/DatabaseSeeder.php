@@ -17,7 +17,9 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // ── Clean broken image settings from previous project ───────
+        // ── Clean broken image settings & old card overrides ────────
+        Setting::where('key', 'like', 'value_card_%')->delete();
+        Setting::where('key', 'like', 'app_img_%')->delete();
         foreach (['logo', 'logo_white', 'favicon', 'og_image_default', 'hero_featured_image', 'about_featured_image', 'edukasi_center_image', 'hero_bg_image_1', 'hero_bg_image_2', 'hero_bg_image_3', 'hero_model2_slide_1', 'hero_model2_slide_2', 'hero_model2_slide_3', 'hero_model2_slide_4'] as $imgKey) {
             $s = Setting::where('key', $imgKey)->first();
             if ($s && !empty($s->value) && !file_exists(storage_path('app/public/' . ltrim($s->value, '/')))) {

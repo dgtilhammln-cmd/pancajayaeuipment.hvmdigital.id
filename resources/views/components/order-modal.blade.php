@@ -245,7 +245,7 @@
                 <label class="light-label" for="order-message">Pesan / Kebutuhan <span
                         style="color:#DC2626;">*</span></label>
                 <textarea class="light-input" id="order-message" name="message" rows="3" required
-                    placeholder="Contoh: Kami membutuhkan maintenance trafo / purifikasi oli ...." style="resize:vertical;min-height:90px;border-radius:0;"></textarea>
+                    placeholder="Contoh: Saya membutuhkan penawaran Two Post Lift / Tyre Changer / Spooring 3D..." style="resize:vertical;min-height:90px;border-radius:0;"></textarea>
             </div>
 
             {{-- Error --}}

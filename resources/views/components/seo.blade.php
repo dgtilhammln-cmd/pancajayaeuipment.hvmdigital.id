@@ -31,20 +31,20 @@
     }
     $defaultPhoneIntl = '+' . ltrim($cleanWa, '+');
 
-    $globalStreet     = \App\Models\Setting::get('address_street', \App\Models\Setting::get('address_full', 'Jl. Tenggilis Lama IV No. 54'));
+    $globalStreet     = \App\Models\Setting::get('address_street', \App\Models\Setting::get('address_full', 'Jl. Ambengan 1P-Q, Kompleks Pertokoan Ambengan Indah'));
     $globalCity       = \App\Models\Setting::get('address_city', 'Surabaya');
     $globalProv       = \App\Models\Setting::get('address_province', 'Jawa Timur');
-    $globalPostal     = \App\Models\Setting::get('address_postal', '60292');
+    $globalPostal     = \App\Models\Setting::get('address_postal', '60272');
 
     // Dynamic settings from DB
-    $companyName      = $cleanText(\App\Models\Setting::get('company_name', 'PT. Mardika Sarana Engineering'));
-    if (empty($companyName)) $companyName = 'PT. Mardika Sarana Engineering';
+    $companyName      = $cleanText(\App\Models\Setting::get('company_name', 'Panca Jaya Equipment'));
+    if (empty($companyName)) $companyName = 'Panca Jaya Equipment';
 
-    $companyLegalName = $cleanText(\App\Models\Setting::get('company_legal_name', 'PT. Mardika Sarana Engineering'));
-    if (empty($companyLegalName)) $companyLegalName = 'PT. Mardika Sarana Engineering';
+    $companyLegalName = $cleanText(\App\Models\Setting::get('company_legal_name', 'Panca Jaya Equipment (PJE Group)'));
+    if (empty($companyLegalName)) $companyLegalName = 'Panca Jaya Equipment (PJE Group)';
 
-    $companyTagline   = $cleanText(\App\Models\Setting::get('company_tagline', 'Jasa Konstruksi Kelistrikan & Maintenance Transformator'));
-    if (empty($companyTagline)) $companyTagline = 'Jasa Konstruksi Kelistrikan & Maintenance Transformator';
+    $companyTagline   = $cleanText(\App\Models\Setting::get('company_tagline', 'Solusi Lengkap Peralatan Bengkel Modern untuk Bisnis Otomotif Anda'));
+    if (empty($companyTagline)) $companyTagline = 'Solusi Lengkap Peralatan Bengkel Modern untuk Bisnis Otomotif Anda';
 
     // Address & City/Province (Surabaya, Jawa Timur default)
     $seoCity          = \App\Models\Setting::get('address_city_name');
@@ -60,25 +60,25 @@
     $seoStreet        = \App\Models\Setting::get('address_street', \App\Models\Setting::get('address_street_full'));
     $addressStreet    = $cleanText(!empty(trim((string) $seoStreet)) ? $seoStreet : $globalStreet);
     $addressStreet    = str_replace('60299', '60292', $addressStreet);
-    if (empty($addressStreet)) $addressStreet = 'Jl. Tenggilis Lama IV No. 54';
+    if (empty($addressStreet)) $addressStreet = 'Jl. Ambengan 1P-Q, Kompleks Pertokoan Ambengan Indah';
 
     $seoPostal        = \App\Models\Setting::get('address_postal_code');
     $addressPostal    = $cleanText(!empty(trim((string) $seoPostal)) ? $seoPostal : $globalPostal);
-    $addressPostal    = $addressPostal === '60299' ? '60292' : $addressPostal;
-    if (empty($addressPostal)) $addressPostal = '60292';
+    $addressPostal    = $addressPostal === '60299' ? '60272' : $addressPostal;
+    if (empty($addressPostal)) $addressPostal = '60272';
 
     // Phone International Format (Synced with active primary WA / telephone)
     $phoneIntl        = !empty($primaryWaModel?->nomor_wa) ? $defaultPhoneIntl : $cleanText(\App\Models\Setting::get('phone_international', $defaultPhoneIntl));
-    if (empty($phoneIntl)) $phoneIntl = '+6282241162788';
+    if (empty($phoneIntl)) $phoneIntl = '+6282134000565';
 
-    $companyEmail     = $cleanText(\App\Models\Setting::get('email', 'office@mse.co.id'));
+    $companyEmail     = $cleanText(\App\Models\Setting::get('email', 'info@pancajayaequipment.hvmdigital.id'));
 
-    // Geo Coordinates Fix (Surabaya MSE default: -7.3184288, 112.7540263)
+    // Geo Coordinates Fix (Surabaya PJE default: -7.2559626, 112.7495876)
     $rawLat           = trim(\App\Models\Setting::get('geo_latitude', ''));
     $rawLng           = trim(\App\Models\Setting::get('geo_longitude', ''));
     $hasValidGeo      = is_numeric($rawLat) && is_numeric($rawLng) && (float)$rawLat != 0;
-    $geoLat           = $hasValidGeo ? (float)$rawLat : -7.3184288;
-    $geoLng           = $hasValidGeo ? (float)$rawLng : 112.7540263;
+    $geoLat           = $hasValidGeo ? (float)$rawLat : -7.2559626;
+    $geoLng           = $hasValidGeo ? (float)$rawLng : 112.7495876;
 
     // Google Maps URL (hasMap) Fix
     $hasMapUrl        = $cleanText(\App\Models\Setting::get('google_maps_url', ''));
@@ -88,11 +88,11 @@
 
     // SEO Attributes
     $priceRange       = $cleanText(\App\Models\Setting::get('seo_price_range', ''));
-    $seoSlogan        = $cleanText(\App\Models\Setting::get('seo_slogan', 'Solusi Kelistrikan & Maintenance Transformator Terpercaya'));
-    $foundingDate     = $cleanText(\App\Models\Setting::get('seo_founding_date', '1982'));
-    $founderName      = $cleanText(\App\Models\Setting::get('seo_founder_name', 'PT. Mardika Sarana Engineering'));
+    $seoSlogan        = $cleanText(\App\Models\Setting::get('seo_slogan', 'Solusi Lengkap Peralatan Bengkel Modern untuk Bisnis Otomotif Anda'));
+    $foundingDate     = $cleanText(\App\Models\Setting::get('seo_founding_date', '2004'));
+    $founderName      = $cleanText(\App\Models\Setting::get('seo_founder_name', 'Panca Jaya Equipment'));
 
-    $knowsAboutRaw    = \App\Models\Setting::get('seo_knows_about', 'Maintenance Trafo, Filtrasi Minyak Trafo Online, Purifikasi Oli Trafo, Gardu Induk GIS AIS, Testing Commissioning, Overhaul Trafo, Konstruksi Kelistrikan');
+    $knowsAboutRaw    = \App\Models\Setting::get('seo_knows_about', 'Car Lift, Two Post Lift, Four Post Lift, Scissor Lift, Tyre Changer, Wheel Balancer, Wheel Alignment Spooring, Nitrogen Generator, Engine Scanner, Car Wash Equipment, Workshop Tools');
     $knowsAboutArr    = array_values(array_filter(array_map($cleanText, explode(',', $knowsAboutRaw))));
 
     $areaServedRaw    = \App\Models\Setting::get('seo_area_served', 'Surabaya, Jawa Timur, Indonesia');
@@ -142,13 +142,13 @@
     // Title & Description Fix (Homepage ideal: 55-60 chars)
     $rawTitle         = $cleanText($seoData['title'] ?? '');
     if (empty($rawTitle)) {
-        $rawTitle = $isHomePage ? 'Jasa Maintenance & Purifikasi Oli Trafo Surabaya | PT MSE' : ($companyName . ($companyTagline ? ' | ' . $companyTagline : ''));
+        $rawTitle = $isHomePage ? 'Panca Jaya Equipment | Distributor Alat Bengkel Otomotif Indonesia' : ($companyName . ($companyTagline ? ' | ' . $companyTagline : ''));
     }
     $siteTitle        = $rawTitle;
 
     $rawDesc          = $cleanText($seoData['description'] ?? '');
     if (empty($rawDesc)) {
-        $rawDesc = $companyName . ' - ' . $companyTagline . '. Layanan konstruksi gardu induk, filtrasi minyak trafo online, testing commissioning bersertifikat ISO sejak 1982.';
+        $rawDesc = $companyName . ' - Distributor alat bengkel otomotif terpercaya di Indonesia sejak 2004. Menyediakan car lift, tyre changer, wheel balancer, wheel alignment, nitrogen generator, parts & tools.';
     }
     $siteDescription  = $rawDesc;
 
@@ -188,23 +188,23 @@
     if (!is_array($faqItems) || count($faqItems) === 0) {
         $faqItems = [
             [
-                'question' => 'Apa saja layanan yang disediakan PT. Mardika Sarana Engineering?',
-                'answer'   => 'Kami menyediakan jasa konstruksi gardu induk GIS/AIS, filtrasi dan purifikasi minyak transformator (online maupun offline sesuai evaluasi tim teknis), testing & commissioning proteksi kelistrikan, serta pengujian laboratorium minyak isolasi.',
+                'question' => 'Produk apa saja yang disediakan oleh Panca Jaya Equipment?',
+                'answer'   => 'Panca Jaya Equipment menyediakan peralatan bengkel otomotif lengkap meliputi car lift (two post, four post, scissor lift), tyre changer, wheel balancer, wheel alignment (spooring), nitrogen generator, engine scanner, alat uji emisi, ATF changer, peralatan car wash, workshop tools, hingga suku cadang.',
                 'show'     => '1'
             ],
             [
-                'question' => 'Apakah proses filtrasi minyak trafo memerlukan pemadaman listrik?',
-                'answer'   => 'Penentuan metode kerja, termasuk apakah filtrasi dapat dilakukan secara online (live transformer) atau memerlukan shutdown, ditentukan oleh tim teknis setelah mengevaluasi kondisi oli, keselamatan kerja, dan transformator Anda.',
+                'question' => 'Apakah Panca Jaya Equipment menyediakan layanan instalasi dan pelatihan?',
+                'answer'   => 'Ya, kami memiliki tenaga teknis andal yang melayani pemasangan/instalasi peralatan bengkel, pelatihan operasional (training) untuk mekanik, perawatan berkala, perbaikan, serta penyediaan suku cadang.',
                 'show'     => '1'
             ],
             [
-                'question' => 'Apakah PT. Mardika Sarana Engineering melayani proyek di luar Jawa?',
-                'answer'   => 'Ya, tim engineer kami melayani survei, commissioning, dan pekerjaan pemeliharaan transformator di seluruh wilayah Indonesia dari Sabang sampai Merauke.',
+                'question' => 'Apakah melayani pengiriman dan instalasi ke luar Surabaya?',
+                'answer'   => 'Ya, berbasis di Surabaya, kami melayani pengadaan, pengiriman, serta instalasi peralatan bengkel untuk bengkel umum, dealer resmi ATPM, dan institusi pendidikan di seluruh Indonesia.',
                 'show'     => '1'
             ],
             [
-                'question' => 'Bagaimana cara berkonsultasi atau meminta penawaran teknis?',
-                'answer'   => 'Anda dapat menghubungi tim teknis kami melalui WhatsApp di ' . $phoneIntl . ', email ke office@mse.co.id, atau melalui form kontak di website kami.',
+                'question' => 'Bagaimana cara berkonsultasi atau meminta penawaran harga?',
+                'answer'   => 'Anda dapat menghubungi tim kami melalui WhatsApp di ' . $phoneIntl . ' atau melalui halaman kontak di website kami.',
                 'show'     => '1'
             ]
         ];

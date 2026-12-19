@@ -4,27 +4,27 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 ═════════════════════════════════════════════════════════════════════ --}}
 @php
     $s = \App\Models\Setting::getAllAsArray();
-    $companyName = $s['company_name'] ?? 'PT. MARDIKA SARANA ENGINEERING';
+    $companyName = $s['company_name'] ?? 'Panca Jaya Equipment';
 
-    // 1. Google Maps Embed URL
-    $mapsEmbed = !empty($s['maps_embed']) ? $s['maps_embed'] : 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.3941443666324!2d112.7540263750005!3d-7.318428892689698!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7fb10486c99c7%3A0xc39ba7ee06574a47!2sJl.%20Tenggilis%20Lama%20IV%20No.54%2C%20Tenggilis%20Mejoyo%2C%20Kec.%20Tenggilis%20Mejoyo%2C%20Surabaya%2C%20Jawa%20Timur%2060292!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid';
+    // 1. Google Maps Embed URL (Jl. Ambengan 1P-Q, Surabaya)
+    $mapsEmbed = !empty($s['maps_embed']) ? $s['maps_embed'] : 'https://www.google.com/maps?q=-7.2559626,112.7495876&hl=id&z=17&output=embed';
     $mapsHeight = !empty($s['footer_maps_height']) ? (int) $s['footer_maps_height'] : 480;
     $mapsFilter = $s['footer_maps_filter'] ?? 'grayscale';
 
     // 2. Red Floating CTA Banner
-    $ctaTitle = !empty($s['footer_cta_title']) ? $s['footer_cta_title'] : 'Hubungi Kami untuk Konsultasi dan Informasi Lebih Lanjut';
-    $ctaPhone = !empty($s['footer_cta_phone']) ? $s['footer_cta_phone'] : (!empty($s['phone']) ? $s['phone'] : '+62 82241162788');
-    $ctaEmail = !empty($s['footer_cta_email']) ? $s['footer_cta_email'] : (!empty($s['email']) ? $s['email'] : 'office@mse.co.id');
+    $ctaTitle = !empty($s['footer_cta_title']) ? $s['footer_cta_title'] : 'Hubungi Kami untuk Konsultasi Gratis & Penawaran Harga';
+    $ctaPhone = !empty($s['footer_cta_phone']) ? $s['footer_cta_phone'] : (!empty($s['phone']) ? $s['phone'] : '+62 821-3400-0565');
+    $ctaEmail = !empty($s['footer_cta_email']) ? $s['footer_cta_email'] : (!empty($s['email']) ? $s['email'] : 'info@pancajayaequipment.hvmdigital.id');
 
     // WA Setting
     $wa = \App\Models\WaSetting::primary() ?? \App\Models\WaSetting::where('is_active', true)->first();
-    $waNumber = $wa?->nomor_wa ?? ($s['company_whatsapp'] ?? ($s['phone'] ?? '082241162788'));
+    $waNumber = $wa?->nomor_wa ?? ($s['company_whatsapp'] ?? ($s['phone'] ?? '082134000565'));
     $cleanWa = preg_replace('/[^0-9]/', '', $waNumber);
     if (str_starts_with($cleanWa, '0')) {
         $cleanWa = '62' . substr($cleanWa, 1);
     }
     $displayPhone = preg_replace('/^62(\d{3})(\d{4})(\d+)$/', '+62 $1-$2-$3', $cleanWa) ?: ('+' . $cleanWa);
-    $defaultWaUrl = 'https://wa.me/' . $cleanWa . '?text=' . urlencode('Halo PT. Mardika Sarana Engineering, saya ingin konsultasi layanan perawatan transformator.');
+    $defaultWaUrl = 'https://wa.me/' . $cleanWa . '?text=' . urlencode('Halo Panca Jaya Equipment, saya ingin konsultasi peralatan bengkel.');
     $ctaWaUrl = !empty($s['footer_cta_wa_url']) ? $s['footer_cta_wa_url'] : $defaultWaUrl;
     $ctaWaLabel = !empty($s['footer_cta_wa_label']) ? $s['footer_cta_wa_label'] : 'WHATSAPP';
 
@@ -34,7 +34,7 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 
     // 3. Col 1: Brand, Bio, Socials, Engineer
     $footerLogo = !empty($s['footer_logo']) ? $s['footer_logo'] : (!empty($s['logo']) ? $s['logo'] : 'images/footer-logo-mse.png');
-    $footerBio = !empty($s['footer_brand_bio']) ? $s['footer_brand_bio'] : (!empty($s['footer_desc']) ? $s['footer_desc'] : "Penyedia jasa konstruksi kelistrikan terintegrasi, filtrasi & uji minyak trafo online, serta testing & commissioning gardu induk berpengalaman sejak 1982.");
+    $footerBio = !empty($s['footer_brand_bio']) ? $s['footer_brand_bio'] : (!empty($s['footer_desc']) ? $s['footer_desc'] : "Distributor peralatan bengkel otomotif, peralatan teknik, industrial, dan suku cadang terpercaya di Indonesia sejak 2004.");
 
     // Centralized Social Media (max 4, synced with Navbar)
     $candidateSocials = [
@@ -112,8 +112,8 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
         $col1Raw .= "\nPeralatan Kerja | /equipment";
     }
 
-    $col2Title = !empty($s['footer_col_2_title']) ? $s['footer_col_2_title'] : 'Layanan Utama';
-    $defaultCol2Raw = "Filtrasi Minyak Trafo Online | /product\nPurifikasi Oli Vakum Tinggi | /product\nTesting & Commissioning Gardu | /product\nOverhaul Transformator | /product\nUji Laboratorium Dielektrik | /product";
+    $col2Title = !empty($s['footer_col_2_title']) ? $s['footer_col_2_title'] : 'Kategori Utama';
+    $defaultCol2Raw = "Two Post Lift | /k/two-post-lift-545654\nFour Post Lift | /k/four-post-lift-545657\nMesin Pembuka Ban | /k/mesin-pembuka-ban-545646\nMesin Balancing | /k/mesin-balancing-545650\nMesin Spooring | /k/mesin-spooring-545649";
     $col2Raw = !empty($s['footer_col_2_links']) ? $s['footer_col_2_links'] : $defaultCol2Raw;
 
     // Helper parser for link lists
@@ -136,13 +136,13 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 
     // 5. Column 4: Contact Info
     $col3Title = !empty($s['footer_col_3_title']) ? $s['footer_col_3_title'] : 'Kontak & Lokasi';
-    $contactAddress = !empty($s['footer_contact_address']) ? $s['footer_contact_address'] : (!empty($s['address_full']) ? $s['address_full'] : 'Jl. Tenggilis Lama IV No. 54, Surabaya, Jawa Timur 60292');
-    $contactHours = !empty($s['footer_contact_hours']) ? $s['footer_contact_hours'] : 'Senin - Jumat: 08:00 - 17:00 WIB';
+    $contactAddress = !empty($s['footer_contact_address']) ? $s['footer_contact_address'] : (!empty($s['address_full']) ? $s['address_full'] : 'Jl. Ambengan 1P-Q, Kompleks Pertokoan Ambengan Indah, Kel. Ketabang, Kec. Genteng, Surabaya 60272, Jawa Timur');
+    $contactHours = !empty($s['footer_contact_hours']) ? $s['footer_contact_hours'] : "Senin - Jumat: 08:00 - 17:00 WIB\nSabtu: 08:00 - 15:00 WIB";
 
     // 6. Footer Colors & Bottom Bar
     $footerBgColor = !empty($s['footer_bg_color']) ? $s['footer_bg_color'] : '#0A0A0C';
     $bottomBgColor = !empty($s['footer_bottom_bg']) ? $s['footer_bottom_bg'] : '#DC2626';
-    $footerCopyright = !empty($s['footer_copyright']) ? $s['footer_copyright'] : ('© 1982-' . date('Y') . ' PT. Mardika Sarana Engineering. All rights reserved.');
+    $footerCopyright = !empty($s['footer_copyright']) ? $s['footer_copyright'] : ('© 2004-' . date('Y') . ' Panca Jaya Equipment (PJE Group). All rights reserved.');
 
     $defaultBottomLinks = "Syarat & Ketentuan | /terms-and-conditions\nKebijakan Privasi | /privacy-policy\nHubungi Kami | /contact";
     $bottomLinksRaw = !empty($s['footer_bottom_links']) ? $s['footer_bottom_links'] : $defaultBottomLinks;

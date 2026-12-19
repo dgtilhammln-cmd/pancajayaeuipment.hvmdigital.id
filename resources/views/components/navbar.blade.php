@@ -28,7 +28,7 @@
         [
             'key' => 'instagram',
             'show' => (\App\Models\Setting::get('social_show_instagram', '1')) === '1',
-            'url' => \App\Models\Setting::get('social_instagram') ?: (\App\Models\Setting::get('instagram') ?: \App\Models\Setting::get('footer_social_ig', 'https://instagram.com/ptmardikasaranaengineering')),
+            'url' => \App\Models\Setting::get('social_instagram') ?: (\App\Models\Setting::get('instagram') ?: \App\Models\Setting::get('footer_social_ig', 'https://www.instagram.com/pje_sby/')),
             'type' => 'instagram',
             'title' => 'Instagram',
         ],
@@ -1006,7 +1006,7 @@
         {{-- Dropdown Search Bar --}}
         <div id="corp-search-bar" class="corp-search-bar-wrap">
             <form action="{{ route('products') }}" method="GET" class="corp-search-inner">
-                <input type="text" name="q" placeholder="Ketik kata kunci pencarian trafo, oli, layanan..."
+                <input type="text" name="q" placeholder="Cari car lift, tyre changer, spooring, balancer..."
                     class="corp-search-input">
                 <button type="submit" class="corp-search-submit">Cari</button>
             </form>
@@ -1652,7 +1652,7 @@
                 <div class="nav-pill-box nav-pill-actions">
                     @if($headerCtaType === 'wa')
                         @php
-                            $waVal = $waNav ? $waNav->nomor_wa : (\App\Models\Setting::get('company_whatsapp') ?? '081805890181');
+                            $waVal = $waNav ? $waNav->nomor_wa : (\App\Models\Setting::get('company_whatsapp') ?? '082134000565');
                             $waNumber = preg_replace('/[^0-9]/', '', $waVal);
                             if (str_starts_with($waNumber, '0')) {
                                 $waNumber = '62' . substr($waNumber, 1);
