@@ -10,12 +10,17 @@ class AdminUserSeeder extends Seeder
 {
     public function run(): void
     {
+        // Hapus akun admin lama dari proyek sebelumnya
+        DB::table('users')
+            ->whereIn('email', ['superadmin@jasamaintenancetrafo.com', 'admin@jasamaintenancetrafo.com'])
+            ->delete();
+
         DB::table('users')->updateOrInsert(
-            ['email' => 'superadmin@jasamaintenancetrafo.com'],
+            ['email' => 'superadmin@pancajayaequipment.com'],
             [
-                'name'              => 'Super Admin',
-                'email'             => 'superadmin@jasamaintenancetrafo.com',
-                'password'          => Hash::make('Jasamaintenancetrafo123!'),
+                'name'              => 'Super Admin PJE',
+                'email'             => 'superadmin@pancajayaequipment.com',
+                'password'          => Hash::make('PjeSuperAdmin2026!'),
                 'role'              => 'superadmin',
                 'permissions'       => null,
                 'is_active'         => true,
@@ -26,13 +31,17 @@ class AdminUserSeeder extends Seeder
         );
 
         DB::table('users')->updateOrInsert(
-            ['email' => 'admin@jasamaintenancetrafo.com'],
+            ['email' => 'admin@pancajayaequipment.com'],
             [
-                'name'              => 'Super Admin',
-                'email'             => 'admin@jasamaintenancetrafo.com',
-                'password'          => Hash::make('Jasamaintenancetrafo123!'),
-                'role'              => 'superadmin',
-                'permissions'       => null,
+                'name'              => 'Admin Konten PJE',
+                'email'             => 'admin@pancajayaequipment.com',
+                'password'          => Hash::make('PjeAdmin2026!'),
+                'role'              => 'admin',
+                'permissions'       => json_encode([
+                    'dashboard', 'analytics', 'services', 'service_categories',
+                    'gallery', 'articles', 'testimonials', 'clients',
+                    'leads', 'wa', 'page_management',
+                ]),
                 'is_active'         => true,
                 'email_verified_at' => now(),
                 'created_at'        => now(),
@@ -40,9 +49,9 @@ class AdminUserSeeder extends Seeder
             ]
         );
 
-        $this->command->info('✅ Super Admin user berhasil dibuat!');
-        $this->command->info('   Email    : superadmin@jasamaintenancetrafo.com (atau admin@jasamaintenancetrafo.com)');
-        $this->command->info('   Password : Jasamaintenancetrafo123!');
-        $this->command->info('   Login    : https://pancajayaequipment.hvmdigital.id/admin/login');
+        $this->command->info('✅ Akun Admin PJE berhasil dibuat!');
+        $this->command->info('   Super Admin : superadmin@pancajayaequipment.com / PjeSuperAdmin2026!');
+        $this->command->info('   Admin       : admin@pancajayaequipment.com / PjeAdmin2026!');
+        $this->command->info('   Login       : https://pancajayaequipment.hvmdigital.id/admin/login');
     }
 }

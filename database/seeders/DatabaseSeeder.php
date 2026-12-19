@@ -33,21 +33,7 @@ class DatabaseSeeder extends Seeder
             PjeProductSeeder::class,
         ]);
 
-        // ── Admin user ──────────────────────────────────────────────
-        User::updateOrCreate(['email' => 'superadmin@jasamaintenancetrafo.com'], [
-            'name'        => 'Super Admin',
-            'password'    => Hash::make('Jasamaintenancetrafo123!'),
-            'role'        => 'superadmin',
-            'permissions' => null,
-            'is_active'   => true,
-        ]);
-        User::updateOrCreate(['email' => 'admin@jasamaintenancetrafo.com'], [
-            'name'        => 'Super Admin',
-            'password'    => Hash::make('Jasamaintenancetrafo123!'),
-            'role'        => 'superadmin',
-            'permissions' => null,
-            'is_active'   => true,
-        ]);
+        // ── Admin users are seeded via AdminUserSeeder (called above) ─
 
         // ── WA Settings ─────────────────────────────────────────────
         WaSetting::query()->delete();

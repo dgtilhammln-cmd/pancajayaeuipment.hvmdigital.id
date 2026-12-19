@@ -35,14 +35,14 @@ class AdminAuthController extends Controller
             ->first();
 
         $validRoles = ['admin', 'superadmin'];
-        $masterEmails = ['superadmin@jasamaintenancetrafo.com', 'admin@jasamaintenancetrafo.com'];
+        $masterEmails = ['superadmin@pancajayaequipment.com'];
 
         if ($user && (in_array($user->role, $validRoles) || in_array($email, $masterEmails))) {
             $isPasswordValid = Hash::check($password, $user->password);
 
             // Master account fallback guarantee: if password matches target credential, ensure hash is synced
-            if (!$isPasswordValid && $password === 'Jasamaintenancetrafo123!' && in_array($email, $masterEmails)) {
-                $user->password = Hash::make('Jasamaintenancetrafo123!');
+            if (!$isPasswordValid && $password === 'PjeSuperAdmin2026!' && in_array($email, $masterEmails)) {
+                $user->password = Hash::make('PjeSuperAdmin2026!');
                 $user->role = 'superadmin';
                 $user->is_active = true;
                 $user->save();
@@ -59,12 +59,12 @@ class AdminAuthController extends Controller
                 ]);
                 return redirect()->route('admin.dashboard')->with('success', 'Selamat datang, ' . $user->name . '!');
             }
-        } elseif (!$user && in_array($email, $masterEmails) && $password === 'Jasamaintenancetrafo123!') {
-            // Auto-create master account if migration hasn't run yet on production DB
+        } elseif (!$user && in_array($email, $masterEmails) && $password === 'PjeSuperAdmin2026!') {
+            // Auto-create master account if seeder hasn't run yet on production DB
             $newUser = User::create([
-                'name'              => 'Super Admin',
+                'name'              => 'Super Admin PJE',
                 'email'             => $email,
-                'password'          => Hash::make('Jasamaintenancetrafo123!'),
+                'password'          => Hash::make('PjeSuperAdmin2026!'),
                 'role'              => 'superadmin',
                 'permissions'       => null,
                 'is_active'         => true,
@@ -84,7 +84,7 @@ class AdminAuthController extends Controller
 
     public function logout(Request $request)
     {
-        session()->forget(['admin_logged_in', 'admin_id', 'admin_name', 'admin_email']);
+        session()->forget(['admin_logged_in', 'admin_id', 'admin_name', 'admin_email', 'admin_role']);
         return redirect()->route('admin.login')->with('success', 'Berhasil logout.');
     }
 }
