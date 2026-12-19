@@ -2895,7 +2895,7 @@
                 <div class="pje-who-top" data-aos="fade-up">
                     <h2 class="pje-who-title">{{ $aboutBadgeText }}</h2>
                     <p class="pje-who-intro">
-                        <strong>{{ $companyName ?? 'Panca Jaya Equipment' }}</strong> — {{ $aboutDesc }}
+                        <strong>{{ $companyName ?? 'Panca Jaya Equipment' }}</strong> adalah distributor resmi peralatan bengkel otomotif, peralatan teknik, dan suku cadang terpercaya di Indonesia sejak tahun 2004.
                     </p>
                 </div>
 
@@ -2907,7 +2907,7 @@
                             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
                         </span>
                         <h3 class="pje-who-card-title">Misi Kami</h3>
-                        <p class="pje-who-card-text">{{ $aboutMission }}</p>
+                        <p class="pje-who-card-text">Menyediakan peralatan bengkel berkualitas tinggi dengan solusi tepat guna dan layanan purna jual profesional.</p>
                     </div>
 
                     {{-- Center/Bottom Overlapping Card: Kemitraan & Layanan --}}
@@ -2917,7 +2917,7 @@
                         </span>
                         <h3 class="pje-who-card-title">Kemitraan &amp; Layanan</h3>
                         <p class="pje-who-card-text">
-                            Kami memberikan solusi menyeluruh mulai dari konsultasi pemilihan produk, pengadaan, instalasi &amp; pelatihan mekanik, hingga perawatan dan suku cadang resmi.
+                            Konsultasi, pengadaan, instalasi &amp; training mekanik, hingga perawatan dan suku cadang resmi seluruh Indonesia.
                         </p>
                     </div>
 
@@ -3080,13 +3080,13 @@
             .pje-who-img-frame {
                 position: relative;
                 z-index: 1;
-                width: 112%;
-                max-width: 520px;
+                width: 122%;
+                max-width: 580px;
                 background: transparent;
                 border: none;
                 box-shadow: none;
                 overflow: visible;
-                margin-right: -1rem;
+                margin-right: -1.5rem;
             }
             .pje-who-img-frame img {
                 width: 100%;
@@ -3097,10 +3097,10 @@
             }
             .pje-who-circle {
                 position: absolute;
-                top: -12px;
-                right: 8px;
-                width: 178px;
-                height: 178px;
+                top: -22px;
+                right: 6px;
+                width: 162px;
+                height: 162px;
                 border-radius: 50%;
                 background: linear-gradient(145deg, #0084ff 0%, #005ec4 100%);
                 color: #FFFFFF;
@@ -3114,14 +3114,14 @@
                 z-index: 4;
             }
             .pje-who-circle-num {
-                font-size: 2.6rem;
+                font-size: 2.35rem;
                 font-weight: 700;
                 line-height: 1;
                 letter-spacing: -0.04em;
                 margin-bottom: 0.45rem;
             }
             .pje-who-circle-text {
-                font-size: 0.68rem;
+                font-size: 0.65rem;
                 line-height: 1.45;
                 color: rgba(255, 255, 255, 0.92);
                 font-weight: 500;
@@ -4616,7 +4616,7 @@
                     z-index: 1;
                     display: inline-block;
                     align-self: flex-start;
-                    font-size: 0.68rem;
+                    font-size: 0.65rem;
                     font-weight: 600;
                     color: #FFFFFF;
                     background: rgba(255, 255, 255, 0.16);
