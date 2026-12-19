@@ -121,9 +121,9 @@
             <h2>6. Kontak Perlindungan Data</h2>
             <p>Jika ada pertanyaan atau permintaan terkait kebijakan privasi ini, silakan hubungi kami:</p>
             <ul>
-                <li><strong>Email:</strong> {{ $settings['email'] ?? 'office@mse.co.id' }}</li>
-                <li><strong>Telepon / WhatsApp:</strong> {{ $settings['phone'] ?? '0818-0589-0181' }}</li>
-                <li><strong>Alamat Kantor:</strong> {{ $settings['address'] ?? 'Jl. Tenggilis Lama IV No. 54, Surabaya, Jawa Timur' }}</li>
+                <li><strong>Email:</strong> {{ $settings['email'] ?? 'info@pancajayaeuipment.hvmdigital.id' }}</li>
+                <li><strong>Telepon / WhatsApp:</strong> {{ $settings['phone'] ?? '0821-3400-0565' }}</li>
+                <li><strong>Alamat Kantor:</strong> {{ $settings['address'] ?? 'Jl. Ambengan 1P-Q, Surabaya, Jawa Timur 60272' }}</li>
             </ul>
         </div>
     </div>

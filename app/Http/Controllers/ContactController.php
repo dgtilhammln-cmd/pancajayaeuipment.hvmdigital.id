@@ -26,24 +26,24 @@ class ContactController extends Controller
 
         $defaultFaqs = [
             [
-                'q' => 'Apakah proses filtrasi minyak trafo selalu dilakukan tanpa pemadaman listrik?',
-                'a' => 'Metode filtrasi — baik secara online saat trafo beroperasi maupun offline saat shutdown — ditentukan oleh tim teknis kami setelah memeriksa kondisi minyak isolasi, faktor keselamatan, dan spesifikasi trafo Anda.'
+                'q' => 'Produk apa saja yang disediakan oleh Panca Jaya Equipment?',
+                'a' => 'Kami menyediakan peralatan bengkel otomotif lengkap seperti car lift (two post, four post, scissor lift), tyre changer, wheel balancer, spooring 3D, nitrogen generator, engine scanner, car wash equipment, workshop tools, dan suku cadang.'
             ],
             [
-                'q' => 'Layanan apa saja yang disediakan untuk pemeliharaan gardu induk dan trafo?',
-                'a' => 'Kami melayani konstruksi gardu induk GIS/AIS, testing & commissioning relai proteksi, pengujian tegangan tembus minyak isolasi (breakdown voltage), uji DGA, pengujian tahanan isolasi/winding, pengujian gas SF6, dan overhaul transformator tenaga.'
+                'q' => 'Apakah Panca Jaya Equipment menyediakan layanan instalasi dan pelatihan?',
+                'a' => 'Ya, kami memiliki tenaga teknis andal yang melayani pemasangan/instalasi di lokasi bengkel, pelatihan operasional untuk mekanik, perawatan berkala, perbaikan, serta penyediaan suku cadang.'
             ],
             [
-                'q' => 'Apakah PT. Mardika Sarana Engineering memiliki sertifikasi resmi?',
-                'a' => 'Ya, perusahaan kami beroperasi dengan sistem manajemen mutu dan keselamatan kerja bersertifikat ISO, serta didukung oleh tenaga engineer dan teknisi berpengalaman di bidang tegangan tinggi dan bersertifikat keahlian.'
+                'q' => 'Brand apa saja yang didistribusikan oleh Panca Jaya Equipment?',
+                'a' => 'Kami merupakan distributor produk dari brand internasional terpercaya antara lain HESHBON (Korea), Lawrence (USA), CEMB (Italia), HANATECH (Korea), EAE, GREENS, KOHANDS, MARUNI, dan TOOLS SPERO (Taiwan).'
             ],
             [
-                'q' => 'Apakah melayani proyek atau panggilan darurat di luar wilayah Jawa Timur?',
-                'a' => 'Tentu. Kami melayani proyek di seluruh wilayah Indonesia dari Sabang sampai Merauke, dan tim kami siap dimobilisasi dengan cepat untuk kebutuhan penanganan darurat maupun pemeliharaan preventif berkala.'
+                'q' => 'Apakah melayani pengiriman dan instalasi di luar Surabaya?',
+                'a' => 'Tentu. Berbasis di Surabaya, kami melayani pengadaan, pengiriman, serta instalasi peralatan bengkel untuk bengkel umum, dealer resmi ATPM, dan institusi pendidikan kejuruan di seluruh Indonesia.'
             ],
             [
-                'q' => 'Bagaimana prosedur konsultasi teknis dan permintaan penawaran harga?',
-                'a' => 'Untuk konsultasi teknis, survei lapangan, dan permintaan penawaran harga resmi (RAB), silakan klik tombol WhatsApp di pojok kanan bawah layar untuk terhubung langsung dengan tim engineer kami, atau kunjungi langsung <a href="/kontak" style="color:#DC2626;font-weight:700;text-decoration:underline;">Halaman Kontak</a> kami.'
+                'q' => 'Bagaimana cara konsultasi atau meminta penawaran harga?',
+                'a' => 'Silakan klik tombol WhatsApp untuk terhubung langsung dengan tim kami (Bp. Yulius 0821-3400-0565 / Bp. David 0811-3295-456), atau kunjungi office & showroom kami di Jl. Ambengan 1P-Q, Surabaya.'
             ]
         ];
 

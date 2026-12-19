@@ -5318,7 +5318,7 @@
                             </span>
                         </div>
                         <p style="color: {{ $kotaStatSubColor }}; font-size: 0.9rem; line-height: 1.5; margin: 0;">
-                            {{ $settings['kota_stat_1_sub'] ?? ('Berpengalaman lebih dari ' . ((date('Y') - 1982) . '+') . ' tahun menjadi andalan perusahaan BUMN dan swasta.') }}
+                            {{ $settings['kota_stat_1_sub'] ?? ('Berpengalaman lebih dari ' . ((date('Y') - 2004) . '+') . ' tahun melayani bengkel umum, dealer resmi ATPM, dan industri.') }}
                         </p>
                     </div>
                     {{-- Stat 2 --}}
@@ -5935,33 +5935,28 @@
         if (!is_array($homeFaqs) || count($homeFaqs) === 0) {
             $homeFaqs = [
                 [
-                    'question' => 'Apa saja spesialisasi layanan dari PT. Mardika Sarana Engineering?',
-                    'answer'   => 'PT. Mardika Sarana Engineering (MSE) adalah spesialis konstruksi kelistrikan dan maintenance transformator berpengalaman sejak 1982. Layanan utama mencakup filtrasi dan purifikasi minyak trafo (online maupun offline sesuai evaluasi teknis), testing & commissioning gardu induk GIS/AIS, overhaul mekanik internal, serta pengujian laboratorium kualitas minyak isolasi.',
+                    'question' => 'Produk apa saja yang disediakan oleh Panca Jaya Equipment?',
+                    'answer'   => 'Panca Jaya Equipment menyediakan peralatan bengkel otomotif lengkap meliputi car lift (two post, four post, scissor lift), tyre changer, wheel balancer, wheel alignment (spooring), nitrogen generator, engine scanner, alat uji emisi, ATF changer, peralatan car wash, workshop tools, hingga suku cadang.',
                     'show'     => '1'
                 ],
                 [
-                    'question' => 'Apakah proses filtrasi minyak trafo memerlukan pemadaman listrik operasional?',
-                    'answer'   => 'Penentuan metode filtrasi (online saat trafo beroperasi atau offline saat shutdown) ditentukan oleh tim teknis setelah inspeksi dan uji kondisi oli/trafo. Jika kondisi trafo memenuhi syarat keselamatan, purifikasi dapat dilakukan secara online dengan unit High Vacuum Oil Purifier tanpa mengganggu operasional.',
+                    'question' => 'Apakah Panca Jaya Equipment menyediakan layanan instalasi dan pelatihan?',
+                    'answer'   => 'Ya, kami memiliki tenaga teknis andal yang melayani pemasangan/instalasi peralatan bengkel, pelatihan operasional (training) untuk mekanik, perawatan berkala, perbaikan, serta penyediaan suku cadang.',
                     'show'     => '1'
                 ],
                 [
-                    'question' => 'Standar teknis apa yang digunakan dalam pengujian dan perawatan transformator?',
-                    'answer'   => 'Seluruh prosedur pengujian dan maintenance PT. MSE mengacu pada standar internasional IEC 60422 (pemeliharaan minyak isolasi), IEEE C57, serta regulasi nasional SPLN dan SNI yang didukung sertifikasi mutu ISO 9001, ISO 14001, dan ISO 45001.',
+                    'question' => 'Brand apa saja yang didistribusikan oleh Panca Jaya Equipment?',
+                    'answer'   => 'Kami merupakan distributor produk dari brand internasional terpercaya antara lain HESHBON (Korea), Lawrence (USA), CEMB (Italia), HANATECH (Korea), EAE, GREENS, KOHANDS, MARUNI, dan TOOLS SPERO (Taiwan).',
                     'show'     => '1'
                 ],
                 [
-                    'question' => 'Kapan sebuah transformator membutuhkan uji DGA dan purifikasi oli?',
-                    'answer'   => 'Pengujian DGA (Dissolved Gas Analysis) dianjurkan secara berkala setiap 6 hingga 12 bulan. Purifikasi wajib dilakukan jika nilai breakdown voltage (tegangan tembus) turun di bawah batas aman (<30–50 kV) atau kadar air terlarut (moisture) melebihi ambang batas toleransi.',
+                    'question' => 'Apakah melayani pengiriman dan instalasi ke seluruh Indonesia?',
+                    'answer'   => 'Ya. Berbasis di Surabaya, Jawa Timur, kami melayani pengadaan, pengiriman, serta instalasi peralatan bengkel untuk bengkel umum, dealer resmi ATPM, institusi pendidikan kejuruan, dan industri di seluruh Indonesia.',
                     'show'     => '1'
                 ],
                 [
-                    'question' => 'Apakah PT. Mardika Sarana Engineering melayani proyek di seluruh Indonesia?',
-                    'answer'   => 'Ya. Berbasis di Surabaya, Jawa Timur, tim teknisi dan unit peralatan mobilisasi kami siap dikirim ke seluruh gardu induk dan kawasan industri di seluruh wilayah Indonesia (Sumatera, Jawa, Kalimantan, Sulawesi, hingga Papua).',
-                    'show'     => '1'
-                ],
-                [
-                    'question' => 'Bagaimana prosedur konsultasi teknis dan permintaan penawaran harga?',
-                    'answer'   => 'Untuk konsultasi teknis, survei lapangan, dan permintaan penawaran harga resmi (RAB), silakan langsung klik tombol WhatsApp di pojok kanan bawah layar untuk terhubung langsung dengan tim engineer kami, atau kunjungi langsung <a href="/kontak" style="color:#DC2626;font-weight:700;text-decoration:underline;">Halaman Kontak</a> kami.',
+                    'question' => 'Bagaimana cara konsultasi atau meminta penawaran harga?',
+                    'answer'   => 'Untuk konsultasi gratis dan penawaran harga, silakan klik tombol WhatsApp untuk terhubung dengan tim kami (Bp. Yulius 0821-3400-0565 / Bp. David 0811-3295-456) atau kunjungi <a href="/contact" style="color:#DC2626;font-weight:700;text-decoration:underline;">Halaman Kontak</a> kami.',
                     'show'     => '1'
                 ]
             ];

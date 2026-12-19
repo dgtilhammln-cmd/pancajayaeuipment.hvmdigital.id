@@ -68,7 +68,7 @@ class AdminSettingsController extends Controller
 
         if ($request->has('app_name') || $request->has('company_name')) {
             $appName  = trim($request->input('app_name', ''));
-            $compName = trim($request->input('company_name', Setting::get('company_name', 'PT. Mardika Sarana Engineering')));
+            $compName = trim($request->input('company_name', Setting::get('company_name', 'Panca Jaya Equipment')));
             Setting::set('app_name', $appName, 'text', 'seo');
             
             $effectiveName = !empty($appName) ? $appName : $compName;

@@ -121,9 +121,9 @@
             <h2>6. Hubungi Kami</h2>
             <p>Untuk pertanyaan mengenai syarat dan ketentuan ini, hubungi kantor kami melalui:</p>
             <ul>
-                <li><strong>Email:</strong> {{ $settings['email'] ?? 'office@mse.co.id' }}</li>
-                <li><strong>Telepon / WhatsApp:</strong> {{ $settings['phone'] ?? '0818-0589-0181' }}</li>
-                <li><strong>Alamat Kantor:</strong> {{ $settings['address'] ?? 'Jl. Tenggilis Lama IV No. 54, Surabaya, Jawa Timur' }}</li>
+                <li><strong>Email:</strong> {{ $settings['email'] ?? 'info@pancajayaeuipment.hvmdigital.id' }}</li>
+                <li><strong>Telepon / WhatsApp:</strong> {{ $settings['phone'] ?? '0821-3400-0565' }}</li>
+                <li><strong>Alamat Kantor:</strong> {{ $settings['address'] ?? 'Jl. Ambengan 1P-Q, Surabaya, Jawa Timur 60272' }}</li>
             </ul>
         </div>
     </div>

@@ -47,7 +47,12 @@ Route::middleware(['track.pageview'])->group(function () {
     Route::get('/services', function () { return redirect()->route('products', [], 301); });
     Route::get('/services/{slug}', function ($slug) { return redirect()->route('products.show', $slug, 301); });
     Route::get('/products', function () { return redirect()->route('products', [], 301); });
-    Route::get('/products/{slug}', function ($slug) { return redirect()->route('products.show', $slug, 301); });
+    Route::get('/products/{slug}', function ($slug) {
+        if (\App\Models\ServiceCategory::where('slug', $slug)->exists()) {
+            return redirect()->route('products.category', $slug, 301);
+        }
+        return redirect()->route('products.show', $slug, 301);
+    });
 
     // Indonesian language route 301 redirects to eliminate 404s
     Route::get('/tentang-kami', function () { return redirect()->route('about', [], 301); });
@@ -96,23 +101,23 @@ Route::get('/deploy-hostinger', function () {
     }
 });
 
-// Route /seed-products untuk eksekusi seeder trafo via browser jika diperlukan
+// Route /seed-products untuk eksekusi seeder produk PJE via browser jika diperlukan
 Route::get('/seed-products', function () {
     $log = [];
     if (function_exists('opcache_reset')) {
         opcache_reset();
         $log[] = '✓ OPcache reset';
     }
-    $log[] = '=== MULAI SEEDING PRODUK TRAFO ===';
+    $log[] = '=== MULAI SEEDING PRODUK PANCA JAYA EQUIPMENT ===';
     $log[] = date('Y-m-d H:i:s');
 
     try {
         \Illuminate\Support\Facades\Artisan::call('db:seed', [
-            '--class' => 'TrafoProductSeeder',
+            '--class' => 'PjeProductSeeder',
             '--force' => true,
         ]);
         $output = \Illuminate\Support\Facades\Artisan::output();
-        $log[] = $output ?: '✓ TrafoProductSeeder executed';
+        $log[] = $output ?: '✓ PjeProductSeeder executed';
 
         \Illuminate\Support\Facades\Cache::forget('home_page_data');
         \Illuminate\Support\Facades\Cache::forget('services_page_data');
@@ -122,8 +127,8 @@ Route::get('/seed-products', function () {
         $totalCat = \App\Models\ServiceCategory::count();
         $totalAll = \App\Models\Service::count();
         $log[] = '=== SELESAI SUKSES ===';
-        $log[] = "Total Kategori Trafo: {$totalCat}";
-        $log[] = "Total Semua Produk Trafo: {$totalAll}";
+        $log[] = "Total Kategori PJE: {$totalCat}";
+        $log[] = "Total Semua Produk PJE: {$totalAll}";
     } catch (\Exception $e) {
         $log[] = 'ERROR: ' . $e->getMessage();
         $log[] = $e->getTraceAsString();

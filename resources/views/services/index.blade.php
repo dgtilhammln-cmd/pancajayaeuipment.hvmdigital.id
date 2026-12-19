@@ -1368,7 +1368,7 @@
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                     </svg>
                     <input type="text" id="productSearchInput" class="sv-unified-search-input"
-                        placeholder="Cari layanan trafo, pengujian kelistrikan, filtrasi oli..." value="{{ request('q') }}"
+                        placeholder="Cari car lift, tyre changer, spooring, balancer, compressor..." value="{{ request('q') }}"
                         autocomplete="off">
                     <button type="button" id="productSearchClear" class="sv-search-clear" title="Hapus pencarian">
                         <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"

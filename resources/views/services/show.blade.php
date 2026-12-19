@@ -1973,8 +1973,8 @@
             {{-- FAQ Accordion (matches FAQ Schema) --}}
             @php
                 $faqs = is_array($service->faqs) && !empty($service->faqs) ? $service->faqs : [
-                    ['q' => 'Apakah melayani pengerjaan ke seluruh Indonesia?', 'a' => 'Ya, kami melayani jasa perawatan, pengujian, dan maintenance trafo ke seluruh wilayah Indonesia.'],
-                    ['q' => 'Apakah seluruh layanan bersertifikasi resmi?', 'a' => 'Tentu saja. Semua pekerjaan dilakukan oleh tenaga ahli tersertifikasi dan berstandar SNI & IEC.'],
+                    ['q' => 'Apakah melayani pengiriman dan instalasi ke seluruh Indonesia?', 'a' => 'Ya, berbasis di Surabaya, kami melayani pengadaan, pengiriman, instalasi, serta pelatihan ke seluruh wilayah Indonesia.'],
+                    ['q' => 'Apakah tersedia layanan purna jual dan suku cadang?', 'a' => 'Tentu saja. Panca Jaya Equipment menyediakan layanan perawatan berkala, perbaikan, serta suku cadang resmi.'],
                     ['q' => 'Bagaimana cara berkonsultasi dan mendapatkan penawaran harga?', 'a' => 'Anda dapat langsung menghubungi tim kami melalui tombol WhatsApp atau kontak yang tersedia untuk konsultasi gratis dan penawaran resmi.']
                 ];
             @endphp

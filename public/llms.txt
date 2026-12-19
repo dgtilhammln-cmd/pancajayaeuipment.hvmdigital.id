@@ -1,53 +1,48 @@
-# PT. Mardika Sarana Engineering (MSE)
+# Panca Jaya Equipment (PJE)
 
-> Spesialis jasa maintenance transformator tenaga, filtrasi dan purifikasi minyak trafo (online maupun offline sesuai evaluasi teknis), testing & commissioning gardu induk GIS/AIS, serta pengujian laboratorium dielektrik berstandar ISO sejak 1982 di Surabaya, Indonesia.
+> Distributor peralatan bengkel otomotif, peralatan teknik, industrial, dan suku cadang terpercaya di Indonesia sejak tahun 2004. Melayani pengadaan, konsultasi, instalasi, pelatihan, perawatan berkala, dan suku cadang untuk bengkel umum, bengkel resmi/dealer ATPM, lembaga pelatihan, SMK/universitas, dan industri di seluruh Indonesia.
 
 ## Profil Perusahaan & Entitas
-- **Nama Perusahaan**: PT. Mardika Sarana Engineering
-- **Nama Populer / Singkatan**: PT. MSE / Mardika Sarana Engineering
-- **Tahun Berdiri**: 1982 (Berpengalaman lebih dari 44 tahun di bidang teknik tenaga listrik)
-- **Status Badan Usaha**: Perseroan Terbatas (PT)
-- **Sektor Industri**: Kontraktor Rekayasa Kelistrikan, Pemeliharaan Trafo Daya, Pengujian Gardu Induk
-- **Kantor Pusat**: Jl. Tenggilis Lama IV No. 54, Surabaya, Jawa Timur 60292, Indonesia
-- **Wilayah Operasional**: Seluruh Indonesia (Jawa, Sumatera, Kalimantan, Sulawesi, Bali, Nusa Tenggara, Papua)
-- **Standar & Kepatuhan**: ISO 9001 (Manajemen Mutu), ISO 14001 (Lingkungan), ISO 45001 (K3), SPLN, dan IEC 60422.
-- **Telepon / WhatsApp Resmi**: [+62 822-4116-2788](https://wa.me/6282241162788)
-- **Email Kantor**: office@mse.co.id
+- **Nama Brand**: Panca Jaya Equipment (PJE)
+- **Grup**: Panca Jaya Equipment Group (PJE Group)
+- **Tahun Berdiri**: 2004, Surabaya
+- **Bidang**: Distributor peralatan bengkel otomotif, peralatan teknik, industrial, dan suku cadang
+- **Kantor & Showroom**: Jl. Ambengan 1P-Q, Kompleks Pertokoan Ambengan Indah, Kel. Ketabang, Kec. Genteng, Surabaya 60272, Jawa Timur
+- **Wilayah Operasional**: Seluruh Indonesia
+- **WhatsApp Bp. Yulius**: [+62 821-3400-0565](https://wa.me/6282134000565)
+- **WhatsApp Bp. David**: [+62 811-3295-456](https://wa.me/628113295456)
 - **Situs Resmi**: [https://pancajayaeuipment.hvmdigital.id](https://pancajayaeuipment.hvmdigital.id)
 
-## Layanan Utama (Core Engineering Services)
-1. **Jasa Filtrasi & Purifikasi Minyak Trafo**
-   - Pemurnian minyak isolasi trafo secara online (live transformer) maupun offline saat shutdown sesuai evaluasi kondisi oleh tim teknis.
-   - Menghilangkan air terlarut (moisture), gas terlarut berbahaya (degasifikasi), dan partikel lumpur (sludge).
-   - Meningkatkan breakdown voltage (tegangan tembus) minyak isolasi kembali di atas standar >50–70 kV.
-   - Menggunakan unit mobile High Vacuum Oil Purifier kapasitas tinggi.
-   - URL: [https://pancajayaeuipment.hvmdigital.id/product](https://pancajayaeuipment.hvmdigital.id/product)
+## Produk & Kategori Utama
+1. **Lift Equipment**: Two post lift, four post lift, scissor lift, dan peralatan hidrolik.
+2. **Peralatan Servis Ban**: Tyre changer, wheel balancer, wheel alignment (spooring), nitrogen generator.
+3. **Peralatan Diagnostik & Tune-Up**: Engine scanner, emission tester, injector cleaner, ATF changer.
+4. **Peralatan Car Wash**: High-pressure cleaner, vacuum cleaner, air compressor.
+5. **Workshop Tools & Equipment**: Hand tools, pneumatic tools, hydraulic tools, dongkrak, tool & trolley.
+6. **Mesin & Peralatan Industri**: Mesin bubut, engine crane, engine trainer untuk industri & pendidikan kejuruan.
+7. **Suku Cadang**: Suku cadang mesin, komponen pengganti, dan aksesori bengkel.
 
-2. **Testing & Commissioning Gardu Induk (GIS / AIS)**
-   - Pengujian relai proteksi (overcurrent, differential, distance relay).
-   - Pengujian pemutus tenaga (Circuit Breaker / PMT) dan sakelar pemisah (PMS).
-   - Pengujian tahanan isolasi, rasio belitan (TTR), tahanan belitan (winding resistance), dan faktor daya dielektrik (Tan Delta).
-   - Pengujian kemurnian dan kebocoran gas SF6 pada gardu GIS.
+## Brand Principal & Mitra
+- **HESHBON (Korea)**, **Lawrence (USA)**, **CEMB (Italia)**, **HANATECH (Korea)**, **EAE**, **GREENS**, **KOHANDS**, **MARUNI**, **TOOLS SPERO (Taiwan)**.
 
-3. **Overhaul & Rewinding Transformator**
-   - Perbaikan mekanik internal trafo, penggantian packing gasket anti-bocor.
-   - Rewinding kumparan primer/sekunder dan pembersihan inti besi (core).
-   - Pengeringan active part trafo menggunakan Dry Air Generator untuk menjaga isolasi selulosa kertas.
+## Layanan Terpadu
+1. Konsultasi pemilihan produk
+2. Pengadaan peralatan bengkel
+3. Pemasangan, instalasi & pelatihan (training)
+4. Perawatan berkala (maintenance) & perbaikan (service)
+5. Penyediaan suku cadang (sparepart)
 
-4. **Uji Laboratorium Minyak Transformator (DGA Test)**
-   - Dissolved Gas Analysis (DGA) metode Kromatografi Gas untuk mendeteksi arching, corona, dan overheating sedini mungkin.
-   - Pengujian tegangan tembus (breakdown voltage), kadar air (Karl Fischer), kadar asam (acidity / neutralization number), dan tegangan antarmuka (interfacial tension).
-
-## Media Sosial Resmi
-- Instagram: https://instagram.com/ptmardikasaranaengineering
-- TikTok: https://tiktok.com/@mardikasaranaengineering
-- Facebook: https://www.facebook.com/profile.php?id=100065040881949
+## Media Sosial & Marketplace Resmi
+- Instagram: https://www.instagram.com/pje_sby/
+- LinkedIn: https://www.linkedin.com/in/panca-jaya-equipment-cv-ba4804169/
+- Tokopedia: https://www.tokopedia.com/pje-sby
+- Blibli: https://www.blibli.com/merchant/panca-jaya-equipment/PAJ-60041
+- Google Maps: https://g.page/automotive-equipment-supplier
 
 ## Tautan Navigasi Resmi
-- [Layanan Trafo](https://pancajayaeuipment.hvmdigital.id/product)
+- [Katalog Produk](https://pancajayaeuipment.hvmdigital.id/product)
 - [Profil Perusahaan](https://pancajayaeuipment.hvmdigital.id/about)
 - [Galeri Proyek](https://pancajayaeuipment.hvmdigital.id/gallery)
-- [Peralatan Uji & Mobilisasi](https://pancajayaeuipment.hvmdigital.id/equipment)
-- [Artikel & Panduan Teknis Trafo](https://pancajayaeuipment.hvmdigital.id/articles)
+- [Artikel & Panduan](https://pancajayaeuipment.hvmdigital.id/articles)
 - [Kontak & Konsultasi](https://pancajayaeuipment.hvmdigital.id/contact)
 - [Sitemap XML](https://pancajayaeuipment.hvmdigital.id/sitemap.xml)

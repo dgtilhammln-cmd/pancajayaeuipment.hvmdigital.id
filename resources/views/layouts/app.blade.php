@@ -146,7 +146,7 @@
                     </div>
 
                     @if($preloaderLogo)
-                        <img src="{{ asset('storage/'.$preloaderLogo) }}" alt="PT. Mardika Sarana Engineering" class="cv-op2-logo">
+                        <img src="{{ asset('storage/'.$preloaderLogo) }}" alt="{{ $settings['company_name'] ?? 'Panca Jaya Equipment' }}" class="cv-op2-logo">
                     @else
                         <div style="font-size:1.25rem;font-weight:800;color:#FFFFFF;letter-spacing:-0.02em;margin-bottom:1rem;">
                             {{ strtoupper($companyName) }}

@@ -28,7 +28,7 @@ class AdminClientController extends Controller
             'is_active' => 'nullable|boolean',
         ]);
 
-        $companyName = Setting::get('company_name') ?: 'PT. Mardika Sarana Engineering';
+        $companyName = Setting::get('company_name') ?: 'Panca Jaya Equipment';
         if (empty($validated['alt_text'])) {
             $validated['alt_text'] = $validated['name'] . ' customer ' . $companyName;
         }
@@ -58,7 +58,7 @@ class AdminClientController extends Controller
             'is_active' => 'nullable|boolean',
         ]);
 
-        $companyName = Setting::get('company_name') ?: 'PT. Mardika Sarana Engineering';
+        $companyName = Setting::get('company_name') ?: 'Panca Jaya Equipment';
         if (empty($validated['alt_text'])) {
             $validated['alt_text'] = $validated['name'] . ' customer ' . $companyName;
         }
