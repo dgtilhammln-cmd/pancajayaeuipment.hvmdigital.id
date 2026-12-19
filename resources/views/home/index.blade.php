@@ -4705,18 +4705,18 @@
                 }
                 .pje-prod-visual {
                     position: relative;
-                    height: 205px;
-                    margin-top: 1rem;
+                    height: 225px;
+                    margin-top: 0.75rem;
                     display: flex;
                     align-items: flex-end;
                     justify-content: flex-end;
                 }
                 .pje-prod-circle {
                     position: absolute;
-                    left: -10px;
-                    bottom: 22px;
-                    width: 140px;
-                    height: 140px;
+                    left: -16px;
+                    bottom: 24px;
+                    width: 112px;
+                    height: 112px;
                     border-radius: 50%;
                     background: linear-gradient(145deg, #0084ff 0%, #004ea8 100%);
                     z-index: 1;
@@ -4728,12 +4728,14 @@
                 .pje-prod-visual img {
                     position: relative;
                     z-index: 2;
-                    max-height: 190px;
-                    max-width: 92%;
-                    width: auto;
+                    height: 215px;
+                    max-height: 215px;
+                    width: 96%;
+                    max-width: 104%;
                     object-fit: contain;
+                    object-position: right bottom;
                     display: block;
-                    margin-right: -0.5rem;
+                    margin-right: -0.85rem;
                     filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.16));
                     transition: transform 0.35s ease;
                 }
