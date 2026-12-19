@@ -5965,483 +5965,259 @@
     @endphp
 
     {{-- ═════════════════════════════════════════════════════════════════════ --}}
-    {{-- SECTION: EDUKASI & STANDAR TEKNIS (100% SAMA REF IMAGE 5-CARD GRID)   --}}
-    {{-- Sudut Lancip (border-radius:0), Aksen Merah (#0084ff), Mobile-Friendly--}}
-    {{-- Typography & Warna matching Section About Us                          --}}
+    {{-- SECTION: TESTIMONIALS (DARK OVERLAPPING CARD CAROUSEL)                --}}
     {{-- ═════════════════════════════════════════════════════════════════════ --}}
-    @if(($settings['section_show_edukasi'] ?? '1') === '1')
-        @php
-            $eduSectionBg = $settings['edukasi_section_bg'] ?? '#F8FAFC';
-            $eduBadge     = $settings['edukasi_badge'] ?? 'Layanan Terpadu PJE';
-            $eduTitle     = $settings['edukasi_title'] ?? 'Solusi Lengkap Bengkel Modern & Layanan Purna Jual';
-            $eduDesc      = $settings['edukasi_desc'] ?? 'Mulai dari konsultasi pemilihan produk, pengadaan, instalasi, pelatihan mekanik, perawatan berkala, hingga ketersediaan suku cadang asli.';
+    @php
+        $testiItems = ($testimonials ?? collect())->values();
+        if ($testiItems->count() === 0) {
+            $testiItems = collect([
+                (object)[
+                    'name' => 'PT Kartika Sari Mulia',
+                    'position' => 'Workshop Operations',
+                    'company' => 'Dealer & Bengkel Otomotif',
+                    'content' => 'Instalasi two post lift dan peralatan bengkel oleh tim Panca Jaya Equipment berjalan rapi, aman, dan disertai pelatihan operasional yang jelas untuk mekanik kami.'
+                ],
+                (object)[
+                    'name' => 'Shell Quick Workshop',
+                    'position' => 'Service Station Partner',
+                    'company' => 'Shell Oil Change Express',
+                    'content' => 'Panca Jaya Equipment menyediakan peralatan service station yang handal dengan dukungan teknis dan ketersediaan suku cadang yang terjamin.'
+                ],
+                (object)[
+                    'name' => 'SMK & Lembaga Pelatihan',
+                    'position' => 'Kepala Program Keahlian',
+                    'company' => 'Institusi Pendidikan Otomotif',
+                    'content' => 'Peralatan praktik otomotif dan engine trainer dari PJE sangat membantu meningkatkan kompetensi siswa sesuai standar bengkel modern.'
+                ],
+                (object)[
+                    'name' => 'Bengkel Tyre & Spooring',
+                    'position' => 'Owner & Kepala Bengkel',
+                    'company' => 'Surabaya & Jawa Timur',
+                    'content' => 'Mesin tyre changer, wheel balancer, dan spooring 3D dari Panca Jaya Equipment sangat presisi dan mempercepat pengerjaan servis ban harian kami.'
+                ],
+            ]);
+        }
+        $testiIcons = [
+            '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+            '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>',
+            '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+            '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+        ];
+    @endphp
 
-            // Center Hero Card
-            $rawCenterImg = $settings['edukasi_center_image'] ?? '';
-            $centerImg    = !empty($rawCenterImg)
-                ? (str_starts_with($rawCenterImg, 'images/') ? asset($rawCenterImg) : asset('storage/' . $rawCenterImg))
-                : asset('images/about-featured-default.jpg');
-            $centerBadge  = $settings['edukasi_center_badge'] ?? 'HESHBON · CEMB · LAWRENCE';
-            $centerQuote  = $settings['edukasi_center_quote'] ?? 'Investasi peralatan bengkel yang tepat meningkatkan efisiensi servis, akurasi pengerjaan, dan kepercayaan pelanggan bengkel Anda.';
-            $centerName   = $settings['edukasi_center_name'] ?? 'Tim Teknis PJE';
-            $centerRole   = $settings['edukasi_center_role'] ?? 'Instalasi & Training Spesialis';
-            $centerAvatar = !empty($settings['edukasi_center_avatar']) ? asset('storage/' . $settings['edukasi_center_avatar']) : null;
+    <section class="pje-testi-section" id="testimonials">
+        <div class="pje-testi-inner">
+            <h2 class="pje-testi-watermark" aria-label="Testimonials">Testimonials</h2>
 
-            // Card 1
-            $c1Quote  = $settings['edukasi_c1_quote'] ?? 'Pemilihan two post lift, four post lift, dan scissor lift yang sesuai kapasitas menjamin keamanan kerja mekanik dan daya tahan jangka panjang.';
-            $c1Name   = $settings['edukasi_c1_name'] ?? 'Lift Equipment';
-            $c1Role   = $settings['edukasi_c1_role'] ?? 'Automotive Lifting';
-            $c1Avatar = !empty($settings['edukasi_c1_avatar']) ? asset('storage/' . $settings['edukasi_c1_avatar']) : null;
-
-            // Card 2
-            $c2Quote  = $settings['edukasi_c2_quote'] ?? 'Kombinasi tyre changer, wheel balancer, dan spooring 3D mempercepat servis ban sekaligus menghasilkan presisi penyetelan roda yang optimal.';
-            $c2Name   = $settings['edukasi_c2_name'] ?? 'Tire & Spooring';
-            $c2Role   = $settings['edukasi_c2_role'] ?? 'Wheel Service Division';
-            $c2Avatar = !empty($settings['edukasi_c2_avatar']) ? asset('storage/' . $settings['edukasi_c2_avatar']) : null;
-
-            // Card 3
-            $c3Quote  = $settings['edukasi_c3_quote'] ?? 'Didukung tenaga teknis andal untuk instalasi, pelatihan pengoperasian alat, perawatan berkala, dan ketersediaan suku cadang resmi.';
-            $c3Name   = $settings['edukasi_c3_name'] ?? 'After Sales PJE';
-            $c3Role   = $settings['edukasi_c3_role'] ?? 'Maintenance & Sparepart';
-            $c3Avatar = !empty($settings['edukasi_c3_avatar']) ? asset('storage/' . $settings['edukasi_c3_avatar']) : null;
-
-            // Card 4
-            $c4Quote  = $settings['edukasi_c4_quote'] ?? 'Peralatan diagnostik seperti engine scanner, uji emisi, dan ATF changer membantu bengkel menangani kendaraan modern secara akurat.';
-            $c4Name   = $settings['edukasi_c4_name'] ?? 'Andi Wijaya, S.T.';
-            $c4Role   = $settings['edukasi_c4_role'] ?? 'Transformer Overhaul Lead';
-            $c4Avatar = !empty($settings['edukasi_c4_avatar']) ? asset('storage/' . $settings['edukasi_c4_avatar']) : null;
-        @endphp
-
-        <section class="mse-edukasi-section" id="edukasi" style="background: {{ $eduSectionBg }}; padding: 5.5rem 0; border-top: 1px solid #E2E8F0;">
-            <div class="container" style="max-width: 1240px; margin: 0 auto; padding: 0 1.5rem;">
-                
-                {{-- Header matching About Us style: badge + H2 + description --}}
-                <div class="mse-edukasi-header" data-aos="fade-up">
-                    <div class="mse-edukasi-header-left">
-                        <div class="mse-badge">
-                            <span class="mse-badge-dot"></span>
-                            {{ $eduBadge }}
+            <div class="pje-testi-track" id="pjeTestiTrack">
+                @foreach($testiItems as $tIdx => $tItem)
+                    @php
+                        $tIcon = $testiIcons[$tIdx % count($testiIcons)];
+                        $tSub  = trim(($tItem->position ?? '') . (!empty($tItem->position) && !empty($tItem->company) ? ' · ' : '') . ($tItem->company ?? ''));
+                    @endphp
+                    <article class="pje-testi-card" data-aos="fade-up" data-aos-delay="{{ $tIdx * 80 }}">
+                        <div class="pje-testi-glow"></div>
+                        <div class="pje-testi-icon-wrap">
+                            {!! $tIcon !!}
                         </div>
-                        <h2 class="mse-edukasi-heading">
-                            {{ $eduTitle }}
-                        </h2>
-                    </div>
-                    <div class="mse-edukasi-header-right">
-                        <p class="mse-edukasi-desc">
-                            {{ $eduDesc }}
-                        </p>
-                    </div>
-                </div>
-
-                {{-- 5-Card Grid: Left (2 cards), Center (Tall hero image card), Right (2 cards) --}}
-                <div class="mse-edukasi-grid" data-aos="fade-up" data-aos-delay="100">
-                    
-                    {{-- ── COLUMN 1: LEFT STACK ── --}}
-                    <div class="mse-edu-stack">
-                        {{-- Card 1 --}}
-                        <div class="mse-edu-card">
-                            <div class="mse-edu-card-top">
-                                <svg class="mse-edu-quote-svg" width="30" height="24" viewBox="0 0 24 24" fill="#0084ff">
-                                    <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-                                </svg>
-                            </div>
-                            <p class="mse-edu-quote-text">“{{ $c1Quote }}”</p>
-                            <div class="mse-edu-footer">
-                                <div class="mse-edu-avatar-box">
-                                    @if($c1Avatar)
-                                        <img src="{{ $c1Avatar }}" alt="{{ $c1Name }}" class="mse-edu-avatar-img">
-                                    @else
-                                        <div class="mse-edu-avatar-fallback">{{ substr($c1Name, 0, 2) }}</div>
-                                    @endif
-                                </div>
-                                <div class="mse-edu-author-info">
-                                    <h4 class="mse-edu-author-name">{{ $c1Name }}</h4>
-                                    <span class="mse-edu-author-role">{{ $c1Role }}</span>
-                                </div>
-                                <div class="mse-edu-corner-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0084ff" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                                </div>
-                            </div>
+                        <p class="pje-testi-quote">{{ $tItem->content }}</p>
+                        <div class="pje-testi-author">
+                            <div class="pje-testi-name">{{ $tItem->name }}</div>
+                            @if($tSub)
+                                <div class="pje-testi-role">{{ $tSub }}</div>
+                            @endif
                         </div>
-
-                        {{-- Card 2 --}}
-                        <div class="mse-edu-card">
-                            <div class="mse-edu-card-top">
-                                <svg class="mse-edu-quote-svg" width="30" height="24" viewBox="0 0 24 24" fill="#0084ff">
-                                    <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-                                </svg>
-                            </div>
-                            <p class="mse-edu-quote-text">“{{ $c2Quote }}”</p>
-                            <div class="mse-edu-footer">
-                                <div class="mse-edu-avatar-box">
-                                    @if($c2Avatar)
-                                        <img src="{{ $c2Avatar }}" alt="{{ $c2Name }}" class="mse-edu-avatar-img">
-                                    @else
-                                        <div class="mse-edu-avatar-fallback">{{ substr($c2Name, 0, 2) }}</div>
-                                    @endif
-                                </div>
-                                <div class="mse-edu-author-info">
-                                    <h4 class="mse-edu-author-name">{{ $c2Name }}</h4>
-                                    <span class="mse-edu-author-role">{{ $c2Role }}</span>
-                                </div>
-                                <div class="mse-edu-corner-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0084ff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {{-- ── COLUMN 2: CENTER FEATURED HERO CARD (TALL) ── --}}
-                    <div class="mse-edu-center-stack">
-                        <div class="mse-edu-hero-card">
-                            <div class="mse-edu-hero-bg" style="background-image: url('{{ $centerImg }}');"></div>
-                            <div class="mse-edu-hero-gradient"></div>
-                            
-                            {{-- Top Certification Badge --}}
-                            <div class="mse-edu-hero-top">
-                                <span class="mse-edu-hero-tag">{{ $centerBadge }}</span>
-                            </div>
-
-                            {{-- Bottom Floating Content --}}
-                            <div class="mse-edu-hero-bottom">
-                                <div class="mse-edu-hero-quote-icon">
-                                    <svg width="34" height="28" viewBox="0 0 24 24" fill="#0084ff">
-                                        <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-                                    </svg>
-                                </div>
-                                <p class="mse-edu-hero-quote">“{{ $centerQuote }}”</p>
-                                
-                                <div class="mse-edu-hero-footer">
-                                    <div class="mse-edu-hero-author">
-                                        <div class="mse-edu-avatar-box">
-                                            @if($centerAvatar)
-                                                <img src="{{ $centerAvatar }}" alt="{{ $centerName }}" class="mse-edu-avatar-img">
-                                            @else
-                                                <div class="mse-edu-avatar-fallback hero">{{ substr($centerName, 0, 2) }}</div>
-                                            @endif
-                                        </div>
-                                        <div>
-                                            <h4 class="mse-edu-author-name text-white" style="color: #FFFFFF;">{{ $centerName }}</h4>
-                                            <span class="mse-edu-author-role text-slate-300" style="color: #CBD5E1;">{{ $centerRole }}</span>
-                                        </div>
-                                    </div>
-                                    
-                                    {{-- Geometric Nav Controls --}}
-                                    <div class="mse-edu-hero-nav">
-                                        <button type="button" class="mse-edu-nav-arrow" aria-label="Previous">
-                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                                        </button>
-                                        <button type="button" class="mse-edu-nav-arrow active" aria-label="Next">
-                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {{-- ── COLUMN 3: RIGHT STACK ── --}}
-                    <div class="mse-edu-stack">
-                        {{-- Card 3 --}}
-                        <div class="mse-edu-card">
-                            <div class="mse-edu-card-top">
-                                <svg class="mse-edu-quote-svg" width="30" height="24" viewBox="0 0 24 24" fill="#0084ff">
-                                    <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-                                </svg>
-                            </div>
-                            <p class="mse-edu-quote-text">“{{ $c3Quote }}”</p>
-                            <div class="mse-edu-footer">
-                                <div class="mse-edu-avatar-box">
-                                    @if($c3Avatar)
-                                        <img src="{{ $c3Avatar }}" alt="{{ $c3Name }}" class="mse-edu-avatar-img">
-                                    @else
-                                        <div class="mse-edu-avatar-fallback">{{ substr($c3Name, 0, 2) }}</div>
-                                    @endif
-                                </div>
-                                <div class="mse-edu-author-info">
-                                    <h4 class="mse-edu-author-name">{{ $c3Name }}</h4>
-                                    <span class="mse-edu-author-role">{{ $c3Role }}</span>
-                                </div>
-                                <div class="mse-edu-corner-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0084ff" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                                </div>
-                            </div>
-                        </div>
-
-                        {{-- Card 4 --}}
-                        <div class="mse-edu-card">
-                            <div class="mse-edu-card-top">
-                                <svg class="mse-edu-quote-svg" width="30" height="24" viewBox="0 0 24 24" fill="#0084ff">
-                                    <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-                                </svg>
-                            </div>
-                            <p class="mse-edu-quote-text">“{{ $c4Quote }}”</p>
-                            <div class="mse-edu-footer">
-                                <div class="mse-edu-avatar-box">
-                                    @if($c4Avatar)
-                                        <img src="{{ $c4Avatar }}" alt="{{ $c4Name }}" class="mse-edu-avatar-img">
-                                    @else
-                                        <div class="mse-edu-avatar-fallback">{{ substr($c4Name, 0, 2) }}</div>
-                                    @endif
-                                </div>
-                                <div class="mse-edu-author-info">
-                                    <h4 class="mse-edu-author-name">{{ $c4Name }}</h4>
-                                    <span class="mse-edu-author-role">{{ $c4Role }}</span>
-                                </div>
-                                <div class="mse-edu-corner-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0084ff" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-
+                    </article>
+                @endforeach
             </div>
-        </section>
 
-        <style>
-            /* ════ EDUKASI & STANDAR TEKNIS STYLES (SHARP CORNERS + RED ACCENT) ════ */
-            .mse-edukasi-header {
-                display: flex;
-                justify-content: space-between;
-                align-items: flex-end;
-                gap: 2.5rem;
-                margin-bottom: 3.5rem;
-                flex-wrap: wrap;
-            }
-            .mse-edukasi-header-left {
-                flex: 1 1 540px;
-                max-width: 660px;
-            }
-            .mse-edukasi-header-right {
-                flex: 1 1 360px;
-                max-width: 480px;
-            }
-            .mse-edukasi-heading {
-                font-size: clamp(2rem, 3.5vw, 3rem);
-                font-weight: 500;
-                color: #0F172A;
-                line-height: 1.15;
-                letter-spacing: -0.025em;
-                margin: 0;
-            }
-            .mse-edukasi-desc {
-                font-size: 0.97rem;
-                line-height: 1.7;
-                color: #475569;
-                margin: 0;
-            }
-            .mse-edukasi-grid {
-                display: grid;
-                grid-template-columns: 1fr 1.18fr 1fr;
-                gap: 1.5rem;
-                align-items: stretch;
-            }
-            .mse-edu-stack {
-                display: flex;
-                flex-direction: column;
-                gap: 1.5rem;
-            }
-            .mse-edu-center-stack {
-                display: flex;
-                flex-direction: column;
-            }
-            /* Sharp Edge Card */
-            .mse-edu-card {
-                background: #FFFFFF;
-                border: 1.5px solid #E2E8F0;
-                border-top: 3.5px solid #0084ff;
-                border-radius: 0 !important;
-                padding: 2rem 1.75rem;
-                display: flex;
-                flex-direction: column;
-                justify-content: space-between;
-                height: 100%;
-                box-shadow: 0 4px 18px rgba(15, 23, 42, 0.03);
-                transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-            }
-            .mse-edu-card:hover {
-                transform: translateY(-4px);
-                box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
-                border-color: #CBD5E1;
-                border-top-color: #0084ff;
-            }
-            .mse-edu-quote-text {
-                font-size: 0.95rem;
-                line-height: 1.7;
-                color: #334155;
-                margin: 1.1rem 0 1.5rem;
-                flex-grow: 1;
-            }
-            .mse-edu-footer {
-                display: flex;
-                align-items: center;
-                gap: 0.85rem;
-                padding-top: 1.15rem;
-                border-top: 1px solid #F1F5F9;
-            }
-            .mse-edu-avatar-box {
-                flex-shrink: 0;
-            }
-            .mse-edu-avatar-img {
-                width: 44px;
-                height: 44px;
-                border-radius: 0 !important;
-                object-fit: cover;
-                border: 1px solid #E2E8F0;
-                display: block;
-            }
-            .mse-edu-avatar-fallback {
-                width: 44px;
-                height: 44px;
-                border-radius: 0 !important;
-                background: #0F172A;
-                color: #FFFFFF;
-                font-weight: 700;
-                font-size: 0.85rem;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                text-transform: uppercase;
-                letter-spacing: 0.05em;
-            }
-            .mse-edu-avatar-fallback.hero {
-                background: #0084ff;
-            }
-            .mse-edu-author-name {
-                font-size: 0.92rem;
-                font-weight: 700;
-                color: #0F172A;
-                margin: 0;
-                line-height: 1.25;
-            }
-            .mse-edu-author-role {
-                font-size: 0.78rem;
-                color: #64748B;
-                display: block;
-                margin-top: 2px;
-            }
-            .mse-edu-corner-icon {
-                margin-left: auto;
-                opacity: 0.75;
-                flex-shrink: 0;
-            }
+            <div class="pje-testi-progress-wrap" aria-hidden="true">
+                <div class="pje-testi-progress-bar" id="pjeTestiProgress"></div>
+            </div>
+        </div>
+    </section>
 
-            /* Center Hero Card */
-            .mse-edu-hero-card {
-                position: relative;
-                border-radius: 0 !important;
-                overflow: hidden;
-                border: 2px solid #0084ff;
-                display: flex;
-                flex-direction: column;
-                justify-content: space-between;
-                min-height: 540px;
-                height: 100%;
-                box-shadow: 0 10px 32px rgba(0, 132, 255, 0.12);
+    <style>
+        .pje-testi-section {
+            background: #06090F;
+            padding: 5.5rem 0 4.5rem;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .pje-testi-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            position: relative;
+        }
+        .pje-testi-watermark {
+            text-align: center;
+            font-size: clamp(3rem, 9.5vw, 7.25rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 0.92;
+            margin: 0;
+            color: #FFFFFF;
+            user-select: none;
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0.15) 95%);
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0.15) 95%);
+        }
+        .pje-testi-track {
+            display: flex;
+            gap: 1.25rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding: 2.25rem 0.25rem 1.25rem;
+            margin-top: -1.75rem;
+            position: relative;
+            z-index: 2;
+        }
+        .pje-testi-track::-webkit-scrollbar {
+            display: none;
+        }
+        .pje-testi-card {
+            flex: 0 0 calc(25% - 0.9375rem);
+            min-width: 265px;
+            scroll-snap-align: start;
+            position: relative;
+            background: rgba(15, 23, 42, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 14px;
+            padding: 3.25rem 1.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 310px;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .pje-testi-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 132, 255, 0.45);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(0, 132, 255, 0.12);
+        }
+        .pje-testi-glow {
+            position: absolute;
+            inset: 0;
+            border-radius: 14px;
+            background: radial-gradient(ellipse at 50% 0%, rgba(0, 132, 255, 0.22) 0%, rgba(0, 132, 255, 0.04) 45%, transparent 72%);
+            pointer-events: none;
+        }
+        .pje-testi-icon-wrap {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #0084ff, #0F172A 85%);
+            border: 1px solid rgba(0, 132, 255, 0.55);
+            box-shadow: 0 0 20px rgba(0, 132, 255, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            z-index: 3;
+        }
+        .pje-testi-quote {
+            position: relative;
+            z-index: 2;
+            font-size: 0.92rem;
+            line-height: 1.65;
+            color: #E2E8F0;
+            margin: 0 0 2rem;
+            font-weight: 400;
+        }
+        .pje-testi-author {
+            position: relative;
+            z-index: 2;
+            margin-top: auto;
+        }
+        .pje-testi-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin-bottom: 0.2rem;
+        }
+        .pje-testi-role {
+            font-size: 0.72rem;
+            color: #94A3B8;
+            line-height: 1.4;
+        }
+        .pje-testi-progress-wrap {
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.12);
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+            border-radius: 99px;
+        }
+        .pje-testi-progress-bar {
+            width: 28%;
+            height: 100%;
+            background: linear-gradient(90deg, #0084ff, #FFFFFF);
+            border-radius: 99px;
+            transform: translateX(0%);
+            transition: transform 0.15s ease-out;
+        }
+
+        @media (max-width: 1024px) {
+            .pje-testi-card {
+                flex: 0 0 calc(50% - 0.625rem);
             }
-            .mse-edu-hero-bg {
-                position: absolute;
-                inset: 0;
-                background-size: cover;
-                background-position: center;
-                transition: transform 0.6s ease;
-                z-index: 1;
+        }
+        @media (max-width: 640px) {
+            .pje-testi-section {
+                padding: 3.75rem 0 3.25rem;
             }
-            .mse-edu-hero-card:hover .mse-edu-hero-bg {
-                transform: scale(1.04);
+            .pje-testi-watermark {
+                font-size: 2.75rem;
             }
-            .mse-edu-hero-gradient {
-                position: absolute;
-                inset: 0;
-                background: linear-gradient(180deg, rgba(15,23,42,0.3) 0%, rgba(15,23,42,0.68) 52%, rgba(15,23,42,0.97) 100%);
-                z-index: 2;
-            }
-            .mse-edu-hero-top {
-                position: relative;
-                z-index: 3;
-                padding: 1.75rem;
-            }
-            .mse-edu-hero-tag {
-                display: inline-block;
-                background: #0084ff;
-                color: #FFFFFF;
-                font-size: 0.72rem;
-                font-weight: 800;
-                letter-spacing: 0.1em;
-                text-transform: uppercase;
-                padding: 5px 12px;
-                border-radius: 0 !important;
-                box-shadow: 0 2px 8px rgba(0, 132, 255,0.3);
-            }
-            .mse-edu-hero-bottom {
-                position: relative;
-                z-index: 3;
-                padding: 2rem 2rem 1.75rem;
-            }
-            .mse-edu-hero-quote {
-                font-size: 1.05rem;
-                font-weight: 500;
-                line-height: 1.65;
-                color: #F8FAFC;
-                margin: 0.85rem 0 1.5rem;
-            }
-            .mse-edu-hero-footer {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
+            .pje-testi-track {
+                margin-top: -0.9rem;
+                padding-top: 2rem;
                 gap: 1rem;
-                padding-top: 1.25rem;
-                border-top: 1px solid rgba(255,255,255,0.15);
             }
-            .mse-edu-hero-author {
-                display: flex;
-                align-items: center;
-                gap: 0.85rem;
+            .pje-testi-card {
+                flex: 0 0 82vw;
+                min-width: 82vw;
+                min-height: 275px;
+                padding: 3rem 1.25rem 1.75rem;
             }
-            .mse-edu-hero-nav {
-                display: flex;
-                gap: 0.5rem;
+            .pje-testi-quote {
+                font-size: 0.875rem;
             }
-            .mse-edu-nav-arrow {
-                width: 34px;
-                height: 34px;
-                border-radius: 0 !important;
-                border: 1px solid rgba(255,255,255,0.25);
-                background: rgba(15, 23, 42, 0.7);
-                color: #FFFFFF;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                cursor: pointer;
-                transition: all 0.2s ease;
-            }
-            .mse-edu-nav-arrow.active,
-            .mse-edu-nav-arrow:hover {
-                background: #0084ff;
-                border-color: #0084ff;
-            }
+        }
+    </style>
 
-            /* Responsive */
-            @media (max-width: 991px) {
-                .mse-edukasi-grid {
-                    grid-template-columns: 1fr;
-                    gap: 1.5rem;
+    <script>
+        (function() {
+            var track = document.getElementById('pjeTestiTrack');
+            var bar   = document.getElementById('pjeTestiProgress');
+            if (!track || !bar) return;
+            function updateProgress() {
+                var maxScroll = track.scrollWidth - track.clientWidth;
+                if (maxScroll <= 0) {
+                    bar.style.width = '35%';
+                    bar.style.transform = 'translateX(0%)';
+                    return;
                 }
-                .mse-edu-center-stack {
-                    order: -1; /* Display featured hero card at the top on tablet/mobile */
-                }
-                .mse-edu-hero-card {
-                    min-height: 440px;
-                }
-                .mse-edukasi-header {
-                    gap: 1.25rem;
-                    margin-bottom: 2.5rem;
-                }
+                var ratio = Math.min(1, Math.max(0, track.scrollLeft / maxScroll));
+                bar.style.width = '28%';
+                bar.style.transform = 'translateX(' + (ratio * 257) + '%)';
             }
-        </style>
-    @endif
+            track.addEventListener('scroll', updateProgress, { passive: true });
+            window.addEventListener('resize', updateProgress);
+            updateProgress();
+        })();
+    </script>
 
     {{-- ═════════════════════════════════════════════════════════════════════ --}}
     {{-- SECTION: FAQ (PERTANYAAN UMUM & SCHEMA FAQPAGE)                       --}}

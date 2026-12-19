@@ -255,6 +255,13 @@ class DatabaseSeeder extends Seeder
                 'content'=>'Peralatan praktik otomotif dan engine trainer dari PJE sangat membantu meningkatkan kompetensi siswa sesuai standar bengkel modern.',
                 'rating'=>5,'is_active'=>1,'order'=>3,'created_at'=>now(),'updated_at'=>now()
             ],
+            [
+                'name'=>'Bengkel Tyre & Spooring',
+                'company'=>'Surabaya & Jawa Timur',
+                'position'=>'Owner & Kepala Bengkel',
+                'content'=>'Mesin tyre changer, wheel balancer, dan spooring 3D dari Panca Jaya Equipment sangat presisi dan mempercepat pengerjaan servis ban harian kami.',
+                'rating'=>5,'is_active'=>1,'order'=>4,'created_at'=>now(),'updated_at'=>now()
+            ],
         ]);
     }
 }
