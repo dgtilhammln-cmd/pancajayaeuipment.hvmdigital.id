@@ -449,8 +449,8 @@ button[style*="background:rgba(37,211,102,.15)"]:hover {
             URL Domain (App URL)
           </label>
           <input type="url" name="app_url" id="s-app_url" class="form-input" 
-                 value="{{ $settings['app_url'] ?? config('app.url', 'https://pancajayaeuipment.hvmdigital.id') }}" 
-                 placeholder="https://pancajayaeuipment.hvmdigital.id">
+                 value="{{ $settings['app_url'] ?? config('app.url', 'https://pancajayaequipment.hvmdigital.id') }}" 
+                 placeholder="https://pancajayaequipment.hvmdigital.id">
           <p style="font-size:.75rem;color:#64748B;margin:.375rem 0 0;line-height:1.4;">
             <strong style="color:#0F172A;">Sinkron Otomatis:</strong> Diperbarui ke <code>.env (APP_URL)</code>, <code>sitemap.xml</code>, dan <code>robots.txt</code>.
           </p>
@@ -478,7 +478,7 @@ button[style*="background:rgba(37,211,102,.15)"]:hover {
           Konten <code>llms.txt</code> (Format Informasi AI Search Engines)
         </label>
         @php
-          $siteUrlDefault = $settings['app_url'] ?? config('app.url', 'https://pancajayaeuipment.hvmdigital.id');
+          $siteUrlDefault = $settings['app_url'] ?? config('app.url', 'https://pancajayaequipment.hvmdigital.id');
           $compNameDefault = !empty($settings['app_name']) ? $settings['app_name'] : ($settings['company_name'] ?? 'PT. Mardika Sarana Engineering');
           $defaultLlms = "# {$compNameDefault}
 

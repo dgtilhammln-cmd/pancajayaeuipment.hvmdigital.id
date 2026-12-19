@@ -43,6 +43,6 @@ class AdminUserSeeder extends Seeder
         $this->command->info('✅ Super Admin user berhasil dibuat!');
         $this->command->info('   Email    : superadmin@jasamaintenancetrafo.com (atau admin@jasamaintenancetrafo.com)');
         $this->command->info('   Password : Jasamaintenancetrafo123!');
-        $this->command->info('   Login    : https://pancajayaeuipment.hvmdigital.id/admin/login');
+        $this->command->info('   Login    : https://pancajayaequipment.hvmdigital.id/admin/login');
     }
 }

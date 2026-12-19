@@ -68,7 +68,7 @@ class DatabaseSeeder extends Seeder
             ['key'=>'company_name',       'value'=>'Panca Jaya Equipment',                  'type'=>'text','group'=>'general','label'=>'Nama Perusahaan'],
             ['key'=>'company_legal_name', 'value'=>'Panca Jaya Equipment (PJE Group)',      'type'=>'text','group'=>'general','label'=>'Nama Legal Perusahaan'],
             ['key'=>'app_name',           'value'=>'Panca Jaya Equipment',                  'type'=>'text','group'=>'seo','label'=>'Nama Aplikasi'],
-            ['key'=>'app_url',            'value'=>'https://pancajayaeuipment.hvmdigital.id', 'type'=>'text','group'=>'seo','label'=>'URL Domain'],
+            ['key'=>'app_url',            'value'=>'https://pancajayaequipment.hvmdigital.id', 'type'=>'text','group'=>'seo','label'=>'URL Domain'],
             ['key'=>'company_phone',      'value'=>'0821-3400-0565',                        'type'=>'text','group'=>'contact','label'=>'Telepon / WA Utama'],
             // Hero
             ['key'=>'hero_headline',      'value'=>'Solusi Lengkap Peralatan Bengkel Modern untuk Bisnis Otomotif Anda', 'type'=>'text','group'=>'hero','label'=>'Hero Headline'],
@@ -100,8 +100,8 @@ class DatabaseSeeder extends Seeder
             ['key'=>'phone',              'value'=>'0821-3400-0565',                                          'type'=>'text','group'=>'contact','label'=>'Telepon'],
             ['key'=>'wa1',                'value'=>'082134000565',                                            'type'=>'text','group'=>'contact','label'=>'WhatsApp Utama'],
             ['key'=>'wa2',                'value'=>'08113295456',                                             'type'=>'text','group'=>'contact','label'=>'WhatsApp 2'],
-            ['key'=>'email',              'value'=>'info@pancajayaeuipment.hvmdigital.id',                    'type'=>'text','group'=>'contact','label'=>'Email'],
-            ['key'=>'contact_email',      'value'=>'info@pancajayaeuipment.hvmdigital.id',                    'type'=>'text','group'=>'contact','label'=>'Contact Email'],
+            ['key'=>'email',              'value'=>'info@pancajayaequipment.hvmdigital.id',                    'type'=>'text','group'=>'contact','label'=>'Email'],
+            ['key'=>'contact_email',      'value'=>'info@pancajayaequipment.hvmdigital.id',                    'type'=>'text','group'=>'contact','label'=>'Contact Email'],
             ['key'=>'address',            'value'=>'Jl. Ambengan 1P-Q, Kompleks Pertokoan Ambengan Indah, Kel. Ketabang, Kec. Genteng, Surabaya 60272, Jawa Timur', 'type'=>'text','group'=>'contact','label'=>'Alamat'],
             // Footer
             ['key'=>'footer_desc',        'value'=>'Distributor peralatan bengkel otomotif, peralatan teknik, industrial, dan suku cadang terpercaya di Indonesia sejak 2004.','type'=>'text','group'=>'footer','label'=>'Footer Description'],

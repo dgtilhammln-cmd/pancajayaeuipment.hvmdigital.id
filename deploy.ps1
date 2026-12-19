@@ -1,5 +1,5 @@
 ﻿# ============================================================
-# DEPLOY SCRIPT — pancajayaeuipment.hvmdigital.id
+# DEPLOY SCRIPT — pancajayaequipment.hvmdigital.id
 # Cara pakai: ./deploy
 # ============================================================
 
@@ -9,7 +9,7 @@ $SSH_USER = "u664715641"
 
 Write-Host ""
 Write-Host "==============================================" -ForegroundColor Cyan
-Write-Host "  DEPLOY - pancajayaeuipment.hvmdigital.id" -ForegroundColor Cyan
+Write-Host "  DEPLOY - pancajayaequipment.hvmdigital.id" -ForegroundColor Cyan
 Write-Host "==============================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -37,7 +37,7 @@ Write-Host "[3/3] Deploy ke Hosting..." -ForegroundColor Yellow
 # Semua $ di sini adalah milik bash, bukan PowerShell
 $bashScript = @'
 #!/bin/bash
-DEPLOY_DIR="/home/u664715641/domains/pancajayaeuipment.hvmdigital.id"
+DEPLOY_DIR="/home/u664715641/domains/pancajayaequipment.hvmdigital.id"
 REPO_URL="https://github.com/dgtilhammln-cmd/pancajayaeuipment.hvmdigital.id.git"
 
 deploy_target() {
@@ -70,7 +70,7 @@ APP_NAME="Panca Jaya Equipment"
 APP_ENV=production
 APP_KEY=base64:8v7nZVLpqpXmf3DacvEgc4/ohLjd4ABdBqOc5hTG5rg=
 APP_DEBUG=true
-APP_URL=https://pancajayaeuipment.hvmdigital.id
+APP_URL=https://pancajayaequipment.hvmdigital.id
 
 APP_LOCALE=id
 APP_FALLBACK_LOCALE=en
@@ -110,14 +110,14 @@ MAIL_HOST=127.0.0.1
 MAIL_PORT=2525
 MAIL_USERNAME=null
 MAIL_PASSWORD=null
-MAIL_FROM_ADDRESS="info@pancajayaeuipment.hvmdigital.id"
+MAIL_FROM_ADDRESS="info@pancajayaequipment.hvmdigital.id"
 MAIL_FROM_NAME="${APP_NAME}"
 
 VITE_APP_NAME="${APP_NAME}"
 EOF
     else
         sed -i 's/APP_DEBUG=false/APP_DEBUG=true/g' "$TARGET_DIR/.env"
-        sed -i 's|APP_URL=.*|APP_URL=https://pancajayaeuipment.hvmdigital.id|g' "$TARGET_DIR/.env"
+        sed -i 's|APP_URL=.*|APP_URL=https://pancajayaequipment.hvmdigital.id|g' "$TARGET_DIR/.env"
         sed -i 's|DB_DATABASE=.*|DB_DATABASE=u664715641_PJE|g' "$TARGET_DIR/.env"
         sed -i 's|DB_USERNAME=.*|DB_USERNAME=u664715641_PJE|g' "$TARGET_DIR/.env"
         sed -i 's|DB_PASSWORD=.*|DB_PASSWORD="#Ilhammaulana23"|g' "$TARGET_DIR/.env"
@@ -130,6 +130,7 @@ EOF
         # Remove any static sitemap.xml so Laravel dynamically generates /sitemap.xml from DB
         rm -f "$TARGET_DIR/public/sitemap.xml" "$TARGET_DIR/public_html/sitemap.xml" "$TARGET_DIR/public_html/sitemap.xsl"
         mkdir -p "$TARGET_DIR/public_html"
+        rm -f "$TARGET_DIR/public_html/default.php" "$TARGET_DIR/public_html/index.html" 2>/dev/null || true
         [ -f "$TARGET_DIR/public/index.php" ]  && cp -f "$TARGET_DIR/public/index.php"  "$TARGET_DIR/public_html/index.php"
         [ -f "$TARGET_DIR/public/.htaccess" ]  && cp -f "$TARGET_DIR/public/.htaccess"   "$TARGET_DIR/public_html/.htaccess"
         [ -f "$TARGET_DIR/public/robots.txt" ] && cp -f "$TARGET_DIR/public/robots.txt"  "$TARGET_DIR/public_html/robots.txt"
@@ -220,5 +221,5 @@ Remove-Item $tmpScript -ErrorAction SilentlyContinue
 Write-Host ""
 Write-Host "==============================================" -ForegroundColor Green
 Write-Host "  Deploy Berhasil!" -ForegroundColor Green
-Write-Host "  https://pancajayaeuipment.hvmdigital.id" -ForegroundColor Green
+Write-Host "  https://pancajayaequipment.hvmdigital.id" -ForegroundColor Green
 Write-Host "==============================================" -ForegroundColor Green

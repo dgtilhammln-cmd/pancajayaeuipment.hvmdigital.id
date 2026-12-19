@@ -50,7 +50,7 @@ class Setting extends Model
         if (!empty(trim($appUrl)) && str_starts_with($appUrl, 'http')) {
             return rtrim(trim($appUrl), '/');
         }
-        return 'https://pancajayaeuipment.hvmdigital.id';
+        return 'https://pancajayaequipment.hvmdigital.id';
     }
 
     /**

@@ -77,7 +77,7 @@ class SeoSeeder extends Seeder
 
         // 3. AEO (AI Engine Optimization) & E-E-A-T Entity Graph
         $sameAsUrls = implode("\n", [
-            'https://pancajayaeuipment.hvmdigital.id',
+            'https://pancajayaequipment.hvmdigital.id',
             'https://www.instagram.com/pje_sby/',
             'https://www.linkedin.com/in/panca-jaya-equipment-cv-ba4804169/',
             'https://www.tokopedia.com/pje-sby',

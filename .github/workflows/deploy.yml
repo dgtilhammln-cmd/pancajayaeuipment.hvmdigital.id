@@ -57,12 +57,13 @@ jobs:
         script: |
           cd /home/u664715641
 
-          for DIR in domains/pancajayaeuipment.hvmdigital.id; do
+          for DIR in domains/pancajayaequipment.hvmdigital.id; do
             if [ -d "$DIR" ]; then
               echo "=== Deploying to $DIR ==="
               tar -xzf deploy_patch.tar.gz -C "$DIR/" 2>&1 || true
               
               # Sync public images to public_html so direct assets always work
+              rm -f "$DIR/public_html/default.php" "$DIR/public_html/index.html" 2>/dev/null || true
               mkdir -p "$DIR/public_html/images" 2>/dev/null || true
               cp -rf "$DIR/public/images/"* "$DIR/public_html/images/" 2>/dev/null || true
 

@@ -26,4 +26,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://pancajayaeuipment.hvmdigital.id/sitemap.xml
+Sitemap: https://pancajayaequipment.hvmdigital.id/sitemap.xml

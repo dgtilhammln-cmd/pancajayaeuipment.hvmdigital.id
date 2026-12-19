@@ -180,10 +180,10 @@ Route::get('/seed-equipment', function () {
 });
 
 // FIX: Bersihkan data lama dari proyek lain & aktifkan debug mode
-// Kunjungi sekali: https://pancajayaeuipment.hvmdigital.id/fix-env-debug
+// Kunjungi sekali: https://pancajayaequipment.hvmdigital.id/fix-env-debug
 Route::get('/fix-env-debug', function () {
     $log = [];
-    $correctUrl  = 'https://pancajayaeuipment.hvmdigital.id';
+    $correctUrl  = 'https://pancajayaequipment.hvmdigital.id';
     $correctName = 'Jasa Maintenance Trafo';
 
     // 1. Bersihkan / fix settings DB yang masih pakai data cyclevent
@@ -226,9 +226,9 @@ Route::get('/fix-env-debug', function () {
         "<pre style='font-family:monospace;padding:2rem;background:#0f172a;color:#4ade80;font-size:14px;'>" .
         "=== FIX ENV DEBUG ===\n\n{$result}\n\n" .
         "✓ SELESAI! Sekarang cek:\n" .
-        "  - https://pancajayaeuipment.hvmdigital.id/robots.txt\n" .
-        "  - https://pancajayaeuipment.hvmdigital.id/llms.txt\n" .
-        "  - https://pancajayaeuipment.hvmdigital.id/sitemap.xml\n\n" .
+        "  - https://pancajayaequipment.hvmdigital.id/robots.txt\n" .
+        "  - https://pancajayaequipment.hvmdigital.id/llms.txt\n" .
+        "  - https://pancajayaequipment.hvmdigital.id/sitemap.xml\n\n" .
         "Hapus route /fix-env-debug setelah selesai!\n</pre>"
     );
 });
