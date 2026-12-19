@@ -2998,11 +2998,11 @@
             }
             .pje-who-grid {
                 position: relative;
-                min-height: 410px;
+                min-height: 460px;
                 display: grid;
-                grid-template-columns: 1fr 1fr 1.15fr;
+                grid-template-columns: 380px 1fr;
                 grid-template-rows: auto auto;
-                gap: 1.5rem;
+                gap: 1.35rem 2.5rem;
                 align-items: start;
             }
             .pje-who-card {
@@ -3051,27 +3051,26 @@
                 grid-row: 1 / 2;
             }
             .pje-who-card-partner {
-                grid-column: 2 / 3;
+                grid-column: 1 / 2;
                 grid-row: 2 / 3;
-                margin-top: -2rem;
-                margin-right: -3.5rem;
+                margin: 0;
                 z-index: 4;
             }
             .pje-who-visual {
-                grid-column: 3 / 4;
+                grid-column: 2 / 3;
                 grid-row: 1 / 3;
                 position: relative;
                 display: flex;
                 align-items: flex-end;
-                justify-content: flex-end;
-                min-height: 380px;
+                justify-content: center;
+                min-height: 460px;
             }
             .pje-who-dots {
                 position: absolute;
-                top: 10px;
-                left: -30px;
-                width: 240px;
-                height: 140px;
+                top: 0;
+                left: 20px;
+                width: 280px;
+                height: 160px;
                 background-image: radial-gradient(#CBD5E1 1.4px, transparent 1.4px);
                 background-size: 12px 12px;
                 z-index: 0;
@@ -3080,14 +3079,14 @@
             .pje-who-img-frame {
                 position: relative;
                 z-index: 2;
-                width: 165%;
-                max-width: 780px;
+                width: 118%;
+                max-width: 920px;
                 background: transparent;
                 border: none;
                 box-shadow: none;
                 overflow: visible;
-                margin-right: -4rem;
-                margin-bottom: -1rem;
+                margin-right: -3.5rem;
+                margin-bottom: -1.5rem;
             }
             .pje-who-img-frame img {
                 width: 100%;
@@ -3178,6 +3177,8 @@
                 }
                 .pje-who-img-frame {
                     width: 100%;
+                    max-width: 100%;
+                    margin: 0;
                 }
                 .pje-who-circle {
                     width: 165px;
