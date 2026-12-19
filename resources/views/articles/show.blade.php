@@ -29,18 +29,18 @@ a { text-decoration: none; color: inherit; }
     padding: calc(76px + 3rem) 1.5rem 3.5rem;
     background: #0F172A;
     overflow: hidden;
-    border-bottom: 2px solid #DC2626;
+    border-bottom: 2px solid #0084ff;
 }
 .sv-hero-premium::before {
     content:''; position:absolute; top:-150px; right:-100px;
     width:500px; height:500px; border-radius:50%;
-    background:radial-gradient(circle,rgba(220,38,38,0.12) 0%,transparent 70%);
+    background:radial-gradient(circle,rgba(0, 132, 255,0.12) 0%,transparent 70%);
     pointer-events:none;
 }
 .sv-hero-premium::after {
     content:''; position:absolute; bottom:-150px; left:-100px;
     width:600px; height:600px; border-radius:50%;
-    background:radial-gradient(circle,rgba(220,38,38,0.08) 0%,transparent 70%);
+    background:radial-gradient(circle,rgba(0, 132, 255,0.08) 0%,transparent 70%);
     pointer-events:none;
 }
 .sv-hero-inner {
@@ -67,9 +67,9 @@ a { text-decoration: none; color: inherit; }
 .ar-cat-badge {
     display:inline-flex; align-items:center; gap:0.375rem;
     font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;
-    background:#DC2626 !important; color:#FFFFFF !important;
+    background:#0084ff !important; color:#FFFFFF !important;
     padding:0.35rem 0.85rem; border-radius:2px !important;
-    border:1px solid #EF4444 !important;
+    border:1px solid #0084ff !important;
     font-family:var(--font); margin-bottom:1.25rem;
 }
 
@@ -150,7 +150,7 @@ a { text-decoration: none; color: inherit; }
     overflow: hidden;
     transition: border-color 0.3s;
 }
-.ar-toc:hover { border-color: #DC2626; }
+.ar-toc:hover { border-color: #0084ff; }
 .ar-toc-header {
     display: flex; align-items: center; justify-content: space-between;
     padding: 1.125rem 1.5rem;
@@ -164,7 +164,7 @@ a { text-decoration: none; color: inherit; }
     font-family:var(--font); margin:0;
 }
 .ar-toc-title::before {
-    content:''; width:4px; height:14px; background:#DC2626;
+    content:''; width:4px; height:14px; background:#0084ff;
 }
 .ar-toc-body { padding: 1.25rem 1.5rem; }
 .ar-toc ol {
@@ -177,7 +177,7 @@ a { text-decoration: none; color: inherit; }
     text-decoration:none; transition:color 0.2s; font-family:var(--font);
     display:flex; align-items:center; gap:0.375rem;
 }
-.ar-toc a:hover { color:#DC2626; }
+.ar-toc a:hover { color:#0084ff; }
 
 /* ════ ARTICLE CONTENT ════ */
 .ar-content {
@@ -187,7 +187,7 @@ a { text-decoration: none; color: inherit; }
 .ar-content h2 {
     font-size:1.45rem; font-weight:700; color:#0F172A;
     margin:2.75rem 0 1rem; letter-spacing:-0.02em;
-    padding-top:0.5rem; border-left: 3px solid #DC2626; padding-left: 0.75rem;
+    padding-top:0.5rem; border-left: 3px solid #0084ff; padding-left: 0.75rem;
 }
 .ar-content h3 {
     font-size:1.15rem; font-weight:700; color:#0F172A;
@@ -198,9 +198,9 @@ a { text-decoration: none; color: inherit; }
     margin:0 0 1.375rem; padding-left:1.5rem;
 }
 .ar-content li { margin-bottom:0.4rem; }
-.ar-content a { color:#DC2626; text-decoration:underline; text-underline-offset:3px; }
+.ar-content a { color:#0084ff; text-decoration:underline; text-underline-offset:3px; }
 .ar-content blockquote {
-    border-left:3px solid #DC2626;
+    border-left:3px solid #0084ff;
     padding:1rem 1.375rem;
     background:#F8FAFC;
     margin:2rem 0; border-radius:0 !important;
@@ -223,7 +223,7 @@ a { text-decoration: none; color: inherit; }
 .ar-tldr-box {
     background: #F8FAFC;
     border: 1.5px solid var(--c-border);
-    border-left: 4px solid #DC2626;
+    border-left: 4px solid #0084ff;
     padding: 1.5rem 1.75rem;
     margin-bottom: 2.25rem;
     border-radius: 0 !important;
@@ -311,14 +311,14 @@ a { text-decoration: none; color: inherit; }
     display: flex;
     align-items: center;
     justify-content: center;
-    border-left: 3px solid #DC2626;
+    border-left: 3px solid #0084ff;
 }
 
 /* Contextual Service Hub CTA */
 .ar-service-cta-card {
     background: #F8FAFC;
     border: 1.5px solid var(--c-border);
-    border-left: 4px solid #DC2626;
+    border-left: 4px solid #0084ff;
     padding: 2rem 2.25rem;
     margin: 3.5rem 0 2.5rem;
     border-radius: 0 !important;
@@ -374,8 +374,8 @@ a { text-decoration: none; color: inherit; }
     border-radius:0 !important; overflow:hidden;
     transition:border-color 0.3s;
 }
-.ar-faq-item:hover { border-color:#DC2626; }
-.ar-faq-item[open] { border-color:#DC2626; background:#FFFFFF; }
+.ar-faq-item:hover { border-color:#0084ff; }
+.ar-faq-item[open] { border-color:#0084ff; background:#FFFFFF; }
 .ar-faq-item summary {
     padding:1.1rem 1.25rem;
     font-size:0.95rem; font-weight:600; color:var(--c-text);
@@ -384,7 +384,7 @@ a { text-decoration: none; color: inherit; }
     gap:1rem; user-select:none; font-family:var(--font);
 }
 .ar-faq-item summary::-webkit-details-marker { display:none; }
-.ar-faq-chevron { flex-shrink:0; transition:transform 0.3s var(--ease); color:#DC2626; }
+.ar-faq-chevron { flex-shrink:0; transition:transform 0.3s var(--ease); color:#0084ff; }
 .ar-faq-item[open] .ar-faq-chevron { transform:rotate(180deg); }
 .ar-faq-answer {
     padding:0.875rem 1.25rem 1.25rem;
@@ -409,7 +409,7 @@ a { text-decoration: none; color: inherit; }
     color:var(--c-muted); padding:0.3rem 0.875rem; border-radius:2px !important;
     transition:all 0.2s; font-family:var(--font);
 }
-.ar-tag:hover { border-color:#DC2626; color:#DC2626; }
+.ar-tag:hover { border-color:#0084ff; color:#0084ff; }
 .ar-share {
     margin-top:2rem; padding-top:2rem;
     border-top:1px solid var(--c-border);
@@ -441,12 +441,12 @@ a { text-decoration: none; color: inherit; }
 }
 .ar-related-label {
     font-size:0.75rem; font-weight:700; letter-spacing:0.15em;
-    text-transform:uppercase; color:#DC2626;
+    text-transform:uppercase; color:#0084ff;
     display:flex; align-items:center; gap:0.5rem; margin-bottom:0.5rem;
     font-family:var(--font);
 }
 .ar-related-label::before {
-    content:''; width:12px; height:2px; background:#DC2626;
+    content:''; width:12px; height:2px; background:#0084ff;
 }
 .ar-related-title {
     font-size:clamp(1.5rem,2.5vw,2.25rem); font-weight:700;
@@ -459,7 +459,7 @@ a { text-decoration: none; color: inherit; }
     padding:0.6rem 1.25rem; transition:all 0.25s;
     font-family:var(--font); white-space:nowrap; background:#FFFFFF;
 }
-.ar-related-link:hover { border-color:#DC2626; color:#DC2626; }
+.ar-related-link:hover { border-color:#0084ff; color:#0084ff; }
 .ar-related-grid {
     display:grid; grid-template-columns:repeat(3, 1fr); gap:1.75rem;
 }
@@ -480,9 +480,9 @@ a { text-decoration: none; color: inherit; }
     box-shadow:0 4px 12px rgba(15, 23, 42, 0.04);
 }
 .ar-related-card:hover {
-    border-color:#DC2626 !important;
+    border-color:#0084ff !important;
     transform:translateY(-6px) !important;
-    box-shadow:0 12px 24px rgba(220, 38, 38, 0.15) !important;
+    box-shadow:0 12px 24px rgba(0, 132, 255, 0.15) !important;
 }
 .ar-related-card-img {
     width:100%; aspect-ratio:16/10; overflow:hidden;
@@ -519,7 +519,7 @@ a { text-decoration: none; color: inherit; }
     -webkit-box-orient:vertical; overflow:hidden;
     transition:color 0.2s;
 }
-.ar-related-card:hover .ar-related-card-title { color:#DC2626; }
+.ar-related-card:hover .ar-related-card-title { color:#0084ff; }
 .ar-related-card-excerpt {
     font-size:0.8125rem; color:#64748B; line-height:1.6;
     margin:0 0 1rem; font-family:var(--font);
@@ -529,7 +529,7 @@ a { text-decoration: none; color: inherit; }
 .ar-related-card-more {
     margin-top:auto; display:inline-flex; align-items:center;
     gap:0.35rem; font-size:0.8125rem; font-weight:700;
-    color:#DC2626; font-family:var(--font);
+    color:#0084ff; font-family:var(--font);
 }
 
 /* ════ RESPONSIVE ════ */
@@ -637,7 +637,7 @@ a { text-decoration: none; color: inherit; }
     @if(!empty($article->excerpt))
     <div class="ar-tldr-box">
         <div class="ar-tldr-header">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="color:#DC2626;">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="color:#0084ff;">
                 <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
             </svg>
             Ringkasan Teknis (Key Takeaways)
@@ -678,8 +678,8 @@ a { text-decoration: none; color: inherit; }
 
     {{-- ════ HUB-AND-SPOKE: CONTEXTUAL SERVICE HUB CTA ════ --}}
     <div class="ar-service-cta-card">
-        <div style="display:flex; align-items:center; gap:0.5rem; font-size:0.75rem; font-weight:700; color:#DC2626; text-transform:uppercase; letter-spacing:0.12em; margin-bottom:0.75rem;">
-            <span style="display:inline-block; width:8px; height:8px; background:#DC2626;"></span>
+        <div style="display:flex; align-items:center; gap:0.5rem; font-size:0.75rem; font-weight:700; color:#0084ff; text-transform:uppercase; letter-spacing:0.12em; margin-bottom:0.75rem;">
+            <span style="display:inline-block; width:8px; height:8px; background:#0084ff;"></span>
             Layanan Terkait & Konsultasi Gratis
         </div>
         <h3 style="font-size:1.35rem; font-weight:700; color:#0F172A; margin:0 0 0.75rem; letter-spacing:-0.02em;">
@@ -689,7 +689,7 @@ a { text-decoration: none; color: inherit; }
             Panca Jaya Equipment (PJE) siap membantu konsultasi pemilihan peralatan bengkel, pengadaan car lift, tyre changer, spooring, balancer, hingga layanan instalasi, pelatihan, dan purna jual di seluruh Indonesia.
         </p>
         <div style="display:flex; flex-wrap:wrap; gap:1rem; align-items:center;">
-            <button type="button" onclick="openOrderModal('Artikel: ' + {{ json_encode($article->title) }})" class="order-submit-btn-light" style="width:auto; padding:0.875rem 1.75rem; background:#DC2626; font-size:0.875rem;">
+            <button type="button" onclick="openOrderModal('Artikel: ' + {{ json_encode($article->title) }})" class="order-submit-btn-light" style="width:auto; padding:0.875rem 1.75rem; background:#0084ff; font-size:0.875rem;">
                 Konsultasi via WhatsApp
                 <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </button>
@@ -703,12 +703,12 @@ a { text-decoration: none; color: inherit; }
     <div class="ar-eeat-card">
         <div class="ar-eeat-top">
             <div class="ar-eeat-avatar">
-                <svg width="24" height="24" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+                <svg width="24" height="24" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24">
                     <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
                 </svg>
             </div>
             <div>
-                <div style="font-size:0.75rem; font-weight:700; color:#DC2626; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.25rem;">Ditulis & Ditinjau Oleh Tim Ahli</div>
+                <div style="font-size:0.75rem; font-weight:700; color:#0084ff; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.25rem;">Ditulis & Ditinjau Oleh Tim Ahli</div>
                 <div style="font-size:1.05rem; font-weight:700; color:#0F172A;">{{ $article->author ?? 'Tim Teknis ' . $companyName }}</div>
                 <div style="font-size:0.8125rem; color:#64748B;">Divisi Peralatan Bengkel & Layanan Teknis — {{ $companyName }}</div>
             </div>
@@ -722,7 +722,7 @@ a { text-decoration: none; color: inherit; }
     @if($article->faqs && count($article->faqs) > 0)
     <div class="ar-faq">
         <h2 class="ar-faq-title">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:#DC2626;">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:#0084ff;">
                 <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/>
             </svg>
             Pertanyaan Umum (FAQ)
@@ -827,7 +827,7 @@ a { text-decoration: none; color: inherit; }
                         </div>
                     @endif
                     @if($srv->category)
-                        <span class="ar-related-card-badge" style="background:#DC2626;border-color:#DC2626;">{{ $srv->category->name ?? 'Layanan' }}</span>
+                        <span class="ar-related-card-badge" style="background:#0084ff;border-color:#0084ff;">{{ $srv->category->name ?? 'Layanan' }}</span>
                     @endif
                 </div>
                 <div class="ar-related-card-body">

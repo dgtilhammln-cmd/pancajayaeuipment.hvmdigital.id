@@ -1,7 +1,7 @@
 {{-- Pengaturan Tipe Tampilan & Grid Produk --}}
 <div style="background:#ffffff; border:1.5px solid #E2E8F0; border-radius:12px; padding:1.25rem; margin-bottom:1.5rem; box-shadow:0 2px 8px rgba(0,0,0,0.03);">
   <div style="font-size:0.95rem; font-weight:800; color:#0F172A; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">
-    <svg width="18" height="18" fill="none" stroke="#DC2626" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+    <svg width="18" height="18" fill="none" stroke="#0084ff" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
     Pengaturan Tampilan Produk Homepage
   </div>
 
@@ -11,15 +11,15 @@
       <label class="pm-label">Pilih Tampilan Desain Card (Card Style)</label>
       @php $curCardStyle = $settings['product_card_style'] ?? 'style1'; @endphp
       <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
-        <label style="display:flex; align-items:flex-start; gap:0.75rem; border:2px solid {{ $curCardStyle === 'style1' ? '#DC2626' : '#E2E8F0' }}; border-radius:10px; padding:1rem; cursor:pointer; background:#fff; transition:border-color 0.2s;" onclick="document.querySelectorAll('.card-style-opt').forEach(el=>el.style.borderColor='#E2E8F0'); this.style.borderColor='#DC2626';" class="card-style-opt">
-          <input type="radio" name="product_card_style" value="style1" {{ $curCardStyle === 'style1' ? 'checked' : '' }} style="accent-color:#DC2626; margin-top:3px;">
+        <label style="display:flex; align-items:flex-start; gap:0.75rem; border:2px solid {{ $curCardStyle === 'style1' ? '#0084ff' : '#E2E8F0' }}; border-radius:10px; padding:1rem; cursor:pointer; background:#fff; transition:border-color 0.2s;" onclick="document.querySelectorAll('.card-style-opt').forEach(el=>el.style.borderColor='#E2E8F0'); this.style.borderColor='#0084ff';" class="card-style-opt">
+          <input type="radio" name="product_card_style" value="style1" {{ $curCardStyle === 'style1' ? 'checked' : '' }} style="accent-color:#0084ff; margin-top:3px;">
           <div>
             <div style="font-weight:800; color:#0F172A; font-size:0.9rem;">Style 1 — Kotak Industrial 1:1</div>
             <div style="font-size:0.775rem; color:#64748B; margin-top:2px;">Kartu putih, foto persegi 1:1 di atas, deskripsi ringkas, tombol panah kanan di pojok bawah.</div>
           </div>
         </label>
-        <label style="display:flex; align-items:flex-start; gap:0.75rem; border:2px solid {{ $curCardStyle === 'style2' ? '#DC2626' : '#E2E8F0' }}; border-radius:10px; padding:1rem; cursor:pointer; background:#fff; transition:border-color 0.2s;" onclick="document.querySelectorAll('.card-style-opt').forEach(el=>el.style.borderColor='#E2E8F0'); this.style.borderColor='#DC2626';" class="card-style-opt">
-          <input type="radio" name="product_card_style" value="style2" {{ $curCardStyle === 'style2' ? 'checked' : '' }} style="accent-color:#DC2626; margin-top:3px;">
+        <label style="display:flex; align-items:flex-start; gap:0.75rem; border:2px solid {{ $curCardStyle === 'style2' ? '#0084ff' : '#E2E8F0' }}; border-radius:10px; padding:1rem; cursor:pointer; background:#fff; transition:border-color 0.2s;" onclick="document.querySelectorAll('.card-style-opt').forEach(el=>el.style.borderColor='#E2E8F0'); this.style.borderColor='#0084ff';" class="card-style-opt">
+          <input type="radio" name="product_card_style" value="style2" {{ $curCardStyle === 'style2' ? 'checked' : '' }} style="accent-color:#0084ff; margin-top:3px;">
           <div>
             <div style="font-weight:800; color:#0F172A; font-size:0.9rem;">Style 2 — Landscape Polygon (Sesuai Gambar Referensi)</div>
             <div style="font-size:0.775rem; color:#64748B; margin-top:2px;">Kartu polygon sudut miring atas, nomor merah melayang (01, 02..), foto landscape 16:9 (1280x720) di bawah, floating black icon &amp; tombol panah ↗ merah. Swipe horizontal di mobile.</div>
@@ -69,7 +69,7 @@
 
   {{-- Summary Badge --}}
   <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:0.75rem 1rem; font-size:0.85rem; color:#475569; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
-    <span>Total produk yang tampil di Homepage: <strong id="grid-total-calc" style="color:#DC2626; font-size:1rem;">{{ ((int)($settings['product_grid_rows'] ?? 2)) * ((int)($settings['product_grid_cols'] ?? 4)) }}</strong> produk</span>
+    <span>Total produk yang tampil di Homepage: <strong id="grid-total-calc" style="color:#0084ff; font-size:1rem;">{{ ((int)($settings['product_grid_rows'] ?? 2)) * ((int)($settings['product_grid_cols'] ?? 4)) }}</strong> produk</span>
     <a href="{{ route('admin.services.index') }}" target="_blank" style="color:#2563EB; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:4px; font-size:0.8rem;">
       Kelola Seluruh Produk &raquo;
     </a>
@@ -94,8 +94,8 @@
         @php
           $isChecked = in_array((string)$srv->id, array_map('strval', $selectedManualIds));
         @endphp
-        <label class="manual-prod-item" data-name="{{ strtolower($srv->name) }}" style="display:flex; align-items:center; gap:0.6rem; background:#fff; border:1px solid {{ $isChecked ? '#DC2626' : '#E2E8F0' }}; border-radius:6px; padding:0.5rem 0.75rem; cursor:pointer; font-size:0.8125rem; transition:border-color 0.2s;">
-          <input type="checkbox" name="product_manual_ids[]" value="{{ $srv->id }}" {{ $isChecked ? 'checked' : '' }} onchange="onManualProductToggle(this)" style="accent-color:#DC2626; width:16px; height:16px;">
+        <label class="manual-prod-item" data-name="{{ strtolower($srv->name) }}" style="display:flex; align-items:center; gap:0.6rem; background:#fff; border:1px solid {{ $isChecked ? '#0084ff' : '#E2E8F0' }}; border-radius:6px; padding:0.5rem 0.75rem; cursor:pointer; font-size:0.8125rem; transition:border-color 0.2s;">
+          <input type="checkbox" name="product_manual_ids[]" value="{{ $srv->id }}" {{ $isChecked ? 'checked' : '' }} onchange="onManualProductToggle(this)" style="accent-color:#0084ff; width:16px; height:16px;">
           @if($srv->image_url)
             <img src="{{ $srv->image_url }}" alt="" style="width:34px; height:34px; object-fit:cover; border-radius:4px; flex-shrink:0;">
           @endif
@@ -127,7 +127,7 @@
   }
   function onManualProductToggle(cb) {
     const parent = cb.closest('.manual-prod-item');
-    if (parent) parent.style.borderColor = cb.checked ? '#DC2626' : '#E2E8F0';
+    if (parent) parent.style.borderColor = cb.checked ? '#0084ff' : '#E2E8F0';
     const checkedCount = document.querySelectorAll('input[name="product_manual_ids[]"]:checked').length;
     const countEl = document.getElementById('selected-prod-count');
     if (countEl) countEl.textContent = checkedCount;

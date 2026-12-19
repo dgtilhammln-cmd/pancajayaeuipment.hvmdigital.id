@@ -46,8 +46,8 @@
     }
 
     .sv-unified-bar:focus-within {
-        border-color: #DC2626 !important;
-        box-shadow: 0 6px 24px rgba(220, 38, 38, 0.12);
+        border-color: #0084ff !important;
+        box-shadow: 0 6px 24px rgba(0, 132, 255, 0.12);
     }
 
     /* Category Dropdown */
@@ -83,10 +83,10 @@
     .sv-cat-unified-btn:hover,
     .sv-cat-unified-dropdown.is-open .sv-cat-unified-btn {
         background: #F1F5F9;
-        color: #DC2626;
+        color: #0084ff;
     }
 
-    .sv-filter-icon { color: #DC2626; flex-shrink: 0; }
+    .sv-filter-icon { color: #0084ff; flex-shrink: 0; }
 
     .sv-cat-btn-text {
         max-width: 160px;
@@ -118,7 +118,7 @@
     .sv-cat-unified-dropdown.is-open .sv-cat-chevron,
     .sv-cat-unified-dropdown:hover .sv-cat-chevron {
         transform: rotate(180deg);
-        color: #DC2626;
+        color: #0084ff;
     }
 
     .sv-cat-dropdown-menu-bridge {
@@ -130,7 +130,7 @@
         min-width: 290px; max-width: 360px;
         background: #ffffff;
         border: 1.5px solid #CBD5E1;
-        border-top: 3px solid #DC2626;
+        border-top: 3px solid #0084ff;
         border-radius: 0 !important;
         box-shadow: 0 16px 36px rgba(15, 23, 42, 0.15);
         padding: 0.5rem 0; z-index: 1050;
@@ -168,8 +168,8 @@
         text-decoration: none !important; transition: all 0.15s ease;
         border-left: 3px solid transparent;
     }
-    .sv-cat-item-link:hover { background: #FEF2F2; color: #DC2626; border-left-color: #DC2626; }
-    .sv-cat-item-link.is-active { background: #0F172A; color: #ffffff; font-weight: 600; border-left-color: #DC2626; }
+    .sv-cat-item-link:hover { background: #FEF2F2; color: #0084ff; border-left-color: #0084ff; }
+    .sv-cat-item-link.is-active { background: #0F172A; color: #ffffff; font-weight: 600; border-left-color: #0084ff; }
 
     .sv-cat-item-name {
         display: inline-flex; align-items: center; gap: 0.4rem;
@@ -192,7 +192,7 @@
         color: #94A3B8; flex-shrink: 0;
         margin-left: 1rem; margin-right: 0.5rem; transition: color 0.2s;
     }
-    .sv-unified-bar:focus-within .sv-search-icon { color: #DC2626; }
+    .sv-unified-bar:focus-within .sv-search-icon { color: #0084ff; }
 
     .sv-unified-search-input {
         flex: 1; min-width: 0; border: none; outline: none;
@@ -209,11 +209,11 @@
         border: 1px solid #E2E8F0; cursor: pointer;
         transition: all 0.2s; margin-right: 0.5rem; flex-shrink: 0;
     }
-    .sv-search-clear:hover { background: #DC2626; color: #ffffff; border-color: #DC2626; }
+    .sv-search-clear:hover { background: #0084ff; color: #ffffff; border-color: #0084ff; }
 
     .sv-unified-search-btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-        background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+        background: linear-gradient(135deg, #0084ff 0%, #0084ff 100%);
         color: #ffffff; font-family: var(--font);
         font-size: 0.85rem; font-weight: 800;
         letter-spacing: 0.06em; text-transform: uppercase;
@@ -221,7 +221,7 @@
         cursor: pointer; transition: all 0.2s ease;
         flex-shrink: 0; height: 100%; box-sizing: border-box;
     }
-    .sv-unified-search-btn:hover { background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%); }
+    .sv-unified-search-btn:hover { background: linear-gradient(135deg, #0084ff 0%, #0084ff 100%); }
 
     /* Mobile Bar */
     @media (max-width: 640px) {
@@ -265,10 +265,10 @@
     }
     .sv-card * { text-decoration: none !important; }
     .sv-card:hover, .sv-card:focus {
-        border-color: #DC2626 !important;
+        border-color: #0084ff !important;
         outline: none !important;
         transform: translateY(-6px) !important;
-        box-shadow: 0 12px 24px rgba(220, 38, 38, 0.15) !important;
+        box-shadow: 0 12px 24px rgba(0, 132, 255, 0.15) !important;
     }
     .sv-card-img {
         width: 100%; aspect-ratio: 4 / 3 !important;
@@ -303,7 +303,7 @@
         border: 1px solid #334155;
     }
     .sv-card-cat-badge {
-        background: #DC2626; color: #ffffff;
+        background: #0084ff; color: #ffffff;
         font-size: 0.7rem; font-weight: 800;
         padding: 4px 8px; border-radius: 0 !important;
         margin-left: auto;
@@ -317,10 +317,10 @@
         color: var(--c-text); margin-bottom: 0.35rem;
         line-height: 1.4; font-family: var(--font); transition: color 0.3s;
     }
-    .sv-card:hover .sv-card-name { color: #DC2626; }
+    .sv-card:hover .sv-card-name { color: #0084ff; }
     .sv-card-model {
         font-size: 0.8rem; font-weight: 700;
-        color: #DC2626; margin-bottom: 0.6rem;
+        color: #0084ff; margin-bottom: 0.6rem;
         font-family: var(--font);
     }
     .sv-card-desc {
@@ -574,7 +574,7 @@
                 </svg>
                 <h3>Tidak Ada Peralatan Ditemukan</h3>
                 <p>Coba ubah kata kunci pencarian atau pilih kategori lain.</p>
-                <a href="{{ route('equipment') }}" style="display:inline-flex;align-items:center;gap:.5rem;margin-top:1.5rem;padding:.75rem 1.5rem;background:#DC2626;color:#fff;text-decoration:none;font-weight:700;font-family:var(--font);font-size:.875rem;">Reset Pencarian</a>
+                <a href="{{ route('equipment') }}" style="display:inline-flex;align-items:center;gap:.5rem;margin-top:1.5rem;padding:.75rem 1.5rem;background:#0084ff;color:#fff;text-decoration:none;font-weight:700;font-family:var(--font);font-size:.875rem;">Reset Pencarian</a>
             </div>
         @endforelse
     </div>

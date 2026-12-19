@@ -30,7 +30,7 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 
     $ctaEmailUrl = !empty($s['footer_cta_email_url']) ? $s['footer_cta_email_url'] : ('mailto:' . $ctaEmail);
     $ctaEmailLabel = !empty($s['footer_cta_email_label']) ? $s['footer_cta_email_label'] : 'EMAIL';
-    $ctaBg = !empty($s['footer_cta_bg']) ? $s['footer_cta_bg'] : '#DC2626';
+    $ctaBg = !empty($s['footer_cta_bg']) ? $s['footer_cta_bg'] : '#0084ff';
 
     // 3. Col 1: Brand, Bio, Socials, Engineer
     $footerLogo = !empty($s['footer_logo']) ? $s['footer_logo'] : (!empty($s['logo']) ? $s['logo'] : 'images/footer-logo-mse.png');
@@ -141,7 +141,7 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 
     // 6. Footer Colors & Bottom Bar
     $footerBgColor = !empty($s['footer_bg_color']) ? $s['footer_bg_color'] : '#0A0A0C';
-    $bottomBgColor = !empty($s['footer_bottom_bg']) ? $s['footer_bottom_bg'] : '#DC2626';
+    $bottomBgColor = !empty($s['footer_bottom_bg']) ? $s['footer_bottom_bg'] : '#0084ff';
     $footerCopyright = !empty($s['footer_copyright']) ? $s['footer_copyright'] : ('© 2004-' . date('Y') . ' Panca Jaya Equipment (PJE Group). All rights reserved.');
 
     $defaultBottomLinks = "Syarat & Ketentuan | /terms-and-conditions\nKebijakan Privasi | /privacy-policy\nHubungi Kami | /contact";
@@ -392,9 +392,9 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
     .mse-footer-logo-box {
         width: 48px;
         height: 48px;
-        border: 2px solid #DC2626;
+        border: 2px solid #0084ff;
         background: #FFFFFF;
-        color: #DC2626;
+        color: #0084ff;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -435,11 +435,11 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
     }
 
     .mse-footer-soc-circle:hover {
-        border-color: #DC2626;
-        background: #DC2626;
+        border-color: #0084ff;
+        background: #0084ff;
         color: #ffffff;
         transform: translateY(-3px);
-        box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+        box-shadow: 0 4px 12px rgba(0, 132, 255, 0.35);
     }
 
     /* Cutout Lady Engineer Photo */
@@ -579,7 +579,7 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
     .mse-footer-backtop {
         width: 44px;
         height: 44px;
-        background: #DC2626;
+        background: #0084ff;
         border: 2px solid rgba(255, 255, 255, 0.45);
         border-radius: 50%;
         color: #ffffff;
@@ -593,7 +593,7 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
     }
 
     .mse-footer-backtop:hover {
-        background: #B91C1C;
+        background: #0084ff;
         border-color: #ffffff;
         transform: translateY(-3px);
         box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);

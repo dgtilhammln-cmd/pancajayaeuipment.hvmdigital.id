@@ -109,8 +109,8 @@
     }
 
     .light-input:focus {
-        border-color: #DC2626;
-        box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+        border-color: #0084ff;
+        box-shadow: 0 0 0 3px rgba(0, 132, 255, 0.12);
     }
 
     .light-label {
@@ -207,13 +207,13 @@
             <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:1.25rem;">
                 <div>
                     <label class="light-label" for="order-name">Nama Lengkap <span
-                            style="color:#DC2626;">*</span></label>
+                            style="color:#0084ff;">*</span></label>
                     <input class="light-input" type="text" id="order-name" name="name" placeholder="Nama Anda" required
                         autocomplete="name">
                 </div>
                 <div>
                     <label class="light-label" for="order-phone">Telepon / WhatsApp <span
-                            style="color:#DC2626;">*</span></label>
+                            style="color:#0084ff;">*</span></label>
                     <input class="light-input" type="tel" id="order-phone" name="phone" placeholder="08xxxxxxxxxx"
                         required autocomplete="tel">
                 </div>
@@ -222,16 +222,16 @@
             <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:1.25rem;">
                 <div>
                     <label class="light-label" for="order-company">Perusahaan / Instansi <span
-                            style="color:#DC2626;">*</span></label>
+                            style="color:#0084ff;">*</span></label>
                     <input class="light-input" type="text" id="order-company" name="company"
                         placeholder="Nama instansi/perusahaan" required autocomplete="organization">
                 </div>
                 <div>
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
                         <label class="light-label" for="order-location" style="margin-bottom:0.5rem;">Lokasi / Kota <span
-                                style="color:#DC2626;">*</span></label>
+                                style="color:#0084ff;">*</span></label>
                         <button type="button" id="order-gps-btn" onclick="requestOrderGpsLocation(true)"
-                            style="background:none;border:none;padding:0;margin-bottom:0.5rem;font-size:0.72rem;font-weight:700;color:#DC2626;cursor:pointer;text-decoration:underline;">
+                            style="background:none;border:none;padding:0;margin-bottom:0.5rem;font-size:0.72rem;font-weight:700;color:#0084ff;cursor:pointer;text-decoration:underline;">
                             Deteksi GPS
                         </button>
                     </div>
@@ -243,14 +243,14 @@
 
             <div>
                 <label class="light-label" for="order-message">Pesan / Kebutuhan <span
-                        style="color:#DC2626;">*</span></label>
+                        style="color:#0084ff;">*</span></label>
                 <textarea class="light-input" id="order-message" name="message" rows="3" required
                     placeholder="Contoh: Saya membutuhkan penawaran Two Post Lift / Tyre Changer / Spooring 3D..." style="resize:vertical;min-height:90px;border-radius:0;"></textarea>
             </div>
 
             {{-- Error --}}
             <div id="order-error"
-                style="display:none;background:#FEF2F2;border:1px solid #FCA5A5;color:#991B1B;font-size:0.875rem;padding:0.875rem 1rem;border-radius:0;">
+                style="display:none;background:#FEF2F2;border:1px solid #93c5fd;color:#0084ff;font-size:0.875rem;padding:0.875rem 1rem;border-radius:0;">
             </div>
 
             {{-- Submit --}}

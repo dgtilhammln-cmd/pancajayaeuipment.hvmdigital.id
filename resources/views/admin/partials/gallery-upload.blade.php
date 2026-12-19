@@ -23,7 +23,7 @@
     <div class="existing-gal-item" id="exist_gal_{{ $index }}" style="position:relative;width:95px;height:95px;border-radius:12px;overflow:hidden;border:2px solid #E4E7F0;box-shadow:0 2px 8px rgba(0,0,0,0.05);flex-shrink:0;">
       <img src="{{ asset('storage/'.$g) }}" style="width:100%;height:100%;object-fit:cover;display:block;">
       <button type="button" onclick="removeExistingGallery('{{ $index }}', '{{ $g }}')" title="Hapus foto ini"
-              style="position:absolute;top:4px;right:4px;width:22px;height:22px;background:#EF4444;color:#fff;border:1.5px solid #fff;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(239,68,68,0.4);transition:transform .15s;"
+              style="position:absolute;top:4px;right:4px;width:22px;height:22px;background:#0084ff;color:#fff;border:1.5px solid #fff;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0, 132, 255,0.4);transition:transform .15s;"
               onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'">
         <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
@@ -139,7 +139,7 @@ function renderNewGalleryPreviews() {
     box.innerHTML = `
       <img src="${url}" style="width:100%;height:100%;object-fit:cover;display:block;">
       <button type="button" onclick="removeNewGalleryFile(${index})" title="Batal upload foto ini"
-              style="position:absolute;top:4px;right:4px;width:22px;height:22px;background:#EF4444;color:#fff;border:1.5px solid #fff;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(239,68,68,0.4);transition:transform .15s;"
+              style="position:absolute;top:4px;right:4px;width:22px;height:22px;background:#0084ff;color:#fff;border:1.5px solid #fff;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0, 132, 255,0.4);transition:transform .15s;"
               onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'">
         <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>

@@ -466,7 +466,7 @@
                                     <span style="color:#CBD5E1;">|</span>
                                     <button type="button" onclick="editSelectedAuthor()" style="color:#F59E0B;background:none;border:none;cursor:pointer;padding:0;" title="Edit Penulis Terpilih">Edit</button>
                                     <span style="color:#CBD5E1;">|</span>
-                                    <button type="button" onclick="deleteSelectedAuthor()" style="color:#EF4444;background:none;border:none;cursor:pointer;padding:0;" title="Hapus Penulis Terpilih">Hapus</button>
+                                    <button type="button" onclick="deleteSelectedAuthor()" style="color:#0084ff;background:none;border:none;cursor:pointer;padding:0;" title="Hapus Penulis Terpilih">Hapus</button>
                                 </div>
                             </div>
                             <select name="author" id="author-select" class="form-select">
@@ -485,7 +485,7 @@
                                     <span style="color:#CBD5E1;">|</span>
                                     <button type="button" onclick="editSelectedCategory()" style="color:#F59E0B;background:none;border:none;cursor:pointer;padding:0;" title="Edit Kategori Terpilih">Edit</button>
                                     <span style="color:#CBD5E1;">|</span>
-                                    <button type="button" onclick="deleteSelectedCategory()" style="color:#EF4444;background:none;border:none;cursor:pointer;padding:0;" title="Hapus Kategori Terpilih">Hapus</button>
+                                    <button type="button" onclick="deleteSelectedCategory()" style="color:#0084ff;background:none;border:none;cursor:pointer;padding:0;" title="Hapus Kategori Terpilih">Hapus</button>
                                 </div>
                             </div>
                             <select name="category" id="category-select" class="form-select">
@@ -821,7 +821,7 @@
                         showCancelButton: true,
                         confirmButtonText: 'Ya, Hapus',
                         cancelButtonText: 'Batal',
-                        confirmButtonColor: '#EF4444',
+                        confirmButtonColor: '#0084ff',
                     }).then((result) => {
                         if (result.isConfirmed) performDeleteAuthor(author);
                     });
@@ -928,7 +928,7 @@
                         showCancelButton: true,
                         confirmButtonText: 'Ya, Hapus',
                         cancelButtonText: 'Batal',
-                        confirmButtonColor: '#EF4444',
+                        confirmButtonColor: '#0084ff',
                     }).then((result) => {
                         if (result.isConfirmed) performDeleteCategory(cat);
                     });

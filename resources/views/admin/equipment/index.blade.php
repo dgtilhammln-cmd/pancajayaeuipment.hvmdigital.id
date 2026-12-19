@@ -9,7 +9,7 @@
     <h1 style="font-size:1.5rem;font-weight:800;color:#1E293B;margin:0 0 .25rem;letter-spacing:-.02em;">Kelola Peralatan</h1>
     <p style="font-size:.875rem;color:#94A3B8;margin:0;">{{ $items->count() }} peralatan terdaftar</p>
   </div>
-  <a href="{{ route('admin.equipment.create') }}" style="display:inline-flex;align-items:center;gap:.5rem;background:#DC2626;color:#fff;font-size:.875rem;font-weight:700;padding:.625rem 1.25rem;border-radius:12px;text-decoration:none;transition:all .2s;box-shadow:0 4px 14px rgba(220,38,38,0.35);" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+  <a href="{{ route('admin.equipment.create') }}" style="display:inline-flex;align-items:center;gap:.5rem;background:#0084ff;color:#fff;font-size:.875rem;font-weight:700;padding:.625rem 1.25rem;border-radius:12px;text-decoration:none;transition:all .2s;box-shadow:0 4px 14px rgba(0, 132, 255,0.35);" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
     Tambah Peralatan
   </a>
@@ -26,8 +26,8 @@
 {{-- STATS --}}
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-bottom:1.75rem;">
   <div style="background:#fff;border-radius:16px;padding:1.25rem 1.5rem;box-shadow:0 2px 12px rgba(0,0,0,0.04);display:flex;align-items:center;gap:1rem;">
-    <div style="width:44px;height:44px;background:rgba(220,38,38,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-      <svg width="20" height="20" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+    <div style="width:44px;height:44px;background:rgba(0, 132, 255,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+      <svg width="20" height="20" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
     </div>
     <div>
       <div style="font-size:1.5rem;font-weight:800;color:#1E293B;line-height:1;">{{ $items->count() }}</div>
@@ -103,12 +103,12 @@
           </td>
           {{-- Model --}}
           <td style="padding:.875rem 1.25rem;">
-            <div style="font-size:.8rem;color:#DC2626;font-weight:600;">{{ $item->model_type ?? '—' }}</div>
+            <div style="font-size:.8rem;color:#0084ff;font-weight:600;">{{ $item->model_type ?? '—' }}</div>
           </td>
           {{-- Category --}}
           <td style="padding:.875rem 1.25rem;">
             @if($item->category)
-              <span style="display:inline-flex;align-items:center;font-size:.7rem;font-weight:700;padding:.25rem .625rem;border-radius:0;background:#0F172A;color:#fff;border-left:3px solid #DC2626;">{{ $item->category }}</span>
+              <span style="display:inline-flex;align-items:center;font-size:.7rem;font-weight:700;padding:.25rem .625rem;border-radius:0;background:#0F172A;color:#fff;border-left:3px solid #0084ff;">{{ $item->category }}</span>
             @else
               <span style="color:#94A3B8;font-size:.8rem;">—</span>
             @endif
@@ -145,7 +145,7 @@
               </a>
               <form method="POST" action="{{ route('admin.equipment.destroy', $item->id) }}" onsubmit="return confirm('Hapus peralatan ini?')">
                 @csrf @method('DELETE')
-                <button type="submit" style="display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .875rem;background:#FEF2F2;color:#DC2626;border:1px solid #FECACA;border-radius:8px;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;" onmouseover="this.style.background='#DC2626';this.style.color='#fff'" onmouseout="this.style.background='#FEF2F2';this.style.color='#DC2626'">
+                <button type="submit" style="display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .875rem;background:#FEF2F2;color:#0084ff;border:1px solid #FECACA;border-radius:8px;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;" onmouseover="this.style.background='#0084ff';this.style.color='#fff'" onmouseout="this.style.background='#FEF2F2';this.style.color='#0084ff'">
                   <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>
                   Hapus
                 </button>
@@ -158,7 +158,7 @@
           <td colspan="7" style="padding:4rem;text-align:center;color:#94A3B8;">
             <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="margin:0 auto 1rem;display:block;opacity:.4;"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
             <div style="font-size:1.1rem;font-weight:600;color:#1E293B;margin-bottom:.5rem;">Belum ada peralatan</div>
-            <a href="{{ route('admin.equipment.create') }}" style="display:inline-block;margin-top:.75rem;padding:.5rem 1.25rem;background:#DC2626;color:#fff;border-radius:8px;text-decoration:none;font-size:.875rem;font-weight:600;">+ Tambah Sekarang</a>
+            <a href="{{ route('admin.equipment.create') }}" style="display:inline-block;margin-top:.75rem;padding:.5rem 1.25rem;background:#0084ff;color:#fff;border-radius:8px;text-decoration:none;font-size:.875rem;font-weight:600;">+ Tambah Sekarang</a>
           </td>
         </tr>
         @endforelse
@@ -168,7 +168,7 @@
 </div>
 
 <div style="margin-top:1rem;text-align:right;font-size:.8rem;color:#94A3B8;">
-  Data dari database lokal. Kunjungi <a href="{{ route('equipment') }}" target="_blank" style="color:#DC2626;text-decoration:none;">halaman publik</a> untuk melihat tampilan frontend.
+  Data dari database lokal. Kunjungi <a href="{{ route('equipment') }}" target="_blank" style="color:#0084ff;text-decoration:none;">halaman publik</a> untuk melihat tampilan frontend.
 </div>
 
 @endsection

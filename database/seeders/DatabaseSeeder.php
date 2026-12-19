@@ -193,9 +193,19 @@ class DatabaseSeeder extends Seeder
             ['key'=>'footer_col_1_links',         'value'=>"Tentang Kami | /about\nKatalog Produk | /product\nGaleri Proyek | /gallery\nArtikel & Panduan | /articles\nHubungi Kami | /contact", 'type'=>'textarea','group'=>'footer'],
             ['key'=>'footer_col_2_title',         'value'=>'Kategori Utama', 'type'=>'text','group'=>'footer'],
             ['key'=>'footer_col_2_links',         'value'=>"Two Post Lift | /k/two-post-lift-545654\nFour Post Lift | /k/four-post-lift-545657\nMesin Pembuka Ban | /k/mesin-pembuka-ban-545646\nMesin Balancing | /k/mesin-balancing-545650\nMesin Spooring | /k/mesin-spooring-545649", 'type'=>'textarea','group'=>'footer'],
+            ['key'=>'footer_cta_bg',              'value'=>'#0084ff', 'type'=>'text','group'=>'footer'],
+            ['key'=>'footer_bottom_bg',           'value'=>'#0084ff', 'type'=>'text','group'=>'footer'],
         ];
         foreach ($settings as $s) {
             Setting::updateOrCreate(['key' => $s['key']], array_merge($s, ['created_at'=>now(),'updated_at'=>now()]));
+        }
+
+        // Replace any remaining red hex colors in settings DB with #0084ff
+        foreach (Setting::all() as $row) {
+            if (!empty($row->value) && preg_match('/#(dc2626|ef4444|b91c1c|991b1b|f87171)/i', $row->value)) {
+                $row->value = preg_replace('/#(dc2626|ef4444|b91c1c|991b1b|f87171)/i', '#0084ff', $row->value);
+                $row->save();
+            }
         }
 
         // ── Gallery Projects (Cleared so gallery auto-hides until real images are uploaded) ───────────

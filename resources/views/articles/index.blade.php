@@ -202,10 +202,10 @@
         }
 
         .ar-card:hover, .ar-card:focus {
-            border-color: #DC2626 !important;
+            border-color: #0084ff !important;
             outline: none !important;
             transform: translateY(-6px) !important;
-            box-shadow: 0 12px 24px rgba(220, 38, 38, 0.15) !important;
+            box-shadow: 0 12px 24px rgba(0, 132, 255, 0.15) !important;
         }
 
         .ar-card-img {
@@ -239,7 +239,7 @@
             left: 12px;
             background: #0F172A;
             border: 1px solid #334155;
-            border-left: 3px solid #DC2626;
+            border-left: 3px solid #0084ff;
             color: #ffffff;
             font-size: 0.65rem;
             font-weight: 800;
@@ -288,7 +288,7 @@
         }
 
         .ar-card:hover .ar-card-title {
-            color: #DC2626;
+            color: #0084ff;
         }
 
         .ar-card-excerpt {
@@ -320,7 +320,7 @@
         }
 
         .ar-card-read {
-            color: #DC2626;
+            color: #0084ff;
             font-weight: 700;
             display: flex;
             align-items: center;
@@ -367,8 +367,8 @@
 
         .ar-pagination .page-item.active .page-link,
         .ar-pagination .page-item .page-link:hover {
-            background: #DC2626 !important;
-            border-color: #DC2626 !important;
+            background: #0084ff !important;
+            border-color: #0084ff !important;
             color: #fff !important;
         }
 
@@ -391,7 +391,7 @@
         }
 
         .ar-sidebar-card:hover {
-            border-color: #DC2626 !important;
+            border-color: #0084ff !important;
         }
 
         .ar-sidebar-title {
@@ -413,7 +413,7 @@
             content: '';
             width: 6px;
             height: 6px;
-            background: #DC2626;
+            background: #0084ff;
             border-radius: 0;
         }
 
@@ -435,7 +435,7 @@
         }
 
         .ar-cat-link:hover {
-            color: #DC2626;
+            color: #0084ff;
         }
 
         .ar-popular-item {
@@ -471,7 +471,7 @@
         }
 
         .ar-popular-item:hover .ar-popular-title {
-            color: #DC2626;
+            color: #0084ff;
         }
 
         .ar-popular-views {
@@ -547,22 +547,22 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%) !important;
+            background: linear-gradient(135deg, #0084ff 0%, #0084ff 100%) !important;
             color: #fff;
             font-family: var(--font);
             font-size: 0.9375rem;
             font-weight: 700;
             padding: 1rem 2rem;
             border-radius: 0 !important;
-            border: 1px solid #991B1B;
+            border: 1px solid #0084ff;
             cursor: pointer;
             text-decoration: none !important;
             transition: all 0.3s;
-            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.25);
+            box-shadow: 0 8px 20px rgba(0, 132, 255, 0.25);
         }
 
         .btn-primary-v2:hover {
-            background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%) !important;
+            background: linear-gradient(135deg, #0084ff 0%, #0084ff 100%) !important;
             transform: translateY(-2px);
             color: #fff !important;
         }
@@ -585,8 +585,8 @@
         }
 
         .btn-outline-v2:hover {
-            border-color: #DC2626 !important;
-            color: #DC2626 !important;
+            border-color: #0084ff !important;
+            color: #0084ff !important;
         }
 
         /* ════ RESPONSIVE ════ */
@@ -755,8 +755,8 @@
                     style="font-size:0.8125rem;color:{{ $sideTextColor }};opacity:0.85;line-height:1.6;margin-bottom:1.25rem;font-family:var(--font);">
                     {{ $sideDesc }}</p>
                 <a href="{{ $sideBtnUrl }}"
-                    style="display:inline-flex;align-items:center;gap:0.5rem;background:#DC2626;color:#ffffff;font-size:0.8125rem;font-weight:700;padding:0.75rem 1.5rem;border-radius:0 !important;text-decoration:none !important;font-family:var(--font);transition:background 0.2s;box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);"
-                    onmouseover="this.style.background='#B91C1C'" onmouseout="this.style.background='#DC2626'">
+                    style="display:inline-flex;align-items:center;gap:0.5rem;background:#0084ff;color:#ffffff;font-size:0.8125rem;font-weight:700;padding:0.75rem 1.5rem;border-radius:0 !important;text-decoration:none !important;font-family:var(--font);transition:background 0.2s;box-shadow: 0 4px 12px rgba(0, 132, 255, 0.3);"
+                    onmouseover="this.style.background='#0084ff'" onmouseout="this.style.background='#0084ff'">
                     {{ $sideBtnText }}
                     <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <polyline points="9 18 15 12 9 6" />

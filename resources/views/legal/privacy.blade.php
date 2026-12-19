@@ -38,7 +38,7 @@
     font-weight: 700;
     color: #0F172A;
     margin: 2.25rem 0 0.875rem;
-    border-left: 3px solid #DC2626;
+    border-left: 3px solid #0084ff;
     padding-left: 0.75rem;
     letter-spacing: -0.01em;
 }

@@ -273,8 +273,8 @@
         }
 
         .corp-social-circle:hover {
-            border-color: #DC2626;
-            background: #DC2626;
+            border-color: #0084ff;
+            background: #0084ff;
             color: #ffffff;
             transform: translateY(-1px);
         }
@@ -376,11 +376,11 @@
         }
 
         .corp-nav-link:hover {
-            color: #DC2626;
+            color: #0084ff;
         }
 
         .corp-nav-link.active {
-            color: #DC2626;
+            color: #0084ff;
             font-weight: 700;
         }
 
@@ -391,7 +391,7 @@
             left: 0;
             right: 0;
             height: 3.5px;
-            background: #DC2626;
+            background: #0084ff;
         }
 
         /* ── Corporate Dropdown Submenu (Desktop) ── */
@@ -409,7 +409,7 @@
             left: 0;
             right: 0;
             height: 3.5px;
-            background: #DC2626;
+            background: #0084ff;
         }
 
         .corp-nav-item.has-dropdown .corp-nav-link.active::before {
@@ -431,7 +431,7 @@
         .corp-nav-item.has-dropdown:hover .corp-nav-chevron-btn,
         .corp-nav-item.has-dropdown.is-open .corp-nav-chevron-btn,
         .corp-nav-item.has-dropdown.active .corp-nav-chevron-btn {
-            color: #DC2626;
+            color: #0084ff;
         }
 
         .corp-nav-chevron {
@@ -449,7 +449,7 @@
             }
 
             .corp-nav-item.has-dropdown:hover > .corp-nav-link {
-                color: #DC2626;
+                color: #0084ff;
             }
 
             .corp-nav-item.has-dropdown:hover > .corp-dropdown-menu {
@@ -468,7 +468,7 @@
             max-width: 340px;
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
-            border-top: 3px solid #DC2626;
+            border-top: 3px solid #0084ff;
             box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
             padding: 0.45rem 0;
             z-index: 10000;
@@ -506,8 +506,8 @@
         .corp-dropdown-link:hover,
         .corp-dropdown-link.active {
             background: #FEF2F2;
-            color: #DC2626;
-            border-left-color: #DC2626;
+            color: #0084ff;
+            border-left-color: #0084ff;
             padding-left: 1.35rem;
         }
 
@@ -522,7 +522,7 @@
 
         .corp-dropdown-link:hover .corp-dropdown-dot,
         .corp-dropdown-link.active .corp-dropdown-dot {
-            background: #DC2626;
+            background: #0084ff;
         }
 
         /* ── Mobile Drawer Accordion ── */
@@ -551,7 +551,7 @@
         }
 
         .corp-mob-link.active {
-            color: #DC2626;
+            color: #0084ff;
         }
 
         .corp-mob-toggle {
@@ -576,7 +576,7 @@
         .corp-mob-group.is-open .corp-mob-toggle {
             background: #FEF2F2;
             border-color: #FECACA;
-            color: #DC2626;
+            color: #0084ff;
         }
 
         .corp-mob-group.is-open .corp-mob-toggle svg {
@@ -619,7 +619,7 @@
 
         .corp-mob-sublink:hover,
         .corp-mob-sublink.active {
-            color: #DC2626;
+            color: #0084ff;
             background: #FEF2F2;
         }
 
@@ -650,7 +650,7 @@
         }
 
         .corp-cta-btn {
-            background: #DC2626;
+            background: #0084ff;
             color: #ffffff !important;
             padding: 0.65rem 1.4rem;
             border-radius: 8px;
@@ -661,15 +661,15 @@
             display: inline-flex;
             align-items: center;
             gap: 0.45rem;
-            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.28);
+            box-shadow: 0 4px 14px rgba(0, 132, 255, 0.28);
             transition: all 0.25s ease;
             white-space: nowrap;
         }
 
         .corp-cta-btn:hover {
-            background: #B91C1C;
+            background: #0084ff;
             transform: translateY(-1px);
-            box-shadow: 0 6px 18px rgba(220, 38, 38, 0.42);
+            box-shadow: 0 6px 18px rgba(0, 132, 255, 0.42);
         }
 
         .corp-hamburger-btn {
@@ -756,11 +756,11 @@
         }
 
         .corp-search-input:focus {
-            border-color: #DC2626;
+            border-color: #0084ff;
         }
 
         .corp-search-submit {
-            background: #DC2626;
+            background: #0084ff;
             color: #fff;
             border: none;
             border-radius: 6px;
@@ -815,7 +815,7 @@
                 <div class="corp-topbar-left">
                     @if($topbarEmail)
                         <a href="mailto:{{ $topbarEmail }}" class="corp-topbar-item">
-                            <svg width="15" height="15" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+                            <svg width="15" height="15" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24">
                                 <path
                                     d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                             </svg>
@@ -827,7 +827,7 @@
                     @endif
                     @if($topbarAddress)
                         <div class="corp-topbar-item">
-                            <svg width="15" height="15" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+                            <svg width="15" height="15" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24">
                                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
                                 <circle cx="12" cy="10" r="3" />
                             </svg>
@@ -1071,7 +1071,7 @@
                                             $childActive = ($childUrl !== '#' && ($currentUrl == $childUrl || $currentUrl == url($childUrl)));
                                         @endphp
                                         <a href="{{ $childUrl }}" onclick="closeCorpMobileDrawer()" class="corp-mob-sublink {{ $childActive ? 'active' : '' }}">
-                                            <span style="width:5px;height:5px;border-radius:50%;background:{{ $childActive ? '#DC2626' : '#CBD5E1' }};flex-shrink:0;"></span>
+                                            <span style="width:5px;height:5px;border-radius:50%;background:{{ $childActive ? '#0084ff' : '#CBD5E1' }};flex-shrink:0;"></span>
                                             <span>{{ $child['label'] }}</span>
                                         </a>
                                     @endforeach
@@ -1084,7 +1084,7 @@
                                 class="corp-mob-link {{ $isActive ? 'active' : '' }}">
                                 <span>{{ $link['label'] ?? 'Menu' }}</span>
                                 @if($isActive)
-                                    <span style="width:8px;height:8px;background:#DC2626;border-radius:50%;"></span>
+                                    <span style="width:8px;height:8px;background:#0084ff;border-radius:50%;"></span>
                                 @endif
                             </a>
                         </div>
@@ -1097,7 +1097,7 @@
         <div style="margin-top:auto;display:flex;flex-direction:column;gap:1rem;">
             @if($topbarEmail)
                 <div style="font-size:0.82rem;color:#475569;display:flex;align-items:center;gap:0.5rem;">
-                    <svg width="15" height="15" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+                    <svg width="15" height="15" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24">
                         <path
                             d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
@@ -1107,7 +1107,7 @@
 
             @if($topbarAddress)
                 <div style="font-size:0.82rem;color:#475569;display:flex;align-items:center;gap:0.5rem;">
-                    <svg width="15" height="15" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+                    <svg width="15" height="15" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24">
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
                         <circle cx="12" cy="10" r="3" />
                     </svg>

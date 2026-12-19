@@ -237,7 +237,7 @@
 
         .error-box {
             background: #F8FAFC;
-            border: 1px solid #FCA5A5;
+            border: 1px solid #93c5fd;
             padding: 0.875rem 1rem;
             margin-bottom: 1.25rem;
             color: #334155;

@@ -132,8 +132,8 @@
         }
 
         .sv-unified-bar:focus-within {
-            border-color: #DC2626 !important;
-            box-shadow: 0 6px 24px rgba(220, 38, 38, 0.12);
+            border-color: #0084ff !important;
+            box-shadow: 0 6px 24px rgba(0, 132, 255, 0.12);
         }
 
         /* Left: Category Filter Dropdown */
@@ -169,11 +169,11 @@
         .sv-cat-unified-btn:hover,
         .sv-cat-unified-dropdown.is-open .sv-cat-unified-btn {
             background: #F1F5F9;
-            color: #DC2626;
+            color: #0084ff;
         }
 
         .sv-filter-icon {
-            color: #DC2626;
+            color: #0084ff;
             flex-shrink: 0;
         }
 
@@ -208,7 +208,7 @@
         .sv-cat-unified-dropdown.is-open .sv-cat-chevron,
         .sv-cat-unified-dropdown:hover .sv-cat-chevron {
             transform: rotate(180deg);
-            color: #DC2626;
+            color: #0084ff;
         }
 
         /* Dropdown Menu (Industrial Geometric) */
@@ -229,7 +229,7 @@
             max-width: 360px;
             background: #ffffff;
             border: 1.5px solid #CBD5E1;
-            border-top: 3px solid #DC2626;
+            border-top: 3px solid #0084ff;
             border-radius: 0 !important;
             box-shadow: 0 16px 36px rgba(15, 23, 42, 0.15);
             padding: 0.5rem 0;
@@ -284,8 +284,8 @@
         .sv-cat-item-link:hover,
         .sv-cat-item-link.is-active {
             background: #FEF2F2;
-            color: #DC2626;
-            border-left-color: #DC2626;
+            color: #0084ff;
+            border-left-color: #0084ff;
         }
 
         .sv-cat-item-name {
@@ -304,7 +304,7 @@
         }
 
         .sv-cat-item-link.is-active .sv-cat-item-count {
-            background: #DC2626;
+            background: #0084ff;
             color: #ffffff;
         }
 
@@ -328,7 +328,7 @@
         }
 
         .sv-unified-bar:focus-within .sv-search-icon {
-            color: #DC2626;
+            color: #0084ff;
         }
 
         .sv-unified-search-input {
@@ -367,9 +367,9 @@
         }
 
         .sv-search-clear:hover {
-            background: #DC2626;
+            background: #0084ff;
             color: #ffffff;
-            border-color: #DC2626;
+            border-color: #0084ff;
         }
 
         /* Right: Search Button (Geometric Industrial Red) */
@@ -378,7 +378,7 @@
             align-items: center;
             justify-content: center;
             gap: 0.5rem;
-            background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+            background: linear-gradient(135deg, #0084ff 0%, #0084ff 100%);
             color: #ffffff;
             font-family: var(--font);
             font-size: 0.85rem;
@@ -396,7 +396,7 @@
         }
 
         .sv-unified-search-btn:hover {
-            background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%);
+            background: linear-gradient(135deg, #0084ff 0%, #0084ff 100%);
         }
 
         /* Mobile Responsive for Unified Bar */
@@ -587,10 +587,10 @@
 
         .sv-card:hover,
         .sv-card:focus {
-            border-color: #DC2626 !important;
+            border-color: #0084ff !important;
             outline: none !important;
             transform: translateY(-6px) !important;
-            box-shadow: 0 12px 24px rgba(220, 38, 38, 0.15) !important;
+            box-shadow: 0 12px 24px rgba(0, 132, 255, 0.15) !important;
         }
 
         .sv-card-img {
@@ -681,7 +681,7 @@
         }
 
         .sv-card-price-badge {
-            background: #DC2626;
+            background: #0084ff;
             color: #ffffff;
             font-size: 0.78rem;
             font-weight: 800;
@@ -709,7 +709,7 @@
             text-transform: uppercase;
             padding: 0.35rem 0.75rem;
             border-radius: 0 !important;
-            border-left: 3px solid #DC2626;
+            border-left: 3px solid #0084ff;
             margin-bottom: 0.875rem;
             align-self: flex-start;
             font-family: var(--font);
@@ -718,7 +718,7 @@
         .sv-card-cat svg {
             width: 10px;
             height: 10px;
-            color: #DC2626;
+            color: #0084ff;
         }
 
         .sv-card-name {
@@ -732,7 +732,7 @@
         }
 
         .sv-card:hover .sv-card-name {
-            color: #DC2626;
+            color: #0084ff;
         }
 
         .sv-card-desc {
@@ -750,7 +750,7 @@
             font-weight: 700;
             letter-spacing: 0.04em;
             text-transform: uppercase;
-            color: #DC2626 !important;
+            color: #0084ff !important;
             background: transparent !important;
             border: none !important;
             box-shadow: none !important;
@@ -770,20 +770,20 @@
 
         .sv-card-link svg {
             transition: transform 0.25s ease;
-            color: #DC2626;
+            color: #0084ff;
             flex-shrink: 0;
         }
 
         .sv-card:hover .sv-card-link {
             background: transparent !important;
             box-shadow: none !important;
-            color: #B91C1C !important;
+            color: #0084ff !important;
             transform: none !important;
         }
 
         .sv-card:hover .sv-card-link svg {
             transform: translateX(4px);
-            color: #B91C1C;
+            color: #0084ff;
         }
 
         /* EMPTY STATE */

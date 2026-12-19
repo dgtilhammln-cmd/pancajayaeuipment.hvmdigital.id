@@ -10,7 +10,7 @@
 
             @if($errors->any())
                 <div
-                    style="background:rgba(15, 23, 42,.1);border:1px solid rgba(15, 23, 42,.3);color:#fca5a5;padding:.875rem 1.25rem;border-radius:10px;margin-bottom:1.5rem;font-size:.875rem;">
+                    style="background:rgba(15, 23, 42,.1);border:1px solid rgba(15, 23, 42,.3);color:#93c5fd;padding:.875rem 1.25rem;border-radius:10px;margin-bottom:1.5rem;font-size:.875rem;">
                     <ul style="margin:0;padding-left:1rem;">@foreach($errors->all() as $e)
                     <li>{{ $e }}</li>@endforeach
                     </ul>

@@ -38,7 +38,7 @@
     font-weight: 700;
     color: #0F172A;
     margin: 2.25rem 0 0.875rem;
-    border-left: 3px solid #DC2626;
+    border-left: 3px solid #0084ff;
     padding-left: 0.75rem;
     letter-spacing: -0.01em;
 }
@@ -66,10 +66,10 @@
 }
 .legal-highlight {
     background: #FEF2F2;
-    border-left: 3px solid #DC2626;
+    border-left: 3px solid #0084ff;
     padding: 1.25rem 1.5rem;
     margin: 1.75rem 0;
-    color: #991B1B;
+    color: #0084ff;
     font-size: 0.925rem;
     line-height: 1.7;
 }

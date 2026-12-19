@@ -10,10 +10,10 @@
     font-size:.9rem;color:#1E293B;background:#fff;outline:none;transition:border-color .2s;
     box-sizing:border-box;font-family:'Montserrat',sans-serif;
   }
-  .eq-form-input:focus { border-color:#DC2626;box-shadow:0 0 0 3px rgba(220,38,38,0.08); }
+  .eq-form-input:focus { border-color:#0084ff;box-shadow:0 0 0 3px rgba(0, 132, 255,0.08); }
   .eq-form-textarea { resize:vertical;min-height:100px; }
   .eq-form-hint { font-size:.75rem;color:#94A3B8;margin-top:.35rem; }
-  .eq-form-error { font-size:.75rem;color:#DC2626;margin-top:.35rem;font-weight:600; }
+  .eq-form-error { font-size:.75rem;color:#0084ff;margin-top:.35rem;font-weight:600; }
   .eq-toggle-wrap { display:flex;align-items:center;gap:.75rem; }
   .eq-toggle { position:relative;display:inline-block;width:48px;height:26px; }
   .eq-toggle input { opacity:0;width:0;height:0; }
@@ -25,7 +25,7 @@
     position:absolute;content:'';height:20px;width:20px;left:3px;bottom:3px;
     background:#fff;border-radius:50%;transition:.3s;box-shadow:0 2px 4px rgba(0,0,0,0.2);
   }
-  .eq-toggle input:checked + .eq-toggle-slider { background:#DC2626; }
+  .eq-toggle input:checked + .eq-toggle-slider { background:#0084ff; }
   .eq-toggle input:checked + .eq-toggle-slider::before { transform:translateX(22px); }
 </style>
 
@@ -40,8 +40,8 @@
   {{-- Error Summary --}}
   @if($errors->any())
     <div style="background:#FEF2F2;border:1px solid #FECACA;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1.5rem;">
-      <div style="font-size:.875rem;font-weight:700;color:#DC2626;margin-bottom:.5rem;">Ada kesalahan:</div>
-      <ul style="margin:0;padding-left:1.25rem;font-size:.8rem;color:#DC2626;">
+      <div style="font-size:.875rem;font-weight:700;color:#0084ff;margin-bottom:.5rem;">Ada kesalahan:</div>
+      <ul style="margin:0;padding-left:1.25rem;font-size:.8rem;color:#0084ff;">
         @foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach
       </ul>
     </div>
@@ -59,13 +59,13 @@
           <div style="font-size:1rem;font-weight:800;color:#1E293B;margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:1px solid #F1F5F9;">Informasi Dasar</div>
 
           <div style="margin-bottom:1rem;">
-            <label class="eq-form-label">Brand / Merek <span style="color:#DC2626">*</span></label>
+            <label class="eq-form-label">Brand / Merek <span style="color:#0084ff">*</span></label>
             <input type="text" name="brand" class="eq-form-input" value="{{ old('brand') }}" placeholder="mis. KYORITSU, OMICRON, FLUKE" required>
             @error('brand')<div class="eq-form-error">{{ $message }}</div>@enderror
           </div>
 
           <div style="margin-bottom:1rem;">
-            <label class="eq-form-label">Nama / Fungsi Alat <span style="color:#DC2626">*</span></label>
+            <label class="eq-form-label">Nama / Fungsi Alat <span style="color:#0084ff">*</span></label>
             <input type="text" name="name" class="eq-form-input" value="{{ old('name') }}" placeholder="mis. Digital Multi Meter, Earthing Tester" required>
             @error('name')<div class="eq-form-error">{{ $message }}</div>@enderror
           </div>
@@ -77,7 +77,7 @@
           </div>
 
           <div style="margin-bottom:1rem;">
-            <label class="eq-form-label">Kategori <span style="color:#DC2626">*</span></label>
+            <label class="eq-form-label">Kategori <span style="color:#0084ff">*</span></label>
             <input type="text" name="category" class="eq-form-input" value="{{ old('category') }}" list="eq-cat-list" placeholder="mis. Pengujian Transformator, Alat Ukur" required>
             <datalist id="eq-cat-list">
               @foreach($categories as $cat)<option value="{{ $cat }}">@endforeach
@@ -130,12 +130,12 @@
               <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="margin:0 auto .75rem;display:block;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
               <div style="font-size:.85rem;font-weight:600;">Klik untuk pilih foto</div>
               <div style="font-size:.75rem;margin-top:.25rem;">JPG, PNG, WebP — maks. 5MB</div>
-              <div style="font-size:.75rem;color:#DC2626;margin-top:.25rem;">Akan dikonversi otomatis ke WebP</div>
+              <div style="font-size:.75rem;color:#0084ff;margin-top:.25rem;">Akan dikonversi otomatis ke WebP</div>
             </div>
           </div>
 
           <input type="file" id="imageInput" name="image" accept="image/*" style="display:none;" onchange="previewImg(this)">
-          <button type="button" onclick="document.getElementById('imageInput').click()" style="width:100%;padding:.6rem;background:#F1F5F9;border:1.5px solid #E2E8F0;border-radius:10px;font-size:.85rem;font-weight:600;color:#374151;cursor:pointer;transition:all .2s;" onmouseover="this.style.borderColor='#DC2626'" onmouseout="this.style.borderColor='#E2E8F0'">
+          <button type="button" onclick="document.getElementById('imageInput').click()" style="width:100%;padding:.6rem;background:#F1F5F9;border:1.5px solid #E2E8F0;border-radius:10px;font-size:.85rem;font-weight:600;color:#374151;cursor:pointer;transition:all .2s;" onmouseover="this.style.borderColor='#0084ff'" onmouseout="this.style.borderColor='#E2E8F0'">
             Pilih Foto
           </button>
           @error('image')<div class="eq-form-error" style="margin-top:.5rem;">{{ $message }}</div>@enderror
@@ -175,10 +175,10 @@
 
         {{-- Submit --}}
         <div style="display:flex;gap:.75rem;">
-          <a href="{{ route('admin.equipment.index') }}" style="flex:1;display:flex;align-items:center;justify-content:center;padding:.8rem;border:1.5px solid #E2E8F0;border-radius:12px;color:#64748B;text-decoration:none;font-size:.9rem;font-weight:600;transition:all .2s;" onmouseover="this.style.borderColor='#DC2626';this.style.color='#DC2626'" onmouseout="this.style.borderColor='#E2E8F0';this.style.color='#64748B'">
+          <a href="{{ route('admin.equipment.index') }}" style="flex:1;display:flex;align-items:center;justify-content:center;padding:.8rem;border:1.5px solid #E2E8F0;border-radius:12px;color:#64748B;text-decoration:none;font-size:.9rem;font-weight:600;transition:all .2s;" onmouseover="this.style.borderColor='#0084ff';this.style.color='#0084ff'" onmouseout="this.style.borderColor='#E2E8F0';this.style.color='#64748B'">
             Batal
           </a>
-          <button type="submit" style="flex:2;padding:.8rem;background:linear-gradient(135deg,#DC2626 0%,#991B1B 100%);color:#fff;border:none;border-radius:12px;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 14px rgba(220,38,38,0.35);" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='translateY(0)'">
+          <button type="submit" style="flex:2;padding:.8rem;background:linear-gradient(135deg,#0084ff 0%,#0084ff 100%);color:#fff;border:none;border-radius:12px;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 14px rgba(0, 132, 255,0.35);" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='translateY(0)'">
             Simpan Peralatan
           </button>
         </div>

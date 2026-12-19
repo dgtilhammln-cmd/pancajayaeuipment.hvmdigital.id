@@ -130,8 +130,10 @@ EOF
         # Remove any static sitemap.xml so Laravel dynamically generates /sitemap.xml from DB
         rm -f "$TARGET_DIR/public/sitemap.xml" "$TARGET_DIR/public_html/sitemap.xml" "$TARGET_DIR/public_html/sitemap.xsl"
         mkdir -p "$TARGET_DIR/public_html"
-        mkdir -p "$TARGET_DIR/public_html/images"
+        mkdir -p "$TARGET_DIR/public_html/images" "$TARGET_DIR/public_html/css" "$TARGET_DIR/public_html/js"
         cp -rf "$TARGET_DIR/public/images/"* "$TARGET_DIR/public_html/images/" 2>/dev/null || true
+        cp -rf "$TARGET_DIR/public/css/"* "$TARGET_DIR/public_html/css/" 2>/dev/null || true
+        cp -rf "$TARGET_DIR/public/js/"* "$TARGET_DIR/public_html/js/" 2>/dev/null || true
         rm -f "$TARGET_DIR/public_html/default.php" "$TARGET_DIR/public_html/index.html" 2>/dev/null || true
         [ -f "$TARGET_DIR/public/index.php" ]  && cp -f "$TARGET_DIR/public/index.php"  "$TARGET_DIR/public_html/index.php"
         [ -f "$TARGET_DIR/public/.htaccess" ]  && cp -f "$TARGET_DIR/public/.htaccess"   "$TARGET_DIR/public_html/.htaccess"

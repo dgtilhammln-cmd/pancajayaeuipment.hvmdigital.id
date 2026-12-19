@@ -42,7 +42,7 @@
       </div>
       {{-- Tombol X Hapus --}}
       <button type="button" onclick="clearSingleImgPreview('{{ $imgInputId }}', '{{ $imgPreviewId }}')" title="Hapus foto"
-              style="position:absolute;top:-8px;right:-8px;width:24px;height:24px;background:#EF4444;color:#fff;border:2px solid #fff;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(239,68,68,0.4);transition:transform .15s;"
+              style="position:absolute;top:-8px;right:-8px;width:24px;height:24px;background:#0084ff;color:#fff;border:2px solid #fff;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0, 132, 255,0.4);transition:transform .15s;"
               onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'">
         <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>

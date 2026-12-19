@@ -792,7 +792,7 @@
             left: 0;
             right: 0;
             height: 3px;
-            background: linear-gradient(90deg, var(--brand), var(--brand), #FCA5A5);
+            background: linear-gradient(90deg, var(--brand), var(--brand), #93c5fd);
             transform: scaleX(0);
             transform-origin: left;
             transition: transform 0.4s ease;
@@ -1415,7 +1415,7 @@
                 $h2Line1 = !empty($settings['hero_model2_line1']) ? $settings['hero_model2_line1'] : 'We design solutions';
                 $h2Prefix = !empty($settings['hero_model2_prefix']) ? $settings['hero_model2_prefix'] : 'that drive';
                 $h2Highlight = !empty($settings['hero_model2_highlight']) ? $settings['hero_model2_highlight'] : 'business.';
-                $h2HighlightColor = $settings['hero_model2_highlight_color'] ?? '#DC2626';
+                $h2HighlightColor = $settings['hero_model2_highlight_color'] ?? '#0084ff';
                 $h2HighlightTextColor = $settings['hero_model2_highlight_text_color'] ?? '#FFFFFF';
                 $h2Line1Bold = ($settings['hero_model2_line1_bold'] ?? '0') === '1';
                 $h2PrefixBold = ($settings['hero_model2_prefix_bold'] ?? '1') === '1';
@@ -1424,7 +1424,7 @@
                 $h2FontSize = $settings['hero_model2_font_size'] ?? 'medium';
 
                 $h2IconType = $settings['hero_model2_icon_type'] ?? 'sparkle';
-                $h2IconBg = $settings['hero_model2_icon_bg'] ?? '#DC2626';
+                $h2IconBg = $settings['hero_model2_icon_bg'] ?? '#0084ff';
                 $h2IconColor = $settings['hero_model2_icon_color'] ?? '#FFFFFF';
                 $h2IconCustomSvg = $settings['hero_model2_icon_svg'] ?? '';
 
@@ -1587,7 +1587,7 @@
                     background: {{ $h2IconBg }};
                     color: {{ $h2IconColor }};
                     flex-shrink: 0;
-                    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25);
+                    box-shadow: 0 4px 14px rgba(0, 132, 255, 0.25);
                     transition: transform 0.3s ease;
                 }
 
@@ -1619,7 +1619,7 @@
                     color: {{ $h2HighlightTextColor }} !important;
                     padding: 0.12em 0.42em;
                     border-radius: 4px;
-                    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.2);
+                    box-shadow: 0 4px 14px rgba(0, 132, 255, 0.2);
                 }
 
                 .mse-h2-highlight-box.mse-h2-shape-none {
@@ -1664,8 +1664,8 @@
                 }
 
                 .mse-h2-link:hover {
-                    color: #DC2626;
-                    text-decoration-color: #DC2626;
+                    color: #0084ff;
+                    text-decoration-color: #0084ff;
                 }
 
                 .mse-h2-link svg {
@@ -1674,7 +1674,7 @@
 
                 .mse-h2-link:hover svg {
                     transform: translate(3px, -3px);
-                    color: #DC2626;
+                    color: #0084ff;
                 }
 
                 /* ── Big Slider Banner (100% Mobile Friendly) ── */
@@ -1727,7 +1727,7 @@
                     opacity: 1;
                     width: 28px;
                     border-radius: 8px;
-                    background: #DC2626;
+                    background: #0084ff;
                 }
 
                 .mse-h2-swiper-btn {
@@ -1750,7 +1750,7 @@
                 }
 
                 .mse-h2-swiper-btn:hover {
-                    background: #DC2626;
+                    background: #0084ff;
                     color: #ffffff;
                     transform: scale(1.08);
                 }
@@ -2055,7 +2055,7 @@
                     width: 56px;
                     height: 56px;
                     background: #ffffff;
-                    color: #DC2626;
+                    color: #0084ff;
                     border-radius: 12px;
                     display: inline-flex;
                     align-items: center;
@@ -2067,10 +2067,10 @@
                 }
 
                 .mse-hero-arrow-btn:hover {
-                    background: #DC2626;
+                    background: #0084ff;
                     color: #ffffff;
                     transform: translateY(-2px) scale(1.06);
-                    box-shadow: 0 8px 24px rgba(220, 38, 38, 0.35);
+                    box-shadow: 0 8px 24px rgba(0, 132, 255, 0.35);
                 }
 
                 .mse-hero-title {
@@ -2157,7 +2157,7 @@
                     font-weight: 800;
                     letter-spacing: 0.08em;
                     text-transform: uppercase;
-                    color: #DC2626;
+                    color: #0084ff;
                     margin-bottom: 0.25rem;
                 }
 
@@ -2198,7 +2198,7 @@
                 }
 
                 .mse-req {
-                    color: #DC2626;
+                    color: #0084ff;
                     font-weight: 800;
                 }
 
@@ -2254,7 +2254,7 @@
 
                 /* Red CTA Submit Button - SUDUT TAJAM */
                 .mse-hero-submit-btn {
-                    background: #DC2626;
+                    background: #0084ff;
                     color: #ffffff;
                     border: none;
                     border-radius: 0 !important;
@@ -2270,15 +2270,15 @@
                     gap: 0.6rem;
                     margin-top: 0.35rem;
                     transition: all 0.25s ease;
-                    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+                    box-shadow: 0 4px 14px rgba(0, 132, 255, 0.35);
                     font-family: 'Montserrat', sans-serif;
                     width: 100%;
                 }
 
                 .mse-hero-submit-btn:hover {
-                    background: #B91C1C;
+                    background: #0084ff;
                     transform: translateY(-2px);
-                    box-shadow: 0 8px 20px rgba(220, 38, 38, 0.5);
+                    box-shadow: 0 8px 20px rgba(0, 132, 255, 0.5);
                 }
 
                 .mse-hero-submit-btn:active {
@@ -2350,7 +2350,7 @@
                 }
 
                 .mse-hero-modal-close:hover {
-                    background: #DC2626;
+                    background: #0084ff;
                     color: #ffffff;
                 }
 
@@ -3144,7 +3144,7 @@
         .mse-badge-dot {
             width: 8px;
             height: 8px;
-            background: #DC2626;
+            background: #0084ff;
             border-radius: 50%;
             flex-shrink: 0;
         }
@@ -3206,7 +3206,7 @@
         }
 
         .mse-client-plus {
-            background: #DC2626;
+            background: #0084ff;
             color: #fff;
             font-size: 0.65rem;
         }
@@ -3238,7 +3238,7 @@
             position: absolute;
             bottom: 0;
             right: 0;
-            background: #DC2626;
+            background: #0084ff;
             color: #fff;
             font-size: 0.8rem;
             font-weight: 600;
@@ -3369,7 +3369,7 @@
         }
 
         .mse-badge-wings {
-            fill: #DC2626;
+            fill: #0084ff;
             transition: fill 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -3398,7 +3398,7 @@
         }
 
         .mse-stat-card:hover .mse-badge-shield {
-            fill: #DC2626;
+            fill: #0084ff;
         }
 
         /* Values & Labels */
@@ -3406,7 +3406,7 @@
             font-family: 'Montserrat', sans-serif;
             font-size: clamp(1.85rem, 2.4vw, 2.3rem);
             font-weight: 700;
-            color: #DC2626;
+            color: #0084ff;
             line-height: 1;
             margin: 0 0 0.5rem;
             letter-spacing: -0.02em;
@@ -3474,7 +3474,7 @@
                 -webkit-overflow-scrolling: touch;
                 border: 1px solid #E5E7EB;
                 scrollbar-width: thin;
-                scrollbar-color: #DC2626 #F1F5F9;
+                scrollbar-color: #0084ff #F1F5F9;
             }
 
             .mse-stats-grid::-webkit-scrollbar {
@@ -3482,7 +3482,7 @@
             }
 
             .mse-stats-grid::-webkit-scrollbar-thumb {
-                background: #DC2626;
+                background: #0084ff;
                 border-radius: 4px;
             }
 
@@ -3779,8 +3779,8 @@
 
         .cv-cat-card:hover {
             transform: translateY(-6px);
-            border-color: #DC2626 !important;
-            box-shadow: 0 16px 36px rgba(220, 38, 38, 0.2);
+            border-color: #0084ff !important;
+            box-shadow: 0 16px 36px rgba(0, 132, 255, 0.2);
         }
 
         .cv-cat-card-img-wrap {
@@ -3840,7 +3840,7 @@
         }
 
         .cv-cat-card:hover .cv-cat-card-name {
-            color: #DC2626;
+            color: #0084ff;
         }
 
         .cv-cat-card-desc {
@@ -3868,21 +3868,21 @@
         .cv-cat-card-arrow-btn {
             width: 34px;
             height: 34px;
-            background: #DC2626;
+            background: #0084ff;
             color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 0 !important;
-            border: 1px solid #991B1B;
+            border: 1px solid #0084ff;
             transition: all 0.25s ease;
-            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3);
+            box-shadow: 0 4px 10px rgba(0, 132, 255, 0.3);
             flex-shrink: 0;
         }
 
         .cv-cat-card:hover .cv-cat-card-arrow-btn {
-            background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%);
-            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.5);
+            background: linear-gradient(135deg, #0084ff 0%, #0084ff 100%);
+            box-shadow: 0 6px 16px rgba(0, 132, 255, 0.5);
             transform: translateX(3px);
         }
 
@@ -3927,14 +3927,14 @@
             left: 50%;
             transform: translateX(-50%);
             z-index: 10;
-            background: #DC2626;
+            background: #0084ff;
             color: #ffffff;
             font-size: 0.85rem;
             font-weight: 800;
             letter-spacing: 0.05em;
             padding: 4px 14px;
             border-radius: 0 !important;
-            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+            box-shadow: 0 4px 12px rgba(0, 132, 255, 0.4);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -3978,7 +3978,7 @@
         }
 
         .cv-card2:hover .cv-card2-title {
-            color: #DC2626;
+            color: #0084ff;
         }
 
         .cv-card2-desc {
@@ -4064,20 +4064,20 @@
             z-index: 5;
             width: 42px;
             height: 42px;
-            background: #DC2626;
+            background: #0084ff;
             color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 0 !important;
-            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.45);
+            box-shadow: 0 6px 16px rgba(0, 132, 255, 0.45);
             transition: all 0.25s ease;
         }
 
         .cv-card2:hover .cv-card2-arrow-btn {
-            background: #B91C1C;
+            background: #0084ff;
             transform: translateX(-50%) scale(1.1);
-            box-shadow: 0 8px 22px rgba(220, 38, 38, 0.6);
+            box-shadow: 0 8px 22px rgba(0, 132, 255, 0.6);
         }
 
         /* Tablet Responsive for Style 2 */
@@ -4203,8 +4203,8 @@
             }
 
             .cv-cat-mob-arrow:active {
-                background: #DC2626;
-                border-color: #DC2626;
+                background: #0084ff;
+                border-color: #0084ff;
                 transform: scale(0.95);
             }
 
@@ -4226,7 +4226,7 @@
             .cv-cat-mob-dot.active {
                 width: 22px;
                 border-radius: 0 !important;
-                background: #DC2626;
+                background: #0084ff;
             }
         }
 
@@ -4272,14 +4272,14 @@
         }
 
         .cv-catalog-btn-single:hover {
-            background: rgba(220, 38, 38, 0.15) !important;
+            background: rgba(0, 132, 255, 0.15) !important;
             border-radius: 50% !important;
             transform: translateX(4px) !important;
             box-shadow: none !important;
         }
 
         .cv-catalog-btn-single:hover svg {
-            stroke: #DC2626 !important;
+            stroke: #0084ff !important;
         }
 
         .cv-catalog-nav {
@@ -4302,8 +4302,8 @@
         }
 
         .cv-catalog-nav-btn:hover {
-            background: #DC2626 !important;
-            border-color: #DC2626 !important;
+            background: #0084ff !important;
+            border-color: #0084ff !important;
             color: #fff;
         }
 
@@ -4581,7 +4581,7 @@
                                             @endif
                                             @if($product->price && $product->price > 0)
                                                 <div
-                                                    style="background:#DC2626; color:#ffffff; font-size:0.75rem; font-weight:800; padding:3px 8px; border-radius:0 !important; margin-left:auto;">
+                                                    style="background:#0084ff; color:#ffffff; font-size:0.75rem; font-weight:800; padding:3px 8px; border-radius:0 !important; margin-left:auto;">
                                                     {{ $product->formatted_price }}
                                                 </div>
                                             @endif
@@ -5287,8 +5287,8 @@
                 <div style="display: flex; flex-wrap: wrap; gap: 4rem; justify-content: space-between; margin-bottom: 2rem;">
                     {{-- Left: Label + Heading (font Montserrat, sama dengan About) --}}
                     <div style="flex: 1; min-width: 300px;" data-aos="fade-right">
-                        <div style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; color: #DC2626; text-transform: uppercase; margin-bottom: 0.9rem;">
-                            <span style="display: inline-block; width: 10px; height: 10px; background: #DC2626;"></span>
+                        <div style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; color: #0084ff; text-transform: uppercase; margin-bottom: 0.9rem;">
+                            <span style="display: inline-block; width: 10px; height: 10px; background: #0084ff;"></span>
                             Jangkauan Layanan Asia Tenggara
                         </div>
                         <h2 style="font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; margin: 0; color: {{ $kotaTitleColor }};">
@@ -5481,20 +5481,20 @@
                             // Surabaya HQ: prominent red pin
                             ctx.beginPath();
                             ctx.arc(cx, cy, 8, 0, Math.PI * 2);
-                            ctx.strokeStyle = '#DC2626';
+                            ctx.strokeStyle = '#0084ff';
                             ctx.lineWidth = 2;
                             ctx.stroke();
 
                             ctx.beginPath();
                             ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
-                            ctx.fillStyle = '#DC2626';
+                            ctx.fillStyle = '#0084ff';
                             ctx.fill();
 
                             // Red label badge
                             ctx.font = "bold 10px 'Montserrat', sans-serif";
                             var txt = c.name;
                             var tw = ctx.measureText(txt).width;
-                            ctx.fillStyle = '#DC2626';
+                            ctx.fillStyle = '#0084ff';
                             ctx.fillRect(cx - tw/2 - 6, cy - 24, tw + 12, 16);
                             ctx.fillStyle = '#FFFFFF';
                             ctx.textAlign = 'center';
@@ -5698,9 +5698,9 @@
         }
 
         .cv-article-card-v2:hover {
-            border-color: #DC2626 !important;
+            border-color: #0084ff !important;
             transform: translateY(-6px);
-            box-shadow: 0 12px 24px rgba(220, 38, 38, 0.15);
+            box-shadow: 0 12px 24px rgba(0, 132, 255, 0.15);
         }
 
         .cv-article-img-wrap {
@@ -5732,7 +5732,7 @@
             font-weight: 800;
             padding: 4px 10px;
             border-radius: 0 !important;
-            border-left: 3px solid #DC2626;
+            border-left: 3px solid #0084ff;
             text-transform: uppercase;
             letter-spacing: 0.1em;
         }
@@ -5783,7 +5783,7 @@
         }
 
         .cv-article-read-v2 {
-            color: #DC2626;
+            color: #0084ff;
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
@@ -5802,7 +5802,7 @@
         }
 
         .cv-article-card-v2:hover .cv-article-read-v2 {
-            color: #B91C1C;
+            color: #0084ff;
         }
 
         .cv-article-card-v2:hover .cv-article-read-v2 svg {
@@ -5956,7 +5956,7 @@
                 ],
                 [
                     'question' => 'Bagaimana cara konsultasi atau meminta penawaran harga?',
-                    'answer'   => 'Untuk konsultasi gratis dan penawaran harga, silakan klik tombol WhatsApp untuk terhubung dengan tim kami (Bp. Yulius 0821-3400-0565 / Bp. David 0811-3295-456) atau kunjungi <a href="/contact" style="color:#DC2626;font-weight:700;text-decoration:underline;">Halaman Kontak</a> kami.',
+                    'answer'   => 'Untuk konsultasi gratis dan penawaran harga, silakan klik tombol WhatsApp untuk terhubung dengan tim kami (Bp. Yulius 0821-3400-0565 / Bp. David 0811-3295-456) atau kunjungi <a href="/contact" style="color:#0084ff;font-weight:700;text-decoration:underline;">Halaman Kontak</a> kami.',
                     'show'     => '1'
                 ]
             ];
@@ -5965,7 +5965,7 @@
 
     {{-- ═════════════════════════════════════════════════════════════════════ --}}
     {{-- SECTION: EDUKASI & STANDAR TEKNIS (100% SAMA REF IMAGE 5-CARD GRID)   --}}
-    {{-- Sudut Lancip (border-radius:0), Aksen Merah (#DC2626), Mobile-Friendly--}}
+    {{-- Sudut Lancip (border-radius:0), Aksen Merah (#0084ff), Mobile-Friendly--}}
     {{-- Typography & Warna matching Section About Us                          --}}
     {{-- ═════════════════════════════════════════════════════════════════════ --}}
     @if(($settings['section_show_edukasi'] ?? '1') === '1')
@@ -6040,7 +6040,7 @@
                         {{-- Card 1 --}}
                         <div class="mse-edu-card">
                             <div class="mse-edu-card-top">
-                                <svg class="mse-edu-quote-svg" width="30" height="24" viewBox="0 0 24 24" fill="#DC2626">
+                                <svg class="mse-edu-quote-svg" width="30" height="24" viewBox="0 0 24 24" fill="#0084ff">
                                     <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
                                 </svg>
                             </div>
@@ -6058,7 +6058,7 @@
                                     <span class="mse-edu-author-role">{{ $c1Role }}</span>
                                 </div>
                                 <div class="mse-edu-corner-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0084ff" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
                                 </div>
                             </div>
                         </div>
@@ -6066,7 +6066,7 @@
                         {{-- Card 2 --}}
                         <div class="mse-edu-card">
                             <div class="mse-edu-card-top">
-                                <svg class="mse-edu-quote-svg" width="30" height="24" viewBox="0 0 24 24" fill="#DC2626">
+                                <svg class="mse-edu-quote-svg" width="30" height="24" viewBox="0 0 24 24" fill="#0084ff">
                                     <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
                                 </svg>
                             </div>
@@ -6084,7 +6084,7 @@
                                     <span class="mse-edu-author-role">{{ $c2Role }}</span>
                                 </div>
                                 <div class="mse-edu-corner-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0084ff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
                                 </div>
                             </div>
                         </div>
@@ -6104,7 +6104,7 @@
                             {{-- Bottom Floating Content --}}
                             <div class="mse-edu-hero-bottom">
                                 <div class="mse-edu-hero-quote-icon">
-                                    <svg width="34" height="28" viewBox="0 0 24 24" fill="#DC2626">
+                                    <svg width="34" height="28" viewBox="0 0 24 24" fill="#0084ff">
                                         <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
                                     </svg>
                                 </div>
@@ -6144,7 +6144,7 @@
                         {{-- Card 3 --}}
                         <div class="mse-edu-card">
                             <div class="mse-edu-card-top">
-                                <svg class="mse-edu-quote-svg" width="30" height="24" viewBox="0 0 24 24" fill="#DC2626">
+                                <svg class="mse-edu-quote-svg" width="30" height="24" viewBox="0 0 24 24" fill="#0084ff">
                                     <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
                                 </svg>
                             </div>
@@ -6162,7 +6162,7 @@
                                     <span class="mse-edu-author-role">{{ $c3Role }}</span>
                                 </div>
                                 <div class="mse-edu-corner-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0084ff" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                                 </div>
                             </div>
                         </div>
@@ -6170,7 +6170,7 @@
                         {{-- Card 4 --}}
                         <div class="mse-edu-card">
                             <div class="mse-edu-card-top">
-                                <svg class="mse-edu-quote-svg" width="30" height="24" viewBox="0 0 24 24" fill="#DC2626">
+                                <svg class="mse-edu-quote-svg" width="30" height="24" viewBox="0 0 24 24" fill="#0084ff">
                                     <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
                                 </svg>
                             </div>
@@ -6188,7 +6188,7 @@
                                     <span class="mse-edu-author-role">{{ $c4Role }}</span>
                                 </div>
                                 <div class="mse-edu-corner-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0084ff" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
                                 </div>
                             </div>
                         </div>
@@ -6250,7 +6250,7 @@
             .mse-edu-card {
                 background: #FFFFFF;
                 border: 1.5px solid #E2E8F0;
-                border-top: 3.5px solid #DC2626;
+                border-top: 3.5px solid #0084ff;
                 border-radius: 0 !important;
                 padding: 2rem 1.75rem;
                 display: flex;
@@ -6264,7 +6264,7 @@
                 transform: translateY(-4px);
                 box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
                 border-color: #CBD5E1;
-                border-top-color: #DC2626;
+                border-top-color: #0084ff;
             }
             .mse-edu-quote-text {
                 font-size: 0.95rem;
@@ -6306,7 +6306,7 @@
                 letter-spacing: 0.05em;
             }
             .mse-edu-avatar-fallback.hero {
-                background: #DC2626;
+                background: #0084ff;
             }
             .mse-edu-author-name {
                 font-size: 0.92rem;
@@ -6332,13 +6332,13 @@
                 position: relative;
                 border-radius: 0 !important;
                 overflow: hidden;
-                border: 2px solid #DC2626;
+                border: 2px solid #0084ff;
                 display: flex;
                 flex-direction: column;
                 justify-content: space-between;
                 min-height: 540px;
                 height: 100%;
-                box-shadow: 0 10px 32px rgba(220, 38, 38, 0.12);
+                box-shadow: 0 10px 32px rgba(0, 132, 255, 0.12);
             }
             .mse-edu-hero-bg {
                 position: absolute;
@@ -6364,7 +6364,7 @@
             }
             .mse-edu-hero-tag {
                 display: inline-block;
-                background: #DC2626;
+                background: #0084ff;
                 color: #FFFFFF;
                 font-size: 0.72rem;
                 font-weight: 800;
@@ -6372,7 +6372,7 @@
                 text-transform: uppercase;
                 padding: 5px 12px;
                 border-radius: 0 !important;
-                box-shadow: 0 2px 8px rgba(220,38,38,0.3);
+                box-shadow: 0 2px 8px rgba(0, 132, 255,0.3);
             }
             .mse-edu-hero-bottom {
                 position: relative;
@@ -6418,8 +6418,8 @@
             }
             .mse-edu-nav-arrow.active,
             .mse-edu-nav-arrow:hover {
-                background: #DC2626;
-                border-color: #DC2626;
+                background: #0084ff;
+                border-color: #0084ff;
             }
 
             /* Responsive */
@@ -6450,7 +6450,7 @@
             
             <div class="mse-faq-container" data-aos="fade-up">
                 <div style="text-align: center; max-width: 760px; margin: 0 auto 3rem;">
-                    <div style="display: inline-block; font-size: 0.75rem; font-weight: 800; color: #DC2626; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem;">
+                    <div style="display: inline-block; font-size: 0.75rem; font-weight: 800; color: #0084ff; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem;">
                         Tanya Jawab Teknis
                     </div>
                     <h2 style="font-size: clamp(1.6rem, 2.8vw, 2.35rem); font-weight: 700; color: #0F172A; margin: 0 0 1rem; line-height: 1.25;">
@@ -6471,7 +6471,7 @@
                             <details class="mse-faq-item" style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 0; overflow: hidden; transition: all 0.25s ease;" {{ $fIndex === 0 ? 'open' : '' }}>
                                 <summary style="padding: 1.25rem 1.75rem; font-size: 1.05rem; font-weight: 700; color: #0F172A; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none;">
                                     <span>{{ $qText }}</span>
-                                    <svg class="mse-faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.5" style="transition: transform 0.25s ease; flex-shrink: 0; margin-left: 1rem;">
+                                    <svg class="mse-faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0084ff" stroke-width="2.5" style="transition: transform 0.25s ease; flex-shrink: 0; margin-left: 1rem;">
                                         <polyline points="6 9 12 15 18 9"></polyline>
                                     </svg>
                                 </summary>
@@ -6492,14 +6492,14 @@
             display: none;
         }
         .mse-faq-item[open] {
-            border-color: #DC2626 !important;
-            box-shadow: 0 8px 24px rgba(220, 38, 38, 0.08);
+            border-color: #0084ff !important;
+            box-shadow: 0 8px 24px rgba(0, 132, 255, 0.08);
         }
         .mse-faq-item[open] summary .mse-faq-icon {
             transform: rotate(180deg);
         }
         .mse-faq-item summary:hover {
-            color: #DC2626;
+            color: #0084ff;
         }
     </style>
 

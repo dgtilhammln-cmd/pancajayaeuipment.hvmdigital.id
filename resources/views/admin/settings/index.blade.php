@@ -692,12 +692,12 @@ button[style*="background:rgba(37,211,102,.15)"]:hover {
     <div style="background:#FFFFFF;border:1px solid #E2E8F0;box-shadow:0 4px 15px rgba(0,0,0,0.03);border-radius:10px;padding:1.5rem;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:0.75rem;">
         <div style="display:flex;align-items:center;gap:.5rem;">
-          <svg width="18" height="18" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+          <svg width="18" height="18" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24">
             <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
           </svg>
           <div style="font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0F172A;">Media Sosial Terpusat (Header & Footer)</div>
         </div>
-        <span style="font-size:0.75rem; font-weight:700; color:#DC2626; background:#FEE2E2; padding:3px 10px; border-radius:6px; border:1px solid #FECACA;">Pilih Maksimal 4 Sosmed Aktif</span>
+        <span style="font-size:0.75rem; font-weight:700; color:#0084ff; background:#e0f2fe; padding:3px 10px; border-radius:6px; border:1px solid #FECACA;">Pilih Maksimal 4 Sosmed Aktif</span>
       </div>
       <p style="font-size:.75rem;color:#64748B;margin-bottom:1.25rem;line-height:1.6;">
         Tautan media sosial di bawah ini digunakan secara seragam di <strong>Header Opsi 2</strong> dan <strong>Footer Website</strong>. Centang kotak di samping untuk mengaktifkan (maksimal 4 aktif bersamaan).

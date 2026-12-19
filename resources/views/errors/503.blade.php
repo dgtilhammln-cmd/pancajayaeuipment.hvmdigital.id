@@ -52,9 +52,9 @@ body { background: var(--c-bg); font-family: var(--font); }
 .err-label {
     display: inline-flex; align-items: center; gap: 0.5rem;
     font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em;
-    text-transform: uppercase; color: #DC2626; margin-bottom: 1rem;
+    text-transform: uppercase; color: #0084ff; margin-bottom: 1rem;
 }
-.err-label::before { content: ''; display: block; width: 6px; height: 6px; background: #DC2626; border-radius: 1px; }
+.err-label::before { content: ''; display: block; width: 6px; height: 6px; background: #0084ff; border-radius: 1px; }
 .err-title {
     font-size: clamp(1.5rem, 4vw, 2.25rem); font-weight: 700; color: #0F172A;
     line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 1rem; font-family: 'Montserrat', sans-serif;
@@ -63,19 +63,19 @@ body { background: var(--c-bg); font-family: var(--font); }
 .err-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 .err-btn-primary {
     display: inline-flex; align-items: center; gap: 0.5rem;
-    background: #DC2626; color: #fff; font-family: 'Montserrat', sans-serif;
+    background: #0084ff; color: #fff; font-family: 'Montserrat', sans-serif;
     font-size: 0.9375rem; font-weight: 600; padding: 0.875rem 2rem;
     border-radius: 2px; text-decoration: none !important; transition: all 0.3s;
-    box-shadow: 0 4px 14px rgba(220,38,38,0.25);
+    box-shadow: 0 4px 14px rgba(0, 132, 255,0.25);
 }
-.err-btn-primary:hover { background: #B91C1C; transform: translateY(-2px); color: #fff !important; }
+.err-btn-primary:hover { background: #0084ff; transform: translateY(-2px); color: #fff !important; }
 .err-btn-outline {
     display: inline-flex; align-items: center; gap: 0.5rem; background: transparent;
     color: #0F172A; font-family: 'Montserrat', sans-serif; font-size: 0.9375rem;
     font-weight: 600; padding: 0.875rem 2rem; border-radius: 2px;
     border: 1.5px solid #E2E8F0; text-decoration: none !important; transition: all 0.3s;
 }
-.err-btn-outline:hover { border-color: #DC2626; color: #DC2626 !important; }
+.err-btn-outline:hover { border-color: #0084ff; color: #0084ff !important; }
 </style>
 
 <section class="err-page">

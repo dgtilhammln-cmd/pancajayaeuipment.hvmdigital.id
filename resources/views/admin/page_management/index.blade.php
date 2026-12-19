@@ -223,8 +223,8 @@
     }
 
     .pm-toggle-status.off {
-      background: #FEE2E2;
-      color: #DC2626;
+      background: #e0f2fe;
+      color: #0084ff;
     }
 
     .pm-sub-tab-btn.active {
@@ -446,7 +446,7 @@
           style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:1.25rem; {{ $headerModel === 'model_2' ? 'display:block;' : 'display:none;' }}">
           <div
             style="font-weight:700; font-size:0.85rem; color:#0F172A; margin-bottom:1rem; display:flex; align-items:center; gap:6px;">
-            <svg width="18" height="18" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+            <svg width="18" height="18" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24">
               <path d="M12 20h9" />
               <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
             </svg>
@@ -573,12 +573,12 @@
           <div>
             <label class="pm-label">Warna Aksen Animasi Loading</label>
             <div class="pm-color-picker-wrap">
-              <input type="color" value="{{ $settings['preloader_accent_color'] ?? '#DC2626' }}"
+              <input type="color" value="{{ $settings['preloader_accent_color'] ?? '#0084ff' }}"
                 onchange="document.getElementById('c_preloader_accent').value=this.value">
               <input type="text" name="preloader_accent_color" id="c_preloader_accent" class="pm-input"
-                value="{{ $settings['preloader_accent_color'] ?? '#DC2626' }}">
+                value="{{ $settings['preloader_accent_color'] ?? '#0084ff' }}">
             </div>
-            <div class="pm-help">Default: #DC2626 (Aksen merah khas teknik MSE)</div>
+            <div class="pm-help">Default: #0084ff (Aksen merah khas teknik MSE)</div>
           </div>
         </div>
       </div>
@@ -625,7 +625,7 @@
       {{-- CARD: Banner Breadcrumb / Header Halaman (Page Hero) --}}
       <div class="pm-card">
         <div class="pm-card-header">
-          <svg width="22" height="22" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+          <svg width="22" height="22" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24">
             <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
             <line x1="3" y1="9" x2="21" y2="9" />
             <line x1="9" y1="21" x2="9" y2="9" />
@@ -682,7 +682,7 @@
                 <div>
                   <div style="font-size:0.75rem; color:#475569; margin-bottom:0.25rem;">Gambar aktif tersimpan</div>
                   <label
-                    style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.75rem; color:#DC2626; cursor:pointer;">
+                    style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.75rem; color:#0084ff; cursor:pointer;">
                     <input type="checkbox" name="delete_page_hero_global_bg_image" value="1"
                       onchange="togglePreviewImg(this.checked)"> Hapus gambar (gunakan warna saja)
                   </label>
@@ -729,10 +729,10 @@
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
               <label class="pm-label" style="margin:0;">Kepekatan Gambar (Image Opacity)</label>
               <span id="badge_hero_img_op"
-                style="font-weight:800; font-size:0.85rem; color:#DC2626; background:#FEF2F2; padding:2px 8px; border-radius:6px; border:1px solid #FECACA;">{{ $heroImgOp }}%</span>
+                style="font-weight:800; font-size:0.85rem; color:#0084ff; background:#FEF2F2; padding:2px 8px; border-radius:6px; border:1px solid #FECACA;">{{ $heroImgOp }}%</span>
             </div>
             <input type="range" name="page_hero_global_img_opacity" min="0" max="100" value="{{ $heroImgOp }}"
-              class="pm-input" style="padding:0; height:8px; accent-color:#DC2626; cursor:pointer;"
+              class="pm-input" style="padding:0; height:8px; accent-color:#0084ff; cursor:pointer;"
               oninput="updateHeroImgOp(this.value)">
             <div class="pm-help">Atur seberapa dominan foto background terlihat (0% = tersembunyi, 100% = gambar sangat
               dominan & jelas).</div>
@@ -911,7 +911,7 @@
                     <input type="text" name="header_menus[{{ $idx }}][children][{{ $cIdx }}][url]" list="pm-header-url-suggestions" class="pm-input"
                       value="{{ $child['url'] ?? '' }}" placeholder="/product/... atau https://..." style="padding:0.5rem 0.7rem !important; font-size:0.8125rem !important;">
                     <button type="button" onclick="removeHeaderSubmenuItem(this)"
-                      style="background:#FEF2F2; border:1px solid #FECACA; color:#DC2626; width:34px; height:34px; border-radius:8px; cursor:pointer; display:flex; align-items:center; justify-content:center;"
+                      style="background:#FEF2F2; border:1px solid #FECACA; color:#0084ff; width:34px; height:34px; border-radius:8px; cursor:pointer; display:flex; align-items:center; justify-content:center;"
                       title="Hapus Dropdown">
                       <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <line x1="18" y1="6" x2="6" y2="18" />
@@ -1070,7 +1070,7 @@
 
               {{-- Opsi 2: Model 2 --}}
               <label id="hero-model-card-2"
-                style="border: 2px solid {{ $heroModel === 'model_2' ? '#DC2626' : '#E2E8F0' }}; background: {{ $heroModel === 'model_2' ? '#FEF2F2' : '#FFFFFF' }}; border-radius:12px; padding:1.25rem; cursor:pointer; display:block; transition:all 0.2s;">
+                style="border: 2px solid {{ $heroModel === 'model_2' ? '#0084ff' : '#E2E8F0' }}; background: {{ $heroModel === 'model_2' ? '#FEF2F2' : '#FFFFFF' }}; border-radius:12px; padding:1.25rem; cursor:pointer; display:block; transition:all 0.2s;">
                 <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
                   <input type="radio" name="hero_model" value="model_2" {{ $heroModel === 'model_2' ? 'checked' : '' }}
                     onchange="switchHeroModelSettings(this.value)">
@@ -1078,7 +1078,7 @@
                     <div style="font-weight:800; font-size:0.95rem; color:#0F172A;">Model 2: Modern Editorial & Big Slider
                     </div>
                     <span
-                      style="font-size:0.72rem; font-weight:700; color:#DC2626; background:#FEE2E2; padding:2px 8px; border-radius:4px;">Sesuai
+                      style="font-size:0.72rem; font-weight:700; color:#0084ff; background:#e0f2fe; padding:2px 8px; border-radius:4px;">Sesuai
                       Referensi Gambar Baru</span>
                   </div>
                 </div>
@@ -1321,7 +1321,7 @@
           {{-- ═ CARD 4: FORM REQUEST PENAWARAN (KOLOM KANAN HERO) ═ --}}
           <div class="pm-card mb-4">
             <div class="pm-card-header">
-              <svg width="22" height="22" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+              <svg width="22" height="22" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24">
                 <path
                   d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
@@ -1376,9 +1376,9 @@
         <div id="hero-model-2-section" style="{{ $heroModel === 'model_2' ? '' : 'display:none;' }}">
 
           {{-- CARD 1: HEADLINE, KOTAK SHAPE HIGHLIGHT & ICON BADGE --}}
-          <div class="pm-card mb-4" style="border-top: 3px solid #DC2626;">
+          <div class="pm-card mb-4" style="border-top: 3px solid #0084ff;">
             <div class="pm-card-header">
-              <svg width="22" height="22" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+              <svg width="22" height="22" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24">
                 <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
                 <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
               </svg>
@@ -1480,15 +1480,15 @@
                 style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1.25rem; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:1.25rem; margin-bottom:1.25rem;">
                 <div>
                   <label class="pm-label">Warna Background Shape Kotak <small class="text-muted">(Default: Merah
-                      #DC2626)</small></label>
+                      #0084ff)</small></label>
                   <div style="display:flex; gap:0.5rem; align-items:center;">
                     <input type="color" id="h2_hl_color_picker"
-                      value="{{ $settings['hero_model2_highlight_color'] ?? '#DC2626' }}"
+                      value="{{ $settings['hero_model2_highlight_color'] ?? '#0084ff' }}"
                       onchange="document.getElementById('hero_model2_highlight_color_input').value=this.value"
                       style="width:48px; height:40px; padding:2px; border:1px solid #CBD5E1; border-radius:8px; cursor:pointer; flex-shrink:0;">
                     <input type="text" name="hero_model2_highlight_color" id="hero_model2_highlight_color_input"
-                      class="pm-input" value="{{ $settings['hero_model2_highlight_color'] ?? '#DC2626' }}"
-                      placeholder="#DC2626">
+                      class="pm-input" value="{{ $settings['hero_model2_highlight_color'] ?? '#0084ff' }}"
+                      placeholder="#0084ff">
                   </div>
                 </div>
 
@@ -1508,12 +1508,12 @@
               </div>
 
               {{-- PENGATURAN ICON BADGE BULAT --}}
-              <div style="background:#FFF5F5; border:1.5px solid #FCA5A5; border-radius:12px; padding:1.25rem;">
+              <div style="background:#FFF5F5; border:1.5px solid #93c5fd; border-radius:12px; padding:1.25rem;">
                 <div
-                  style="font-weight:800; font-size:0.9rem; color:#991B1B; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">
-                  <svg width="20" height="20" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+                  style="font-weight:800; font-size:0.9rem; color:#0084ff; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">
+                  <svg width="20" height="20" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24">
                     <circle cx="12" cy="12" r="10" />
-                    <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="#DC2626" />
+                    <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="#0084ff" />
                   </svg>
                   Pengaturan Icon Badge Bulat (Samping Teks Baris 2)
                 </div>
@@ -1540,11 +1540,11 @@
                   <div>
                     <label class="pm-label">Warna Background Icon Bulat</label>
                     <div style="display:flex; gap:0.5rem; align-items:center;">
-                      <input type="color" id="h2_ic_bg_picker" value="{{ $settings['hero_model2_icon_bg'] ?? '#DC2626' }}"
+                      <input type="color" id="h2_ic_bg_picker" value="{{ $settings['hero_model2_icon_bg'] ?? '#0084ff' }}"
                         onchange="document.getElementById('hero_model2_icon_bg_input').value=this.value"
                         style="width:48px; height:40px; padding:2px; border:1px solid #CBD5E1; border-radius:8px; cursor:pointer; flex-shrink:0;">
                       <input type="text" name="hero_model2_icon_bg" id="hero_model2_icon_bg_input" class="pm-input"
-                        value="{{ $settings['hero_model2_icon_bg'] ?? '#DC2626' }}" placeholder="#DC2626">
+                        value="{{ $settings['hero_model2_icon_bg'] ?? '#0084ff' }}" placeholder="#0084ff">
                     </div>
                   </div>
 
@@ -1732,7 +1732,7 @@
               if (m1Sec) m1Sec.style.display = 'none';
               if (m2Sec) m2Sec.style.display = 'block';
               if (c1) { c1.style.borderColor = '#E2E8F0'; c1.style.background = '#FFFFFF'; }
-              if (c2) { c2.style.borderColor = '#DC2626'; c2.style.background = '#FEF2F2'; }
+              if (c2) { c2.style.borderColor = '#0084ff'; c2.style.background = '#FEF2F2'; }
             } else {
               if (m1Sec) m1Sec.style.display = 'block';
               if (m2Sec) m2Sec.style.display = 'none';
@@ -3133,7 +3133,7 @@
         {{-- CARD 1: Judul & Skema Warna Section --}}
         <div class="pm-card" style="margin-bottom:1.5rem;">
           <div class="pm-card-header">
-            <svg width="22" height="22" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+            <svg width="22" height="22" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24">
               <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.747 0-3.332.477-4.5 1.253" />
             </svg>
             <div>
@@ -3168,9 +3168,9 @@
         </div>
 
         {{-- CARD 2: Kartu Unggulan Utama / Tengah (Featured Hero Card) --}}
-        <div class="pm-card" style="margin-bottom:1.5rem; border-left: 4px solid #DC2626;">
+        <div class="pm-card" style="margin-bottom:1.5rem; border-left: 4px solid #0084ff;">
           <div class="pm-card-header">
-            <svg width="22" height="22" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+            <svg width="22" height="22" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24">
               <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
               <circle cx="8.5" cy="8.5" r="1.5"/>
               <polyline points="21 15 16 10 5 21"/>
@@ -3235,7 +3235,7 @@
           </div>
           
           {{-- Item 1 --}}
-          <div style="background:#F8FAFC; border:1px solid #E2E8F0; padding:1.25rem; border-left:3px solid #DC2626; margin-bottom:1.25rem;">
+          <div style="background:#F8FAFC; border:1px solid #E2E8F0; padding:1.25rem; border-left:3px solid #0084ff; margin-bottom:1.25rem;">
             <div style="font-weight:700; color:#0F172A; margin-bottom:0.75rem; font-size:0.95rem;">• Card 1 (Kiri Atas - Uji Dielektrik)</div>
             <div style="margin-bottom:0.75rem;">
               <label class="pm-label">Teks Kutipan / Edukasi</label>
@@ -3258,7 +3258,7 @@
           </div>
 
           {{-- Item 2 --}}
-          <div style="background:#F8FAFC; border:1px solid #E2E8F0; padding:1.25rem; border-left:3px solid #DC2626;">
+          <div style="background:#F8FAFC; border:1px solid #E2E8F0; padding:1.25rem; border-left:3px solid #0084ff;">
             <div style="font-weight:700; color:#0F172A; margin-bottom:0.75rem; font-size:0.95rem;">• Card 2 (Kiri Bawah - DGA Analysis)</div>
             <div style="margin-bottom:0.75rem;">
               <label class="pm-label">Teks Kutipan / Edukasi</label>
@@ -3294,7 +3294,7 @@
           </div>
           
           {{-- Item 3 --}}
-          <div style="background:#F8FAFC; border:1px solid #E2E8F0; padding:1.25rem; border-left:3px solid #DC2626; margin-bottom:1.25rem;">
+          <div style="background:#F8FAFC; border:1px solid #E2E8F0; padding:1.25rem; border-left:3px solid #0084ff; margin-bottom:1.25rem;">
             <div style="font-weight:700; color:#0F172A; margin-bottom:0.75rem; font-size:0.95rem;">• Card 3 (Kanan Atas - Standar IEC Kelembapan)</div>
             <div style="margin-bottom:0.75rem;">
               <label class="pm-label">Teks Kutipan / Edukasi</label>
@@ -3317,7 +3317,7 @@
           </div>
 
           {{-- Item 4 --}}
-          <div style="background:#F8FAFC; border:1px solid #E2E8F0; padding:1.25rem; border-left:3px solid #DC2626;">
+          <div style="background:#F8FAFC; border:1px solid #E2E8F0; padding:1.25rem; border-left:3px solid #0084ff;">
             <div style="font-weight:700; color:#0F172A; margin-bottom:0.75rem; font-size:0.95rem;">• Card 4 (Kanan Bawah - Gasket Overhaul)</div>
             <div style="margin-bottom:0.75rem;">
               <label class="pm-label">Teks Kutipan / Edukasi</label>
@@ -3366,7 +3366,7 @@
         {{-- CARD 1: Google Maps Embed --}}
         <div class="pm-card" style="margin-bottom:1.5rem;">
           <div class="pm-card-header">
-            <svg width="22" height="22" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+            <svg width="22" height="22" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24">
               <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
               <circle cx="12" cy="9" r="2.5" />
             </svg>
@@ -3408,7 +3408,7 @@
         {{-- CARD 2: Red Floating CTA Banner --}}
         <div class="pm-card" style="margin-bottom:1.5rem;">
           <div class="pm-card-header">
-            <svg width="22" height="22" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+            <svg width="22" height="22" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24">
               <path
                 d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
             </svg>
@@ -3465,10 +3465,10 @@
             <div>
               <label class="pm-label">Warna Background Banner CTA</label>
               <div class="pm-color-picker-wrap">
-                <input type="color" value="{{ strtok($settings['footer_cta_bg'] ?? '#DC2626', ' ') }}"
+                <input type="color" value="{{ strtok($settings['footer_cta_bg'] ?? '#0084ff', ' ') }}"
                   onchange="document.getElementById('c_ftr_cta_bg').value=this.value">
                 <input type="text" name="footer_cta_bg" id="c_ftr_cta_bg" class="pm-input"
-                  value="{{ $settings['footer_cta_bg'] ?? '#DC2626' }}">
+                  value="{{ $settings['footer_cta_bg'] ?? '#0084ff' }}">
               </div>
             </div>
           </div>
@@ -3626,7 +3626,7 @@
         {{-- CARD 6: Bottom Bar (Copyright, Legal Links & Background Colors) --}}
         <div class="pm-card" style="margin-bottom:1.5rem;">
           <div class="pm-card-header">
-            <svg width="22" height="22" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+            <svg width="22" height="22" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24">
               <path
                 d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
@@ -3662,10 +3662,10 @@
             <div>
               <label class="pm-label">Warna Background Bar Bawah (Copyright)</label>
               <div class="pm-color-picker-wrap">
-                <input type="color" value="{{ strtok($settings['footer_bottom_bg'] ?? '#DC2626', ' ') }}"
+                <input type="color" value="{{ strtok($settings['footer_bottom_bg'] ?? '#0084ff', ' ') }}"
                   onchange="document.getElementById('c_ftr_bot_bg').value=this.value">
                 <input type="text" name="footer_bottom_bg" id="c_ftr_bot_bg" class="pm-input"
-                  value="{{ $settings['footer_bottom_bg'] ?? '#DC2626' }}">
+                  value="{{ $settings['footer_bottom_bg'] ?? '#0084ff' }}">
               </div>
             </div>
           </div>
@@ -4437,7 +4437,7 @@
                     <input type="checkbox" name="contact_faq[{{ $index }}][show]" value="1" {{ ($faqItem['show'] ?? '1') == '1' ? 'checked' : '' }}> Tampilkan di Halaman Kontak
                   </label>
                   <button type="button" onclick="removeContactFaqRow(this)"
-                    style="background:none; border:none; color:#EF4444; cursor:pointer; font-size:.8rem; font-weight:700; display:flex; align-items:center; gap:.25rem;">
+                    style="background:none; border:none; color:#0084ff; cursor:pointer; font-size:.8rem; font-weight:700; display:flex; align-items:center; gap:.25rem;">
                     <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path
                         d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -4683,7 +4683,7 @@
         <input type="text" name="header_menus[${parentIdx}][children][${subIdx}][url]" list="pm-header-url-suggestions" class="pm-input"
           value="" placeholder="/product/... atau https://..." style="padding:0.5rem 0.7rem !important; font-size:0.8125rem !important;">
         <button type="button" onclick="removeHeaderSubmenuItem(this)"
-          style="background:#FEF2F2; border:1px solid #FECACA; color:#DC2626; width:34px; height:34px; border-radius:8px; cursor:pointer; display:flex; align-items:center; justify-content:center;"
+          style="background:#FEF2F2; border:1px solid #FECACA; color:#0084ff; width:34px; height:34px; border-radius:8px; cursor:pointer; display:flex; align-items:center; justify-content:center;"
           title="Hapus Dropdown">
           <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
@@ -4760,7 +4760,7 @@
                   <label style="display:flex; align-items:center; gap:.375rem; font-size:.75rem; font-weight:600; color:#475569; cursor:pointer;">
                     <input type="checkbox" name="contact_faq[${contactFaqIndex}][show]" value="1" checked> Tampilkan di Halaman Kontak
                   </label>
-                  <button type="button" onclick="removeContactFaqRow(this)" style="background:none; border:none; color:#EF4444; cursor:pointer; font-size:.8rem; font-weight:700; display:flex; align-items:center; gap:.25rem;">
+                  <button type="button" onclick="removeContactFaqRow(this)" style="background:none; border:none; color:#0084ff; cursor:pointer; font-size:.8rem; font-weight:700; display:flex; align-items:center; gap:.25rem;">
                     <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg> Hapus
                   </button>
                 </div>

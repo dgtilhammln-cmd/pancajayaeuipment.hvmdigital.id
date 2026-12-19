@@ -241,7 +241,7 @@
         }
 
         .ct-required {
-            color: #DC2626;
+            color: #0084ff;
         }
 
         .ct-input,
@@ -267,8 +267,8 @@
         .ct-input:focus,
         .ct-select:focus,
         .ct-textarea:focus {
-            border-color: #DC2626;
-            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+            border-color: #0084ff;
+            box-shadow: 0 0 0 3px rgba(0, 132, 255, 0.12);
         }
 
         .ct-textarea {
@@ -283,7 +283,7 @@
 
         .ct-error {
             font-size: 0.8rem;
-            color: #DC2626;
+            color: #0084ff;
             font-family: var(--font);
         }
 
@@ -291,7 +291,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0.625rem;
-            background: #DC2626 !important;
+            background: #0084ff !important;
             color: #fff;
             font-family: var(--font);
             font-size: 1rem;
@@ -301,13 +301,13 @@
             border: none;
             cursor: pointer;
             transition: all 0.3s;
-            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25);
+            box-shadow: 0 4px 14px rgba(0, 132, 255, 0.25);
             text-decoration: none;
             align-self: flex-start;
         }
 
         .ct-submit:hover {
-            background: #B91C1C !important;
+            background: #0084ff !important;
             transform: translateY(-2px);
         }
 
@@ -331,9 +331,9 @@
         }
 
         .ct-info-card:hover {
-            border-color: #DC2626;
+            border-color: #0084ff;
             transform: translateY(-3px);
-            box-shadow: 0 12px 24px rgba(220, 38, 38, 0.08);
+            box-shadow: 0 12px 24px rgba(0, 132, 255, 0.08);
         }
 
         .ct-info-icon {
@@ -344,16 +344,16 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            background: #FEE2E2;
-            color: #DC2626;
+            background: #e0f2fe;
+            color: #0084ff;
         }
 
         .ct-info-icon.blue,
         .ct-info-icon.green,
         .ct-info-icon.purple,
         .ct-info-icon.orange {
-            background: #FEE2E2;
-            color: #DC2626;
+            background: #e0f2fe;
+            color: #0084ff;
         }
 
         .ct-info-body {
@@ -382,7 +382,7 @@
         }
 
         .ct-info-value:hover {
-            color: #DC2626;
+            color: #0084ff;
         }
 
         .ct-info-sub {
@@ -471,7 +471,7 @@
             font-weight: 700;
             letter-spacing: 0.15em;
             text-transform: uppercase;
-            color: #DC2626;
+            color: #0084ff;
             margin-bottom: 0.75rem;
             font-family: var(--font);
         }
@@ -480,7 +480,7 @@
             content: '';
             width: 12px;
             height: 2px;
-            background: #DC2626;
+            background: #0084ff;
         }
 
         .ct-faq-title {
@@ -506,11 +506,11 @@
         }
 
         .ct-faq-item:hover {
-            border-color: #DC2626;
+            border-color: #0084ff;
         }
 
         .ct-faq-item[open] {
-            border-color: #DC2626;
+            border-color: #0084ff;
             background: #FFFFFF;
         }
 
@@ -536,7 +536,7 @@
         .ct-faq-chevron {
             flex-shrink: 0;
             transition: transform 0.3s var(--ease);
-            color: #DC2626;
+            color: #0084ff;
         }
 
         .ct-faq-item[open] .ct-faq-chevron {

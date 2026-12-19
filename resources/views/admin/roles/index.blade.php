@@ -28,7 +28,7 @@
     </div>
     @endif
     @if(session('error'))
-    <div style="background:#FEF2F2;border:1px solid #FCA5A5;color:#991B1B;padding:1rem 1.25rem;border-radius:12px;font-size:0.875rem;font-weight:600;display:flex;align-items:center;gap:0.5rem;">
+    <div style="background:#FEF2F2;border:1px solid #93c5fd;color:#0084ff;padding:1rem 1.25rem;border-radius:12px;font-size:0.875rem;font-weight:600;display:flex;align-items:center;gap:0.5rem;">
         <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
         {{ session('error') }}
     </div>
@@ -96,7 +96,7 @@
                             @if($u->is_active)
                                 <span style="font-size:0.7rem;font-weight:700;color:#10B981;background:rgba(16,185,129,0.1);padding:0.2rem 0.6rem;border-radius:50px;">Aktif</span>
                             @else
-                                <span style="font-size:0.7rem;font-weight:700;color:#EF4444;background:rgba(239,68,68,0.1);padding:0.2rem 0.6rem;border-radius:50px;">Nonaktif</span>
+                                <span style="font-size:0.7rem;font-weight:700;color:#0084ff;background:rgba(0, 132, 255,0.1);padding:0.2rem 0.6rem;border-radius:50px;">Nonaktif</span>
                             @endif
                         </td>
                         <td style="padding:1rem 1.25rem;text-align:right;">
@@ -115,7 +115,7 @@
                                 @if($u->id !== 1 && $u->id !== session('admin_id'))
                                 <form method="POST" action="{{ route('admin.roles.destroy', $u) }}" onsubmit="return confirm('Hapus user admin {{ $u->name }} secara permanen?')" style="margin:0;">
                                     @csrf @method('DELETE')
-                                    <button type="submit" style="background:#FEF2F2;color:#DC2626;border:1px solid #FCA5A5;padding:0.4rem 0.65rem;border-radius:6px;font-weight:700;font-size:0.75rem;cursor:pointer;">
+                                    <button type="submit" style="background:#FEF2F2;color:#0084ff;border:1px solid #93c5fd;padding:0.4rem 0.65rem;border-radius:6px;font-weight:700;font-size:0.75rem;cursor:pointer;">
                                         Hapus
                                     </button>
                                 </form>
@@ -198,11 +198,11 @@
                                 @csrf
                                 <div class="custom-modal-body">
                                     <div style="margin-bottom:1rem;">
-                                        <label class="form-label">Password Baru <span style="color:#EF4444;">*</span></label>
+                                        <label class="form-label">Password Baru <span style="color:#0084ff;">*</span></label>
                                         <input type="password" name="password" class="form-input" placeholder="Minimal 6 karakter" required minlength="6">
                                     </div>
                                     <div style="margin-bottom:1rem;">
-                                        <label class="form-label">Konfirmasi Password Baru <span style="color:#EF4444;">*</span></label>
+                                        <label class="form-label">Konfirmasi Password Baru <span style="color:#0084ff;">*</span></label>
                                         <input type="password" name="password_confirmation" class="form-input" placeholder="Ketik ulang password baru" required minlength="6">
                                     </div>
                                 </div>
@@ -232,18 +232,18 @@
             <div class="custom-modal-body">
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
                     <div>
-                        <label class="form-label">Nama Lengkap <span style="color:#EF4444;">*</span></label>
+                        <label class="form-label">Nama Lengkap <span style="color:#0084ff;">*</span></label>
                         <input type="text" name="name" class="form-input" placeholder="Contoh: Budi Sales Admin" required>
                     </div>
                     <div>
-                        <label class="form-label">Email Admin (Login) <span style="color:#EF4444;">*</span></label>
+                        <label class="form-label">Email Admin (Login) <span style="color:#0084ff;">*</span></label>
                         <input type="email" name="email" class="form-input" placeholder="admin2@domain.com" required>
                     </div>
                 </div>
 
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
                     <div>
-                        <label class="form-label">Password Initial <span style="color:#EF4444;">*</span></label>
+                        <label class="form-label">Password Initial <span style="color:#0084ff;">*</span></label>
                         <input type="password" name="password" class="form-input" placeholder="Minimal 6 karakter" required minlength="6">
                     </div>
                     <div>

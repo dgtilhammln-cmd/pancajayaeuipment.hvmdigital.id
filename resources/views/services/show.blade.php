@@ -297,8 +297,8 @@
 
         .sh-swiper-main .swiper-button-next:hover,
         .sh-swiper-main .swiper-button-prev:hover {
-            background: #DC2626 !important;
-            border-color: #DC2626;
+            background: #0084ff !important;
+            border-color: #0084ff;
         }
 
         .sh-swiper-main .swiper-button-next::after,
@@ -343,7 +343,7 @@
 
         .sh-swiper-thumbs .swiper-slide-thumb-active {
             opacity: 1;
-            border-color: #DC2626 !important;
+            border-color: #0084ff !important;
         }
 
         /* ── ARTICLE CONTENT ── */
@@ -421,7 +421,7 @@
         .sh-sidebar-card {
             background: #ffffff;
             border: 1.5px solid #E2E8F0;
-            border-top: 4px solid #DC2626;
+            border-top: 4px solid #0084ff;
             border-radius: 0 !important;
             padding: 2rem 1.75rem;
             box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
@@ -458,7 +458,7 @@
             border-radius: 0 !important;
             padding: 5px 12px;
             margin-bottom: 1.25rem;
-            border-left: 3px solid #DC2626;
+            border-left: 3px solid #0084ff;
             width: fit-content;
         }
 
@@ -522,9 +522,9 @@
             align-items: center;
             justify-content: center;
             background: #FEF2F2;
-            border: 1px solid #FCA5A5;
+            border: 1px solid #93c5fd;
             border-radius: 0 !important;
-            color: #DC2626;
+            color: #0084ff;
         }
 
         .sh-img-badge {
@@ -541,7 +541,7 @@
             font-weight: 700;
             padding: 5px 11px;
             border-radius: 0 !important;
-            border-left: 3px solid #DC2626;
+            border-left: 3px solid #0084ff;
             letter-spacing: .01em;
             pointer-events: none;
         }
@@ -556,7 +556,7 @@
             align-items: center;
             justify-content: center;
             gap: .65rem;
-            background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%) !important;
+            background: linear-gradient(135deg, #0084ff 0%, #0084ff 100%) !important;
             color: #fff !important;
             font-size: .95rem;
             font-weight: 700;
@@ -564,11 +564,11 @@
             text-transform: uppercase;
             padding: 1rem 1.5rem;
             border-radius: 0 !important;
-            border: 1px solid #991B1B;
+            border: 1px solid #0084ff;
             cursor: pointer;
             text-decoration: none !important;
             transition: all .25s ease;
-            box-shadow: 0 4px 14px rgba(220, 38, 38, .35);
+            box-shadow: 0 4px 14px rgba(0, 132, 255, .35);
             width: 100%;
             margin-top: 1.5rem;
             margin-bottom: .625rem;
@@ -576,9 +576,9 @@
         }
 
         .sh-btn-primary:hover {
-            background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%) !important;
+            background: linear-gradient(135deg, #0084ff 0%, #0084ff 100%) !important;
             transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(220, 38, 38, .45);
+            box-shadow: 0 8px 24px rgba(0, 132, 255, .45);
         }
 
         .sh-btn-outline {
@@ -603,8 +603,8 @@
         }
 
         .sh-btn-outline:hover {
-            border-color: #DC2626;
-            color: #DC2626 !important;
+            border-color: #0084ff;
+            color: #0084ff !important;
             background: #FEF2F2;
         }
 
@@ -683,8 +683,8 @@
 
         .sh-btn-tiktok:hover {
             transform: translateY(-2px);
-            border-color: #DC2626;
-            box-shadow: 0 8px 20px rgba(220, 38, 38, .35);
+            border-color: #0084ff;
+            box-shadow: 0 8px 20px rgba(0, 132, 255, .35);
         }
 
         /* ── SECTION SHARED LABELS ── */
@@ -1218,10 +1218,10 @@
 
         .sh-related-card:hover,
         .sh-related-card:focus {
-            border-color: #DC2626 !important;
+            border-color: #0084ff !important;
             outline: none !important;
             transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(220, 38, 38, .15);
+            box-shadow: 0 8px 24px rgba(0, 132, 255, .15);
         }
 
         .sh-related-img {
@@ -1283,10 +1283,10 @@
         }
 
         .sh-related-card:hover .sh-related-btn {
-            background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
-            border-color: #DC2626;
+            background: linear-gradient(135deg, #0084ff 0%, #0084ff 100%);
+            border-color: #0084ff;
             color: #ffffff;
-            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
+            box-shadow: 0 4px 14px rgba(0, 132, 255, 0.4);
         }
 
         /* ── LIGHTBOX ── */
@@ -1403,7 +1403,7 @@
         }
 
         .sh-faq-item[open] {
-            border-color: #DC2626;
+            border-color: #0084ff;
             background: #FFFFFF;
         }
 
@@ -1445,7 +1445,7 @@
 
         .sh-faq-item[open] .sh-faq-chevron {
             transform: rotate(180deg);
-            background: #DC2626;
+            background: #0084ff;
             color: #fff;
         }
 
@@ -1581,7 +1581,7 @@
             font-weight: 700;
             letter-spacing: 0.15em;
             text-transform: uppercase;
-            color: #DC2626;
+            color: #0084ff;
             display: flex;
             align-items: center;
             gap: 0.5rem;
@@ -1592,7 +1592,7 @@
             content: '';
             width: 12px;
             height: 2px;
-            background: #DC2626;
+            background: #0084ff;
         }
         .ar-related-title {
             font-size: clamp(1.5rem, 2.5vw, 2.25rem);
@@ -1619,8 +1619,8 @@
             text-decoration: none !important;
         }
         .ar-related-link:hover {
-            border-color: #DC2626;
-            color: #DC2626;
+            border-color: #0084ff;
+            color: #0084ff;
         }
         .ar-related-grid {
             display: grid;
@@ -1639,9 +1639,9 @@
             box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
         }
         .ar-related-card:hover {
-            border-color: #DC2626 !important;
+            border-color: #0084ff !important;
             transform: translateY(-6px) !important;
-            box-shadow: 0 12px 24px rgba(220, 38, 38, 0.15) !important;
+            box-shadow: 0 12px 24px rgba(0, 132, 255, 0.15) !important;
         }
         .ar-related-card-img {
             width: 100%;
@@ -1707,7 +1707,7 @@
             transition: color 0.2s;
         }
         .ar-related-card:hover .ar-related-card-title {
-            color: #DC2626;
+            color: #0084ff;
         }
         .ar-related-card-excerpt {
             font-size: 0.8125rem;
@@ -1727,7 +1727,7 @@
             gap: 0.35rem;
             font-size: 0.8125rem;
             font-weight: 700;
-            color: #DC2626;
+            color: #0084ff;
             font-family: var(--font, 'Montserrat', sans-serif);
         }
 

@@ -156,7 +156,7 @@
                 <div style="display:flex;flex-direction:column;">
                     @php
                         $gpsLink = ($lead->latitude && $lead->longitude)
-                            ? ' <a href="https://maps.google.com/?q='.$lead->latitude.','.$lead->longitude.'" target="_blank" style="color:#DC2626;font-weight:700;text-decoration:underline;margin-left:6px;">(Buka Maps)</a>'
+                            ? ' <a href="https://maps.google.com/?q='.$lead->latitude.','.$lead->longitude.'" target="_blank" style="color:#0084ff;font-weight:700;text-decoration:underline;margin-left:6px;">(Buka Maps)</a>'
                             : '';
                     @endphp
                     @foreach([
