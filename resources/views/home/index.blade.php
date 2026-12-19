@@ -4511,67 +4511,137 @@
             if (empty($catalogBtnUrl) || $catalogBtnUrl === '/produk' || $catalogBtnUrl === '#') {
                 $catalogBtnUrl = route('products');
             }
-            $catalogBtnText = !empty(trim($settings['product_cta1_text'] ?? '')) ? trim($settings['product_cta1_text']) : 'Lihat Semua Katalog';
+            $catalogBtnText = !empty(trim($settings['product_cta1_text'] ?? '')) ? trim($settings['product_cta1_text']) : 'Lihat Semua';
+            $twoPostImg = asset('images/pje-two-post-lift.png') . '?v=' . (file_exists(public_path('images/pje-two-post-lift.png')) ? filemtime(public_path('images/pje-two-post-lift.png')) : '1');
         @endphp
 
         <section class="pje-prod-section" id="produk">
             <style>
                 .pje-prod-section {
-                    background: linear-gradient(180deg, #0084ff 0%, #005ec4 55%, #003b82 100%) !important;
-                    padding: 5.5rem 0 4.5rem;
+                    background: linear-gradient(135deg, #0084ff 0%, #0066cc 58%, #004ea8 100%) !important;
+                    padding: 4.5rem 0 4rem;
                     position: relative;
                     overflow: hidden;
                     font-family: 'Montserrat', sans-serif;
                 }
-                .pje-prod-inner {
-                    max-width: 1280px;
+                .pje-prod-split {
+                    max-width: 1360px;
                     margin: 0 auto;
-                    padding: 0 1.5rem;
-                    position: relative;
-                }
-                .pje-prod-watermark {
-                    text-align: center;
-                    font-size: clamp(3rem, 9vw, 6.5rem);
-                    font-weight: 700;
-                    letter-spacing: -0.04em;
-                    line-height: 0.92;
-                    margin: 0;
-                    color: #FFFFFF !important;
-                    user-select: none;
-                    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0.15) 95%);
-                    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0.15) 95%);
-                }
-                .pje-prod-subhead {
-                    text-align: center;
-                    font-size: 1.15rem;
-                    font-weight: 600;
-                    color: #FFFFFF;
-                    margin: 0.65rem 0 0.35rem;
-                }
-                .pje-prod-subdesc {
-                    text-align: center;
-                    max-width: 660px;
-                    margin: 0 auto;
-                    font-size: 0.94rem;
-                    color: rgba(255, 255, 255, 0.85);
-                    line-height: 1.6;
-                }
-                .pje-prod-grid {
+                    padding: 0 0 0 1.5rem;
                     display: grid;
-                    grid-template-columns: repeat(4, 1fr);
-                    gap: 1.25rem;
-                    margin-top: 2.5rem;
+                    grid-template-columns: 440px minmax(0, 1fr);
+                    gap: 2.25rem;
+                    align-items: center;
+                }
+                /* Left: Two Post Lift framing the Produk text */
+                .pje-prod-left {
+                    position: relative;
+                    min-height: 500px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+                .pje-prod-lift-bg {
+                    position: absolute;
+                    inset: 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    pointer-events: none;
+                    z-index: 1;
+                }
+                .pje-prod-lift-bg img {
+                    width: 100%;
+                    max-width: 440px;
+                    height: auto;
+                    object-fit: contain;
+                    filter: drop-shadow(0 18px 34px rgba(0, 20, 60, 0.35));
+                }
+                .pje-prod-left-copy {
                     position: relative;
                     z-index: 2;
+                    text-align: center;
+                    padding: 1.5rem 2.25rem 0;
+                    max-width: 340px;
+                }
+                .pje-prod-watermark {
+                    font-size: clamp(3rem, 5.2vw, 4.75rem);
+                    font-weight: 700;
+                    letter-spacing: -0.04em;
+                    line-height: 0.94;
+                    margin: 0 0 0.65rem;
+                    color: #FFFFFF !important;
+                    text-shadow: 0 8px 26px rgba(0, 35, 90, 0.35);
+                    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0.55) 100%);
+                    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0.55) 100%);
+                }
+                .pje-prod-subhead {
+                    font-size: 1.05rem;
+                    font-weight: 700;
+                    color: #FFFFFF;
+                    margin: 0 0 0.75rem;
+                    text-shadow: 0 2px 10px rgba(0, 25, 70, 0.45);
+                }
+                .pje-prod-subdesc {
+                    font-size: 0.84rem;
+                    line-height: 1.6;
+                    color: rgba(255, 255, 255, 0.94);
+                    margin: 0;
+                    text-shadow: 0 2px 10px rgba(0, 25, 70, 0.45);
+                }
+
+                /* Right: Top Link + Horizontal Product Carousel + Progress Bar */
+                .pje-prod-right {
+                    min-width: 0;
+                    display: flex;
+                    flex-direction: column;
+                }
+                .pje-prod-top-bar {
+                    display: flex;
+                    justify-content: flex-end;
+                    padding-right: 2rem;
+                    margin-bottom: 1rem;
+                }
+                .pje-prod-all-link {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.45rem;
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                    color: #FFFFFF;
+                    text-decoration: none;
+                    opacity: 0.92;
+                    transition: opacity 0.2s ease, transform 0.2s ease;
+                }
+                .pje-prod-all-link:hover {
+                    opacity: 1;
+                    transform: translateX(3px);
+                    color: #FFFFFF;
+                }
+                .pje-prod-track {
+                    display: flex;
+                    gap: 1.25rem;
+                    overflow-x: auto;
+                    scroll-snap-type: x mandatory;
+                    scroll-behavior: smooth;
+                    -webkit-overflow-scrolling: touch;
+                    scrollbar-width: none;
+                    padding: 0.25rem 2rem 1.25rem 0.25rem;
+                }
+                .pje-prod-track::-webkit-scrollbar {
+                    display: none;
                 }
                 .pje-prod-card {
+                    flex: 0 0 285px;
+                    min-width: 285px;
+                    scroll-snap-align: start;
                     position: relative;
-                    background: rgba(0, 32, 74, 0.42);
+                    background: rgba(0, 32, 74, 0.44);
                     backdrop-filter: blur(10px);
                     -webkit-backdrop-filter: blur(10px);
                     border: 1px solid rgba(255, 255, 255, 0.2);
                     border-radius: 14px;
-                    padding: 1.15rem;
+                    padding: 1.1rem;
                     display: flex;
                     flex-direction: column;
                     text-decoration: none;
@@ -4580,15 +4650,15 @@
                 }
                 .pje-prod-card:hover {
                     transform: translateY(-4px);
-                    background: rgba(0, 32, 74, 0.58);
+                    background: rgba(0, 32, 74, 0.62);
                     border-color: rgba(255, 255, 255, 0.5);
-                    box-shadow: 0 18px 40px rgba(0, 25, 65, 0.45), 0 0 26px rgba(255, 255, 255, 0.14);
+                    box-shadow: 0 18px 40px rgba(0, 25, 65, 0.45);
                 }
                 .pje-prod-glow {
                     position: absolute;
                     inset: 0;
                     border-radius: 14px;
-                    background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.18) 0%, transparent 65%);
+                    background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.16) 0%, transparent 65%);
                     pointer-events: none;
                 }
                 .pje-prod-img-box {
@@ -4599,7 +4669,7 @@
                     background: #FFFFFF;
                     border-radius: 10px;
                     overflow: hidden;
-                    margin-bottom: 1rem;
+                    margin-bottom: 0.95rem;
                     display: flex;
                     align-items: center;
                     justify-content: center;
@@ -4618,7 +4688,7 @@
                     z-index: 1;
                     display: inline-block;
                     align-self: flex-start;
-                    font-size: 0.65rem;
+                    font-size: 0.68rem;
                     font-weight: 600;
                     color: #FFFFFF;
                     background: rgba(255, 255, 255, 0.16);
@@ -4630,11 +4700,11 @@
                 .pje-prod-title {
                     position: relative;
                     z-index: 1;
-                    font-size: 0.95rem;
+                    font-size: 0.92rem;
                     font-weight: 600;
                     color: #FFFFFF;
                     line-height: 1.38;
-                    margin: 0 0 0.5rem;
+                    margin: 0 0 0.45rem;
                     display: -webkit-box;
                     -webkit-line-clamp: 2;
                     -webkit-box-orient: vertical;
@@ -4643,10 +4713,10 @@
                 .pje-prod-desc {
                     position: relative;
                     z-index: 1;
-                    font-size: 0.8rem;
-                    line-height: 1.55;
-                    color: rgba(255, 255, 255, 0.8);
-                    margin: 0 0 1rem;
+                    font-size: 0.78rem;
+                    line-height: 1.5;
+                    color: rgba(255, 255, 255, 0.82);
+                    margin: 0 0 0.9rem;
                     display: -webkit-box;
                     -webkit-line-clamp: 2;
                     -webkit-box-orient: vertical;
@@ -4663,111 +4733,151 @@
                     align-items: center;
                     gap: 0.4rem;
                 }
-                .pje-prod-cta-wrap {
-                    text-align: center;
-                    margin-top: 2.5rem;
+                .pje-prod-progress-wrap {
+                    margin-right: 2rem;
+                    height: 2px;
+                    background: rgba(255, 255, 255, 0.25);
+                    margin-top: 0.5rem;
                     position: relative;
-                    z-index: 2;
-                }
-                .pje-prod-cta-btn {
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 0.6rem;
-                    padding: 0.85rem 2rem;
+                    overflow: hidden;
                     border-radius: 99px;
-                    background: #FFFFFF;
-                    color: #005ec4;
-                    font-size: 0.88rem;
-                    font-weight: 700;
-                    text-decoration: none;
-                    box-shadow: 0 10px 28px rgba(0, 20, 60, 0.25);
-                    transition: transform 0.25s ease, box-shadow 0.25s ease;
                 }
-                .pje-prod-cta-btn:hover {
-                    transform: translateY(-2px);
-                    box-shadow: 0 14px 34px rgba(0, 20, 60, 0.35);
-                    color: #003b82;
+                .pje-prod-progress-bar {
+                    width: 28%;
+                    height: 100%;
+                    background: #FFFFFF;
+                    border-radius: 99px;
+                    transform: translateX(0%);
+                    transition: transform 0.15s ease-out;
                 }
 
                 @media (max-width: 1024px) {
-                    .pje-prod-grid {
-                        grid-template-columns: repeat(2, 1fr);
+                    .pje-prod-split {
+                        grid-template-columns: 1fr;
+                        padding: 0 1.25rem;
+                        gap: 1.75rem;
+                    }
+                    .pje-prod-left {
+                        min-height: 360px;
+                    }
+                    .pje-prod-lift-bg img {
+                        max-width: 340px;
+                        opacity: 0.9;
+                    }
+                    .pje-prod-top-bar {
+                        padding-right: 0;
+                    }
+                    .pje-prod-track {
+                        padding-right: 0.25rem;
+                    }
+                    .pje-prod-progress-wrap {
+                        margin-right: 0;
                     }
                 }
                 @media (max-width: 640px) {
                     .pje-prod-section {
-                        padding: 3.75rem 0 3.25rem;
+                        padding: 3.5rem 0 3.25rem;
+                    }
+                    .pje-prod-left {
+                        min-height: 300px;
+                    }
+                    .pje-prod-lift-bg img {
+                        max-width: 280px;
+                    }
+                    .pje-prod-left-copy {
+                        padding: 1rem 1.25rem 0;
                     }
                     .pje-prod-watermark {
-                        font-size: 2.65rem;
-                    }
-                    .pje-prod-subhead {
-                        font-size: 1rem;
-                    }
-                    .pje-prod-grid {
-                        display: flex;
-                        overflow-x: auto;
-                        scroll-snap-type: x mandatory;
-                        gap: 1rem;
-                        padding-bottom: 0.75rem;
-                        -webkit-overflow-scrolling: touch;
-                        scrollbar-width: none;
-                    }
-                    .pje-prod-grid::-webkit-scrollbar {
-                        display: none;
+                        font-size: 2.75rem;
                     }
                     .pje-prod-card {
                         flex: 0 0 78vw;
                         min-width: 78vw;
-                        scroll-snap-align: start;
                     }
                 }
             </style>
 
-            <div class="pje-prod-inner">
-                <h2 class="pje-prod-watermark" aria-label="Produk">Produk</h2>
-                <p class="pje-prod-subhead">{{ str_replace(["\r\n", "\n", "
+            <div class="pje-prod-split">
+                {{-- Left Column: Two Post Lift + Produk Text --}}
+                <div class="pje-prod-left" data-aos="fade-right">
+                    <div class="pje-prod-lift-bg" aria-hidden="true">
+                        <img src="{{ $twoPostImg }}" alt="Two Post Lift Panca Jaya Equipment" loading="lazy">
+                    </div>
+                    <div class="pje-prod-left-copy">
+                        <h2 class="pje-prod-watermark" aria-label="Produk">Produk</h2>
+                        <p class="pje-prod-subhead">{{ str_replace(["\r\n", "\n", "
 "], ' ', $settings['product_section_title'] ?? 'Katalog Peralatan Bengkel Otomotif') }}</p>
-                <p class="pje-prod-subdesc">
-                    {{ !empty($settings['product_section_desc']) && !str_contains(strtolower($settings['product_section_desc']), 'coating') && !str_contains(strtolower($settings['product_section_desc']), 'piring') ? $settings['product_section_desc'] : 'Menyediakan two post lift, four post lift, scissor lift, tyre changer, wheel balancer, spooring 3D, nitrogen generator, engine scanner, car wash, dan workshop tools.' }}
-                </p>
-
-                <div class="pje-prod-grid">
-                    @forelse($products as $product)
-                        @php
-                            $shortDesc = !empty($product->short_desc)
-                                ? $product->short_desc
-                                : Str::limit(strip_tags($product->description ?? ''), 120);
-                        @endphp
-                        <a href="{{ route('products.show', $product->slug) }}" class="pje-prod-card" data-aos="fade-up" data-aos-delay="{{ ($loop->index % 4) * 70 }}">
-                            <div class="pje-prod-glow"></div>
-                            <div class="pje-prod-img-box">
-                                <img src="{{ $product->image_url }}" alt="{{ $product->alt_text }}" loading="lazy">
-                            </div>
-                            @if($product->category)
-                                <span class="pje-prod-cat">{{ $product->category->name }}</span>
-                            @endif
-                            <h3 class="pje-prod-title">{{ $product->name }}</h3>
-                            <p class="pje-prod-desc">{{ $shortDesc }}</p>
-                            <span class="pje-prod-link">
-                                Lihat Detail
-                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                            </span>
-                        </a>
-                    @empty
-                        <div style="grid-column:1/-1;text-align:center;color:#FFFFFF;padding:2rem;">
-                            Katalog produk sedang disiapkan.
-                        </div>
-                    @endforelse
+                        <p class="pje-prod-subdesc">
+                            {{ !empty($settings['product_section_desc']) && !str_contains(strtolower($settings['product_section_desc']), 'coating') && !str_contains(strtolower($settings['product_section_desc']), 'piring') ? $settings['product_section_desc'] : 'Menyediakan two post lift, four post lift, scissor lift, tyre changer, wheel balancer, spooring 3D, nitrogen generator, engine scanner, car wash, dan workshop tools.' }}
+                        </p>
+                    </div>
                 </div>
 
-                <div class="pje-prod-cta-wrap">
-                    <a href="{{ $catalogBtnUrl }}" class="pje-prod-cta-btn">
-                        {{ $catalogBtnText }}
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
+                {{-- Right Column: Lihat Semua -> + Horizontal Product Carousel + Progress Bar --}}
+                <div class="pje-prod-right" data-aos="fade-left">
+                    <div class="pje-prod-top-bar">
+                        <a href="{{ $catalogBtnUrl }}" class="pje-prod-all-link">
+                            {{ $catalogBtnText }}
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+
+                    <div class="pje-prod-track" id="pjeProdTrack">
+                        @forelse($products as $product)
+                            @php
+                                $shortDesc = !empty($product->short_desc)
+                                    ? $product->short_desc
+                                    : Str::limit(strip_tags($product->description ?? ''), 120);
+                            @endphp
+                            <a href="{{ route('products.show', $product->slug) }}" class="pje-prod-card">
+                                <div class="pje-prod-glow"></div>
+                                <div class="pje-prod-img-box">
+                                    <img src="{{ $product->image_url }}" alt="{{ $product->alt_text }}" loading="lazy">
+                                </div>
+                                @if($product->category)
+                                    <span class="pje-prod-cat">{{ $product->category->name }}</span>
+                                @endif
+                                <h3 class="pje-prod-title">{{ $product->name }}</h3>
+                                <p class="pje-prod-desc">{{ $shortDesc }}</p>
+                                <span class="pje-prod-link">
+                                    Lihat Detail
+                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                                </span>
+                            </a>
+                        @empty
+                            <div style="color:#FFFFFF;padding:2rem;">
+                                Katalog produk sedang disiapkan.
+                            </div>
+                        @endforelse
+                    </div>
+
+                    <div class="pje-prod-progress-wrap" aria-hidden="true">
+                        <div class="pje-prod-progress-bar" id="pjeProdProgress"></div>
+                    </div>
                 </div>
             </div>
+
+            <script>
+                (function() {
+                    var track = document.getElementById('pjeProdTrack');
+                    var bar   = document.getElementById('pjeProdProgress');
+                    if (!track || !bar) return;
+                    function updateProdProgress() {
+                        var maxScroll = track.scrollWidth - track.clientWidth;
+                        if (maxScroll <= 0) {
+                            bar.style.width = '35%';
+                            bar.style.transform = 'translateX(0%)';
+                            return;
+                        }
+                        var ratio = Math.min(1, Math.max(0, track.scrollLeft / maxScroll));
+                        bar.style.width = '28%';
+                        bar.style.transform = 'translateX(' + (ratio * 257) + '%)';
+                    }
+                    track.addEventListener('scroll', updateProdProgress, { passive: true });
+                    window.addEventListener('resize', updateProdProgress);
+                    updateProdProgress();
+                })();
+            </script>
         </section>
     @endif
 
