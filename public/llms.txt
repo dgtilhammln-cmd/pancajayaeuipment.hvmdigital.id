@@ -13,7 +13,7 @@
 - **Standar & Kepatuhan**: ISO 9001 (Manajemen Mutu), ISO 14001 (Lingkungan), ISO 45001 (K3), SPLN, dan IEC 60422.
 - **Telepon / WhatsApp Resmi**: [+62 822-4116-2788](https://wa.me/6282241162788)
 - **Email Kantor**: office@mse.co.id
-- **Situs Resmi**: [https://jasamaintenancetrafo.hvmdigital.id](https://jasamaintenancetrafo.hvmdigital.id)
+- **Situs Resmi**: [https://pancajayaeuipment.hvmdigital.id](https://pancajayaeuipment.hvmdigital.id)
 
 ## Layanan Utama (Core Engineering Services)
 1. **Jasa Filtrasi & Purifikasi Minyak Trafo**
@@ -21,7 +21,7 @@
    - Menghilangkan air terlarut (moisture), gas terlarut berbahaya (degasifikasi), dan partikel lumpur (sludge).
    - Meningkatkan breakdown voltage (tegangan tembus) minyak isolasi kembali di atas standar >50–70 kV.
    - Menggunakan unit mobile High Vacuum Oil Purifier kapasitas tinggi.
-   - URL: [https://jasamaintenancetrafo.hvmdigital.id/product](https://jasamaintenancetrafo.hvmdigital.id/product)
+   - URL: [https://pancajayaeuipment.hvmdigital.id/product](https://pancajayaeuipment.hvmdigital.id/product)
 
 2. **Testing & Commissioning Gardu Induk (GIS / AIS)**
    - Pengujian relai proteksi (overcurrent, differential, distance relay).
@@ -44,10 +44,10 @@
 - Facebook: https://www.facebook.com/profile.php?id=100065040881949
 
 ## Tautan Navigasi Resmi
-- [Layanan Trafo](https://jasamaintenancetrafo.hvmdigital.id/product)
-- [Profil Perusahaan](https://jasamaintenancetrafo.hvmdigital.id/about)
-- [Galeri Proyek](https://jasamaintenancetrafo.hvmdigital.id/gallery)
-- [Peralatan Uji & Mobilisasi](https://jasamaintenancetrafo.hvmdigital.id/equipment)
-- [Artikel & Panduan Teknis Trafo](https://jasamaintenancetrafo.hvmdigital.id/articles)
-- [Kontak & Konsultasi](https://jasamaintenancetrafo.hvmdigital.id/contact)
-- [Sitemap XML](https://jasamaintenancetrafo.hvmdigital.id/sitemap.xml)
+- [Layanan Trafo](https://pancajayaeuipment.hvmdigital.id/product)
+- [Profil Perusahaan](https://pancajayaeuipment.hvmdigital.id/about)
+- [Galeri Proyek](https://pancajayaeuipment.hvmdigital.id/gallery)
+- [Peralatan Uji & Mobilisasi](https://pancajayaeuipment.hvmdigital.id/equipment)
+- [Artikel & Panduan Teknis Trafo](https://pancajayaeuipment.hvmdigital.id/articles)
+- [Kontak & Konsultasi](https://pancajayaeuipment.hvmdigital.id/contact)
+- [Sitemap XML](https://pancajayaeuipment.hvmdigital.id/sitemap.xml)

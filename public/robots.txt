@@ -26,4 +26,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://jasamaintenancetrafo.hvmdigital.id/sitemap.xml
+Sitemap: https://pancajayaeuipment.hvmdigital.id/sitemap.xml

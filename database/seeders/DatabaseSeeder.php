@@ -60,7 +60,7 @@ class DatabaseSeeder extends Seeder
             ['key'=>'company_name',       'value'=>'PT. Mardika Sarana Engineering',            'type'=>'text','group'=>'general','label'=>'Nama Perusahaan'],
             ['key'=>'company_legal_name', 'value'=>'PT. Mardika Sarana Engineering',            'type'=>'text','group'=>'general','label'=>'Nama Legal Perusahaan'],
             ['key'=>'app_name',           'value'=>'PT. Mardika Sarana Engineering',            'type'=>'text','group'=>'seo','label'=>'Nama Aplikasi'],
-            ['key'=>'app_url',            'value'=>'https://jasamaintenancetrafo.hvmdigital.id', 'type'=>'text','group'=>'seo','label'=>'URL Domain'],
+            ['key'=>'app_url',            'value'=>'https://pancajayaeuipment.hvmdigital.id', 'type'=>'text','group'=>'seo','label'=>'URL Domain'],
             ['key'=>'company_phone',      'value'=>'0818-0589-0181',                            'type'=>'text','group'=>'contact','label'=>'Telepon / WA Utama'],
             // Hero
             ['key'=>'hero_headline',      'value'=>'Solusi Konstruksi & Maintenance Transformator Terpercaya', 'type'=>'text','group'=>'hero','label'=>'Hero Headline'],
