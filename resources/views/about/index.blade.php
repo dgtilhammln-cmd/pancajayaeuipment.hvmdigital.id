@@ -337,6 +337,9 @@
 ])
 
 
+{{-- ════ 2. COMPANY HISTORY ════ --}}
+@include('components.company-history')
+
 {{-- ════ 3. VISI & MISI (dari settings DB) ════ --}}
 <section class="ab-section ab-section-surface" style="border-top:1px solid #E2E8F0;">
     <div class="ab-container">

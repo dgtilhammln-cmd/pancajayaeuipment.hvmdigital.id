@@ -3197,6 +3197,9 @@
         </style>
     @endif
 
+    {{-- ════ COMPANY HISTORY ════ --}}
+    @include('components.company-history')
+
     <style>
         /* ══ ABOUT SECTION INDUSTRIAL GEOMETRIC ══ */
         .mse-about-section * {
