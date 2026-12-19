@@ -13,6 +13,24 @@
         <div class="pje-testi-inner">
             <h2 class="pje-testi-watermark" aria-label="Testimonials">Testimonials</h2>
 
+            <div class="pje-testi-google-wrap" data-aos="fade-up">
+                <div class="pje-testi-google-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0;">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    <span class="pje-testi-rating-val">4.6</span>
+                    <span class="pje-testi-stars" aria-label="Rating 4.6 dari 5">
+                        @for($st = 1; $st <= 5; $st++)
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="{{ $st <= 4 ? '#FBBF24' : 'rgba(251,191,36,0.45)' }}"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        @endfor
+                    </span>
+                    <span class="pje-testi-google-label">Google Reviews</span>
+                </div>
+            </div>
+
             <div class="pje-testi-track" id="pjeTestiTrack">
                 @foreach($testiItems as $tIdx => $tItem)
                     @php
@@ -75,6 +93,44 @@
             -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0.15) 95%);
             mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0.15) 95%);
         }
+        .pje-testi-google-wrap {
+            display: flex;
+            justify-content: center;
+            margin: 0.75rem 0 0.5rem;
+            position: relative;
+            z-index: 4;
+        }
+        .pje-testi-google-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.42rem 0.95rem;
+            border-radius: 99px;
+            background: rgba(0, 32, 74, 0.45);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow: 0 6px 20px rgba(0, 20, 60, 0.25);
+        }
+        .pje-testi-rating-val {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            line-height: 1;
+        }
+        .pje-testi-stars {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.12rem;
+        }
+        .pje-testi-google-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.88);
+            padding-left: 0.35rem;
+            border-left: 1px solid rgba(255, 255, 255, 0.22);
+            line-height: 1;
+        }
         .pje-testi-track {
             display: flex;
             gap: 1.25rem;
@@ -84,7 +140,7 @@
             -webkit-overflow-scrolling: touch;
             scrollbar-width: none;
             padding: 2.25rem 0.25rem 1.25rem;
-            margin-top: -1.75rem;
+            margin-top: 0.5rem;
             position: relative;
             z-index: 2;
         }
@@ -203,7 +259,7 @@
                 font-size: 2.75rem;
             }
             .pje-testi-track {
-                margin-top: -0.9rem;
+                margin-top: 0.25rem;
                 padding-top: 2rem;
                 gap: 1rem;
             }
