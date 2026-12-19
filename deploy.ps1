@@ -1,4 +1,4 @@
-# ============================================================
+﻿# ============================================================
 # DEPLOY SCRIPT — pancajayaeuipment.hvmdigital.id
 # Cara pakai: ./deploy
 # ============================================================
@@ -56,6 +56,11 @@ deploy_target() {
         git fetch origin main
         git checkout -B main origin/main
         git reset --hard origin/main
+    else
+        echo "[ERROR] Folder $TARGET_DIR belum ada di Hostinger!"
+        echo "Daftar folder di /home/u664715641/domains/:"
+        ls -1 /home/u664715641/domains/ 2>/dev/null || true
+        exit 1
     fi
 
     if [ ! -f "$TARGET_DIR/.env" ]; then
