@@ -52,8 +52,8 @@
             content:''; display:block; width:5px; height:5px; background: {{ $apkLabelColor }} !important; border-radius:50%;
         }
         .cv-adv-section-title-comp {
-            font-size:clamp(1.75rem, 3vw, 2.5rem); font-weight:600; color: {{ $apkTitleColor }} !important;
-            line-height:1.2; letter-spacing:-0.03em; margin:0; font-family:'Montserrat', sans-serif;
+            font-size:clamp(2rem, 3.5vw, 3rem); font-weight:500; color: {{ $apkTitleColor }} !important;
+            line-height:1.15; letter-spacing:-0.025em; margin:0; font-family:'Montserrat', sans-serif;
         }
         .cv-apps-grid-comp {
             display:grid; grid-template-columns:repeat(4, 1fr); gap:1.5rem;

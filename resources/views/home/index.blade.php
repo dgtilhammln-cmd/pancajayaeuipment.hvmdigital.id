@@ -3151,10 +3151,10 @@
 
         /* ── HEADING ── */
         .mse-about-heading {
-            font-size: clamp(1.75rem, 3.2vw, 2.8rem);
-            font-weight: 400;
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            font-weight: 500;
             line-height: 1.15;
-            letter-spacing: -0.02em;
+            letter-spacing: -0.025em;
             color: #0f172a;
             margin: 0 0 1.25rem;
         }
@@ -3653,13 +3653,13 @@
 
         .cv-catalog-title {
             font-family: var(--font-jakarta, 'Montserrat', sans-serif);
-            font-size: clamp(1.75rem, 3.2vw, 2.8rem);
-            font-weight: 400;
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            font-weight: 500;
             color:
                 {{ $settings['page_home_product_title_color'] ?? '#ffffff' }}
             ;
             line-height: 1.15;
-            letter-spacing: -0.02em;
+            letter-spacing: -0.025em;
             margin: 0;
         }
 
@@ -4357,7 +4357,8 @@
             }
 
             .cv-catalog-title {
-                font-size: clamp(1.75rem, 3.2vw, 2.8rem) !important;
+                font-size: clamp(2rem, 3.5vw, 3rem) !important;
+                font-weight: 500 !important;
                 line-height: 1.15 !important;
             }
 
@@ -5289,10 +5290,10 @@
                     <div style="flex: 1; min-width: 300px;" data-aos="fade-right">
                         <div style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; color: #0084ff; text-transform: uppercase; margin-bottom: 0.9rem;">
                             <span style="display: inline-block; width: 10px; height: 10px; background: #0084ff;"></span>
-                            Jangkauan Layanan Asia Tenggara
+                            Jangkauan Layanan Nasional
                         </div>
-                        <h2 style="font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; margin: 0; color: {{ $kotaTitleColor }};">
-                            {!! nl2br(e($settings['kota_section_title'] ?? 'Melayani Proyek di Seluruh Indonesia & Asia Tenggara')) !!}
+                        <h2 style="font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.025em; margin: 0; color: {{ $kotaTitleColor }};">
+                            {!! nl2br(e($settings['kota_section_title'] ?? 'Melayani Pengadaan di Seluruh Indonesia')) !!}
                         </h2>
                     </div>
 
@@ -6218,11 +6219,11 @@
                 max-width: 480px;
             }
             .mse-edukasi-heading {
-                font-size: clamp(1.75rem, 3.2vw, 2.7rem);
-                font-weight: 700;
+                font-size: clamp(2rem, 3.5vw, 3rem);
+                font-weight: 500;
                 color: #0F172A;
-                line-height: 1.18;
-                letter-spacing: -0.02em;
+                line-height: 1.15;
+                letter-spacing: -0.025em;
                 margin: 0;
             }
             .mse-edukasi-desc {
@@ -6453,11 +6454,11 @@
                     <div style="display: inline-block; font-size: 0.75rem; font-weight: 800; color: #0084ff; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem;">
                         Tanya Jawab Teknis
                     </div>
-                    <h2 style="font-size: clamp(1.6rem, 2.8vw, 2.35rem); font-weight: 700; color: #0F172A; margin: 0 0 1rem; line-height: 1.25;">
-                        Pertanyaan Umum Seputar Perawatan Transformator (FAQ)
+                    <h2 style="font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 500; color: #0F172A; margin: 0 0 1rem; line-height: 1.15; letter-spacing: -0.025em;">
+                        Pertanyaan Umum Seputar Panca Jaya Equipment (FAQ)
                     </h2>
                     <p style="font-size: 1rem; color: #64748B; line-height: 1.6; margin: 0;">
-                        Pelajari jawaban atas pertanyaan yang paling sering diajukan pelanggan mengenai metode kerja, estimasi waktu, hingga standar keselamatan kerja PT. MSE.
+                        Pelajari jawaban atas pertanyaan yang paling sering diajukan pelanggan mengenai produk peralatan bengkel, instalasi, pelatihan, hingga layanan purna jual Panca Jaya Equipment.
                     </p>
                 </div>
 

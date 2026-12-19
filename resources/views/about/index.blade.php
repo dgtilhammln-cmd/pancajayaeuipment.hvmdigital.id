@@ -62,8 +62,8 @@
     }
     .ab-sect-label.centered { justify-content: center; }
     .ab-sect-title {
-        font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 500; color: #0F172A;
-        line-height: 1.2; letter-spacing: -0.03em; margin: 0;
+        font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 500; color: #0F172A;
+        line-height: 1.15; letter-spacing: -0.025em; margin: 0;
     }
     .ab-sect-title.white { color: #ffffff; }
     .ab-sect-title.centered { text-align: center; }

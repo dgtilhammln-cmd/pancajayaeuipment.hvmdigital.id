@@ -78,10 +78,10 @@ foreach ($cardDefaults as $i => $def) {
         <div class="cv-adv-header">
             <div>
                 <div class="cv-adv-section-label">{{ \App\Models\Setting::get('value_section_label') ?? 'KEUNGGULAN' }}</div>
-                <h2 class="cv-adv-section-title">{{ \App\Models\Setting::get('value_section_title') ?? 'Mengapa Pilih ' . ($companyName ?? 'PT. Mardika Sarana Engineering') . '?' }}</h2>
+                <h2 class="cv-adv-section-title">{{ \App\Models\Setting::get('value_section_title') ?? 'Mengapa Pilih ' . ($companyName ?? 'Panca Jaya Equipment') . '?' }}</h2>
             </div>
             <p style="max-width:320px;font-size:.875rem;color:#64748B;line-height:1.65;text-align:right;">
-                {{ \App\Models\Setting::get('value_section_desc') ?? 'Layanan konstruksi kelistrikan dan pemeliharaan transformator berkualitas tinggi untuk industri besar, utilitas, dan infrastruktur di seluruh Indonesia.' }}
+                {{ \App\Models\Setting::get('value_section_desc') ?? 'Distributor resmi peralatan bengkel otomotif, teknik, dan industri dengan layanan konsultasi, instalasi, pelatihan, serta purna jual profesional sejak 2004.' }}
             </p>
         </div>
 
