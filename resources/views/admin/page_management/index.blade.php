@@ -1933,12 +1933,12 @@
               <div class="pm-col">
                 <label class="pm-label">Heading Baris 1</label>
                 <input type="text" name="about_heading_line1" class="pm-input"
-                  value="{{ $settings['about_heading_line1'] ?? 'Solusi Maintenance' }}">
+                  value="{{ $settings['about_heading_line1'] ?? 'Partner Peralatan' }}">
               </div>
               <div class="pm-col">
                 <label class="pm-label">Heading Baris 2 <small class="text-muted">(bold)</small></label>
                 <input type="text" name="about_heading_line2" class="pm-input"
-                  value="{{ $settings['about_heading_line2'] ?? 'Transformator Profesional' }}">
+                  value="{{ $settings['about_heading_line2'] ?? 'Bengkel Terpercaya' }}">
               </div>
             </div>
             <div class="pm-row">
