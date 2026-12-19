@@ -5282,34 +5282,30 @@
                 .pje-cov-header {
                     text-align: center;
                     max-width: 760px;
-                    margin: 0 auto 3rem;
+                    margin: 0 auto 2.5rem;
                 }
-                .pje-cov-badge {
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 0.45rem;
-                    padding: 0.35rem 0.9rem;
-                    border-radius: 99px;
-                    background: rgba(0, 132, 255, 0.08);
-                    color: #0084ff;
-                    font-size: 0.72rem;
+                .pje-cov-watermark {
+                    text-align: center;
+                    font-size: clamp(3.25rem, 9vw, 6.5rem);
                     font-weight: 700;
-                    letter-spacing: 0.12em;
-                    text-transform: uppercase;
-                    margin-bottom: 0.9rem;
-                }
-                .pje-cov-title {
-                    font-size: clamp(2rem, 3.5vw, 3rem);
-                    font-weight: 500;
-                    line-height: 1.15;
-                    letter-spacing: -0.025em;
+                    letter-spacing: -0.04em;
+                    line-height: 0.92;
+                    margin: 0;
                     color: #0F172A;
-                    margin: 0 0 1rem;
+                    user-select: none;
+                    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 20%, rgba(0, 0, 0, 0.1) 95%);
+                    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 20%, rgba(0, 0, 0, 0.1) 95%);
+                }
+                .pje-cov-subtitle {
+                    font-size: 1.15rem;
+                    font-weight: 600;
+                    color: #0F172A;
+                    margin: 0.75rem 0 0.45rem;
                 }
                 .pje-cov-desc {
-                    font-size: 0.98rem;
+                    font-size: 0.95rem;
                     color: #64748B;
-                    line-height: 1.65;
+                    line-height: 1.6;
                     margin: 0;
                 }
                 .pje-cov-stats {
@@ -5376,10 +5372,10 @@
                 .pje-cov-map-frame {
                     position: relative;
                     width: 100%;
-                    background: #0A0A0A;
-                    border-radius: 16px;
+                    background: #FFFFFF;
+                    border-radius: 14px;
                     border: 1px solid #E2E8F0;
-                    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+                    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
                     overflow: hidden;
                 }
                 @media (max-width: 768px) {
@@ -5405,10 +5401,10 @@
 
             <div class="pje-cov-inner">
                 <div class="pje-cov-header" data-aos="fade-up">
-                    <div class="pje-cov-badge">Jangkauan Layanan Nasional</div>
-                    <h2 class="pje-cov-title">
+                    <h2 class="pje-cov-watermark" aria-label="Jangkauan Nasional">Jangkauan</h2>
+                    <p class="pje-cov-subtitle">
                         {!! nl2br(e($settings['kota_section_title'] ?? 'Melayani Pengadaan di Seluruh Indonesia')) !!}
-                    </h2>
+                    </p>
                     <p class="pje-cov-desc">
                         {{ $settings['kota_section_desc'] ?? $companyName . ' berbasis di Surabaya dan siap mengirimkan peralatan bengkel, melakukan instalasi, pelatihan teknis, serta layanan purna jual untuk bengkel umum, dealer resmi ATPM, dan industri di seluruh Indonesia.' }}
                     </p>
@@ -5460,9 +5456,9 @@
                     </div>
                 </div>
 
-                {{-- Framed Dot-Matrix Coverage Map --}}
+                {{-- Framed Dot-Matrix Coverage Map (Light Theme) --}}
                 <div class="pje-cov-map-frame" data-aos="fade-up">
-                    <canvas id="mseIndonesiaMap" style="width: 100%; height: auto; display: block; max-width: 100%; background: #0A0A0A;"></canvas>
+                    <canvas id="mseIndonesiaMap" style="width: 100%; height: auto; display: block; max-width: 100%; background: #FFFFFF;"></canvas>
                 </div>
             </div>
         </section>
@@ -5500,8 +5496,8 @@
                 return [x, y];
             }
 
-            // Black background
-            ctx.fillStyle = '#0A0A0A';
+            // Light white background (no black)
+            ctx.fillStyle = '#FFFFFF';
             ctx.fillRect(0, 0, W, H);
 
             fetch('{{ asset("data/seaGeo.json") }}')
@@ -5549,16 +5545,16 @@
                             var isLand = imgData[idx] > 120;
 
                             if (isLand) {
-                                // Land dot: sleek slate gray (#94A3B8)
+                                // Land dot: crisp #0084ff blue tint
                                 ctx.beginPath();
                                 ctx.arc(x, y, rLand, 0, Math.PI * 2);
-                                ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
+                                ctx.fillStyle = 'rgba(0, 132, 255, 0.35)';
                                 ctx.fill();
                             } else {
-                                // Subtle sea grid dot
+                                // Subtle light sea grid dot
                                 ctx.beginPath();
                                 ctx.arc(x, y, rSea, 0, Math.PI * 2);
-                                ctx.fillStyle = 'rgba(51, 65, 85, 0.28)';
+                                ctx.fillStyle = 'rgba(148, 163, 184, 0.22)';
                                 ctx.fill();
                             }
                         }
@@ -5612,23 +5608,23 @@
                             // Regional pins: clean slate ring & center
                             ctx.beginPath();
                             ctx.arc(cx, cy, 4, 0, Math.PI * 2);
-                            ctx.strokeStyle = 'rgba(148, 163, 184, 0.7)';
-                            ctx.lineWidth = 1;
+                            ctx.strokeStyle = 'rgba(0, 132, 255, 0.65)';
+                            ctx.lineWidth = 1.25;
                             ctx.stroke();
 
                             ctx.beginPath();
-                            ctx.arc(cx, cy, 1.8, 0, Math.PI * 2);
-                            ctx.fillStyle = '#CBD5E1';
+                            ctx.arc(cx, cy, 2, 0, Math.PI * 2);
+                            ctx.fillStyle = '#0084ff';
                             ctx.fill();
 
-                            // Crisp text with dark stroke for legibility
+                            // Crisp dark text with white stroke for legibility on light map
                             ctx.font = "600 9px 'Montserrat', sans-serif";
                             ctx.textAlign = 'center';
                             ctx.textBaseline = 'bottom';
-                            ctx.strokeStyle = '#0A0A0A';
+                            ctx.strokeStyle = '#FFFFFF';
                             ctx.lineWidth = 3;
                             ctx.strokeText(c.name, cx, cy - 7);
-                            ctx.fillStyle = '#E2E8F0';
+                            ctx.fillStyle = '#0F172A';
                             ctx.fillText(c.name, cx, cy - 7);
                         }
                     });
