@@ -2863,13 +2863,31 @@
         $aboutBadgeText = $settings['about_badge_text'] ?? 'Who We Are';
         $aboutDesc = $settings['about_desc'] ?? ('Panca Jaya Equipment (PJE) merupakan distributor peralatan bengkel otomotif, peralatan teknik, dan suku cadang terpercaya di Indonesia sejak tahun 2004.');
         $aboutMission = $settings['misi'] ?? 'Menyediakan produk peralatan bengkel berkualitas, solusi tepat guna, instalasi profesional, serta layanan purna jual yang dapat diandalkan.';
-        $aboutLiftImg = asset('images/pje-about-lift.jpg');
+        $aboutLiftImg = file_exists(public_path('images/pje-about-lift.png'))
+            ? asset('images/pje-about-lift.png')
+            : asset('images/pje-about-lift.jpg');
+        $aboutInset1 = asset('storage/services/pje/spooring-wheel-alignment-8-sensor-wire-heshbon-ha-8000-2019956.jpg');
+        $aboutInset2 = asset('storage/services/pje/mesin-pembuka-ban-tyre-changer-heshbon-ht-200-2019961.jpg');
     @endphp
 
     @if(($settings['section_show_about'] ?? '1') === '1')
         <section id="tentang" class="pje-who-section">
-            <svg class="pje-who-wave" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
-                <path fill="#EEF2F6" d="M0,160 C260,80 520,210 860,150 C1120,104 1280,140 1440,185 L1440,220 L0,220 Z"></path>
+            <svg class="pje-who-wave" viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="pjeWave1" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.75"/>
+                        <stop offset="60%" stop-color="#F1F5F9" stop-opacity="0.5"/>
+                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="pjeWave2" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#CBD5E1" stop-opacity="0.45"/>
+                        <stop offset="70%" stop-color="#E2E8F0" stop-opacity="0.25"/>
+                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
+                <path fill="url(#pjeWave2)" d="M0,130 C240,40 480,220 820,145 C1100,82 1280,165 1440,195 L1440,280 L0,280 Z"></path>
+                <path fill="url(#pjeWave1)" d="M0,175 C280,95 540,245 900,175 C1160,124 1310,185 1440,220 L1440,280 L0,280 Z"></path>
+                <path fill="#FFFFFF" fill-opacity="0.7" d="M0,220 C320,160 620,270 980,215 C1200,180 1340,225 1440,245 L1440,280 L0,280 Z"></path>
             </svg>
 
             <div class="pje-who-inner">
@@ -2914,6 +2932,12 @@
                             <div class="pje-who-circle-text">
                                 Tahun Pengalaman melayani bengkel umum, dealer ATPM &amp; industri di Indonesia
                             </div>
+                            <div class="pje-who-inset pje-who-inset-tr" aria-hidden="true">
+                                <img src="{{ $aboutInset1 }}" alt="Wheel Alignment PJE" loading="lazy" onerror="this.parentElement.style.display='none'">
+                            </div>
+                            <div class="pje-who-inset pje-who-inset-bl" aria-hidden="true">
+                                <img src="{{ $aboutInset2 }}" alt="Tyre Changer PJE" loading="lazy" onerror="this.parentElement.style.display='none'">
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -2933,7 +2957,7 @@
                 bottom: 0;
                 left: 0;
                 width: 100%;
-                height: 170px;
+                height: 230px;
                 pointer-events: none;
                 z-index: 0;
             }
@@ -3099,6 +3123,31 @@
                 line-height: 1.45;
                 color: rgba(255, 255, 255, 0.92);
                 font-weight: 500;
+            }
+            .pje-who-inset {
+                position: absolute;
+                width: 56px;
+                height: 56px;
+                border-radius: 50%;
+                border: 3px solid #FFFFFF;
+                background: #FFFFFF;
+                box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+                overflow: hidden;
+                z-index: 5;
+            }
+            .pje-who-inset img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+            .pje-who-inset-tr {
+                top: 14px;
+                right: -18px;
+            }
+            .pje-who-inset-bl {
+                bottom: -10px;
+                left: -14px;
             }
 
             @media (max-width: 960px) {
