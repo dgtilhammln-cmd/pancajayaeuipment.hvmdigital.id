@@ -1,129 +1,240 @@
 @if(isset($testimonials) && $testimonials->filter(fn($t) => !empty($t->content) || !empty($t->name))->count() > 0)
-    {{-- ════ PREMIUM TESTIMONIALS CSS ════ --}}
-    <style>
-    .cv-testi-premium {
-        background: #F8FAFC;
-        padding: 5rem 0;
-        position: relative;
-        overflow: hidden;
-    }
-    .cv-testi-premium::before {
-        content: '';
-        position: absolute;
-        bottom: -200px; left: -200px;
-        width: 600px; height: 600px;
-        background: radial-gradient(circle, rgba(14,165,233,0.04) 0%, transparent 70%);
-        pointer-events: none;
-    }
-    .cv-testi-inner {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 1.5rem;
-    }
-    .cv-testi-grid-v2 {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.5rem;
-    }
-    .cv-testi-card-v2 {
-        background: #ffffff;
-        border: 1px solid #E2E8F0;
-        border-radius: 20px;
-        padding: 2.5rem 2rem;
-        position: relative;
-        box-shadow: 0 10px 40px rgba(0,0,0,0.03);
-        transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s;
-    }
-    .cv-testi-card-v2:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 20px 40px rgba(14,165,233,0.08);
-        border-color: rgba(14,165,233,0.2);
-    }
-    .cv-testi-quote-icon {
-        position: absolute;
-        top: 2rem; right: 2rem;
-        width: 48px; height: 48px;
-        color: #F1F5F9;
-        transition: color 0.3s;
-    }
-    .cv-testi-card-v2:hover .cv-testi-quote-icon {
-        color: #F1F5F9;
-    }
-    .cv-testi-stars-v2 {
-        color: #0F172A;
-        margin-bottom: 1.25rem;
-        display: flex;
-        gap: 0.15rem;
-    }
-    .cv-testi-text-v2 {
-        font-size: 1rem;
-        line-height: 1.7;
-        color: #475569;
-        margin-bottom: 2rem;
-        font-style: italic;
-        position: relative;
-        z-index: 1;
-    }
-    .cv-testi-author-row {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        border-top: 1px solid #F1F5F9;
-        padding-top: 1.5rem;
-    }
-    .cv-testi-avatar-v2 {
-        width: 50px; height: 50px;
-        border-radius: 50%;
-        object-fit: cover;
-        background: #F1F5F9;
-    }
-    .cv-testi-name-v2 {
-        font-weight: 600;
-        color: #0F172A;
-        font-size: 0.95rem;
-        margin-bottom: 0.15rem;
-    }
-    .cv-testi-pos-v2 {
-        font-size: 0.8rem;
-        color: #64748B;
-    }
-    @media (max-width: 1024px) {
-        .cv-testi-grid-v2 { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 640px) {
-        .cv-testi-grid-v2 { grid-template-columns: 1fr; }
-    }
-    </style>
+    @php
+        $testiItems = $testimonials->filter(fn($t) => !empty($t->content) || !empty($t->name))->values();
+        $testiIcons = [
+            '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+            '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>',
+            '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+            '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+        ];
+    @endphp
 
-    <section class="cv-testi-premium" id="testimoni">
-        <div class="cv-testi-inner">
-            <div style="text-align:center; max-width:600px; margin:0 auto 3.5rem;">
-                <div class="cv-adv-section-label" style="justify-content:center;">TESTIMONI KLIEN</div>
-                <h2 class="cv-adv-section-title" style="margin-top:0.75rem; color:#0F172A;">Kata Mereka yang<br>Sudah Menggunakan</h2>
+    <section class="pje-testi-section" id="testimonials">
+        <div class="pje-testi-inner">
+            <h2 class="pje-testi-watermark" aria-label="Testimonials">Testimonials</h2>
+
+            <div class="pje-testi-track" id="pjeTestiTrack">
+                @foreach($testiItems as $tIdx => $tItem)
+                    @php
+                        $tIcon = $testiIcons[$tIdx % count($testiIcons)];
+                        $tSub  = trim(($tItem->position ?? '') . (!empty($tItem->position) && !empty($tItem->company) ? ' · ' : '') . ($tItem->company ?? ''));
+                        $hasPhoto = !empty($tItem->photo);
+                    @endphp
+                    <article class="pje-testi-card" data-aos="fade-up" data-aos-delay="{{ $tIdx * 80 }}">
+                        <div class="pje-testi-glow"></div>
+                        <div class="pje-testi-icon-wrap">
+                            @if($hasPhoto)
+                                <img src="{{ asset('storage/' . ltrim($tItem->photo, '/')) }}"
+                                     alt="{{ $tItem->name }}"
+                                     class="pje-testi-photo" loading="lazy">
+                            @else
+                                {!! $tIcon !!}
+                            @endif
+                        </div>
+                        <p class="pje-testi-quote">{{ $tItem->content }}</p>
+                        <div class="pje-testi-author">
+                            <div class="pje-testi-name">{{ $tItem->name }}</div>
+                            @if($tSub)
+                                <div class="pje-testi-role">{{ $tSub }}</div>
+                            @endif
+                        </div>
+                    </article>
+                @endforeach
             </div>
 
-            <div class="cv-testi-grid-v2">
-                @foreach($testimonials->take(3) as $i => $testi)
-                    <div class="cv-testi-card-v2" data-aos="fade-up" data-aos-delay="{{ $i * 100 }}">
-                        <svg class="cv-testi-quote-icon" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-                        </svg>
-                        <div class="cv-testi-stars-v2">
-                            @for($s = 0; $s < ($testi->rating ?? 5); $s++)
-                                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                            @endfor
-                        </div>
-                        <p class="cv-testi-text-v2">"{{ $testi->content }}"</p>
-                        <div class="cv-testi-author-row">
-                            <img src="{{ $testi->photo_url }}" alt="{{ $testi->name }}" class="cv-testi-avatar-v2">
-                            <div>
-                                <div class="cv-testi-name-v2">{{ $testi->name }}</div>
-                                <div class="cv-testi-pos-v2">{{ $testi->position }} | {{ $testi->company }}</div>
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
+            <div class="pje-testi-progress-wrap" aria-hidden="true">
+                <div class="pje-testi-progress-bar" id="pjeTestiProgress"></div>
             </div>
         </div>
     </section>
+
+    <style>
+        .pje-testi-section {
+            background: #06090F;
+            padding: 5.5rem 0 4.5rem;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .pje-testi-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            position: relative;
+        }
+        .pje-testi-watermark {
+            text-align: center;
+            font-size: clamp(3rem, 9.5vw, 7.25rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 0.92;
+            margin: 0;
+            color: #FFFFFF;
+            user-select: none;
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0.15) 95%);
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0.15) 95%);
+        }
+        .pje-testi-track {
+            display: flex;
+            gap: 1.25rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding: 2.25rem 0.25rem 1.25rem;
+            margin-top: -1.75rem;
+            position: relative;
+            z-index: 2;
+        }
+        .pje-testi-track::-webkit-scrollbar {
+            display: none;
+        }
+        .pje-testi-card {
+            flex: 0 0 calc(25% - 0.9375rem);
+            min-width: 265px;
+            scroll-snap-align: start;
+            position: relative;
+            background: rgba(15, 23, 42, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 14px;
+            padding: 3.25rem 1.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 310px;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .pje-testi-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 132, 255, 0.45);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(0, 132, 255, 0.12);
+        }
+        .pje-testi-glow {
+            position: absolute;
+            inset: 0;
+            border-radius: 14px;
+            background: radial-gradient(ellipse at 50% 0%, rgba(0, 132, 255, 0.22) 0%, rgba(0, 132, 255, 0.04) 45%, transparent 72%);
+            pointer-events: none;
+        }
+        .pje-testi-icon-wrap {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #0084ff, #0F172A 85%);
+            border: 1px solid rgba(0, 132, 255, 0.55);
+            box-shadow: 0 0 20px rgba(0, 132, 255, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            overflow: hidden;
+            z-index: 3;
+        }
+        .pje-testi-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 50%;
+        }
+        .pje-testi-quote {
+            position: relative;
+            z-index: 2;
+            font-size: 0.92rem;
+            line-height: 1.65;
+            color: #E2E8F0;
+            margin: 0 0 2rem;
+            font-weight: 400;
+        }
+        .pje-testi-author {
+            position: relative;
+            z-index: 2;
+            margin-top: auto;
+        }
+        .pje-testi-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin-bottom: 0.2rem;
+        }
+        .pje-testi-role {
+            font-size: 0.72rem;
+            color: #94A3B8;
+            line-height: 1.4;
+        }
+        .pje-testi-progress-wrap {
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.12);
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+            border-radius: 99px;
+        }
+        .pje-testi-progress-bar {
+            width: 28%;
+            height: 100%;
+            background: linear-gradient(90deg, #0084ff, #FFFFFF);
+            border-radius: 99px;
+            transform: translateX(0%);
+            transition: transform 0.15s ease-out;
+        }
+
+        @media (max-width: 1024px) {
+            .pje-testi-card {
+                flex: 0 0 calc(50% - 0.625rem);
+            }
+        }
+        @media (max-width: 640px) {
+            .pje-testi-section {
+                padding: 3.75rem 0 3.25rem;
+            }
+            .pje-testi-watermark {
+                font-size: 2.75rem;
+            }
+            .pje-testi-track {
+                margin-top: -0.9rem;
+                padding-top: 2rem;
+                gap: 1rem;
+            }
+            .pje-testi-card {
+                flex: 0 0 82vw;
+                min-width: 82vw;
+                min-height: 275px;
+                padding: 3rem 1.25rem 1.75rem;
+            }
+            .pje-testi-quote {
+                font-size: 0.875rem;
+            }
+        }
+    </style>
+
+    <script>
+        (function() {
+            var track = document.getElementById('pjeTestiTrack');
+            var bar   = document.getElementById('pjeTestiProgress');
+            if (!track || !bar) return;
+            function updateProgress() {
+                var maxScroll = track.scrollWidth - track.clientWidth;
+                if (maxScroll <= 0) {
+                    bar.style.width = '35%';
+                    bar.style.transform = 'translateX(0%)';
+                    return;
+                }
+                var ratio = Math.min(1, Math.max(0, track.scrollLeft / maxScroll));
+                bar.style.width = '28%';
+                bar.style.transform = 'translateX(' + (ratio * 257) + '%)';
+            }
+            track.addEventListener('scroll', updateProgress, { passive: true });
+            window.addEventListener('resize', updateProgress);
+            updateProgress();
+        })();
+    </script>
 @endif
