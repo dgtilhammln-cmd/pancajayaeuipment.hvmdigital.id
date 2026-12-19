@@ -2864,7 +2864,7 @@
         $aboutDesc = $settings['about_desc'] ?? ('Panca Jaya Equipment (PJE) merupakan distributor peralatan bengkel otomotif, peralatan teknik, dan suku cadang terpercaya di Indonesia sejak tahun 2004.');
         $aboutMission = $settings['misi'] ?? 'Menyediakan produk peralatan bengkel berkualitas, solusi tepat guna, instalasi profesional, serta layanan purna jual yang dapat diandalkan.';
         $aboutLiftImg = file_exists(public_path('images/pje-about-lift.png'))
-            ? asset('images/pje-about-lift.png')
+            ? asset('images/pje-about-lift.png') . '?v=' . filemtime(public_path('images/pje-about-lift.png'))
             : asset('images/pje-about-lift.jpg');
         $aboutInset1 = asset('images/pje-inset-1.jpg');
         $aboutInset2 = asset('images/pje-inset-2.jpg');
