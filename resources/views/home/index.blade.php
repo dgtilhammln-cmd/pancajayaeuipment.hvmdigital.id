@@ -4512,7 +4512,6 @@
                 $catalogBtnUrl = route('products');
             }
             $catalogBtnText = !empty(trim($settings['product_cta1_text'] ?? '')) ? trim($settings['product_cta1_text']) : 'Lihat Semua';
-            $twoPostImg = asset('images/pje-two-post-lift.png') . '?v=' . (file_exists(public_path('images/pje-two-post-lift.png')) ? filemtime(public_path('images/pje-two-post-lift.png')) : '1');
         @endphp
 
         <section class="pje-prod-section" id="produk">
@@ -4533,36 +4532,19 @@
                     gap: 2.25rem;
                     align-items: center;
                 }
-                /* Left: Two Post Lift framing the Produk text */
+                /* Left: Clean Left-Aligned Produk Copy */
                 .pje-prod-left {
                     position: relative;
-                    min-height: 500px;
                     display: flex;
                     align-items: center;
-                    justify-content: center;
-                }
-                .pje-prod-lift-bg {
-                    position: absolute;
-                    inset: 0;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    pointer-events: none;
-                    z-index: 1;
-                }
-                .pje-prod-lift-bg img {
-                    width: 100%;
-                    max-width: 440px;
-                    height: auto;
-                    object-fit: contain;
-                    filter: drop-shadow(0 18px 34px rgba(0, 20, 60, 0.35));
+                    justify-content: flex-start;
                 }
                 .pje-prod-left-copy {
                     position: relative;
                     z-index: 2;
                     text-align: left;
-                    padding: 1.5rem 2.25rem 0;
-                    max-width: 340px;
+                    padding: 0.5rem 1rem 0.5rem 0;
+                    max-width: 390px;
                 }
                 .pje-prod-watermark {
                     font-size: clamp(3rem, 5.2vw, 4.75rem);
@@ -4758,11 +4740,7 @@
                         gap: 1.75rem;
                     }
                     .pje-prod-left {
-                        min-height: 360px;
-                    }
-                    .pje-prod-lift-bg img {
-                        max-width: 340px;
-                        opacity: 0.9;
+                        justify-content: flex-start;
                     }
                     .pje-prod-top-bar {
                         padding-right: 0;
@@ -4778,14 +4756,8 @@
                     .pje-prod-section {
                         padding: 3.5rem 0 3.25rem;
                     }
-                    .pje-prod-left {
-                        min-height: 300px;
-                    }
-                    .pje-prod-lift-bg img {
-                        max-width: 280px;
-                    }
                     .pje-prod-left-copy {
-                        padding: 1rem 1.25rem 0;
+                        padding: 0;
                     }
                     .pje-prod-watermark {
                         font-size: 2.75rem;
@@ -4798,11 +4770,8 @@
             </style>
 
             <div class="pje-prod-split">
-                {{-- Left Column: Two Post Lift + Produk Text --}}
+                {{-- Left Column: Clean Left-Aligned Produk Copy --}}
                 <div class="pje-prod-left" data-aos="fade-right">
-                    <div class="pje-prod-lift-bg" aria-hidden="true">
-                        <img src="{{ $twoPostImg }}" alt="Two Post Lift Panca Jaya Equipment" loading="lazy">
-                    </div>
                     <div class="pje-prod-left-copy">
                         <h2 class="pje-prod-watermark" aria-label="Produk">Produk</h2>
                         <p class="pje-prod-subhead">{{ str_replace(["\r\n", "\n", "
