@@ -2857,260 +2857,291 @@
         </section>
     @endif
 
-    {{-- ════ ABOUT SECTION (INDUSTRIAL GEOMETRIC) ════ --}}
+    {{-- ════ ABOUT SECTION (ASYMMETRIC SHOWCASE MATCHING REFERENCE) ════ --}}
     @php
-        $yearsExp = (date('Y') - 2004) . '+';
+        $yearsExp = max(20, (int) date('Y') - 2004) . '+';
         $aboutBadgeText = $settings['about_badge_text'] ?? 'Who We Are';
-        $aboutHeadLine1 = $settings['about_heading_line1'] ?? 'Partner Peralatan';
-        $aboutHeadLine2 = $settings['about_heading_line2'] ?? 'Bengkel Terpercaya';
-        $aboutDesc = $settings['about_desc'] ?? ('Panca Jaya Equipment (PJE) adalah distributor peralatan bengkel otomotif, peralatan teknik, dan suku cadang berpengalaman lebih dari ' . $yearsExp . ' tahun melayani bengkel umum, dealer resmi ATPM, dan institusi pendidikan di seluruh Indonesia.');
-        $aboutClientTagline = $settings['about_client_tagline'] ?? 'Dipercaya ratusan bengkel umum, dealer resmi ATPM, dan institusi pendidikan di seluruh Indonesia';
-        $aboutFeatImage = !empty($settings['about_featured_image']) ? asset('storage/' . $settings['about_featured_image']) : asset('images/about-featured-default.jpg');
-        $aboutFloatingBadge = $settings['about_floating_badge_text'] ?? 'Distributor Alat Bengkel Sejak 2004';
-        $stat1Val = $settings['about_stat1_val'] ?? $yearsExp;
-        $stat1Label = $settings['about_stat1_label'] ?? 'Years Experience';
-        $stat2Val = $settings['about_stat2_val'] ?? '165+';
-        $stat2Label = $settings['about_stat2_label'] ?? 'Products Available';
-        $stat3Val = $settings['about_stat3_val'] ?? '500+';
-        $stat3Label = $settings['about_stat3_label'] ?? 'Total Clients';
-        $stat4Val = $settings['about_stat4_val'] ?? '12+';
-        $stat4Label = $settings['about_stat4_label'] ?? 'Projects On Going';
-        $stat5Val = $settings['about_stat5_val'] ?? '34+';
-        $stat5Label = $settings['about_stat5_label'] ?? 'Total Locations';
-        $statsHoverBg = !empty($settings['about_stats_hover_bg']) ? asset('storage/' . $settings['about_stats_hover_bg']) : asset('images/stats-hover-bg-default.jpg');
-        $aboutSectionBg = $settings['page_home_about_bg'] ?? '#ffffff';
+        $aboutDesc = $settings['about_desc'] ?? ('Panca Jaya Equipment (PJE) merupakan distributor peralatan bengkel otomotif, peralatan teknik, dan suku cadang terpercaya di Indonesia sejak tahun 2004.');
+        $aboutMission = $settings['misi'] ?? 'Menyediakan produk peralatan bengkel berkualitas, solusi tepat guna, instalasi profesional, serta layanan purna jual yang dapat diandalkan.';
+        $aboutLiftImg = asset('images/pje-about-lift.jpg');
     @endphp
 
     @if(($settings['section_show_about'] ?? '1') === '1')
-        <section id="tentang" class="mse-about-section"
-            style="background:{{ $aboutSectionBg }}; padding:5rem 0; position:relative; z-index:2;">
-            <div class="container">
+        <section id="tentang" class="pje-who-section">
+            <svg class="pje-who-wave" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+                <path fill="#EEF2F6" d="M0,160 C260,80 520,210 860,150 C1120,104 1280,140 1440,185 L1440,220 L0,220 Z"></path>
+            </svg>
 
-                {{-- ROW ATAS: 2 Kolom --}}
-                <div class="mse-about-top">
-
-                    {{-- Kolom KIRI --}}
-                    <div class="mse-about-left" data-aos="fade-right">
-                        {{-- Badge --}}
-                        <div class="mse-badge">
-                            <span class="mse-badge-dot"></span>
-                            {{ $aboutBadgeText }}
-                        </div>
-
-                        {{-- Heading --}}
-                        <h2 class="mse-about-heading">
-                            {{ $aboutHeadLine1 }}<br>
-                            <strong>{{ $aboutHeadLine2 }}</strong>
-                        </h2>
-
-                        {{-- Deskripsi --}}
-                        <p class="mse-about-desc">{{ $aboutDesc }}</p>
-
-                        {{-- Logo / Avatar Klien --}}
-                        @php
-                            $customAvatars = array_filter([
-                                $settings['about_client_avatar_1'] ?? null,
-                                $settings['about_client_avatar_2'] ?? null,
-                                $settings['about_client_avatar_3'] ?? null,
-                                $settings['about_client_avatar_4'] ?? null,
-                            ]);
-                        @endphp
-
-                        @if(count($customAvatars) > 0)
-                            <div class="mse-clients-row">
-                                @foreach($customAvatars as $idx => $av)
-                                    <div class="mse-client-circle">
-                                        <img src="{{ Str::startsWith($av, ['http', 'images/', 'storage/']) ? asset($av) : asset('storage/' . $av) }}"
-                                            alt="{{ !empty($settings['about_client_name_' . ($idx + 1)]) ? $settings['about_client_name_' . ($idx + 1)] : 'Mitra & Klien Panca Jaya Equipment ' . ($idx + 1) }}" loading="lazy">
-                                    </div>
-                                @endforeach
-                            </div>
-                            @if(!empty($aboutClientTagline))
-                                <p class="mse-client-tagline">{{ $aboutClientTagline }}</p>
-                            @endif
-                        @elseif($clients && $clients->count() > 0)
-                            <div class="mse-clients-row">
-                                @foreach($clients->take(5) as $cl)
-                                    <div class="mse-client-circle" title="{{ $cl->name }}">
-                                        @if($cl->logo)
-                                            <img src="{{ asset('storage/' . $cl->logo) }}" alt="{{ $cl->alt_text ?? $cl->name }}"
-                                                loading="lazy">
-                                        @else
-                                            <span>{{ strtoupper(substr($cl->name, 0, 1)) }}</span>
-                                        @endif
-                                    </div>
-                                @endforeach
-                                @if($clients->count() > 5)
-                                    <div class="mse-client-circle mse-client-plus">+{{ $clients->count() - 5 }}</div>
-                                @endif
-                            </div>
-                            @if(!empty($aboutClientTagline))
-                                <p class="mse-client-tagline">{{ $aboutClientTagline }}</p>
-                            @endif
-                        @endif
-                    </div>
-
-                    {{-- Kolom KANAN: Image besar sharp corners --}}
-                    <div class="mse-about-right" data-aos="fade-left">
-                        <div class="mse-about-imgwrap">
-                            <img src="{{ $aboutFeatImage }}" alt="About MSE" class="mse-about-feat-img" loading="lazy">
-                            <div class="mse-floating-badge">
-                                {{ $aboutFloatingBadge }}
-                            </div>
-                        </div>
-                    </div>
-
-                </div>{{-- /mse-about-top --}}
-
-                {{-- ROW BAWAH: 5 Stats Counter Cards (Image 1 & Hover Image 3) --}}
-                <div class="mse-stats-wrapper">
-                    <div class="mse-stats-grid">
-
-                        {{-- Card 1: Years Experience --}}
-                        <div class="mse-stat-card" data-aos="fade-up" data-aos-delay="0">
-                            <div class="mse-stat-card-bg" style="background-image: url('{{ $statsHoverBg }}');"></div>
-                            <div class="mse-stat-content">
-                                <div class="mse-badge-wrap">
-                                    <svg class="mse-badge-svg" viewBox="0 0 80 68" width="70" height="60">
-                                        <path class="mse-badge-wings" d="M 4 8 L 76 8 L 62 26 L 18 26 Z" />
-                                        <path class="mse-badge-shield" d="M 16 8 L 64 8 L 64 45 L 48 62 L 32 62 L 16 45 Z" />
-                                    </svg>
-                                    <div class="mse-badge-icon">
-                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF"
-                                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M6 9H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2" />
-                                            <path d="M18 9h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2" />
-                                            <path d="M4 22h16" />
-                                            <path d="M10 14.66V17c0 .55-.45 1-1 1H7v4h10v-4h-2c-.55 0-1-.45-1-1v-2.34" />
-                                            <path d="M6 3h12v7a6 6 0 0 1-12 0V3z" />
-                                            <polygon
-                                                points="12 6.5 13.09 8.7 15.5 9.06 13.75 10.77 14.16 13.17 12 12.03 9.84 13.17 10.25 10.77 8.5 9.06 10.91 8.7 12 6.5"
-                                                fill="#FFFFFF" />
-                                        </svg>
-                                    </div>
-                                </div>
-                                <div class="mse-stat-val" data-counter="{{ $stat1Val }}">{{ $stat1Val }}</div>
-                                <div class="mse-stat-title">{{ $stat1Label }}</div>
-                            </div>
-                        </div>
-
-                        {{-- Card 2: Projects Completed --}}
-                        <div class="mse-stat-card" data-aos="fade-up" data-aos-delay="80">
-                            <div class="mse-stat-card-bg" style="background-image: url('{{ $statsHoverBg }}');"></div>
-                            <div class="mse-stat-content">
-                                <div class="mse-badge-wrap">
-                                    <svg class="mse-badge-svg" viewBox="0 0 80 68" width="70" height="60">
-                                        <path class="mse-badge-wings" d="M 4 8 L 76 8 L 62 26 L 18 26 Z" />
-                                        <path class="mse-badge-shield" d="M 16 8 L 64 8 L 64 45 L 48 62 L 32 62 L 16 45 Z" />
-                                    </svg>
-                                    <div class="mse-badge-icon">
-                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF"
-                                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M14 2H6a2 2 0 0 0-2 2v4" />
-                                            <rect x="10" y="2" width="10" height="7" rx="1" />
-                                            <line x1="12" y1="4.5" x2="16" y2="4.5" />
-                                            <path d="m11 14 2 2 4-4" />
-                                            <path d="m4 17 4-4 2.5 2.5a2 2 0 0 0 2.8 0L17 12" />
-                                            <path d="m20 17-3-3" />
-                                            <path d="M4 21l3.5-3.5" />
-                                            <path d="M20 21l-3.5-3.5" />
-                                        </svg>
-                                    </div>
-                                </div>
-                                <div class="mse-stat-val" data-counter="{{ $stat2Val }}">{{ $stat2Val }}</div>
-                                <div class="mse-stat-title">{{ $stat2Label }}</div>
-                            </div>
-                        </div>
-
-                        {{-- Card 3: Total Clients --}}
-                        <div class="mse-stat-card" data-aos="fade-up" data-aos-delay="160">
-                            <div class="mse-stat-card-bg" style="background-image: url('{{ $statsHoverBg }}');"></div>
-                            <div class="mse-stat-content">
-                                <div class="mse-badge-wrap">
-                                    <svg class="mse-badge-svg" viewBox="0 0 80 68" width="70" height="60">
-                                        <path class="mse-badge-wings" d="M 4 8 L 76 8 L 62 26 L 18 26 Z" />
-                                        <path class="mse-badge-shield" d="M 16 8 L 64 8 L 64 45 L 48 62 L 32 62 L 16 45 Z" />
-                                    </svg>
-                                    <div class="mse-badge-icon">
-                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF"
-                                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                            <polygon
-                                                points="12 2 12.8 3.8 14.8 4.1 13.4 5.5 13.7 7.5 12 6.5 10.3 7.5 10.6 5.5 9.2 4.1 11.2 3.8 12 2"
-                                                fill="#FFFFFF" />
-                                            <polygon
-                                                points="6 4 6.6 5.3 8.1 5.5 7 6.6 7.3 8 6 7.3 4.7 8 5 6.6 3.9 5.5 5.4 5.3 6 4"
-                                                fill="#FFFFFF" />
-                                            <polygon
-                                                points="18 4 18.6 5.3 20.1 5.5 19 6.6 19.3 8 18 7.3 16.7 8 17 6.6 15.9 5.5 17.4 5.3 18 4"
-                                                fill="#FFFFFF" />
-                                            <circle cx="12" cy="11.5" r="2.5" />
-                                            <path d="M7 21v-2a4 4 0 0 1 8 0v2" />
-                                            <circle cx="4.5" cy="13.5" r="1.8" />
-                                            <path d="M1 21v-1.5a3 3 0 0 1 4.5-2.2" />
-                                            <circle cx="19.5" cy="13.5" r="1.8" />
-                                            <path d="M23 21v-1.5a3 3 0 0 0-4.5-2.2" />
-                                        </svg>
-                                    </div>
-                                </div>
-                                <div class="mse-stat-val" data-counter="{{ $stat3Val }}">{{ $stat3Val }}</div>
-                                <div class="mse-stat-title">{{ $stat3Label }}</div>
-                            </div>
-                        </div>
-
-                        {{-- Card 4: Projects On Going --}}
-                        <div class="mse-stat-card" data-aos="fade-up" data-aos-delay="240">
-                            <div class="mse-stat-card-bg" style="background-image: url('{{ $statsHoverBg }}');"></div>
-                            <div class="mse-stat-content">
-                                <div class="mse-badge-wrap">
-                                    <svg class="mse-badge-svg" viewBox="0 0 80 68" width="70" height="60">
-                                        <path class="mse-badge-wings" d="M 4 8 L 76 8 L 62 26 L 18 26 Z" />
-                                        <path class="mse-badge-shield" d="M 16 8 L 64 8 L 64 45 L 48 62 L 32 62 L 16 45 Z" />
-                                    </svg>
-                                    <div class="mse-badge-icon">
-                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF"
-                                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M6 9a6 6 0 0 1 12 0" />
-                                            <path d="M4 10h16" />
-                                            <path d="M12 3v7" />
-                                            <circle cx="12" cy="13" r="2.8" />
-                                            <path d="M6 21v-2a4 4 0 0 1 8 0v2" />
-                                            <path d="M9 19v2" />
-                                            <path d="M15 19v2" />
-                                        </svg>
-                                    </div>
-                                </div>
-                                <div class="mse-stat-val" data-counter="{{ $stat4Val }}">{{ $stat4Val }}</div>
-                                <div class="mse-stat-title">{{ $stat4Label }}</div>
-                            </div>
-                        </div>
-
-                        {{-- Card 5: Total Locations --}}
-                        <div class="mse-stat-card" data-aos="fade-up" data-aos-delay="320">
-                            <div class="mse-stat-card-bg" style="background-image: url('{{ $statsHoverBg }}');"></div>
-                            <div class="mse-stat-content">
-                                <div class="mse-badge-wrap">
-                                    <svg class="mse-badge-svg" viewBox="0 0 80 68" width="70" height="60">
-                                        <path class="mse-badge-wings" d="M 4 8 L 76 8 L 62 26 L 18 26 Z" />
-                                        <path class="mse-badge-shield" d="M 16 8 L 64 8 L 64 45 L 48 62 L 32 62 L 16 45 Z" />
-                                    </svg>
-                                    <div class="mse-badge-icon">
-                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF"
-                                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-                                            <circle cx="12" cy="9" r="3" />
-                                        </svg>
-                                    </div>
-                                </div>
-                                <div class="mse-stat-val" data-counter="{{ $stat5Val }}">{{ $stat5Val }}</div>
-                                <div class="mse-stat-title">{{ $stat5Label }}</div>
-                            </div>
-                        </div>
-
-                    </div>
+            <div class="pje-who-inner">
+                {{-- Top Header Row: Left Title + Right Intro --}}
+                <div class="pje-who-top" data-aos="fade-up">
+                    <h2 class="pje-who-title">{{ $aboutBadgeText }}</h2>
+                    <p class="pje-who-intro">
+                        <strong>{{ $companyName ?? 'Panca Jaya Equipment' }}</strong> — {{ $aboutDesc }}
+                    </p>
                 </div>
 
+                {{-- Main Asymmetric Showcase --}}
+                <div class="pje-who-grid">
+                    {{-- Left/Top Card: Misi Kami --}}
+                    <div class="pje-who-card pje-who-card-mission" data-aos="fade-up" data-aos-delay="50">
+                        <span class="pje-who-arrow" aria-hidden="true">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                        </span>
+                        <h3 class="pje-who-card-title">Misi Kami</h3>
+                        <p class="pje-who-card-text">{{ $aboutMission }}</p>
+                    </div>
+
+                    {{-- Center/Bottom Overlapping Card: Kemitraan & Layanan --}}
+                    <div class="pje-who-card pje-who-card-partner" data-aos="fade-up" data-aos-delay="120">
+                        <span class="pje-who-arrow" aria-hidden="true">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                        </span>
+                        <h3 class="pje-who-card-title">Kemitraan &amp; Layanan</h3>
+                        <p class="pje-who-card-text">
+                            Kami memberikan solusi menyeluruh mulai dari konsultasi pemilihan produk, pengadaan, instalasi &amp; pelatihan mekanik, hingga perawatan dan suku cadang resmi.
+                        </p>
+                    </div>
+
+                    {{-- Right Visual: PJE Two Post Lift + Large Blue 20+ Circle --}}
+                    <div class="pje-who-visual" data-aos="fade-left" data-aos-delay="150">
+                        <div class="pje-who-dots" aria-hidden="true"></div>
+                        <div class="pje-who-img-frame">
+                            <img src="{{ $aboutLiftImg }}" alt="Two Post Lift - Panca Jaya Equipment" loading="lazy">
+                        </div>
+                        <div class="pje-who-circle">
+                            <div class="pje-who-circle-num">{{ $yearsExp }}</div>
+                            <div class="pje-who-circle-text">
+                                Tahun Pengalaman melayani bengkel umum, dealer ATPM &amp; industri di Indonesia
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
+
+        <style>
+            .pje-who-section {
+                background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+                padding: 5.5rem 0 5rem;
+                position: relative;
+                overflow: hidden;
+                font-family: 'Montserrat', sans-serif;
+            }
+            .pje-who-wave {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 170px;
+                pointer-events: none;
+                z-index: 0;
+            }
+            .pje-who-inner {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 1.5rem;
+                position: relative;
+                z-index: 2;
+            }
+            .pje-who-top {
+                display: grid;
+                grid-template-columns: 1fr 1.15fr;
+                gap: 2.5rem;
+                align-items: start;
+                margin-bottom: 3rem;
+            }
+            .pje-who-title {
+                font-size: clamp(2.4rem, 4.8vw, 3.85rem);
+                font-weight: 700;
+                letter-spacing: -0.04em;
+                line-height: 1;
+                color: #0F172A;
+                margin: 0;
+                -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 45%, rgba(0, 0, 0, 0.65) 100%);
+                mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 45%, rgba(0, 0, 0, 0.65) 100%);
+            }
+            .pje-who-intro {
+                font-size: 0.96rem;
+                line-height: 1.7;
+                color: #475569;
+                margin: 0;
+                max-width: 520px;
+            }
+            .pje-who-intro strong {
+                color: #0F172A;
+                font-weight: 700;
+            }
+            .pje-who-grid {
+                position: relative;
+                min-height: 410px;
+                display: grid;
+                grid-template-columns: 1fr 1fr 1.15fr;
+                grid-template-rows: auto auto;
+                gap: 1.5rem;
+                align-items: start;
+            }
+            .pje-who-card {
+                position: relative;
+                background: #FFFFFF;
+                border: 1px solid #E2E8F0;
+                border-radius: 16px;
+                padding: 1.85rem 1.75rem;
+                box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+                z-index: 3;
+                transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            }
+            .pje-who-card::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                border-radius: 16px;
+                background: radial-gradient(ellipse at 50% 0%, rgba(0, 132, 255, 0.06) 0%, transparent 65%);
+                pointer-events: none;
+            }
+            .pje-who-card:hover {
+                transform: translateY(-4px);
+                border-color: #0084ff;
+                box-shadow: 0 16px 36px rgba(0, 132, 255, 0.1);
+            }
+            .pje-who-arrow {
+                position: absolute;
+                top: 1.25rem;
+                right: 1.25rem;
+                color: #94A3B8;
+            }
+            .pje-who-card-title {
+                font-size: 1rem;
+                font-weight: 700;
+                color: #0F172A;
+                margin: 0 0 0.85rem;
+            }
+            .pje-who-card-text {
+                font-size: 0.875rem;
+                line-height: 1.65;
+                color: #475569;
+                margin: 0;
+            }
+            .pje-who-card-mission {
+                grid-column: 1 / 2;
+                grid-row: 1 / 2;
+            }
+            .pje-who-card-partner {
+                grid-column: 2 / 3;
+                grid-row: 2 / 3;
+                margin-top: -1.5rem;
+                margin-right: -2.25rem;
+            }
+            .pje-who-visual {
+                grid-column: 3 / 4;
+                grid-row: 1 / 3;
+                position: relative;
+                display: flex;
+                align-items: flex-end;
+                justify-content: flex-end;
+                min-height: 380px;
+            }
+            .pje-who-dots {
+                position: absolute;
+                top: 10px;
+                left: -30px;
+                width: 240px;
+                height: 140px;
+                background-image: radial-gradient(#CBD5E1 1.4px, transparent 1.4px);
+                background-size: 12px 12px;
+                z-index: 0;
+                pointer-events: none;
+            }
+            .pje-who-img-frame {
+                position: relative;
+                z-index: 1;
+                width: 86%;
+                aspect-ratio: 4 / 3;
+                background: #FFFFFF;
+                border-radius: 18px;
+                border: 1px solid #E2E8F0;
+                box-shadow: 0 20px 48px rgba(15, 23, 42, 0.1);
+                overflow: hidden;
+            }
+            .pje-who-img-frame img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+            .pje-who-circle {
+                position: absolute;
+                top: -28px;
+                right: -10px;
+                width: 225px;
+                height: 225px;
+                border-radius: 50%;
+                background: linear-gradient(145deg, #0084ff 0%, #005ec4 100%);
+                color: #FFFFFF;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                padding: 1.5rem;
+                box-shadow: 0 18px 42px rgba(0, 132, 255, 0.38);
+                z-index: 4;
+            }
+            .pje-who-circle-num {
+                font-size: 3.1rem;
+                font-weight: 700;
+                line-height: 1;
+                letter-spacing: -0.04em;
+                margin-bottom: 0.45rem;
+            }
+            .pje-who-circle-text {
+                font-size: 0.74rem;
+                line-height: 1.45;
+                color: rgba(255, 255, 255, 0.92);
+                font-weight: 500;
+            }
+
+            @media (max-width: 960px) {
+                .pje-who-top {
+                    grid-template-columns: 1fr;
+                    gap: 1rem;
+                    margin-bottom: 2rem;
+                }
+                .pje-who-grid {
+                    grid-template-columns: 1fr;
+                    grid-template-rows: auto;
+                    gap: 1.15rem;
+                }
+                .pje-who-card-mission,
+                .pje-who-card-partner,
+                .pje-who-visual {
+                    grid-column: 1 / -1;
+                    grid-row: auto;
+                    margin: 0;
+                }
+                .pje-who-visual {
+                    min-height: auto;
+                    margin-top: 1.5rem;
+                    justify-content: center;
+                }
+                .pje-who-img-frame {
+                    width: 100%;
+                }
+                .pje-who-circle {
+                    width: 165px;
+                    height: 165px;
+                    top: -22px;
+                    right: 10px;
+                    padding: 1rem;
+                }
+                .pje-who-circle-num {
+                    font-size: 2.25rem;
+                }
+                .pje-who-circle-text {
+                    font-size: 0.65rem;
+                }
+            }
+        </style>
     @endif
 
     <style>
