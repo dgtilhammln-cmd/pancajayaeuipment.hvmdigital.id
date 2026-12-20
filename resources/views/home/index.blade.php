@@ -3438,7 +3438,8 @@
             if (empty($catalogBtnUrl) || $catalogBtnUrl === '/produk' || $catalogBtnUrl === '#') {
                 $catalogBtnUrl = route('products');
             }
-            $catalogBtnText = !empty(trim($settings['product_cta1_text'] ?? '')) ? trim($settings['product_cta1_text']) : 'Lihat Semua';
+            $rawCatalogBtnText = trim($settings['product_cta1_text'] ?? '');
+            $catalogBtnText = (!empty($rawCatalogBtnText) && !str_contains(strtolower($rawCatalogBtnText), 'layanan')) ? $rawCatalogBtnText : 'Lihat Semua Produk';
 
             $catVisuals = [
                 'air-compressor-135739' => [
@@ -3450,43 +3451,43 @@
                     'desc' => 'Mesin recovery, recycle, dan flushing sistem AC mobil otomatis serta alat pembersih sistem pendingin kendaraan.',
                 ],
                 'peralatan-bengkel-553749' => [
-                    'img'  => 'images/catalog/chassis-road-simulator-lift-kit-kaki-kaki-mobil-7608640.png',
+                    'img'  => 'images/cat-peralatan-bengkel.png',
                     'desc' => 'Paket peralatan bengkel otomotif komplit, chassis simulator, digital tire inflator, dan alat praktik SMK/BLK.',
                 ],
                 'peralatan-body-repair-135865' => [
-                    'img'  => 'images/catalog/spot-welding-auto-repair-machine-kernel-kl155016a-3618337.png',
+                    'img'  => 'images/cat-body-repair.png',
                     'desc' => 'Mesin spot welding dent puller, infrared paint curing lamp, spray booth oven cat mobil, dan frame straightener.',
                 ],
                 'peralatan-cuci-mobil-motor-135757' => [
-                    'img'  => 'images/catalog/lift-cuci-mobil-single-post-lift-jack-rotary-model-hbeam-3629266.png',
+                    'img'  => 'images/cat-car-wash.png',
                     'desc' => 'Single post lift hidrolik model H-beam, high pressure steam cleaner, dan tabung snow wash stainless untuk usaha car wash.',
                 ],
                 'peralatan-hidrolik-556607' => [
-                    'img'  => 'images/catalog/hidrolis-press-kernel-6230168.png',
+                    'img'  => 'images/cat-hidrolik.png',
                     'desc' => 'Hydraulic press 30 ton, engine crane, engine stand, dongkrak buaya long chassis, dan transmission jack profesional.',
                 ],
                 'peralatan-oil-grease-pumps-556618' => [
-                    'img'  => 'images/catalog/atf-heshbon-ho211-alat-ganti-oli-transmisi-matic-3292982.png',
+                    'img'  => 'images/cat-oil-grease.png',
                     'desc' => 'ATF exchanger kuras oli transmisi matic, oil suction & drainer 72 liter, serta pompa gemuk/grease pneumatik.',
                 ],
                 'peralatan-perbaikan-ban-556628' => [
-                    'img'  => 'images/catalog/tire-bead-seater-tire-bazoka-kernel-6230202.png',
+                    'img'  => 'images/cat-perbaikan-ban.png',
                     'desc' => 'Tire bead seater bazoka, bubut disc brake, stempel ban, alat tambal ban elektrik, dan perlengkapan repair ban Maruni.',
                 ],
                 'peralatan-tune-up-556637' => [
-                    'img'  => 'images/catalog/uji-emisi-gas-buang-kendaraan-bermotor-4-gas-analyzer-heshbon-hg520-1353440.png',
+                    'img'  => 'images/cat-tune-up.png',
                     'desc' => 'Alat uji emisi 2/4 gas analyzer, diesel smoke opacity meter, injector cleaner, timing light, dan tools trolley cabinet.',
                 ],
                 'two-post-lift-556588' => [
-                    'img'  => 'images/catalog/two-post-lift-clear-base-frame-heshbon-hl26k-lift-perbaikan-mobil-1351456.png',
+                    'img'  => 'images/cat-two-post-lift.png',
                     'desc' => 'Two post lift clear base & base frame kapasitas 4 ton berstandar internasional dari HESHBON dan EAGLE LIFT.',
                 ],
                 'four-post-lift-556594' => [
-                    'img'  => 'images/catalog/four-post-lift-heshbon-hl46h-lift-perbaikan-mobil-6227922.png',
+                    'img'  => 'images/cat-four-post-lift.png',
                     'desc' => 'Four post lift heavy-duty untuk servis kendaraan, spooring, hingga parkir bertingkat dengan kapasitas hingga 6 ton.',
                 ],
                 'scissor-lift-556598' => [
-                    'img'  => 'images/catalog/scissor-lift-mirage-scr6108-7409233.png',
+                    'img'  => 'images/pje-about-lift.png',
                     'desc' => 'Scissor lift full rise, mid rise, dan mini scissor lift inground/above ground hemat ruang untuk bengkel modern.',
                 ],
                 'mesin-balancing-wheel-balancer-556657' => [

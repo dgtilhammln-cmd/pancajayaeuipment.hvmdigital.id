@@ -45,8 +45,8 @@ class ServiceController extends Controller
                 'nextPageUrl'  => $services->nextPageUrl(),
                 'total'        => $services->total(),
                 'countText'    => $services->total() > 0 
-                    ? "Menampilkan <strong>" . ($services->firstItem() ?? 0) . "–" . ($services->lastItem() ?? 0) . "</strong> dari <strong>{$services->total()}</strong> layanan"
-                    : "Tidak ada layanan ditemukan",
+                    ? "Menampilkan <strong>" . ($services->firstItem() ?? 0) . "–" . ($services->lastItem() ?? 0) . "</strong> dari <strong>{$services->total()}</strong> produk"
+                    : "Tidak ada produk ditemukan",
             ]);
         }
 
@@ -56,8 +56,8 @@ class ServiceController extends Controller
         $tagline = Setting::get('company_tagline', '');
 
         $seo = [
-            'title'       => $settings['meta_title_services'] ?? ('Layanan Kami | ' . $comp),
-            'description' => $settings['meta_desc_services'] ?? ($tagline ?: ('Layanan Maintenance & Rekayasa Trafo ' . $comp)),
+            'title'       => $settings['meta_title_services'] ?? ('Katalog Produk | ' . $comp),
+            'description' => $settings['meta_desc_services'] ?? ($tagline ?: ('Katalog Peralatan Bengkel Otomotif ' . $comp)),
             'keywords'    => $settings['meta_keywords_services'] ?? '',
             'og_image'    => !empty($settings['og_image_default']) ? asset('storage/'.$settings['og_image_default']) : (!empty($settings['logo']) ? asset('storage/'.$settings['logo']) : asset('images/og-default.jpg')),
             'canonical'   => route('products'),
@@ -66,7 +66,7 @@ class ServiceController extends Controller
         $schema = json_encode([
             '@context' => 'https://schema.org',
             '@type'    => 'ItemList',
-            'name'     => 'Layanan ' . $comp,
+            'name'     => 'Produk ' . $comp,
             'url'      => route('products'),
             'itemListElement' => $services->map(function($s, $i) {
                 return [
@@ -110,8 +110,8 @@ class ServiceController extends Controller
                 'nextPageUrl'  => $services->nextPageUrl(),
                 'total'        => $services->total(),
                 'countText'    => $services->total() > 0 
-                    ? "Menampilkan <strong>" . ($services->firstItem() ?? 0) . "–" . ($services->lastItem() ?? 0) . "</strong> dari <strong>{$services->total()}</strong> layanan"
-                    : "Tidak ada layanan ditemukan",
+                    ? "Menampilkan <strong>" . ($services->firstItem() ?? 0) . "–" . ($services->lastItem() ?? 0) . "</strong> dari <strong>{$services->total()}</strong> produk"
+                    : "Tidak ada produk ditemukan",
             ]);
         }
 
@@ -215,7 +215,7 @@ class ServiceController extends Controller
             ],
             'hasOfferCatalog' => [
                 '@type' => 'OfferCatalog',
-                'name'  => 'Layanan Maintenance Transformator'
+                'name'  => 'Peralatan Bengkel Otomotif'
             ]
         ];
 
@@ -260,7 +260,7 @@ class ServiceController extends Controller
 
         $breadcrumbs = [
             ['name' => 'Beranda', 'url' => route('home')],
-            ['name' => 'Layanan', 'url' => route('products')],
+            ['name' => 'Produk', 'url' => route('products')],
             ['name' => $service->name, 'url' => route('products.show', $slug)],
         ];
 

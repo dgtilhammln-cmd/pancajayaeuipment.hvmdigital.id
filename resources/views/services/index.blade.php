@@ -1181,10 +1181,10 @@
 
     {{-- ═══ PAGE HERO (Breadcrumb) ═══ --}}
     @php
-        $rawHeroLabel = $currentCat ? $currentCat->name : ($settings['page_product_hero_label'] ?? 'Layanan Kami');
+        $rawHeroLabel = $currentCat ? $currentCat->name : ($settings['page_product_hero_label'] ?? 'Produk Kami');
         $lowerLabel = strtolower(trim($rawHeroLabel));
         if (str_contains($lowerLabel, 'produk') || str_contains($lowerLabel, 'katalog') || $lowerLabel === 'layanan kami' || $lowerLabel === 'layanan & produk' || empty($lowerLabel)) {
-            $pageHeroTitle = 'Layanan Kami';
+            $pageHeroTitle = $currentCat ? $currentCat->name : 'Produk Kami';
         } else {
             $pageHeroTitle = (ctype_upper(str_replace([' ', '&', '-', '_', '/'], '', $rawHeroLabel))) ? ucwords(strtolower($rawHeroLabel)) : $rawHeroLabel;
         }
@@ -1193,10 +1193,10 @@
             ['label' => 'Beranda', 'url' => route('home')],
         ];
         if ($currentCat) {
-            $crumbs[] = ['label' => 'Layanan', 'url' => route('products')];
+            $crumbs[] = ['label' => 'Produk', 'url' => route('products')];
             $crumbs[] = ['label' => $currentCat->name];
         } else {
-            $crumbs[] = ['label' => 'Layanan'];
+            $crumbs[] = ['label' => 'Produk'];
         }
     @endphp
     @include('components.page-hero', [
@@ -1234,7 +1234,7 @@
                     <div class="sv-cat-dropdown-menu-bridge"></div>
 
                     <div class="sv-cat-dropdown-menu" id="svCatMenu" role="menu">
-                        <div class="sv-cat-menu-header">Kategori Layanan</div>
+                        <div class="sv-cat-menu-header">Kategori Produk</div>
                         <ul class="sv-cat-list">
                             <li>
                                 <a href="{{ route('products') }}"
@@ -1308,7 +1308,7 @@
         <div class="sv-grid-header">
             <p class="sv-grid-count">
                 Menampilkan <strong>{{ $services->firstItem() ?? 0 }}-{{ $services->lastItem() ?? 0 }}</strong>
-                dari <strong>{{ $services->total() }}</strong> layanan
+                dari <strong>{{ $services->total() }}</strong> produk
             </p>
         </div>
 
@@ -1340,7 +1340,7 @@
 
         <div id="infiniteEnd" class="sv-infinite-end"
             style="{{ !$services->hasMorePages() && $services->total() > 0 ? 'display:flex;' : 'display:none;' }}">
-            <span>Semua layanan telah ditampilkan</span>
+            <span>Semua produk telah ditampilkan</span>
         </div>
     </section>
 

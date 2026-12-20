@@ -1759,12 +1759,12 @@
             <nav class="sh-breadcrumb" aria-label="Breadcrumb">
                 <a href="{{ route('home') }}">Beranda</a>
                 <span class="sh-breadcrumb-sep">/</span>
-                <a href="{{ route('products') }}">Layanan</a>
+                <a href="{{ route('products') }}">Produk</a>
                 <span class="sh-breadcrumb-sep">/</span>
                 <span class="sh-breadcrumb-current">{{ $service->name }}</span>
             </nav>
 
-            <div class="sh-label">Detail Layanan</div>
+            <div class="sh-label">Detail Produk</div>
             <h1 class="sh-h1">{{ $service->name }}</h1>
             @if($service->short_desc)
                 <p class="sh-short-desc">{{ $service->short_desc }}</p>
@@ -1882,7 +1882,7 @@
                     </div>
 
                     <div>
-                        <a href="javascript:void(0)" onclick="openOrderModal('Layanan: {{ addslashes($service->name) }}')"
+                        <a href="javascript:void(0)" onclick="openOrderModal('Produk: {{ addslashes($service->name) }}')"
                             class="sh-btn-primary">
                             <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
                                 <path
@@ -1942,7 +1942,7 @@
         {{-- BOTTOM CONTENT: Deskripsi & Spesifikasi Full Width --}}
         <div style="min-width:0;overflow:hidden;width:100%;max-width:960px;margin:0 auto;">
             <div class="sh-content">
-                {!! $service->description ?? '<p>Belum ada deskripsi untuk layanan ini.</p>' !!}
+                {!! $service->description ?? '<p>Belum ada deskripsi untuk produk ini.</p>' !!}
             </div>
 
             {{-- Spesifikasi Teknis --}}
@@ -2023,7 +2023,7 @@
                 <polyline points="15 18 9 12 15 6" />
             </svg>
         </button>
-        <img id="sh-lightbox-img" src="" alt="Zoom gambar layanan">
+        <img id="sh-lightbox-img" src="" alt="Zoom gambar produk">
         <button id="sh-lightbox-next" aria-label="Selanjutnya">
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <polyline points="9 18 15 12 9 6" />
@@ -2036,8 +2036,8 @@
     @if($related->count() > 0)
         <section class="sh-related">
             <div class="sh-related-inner">
-                <div class="cv-section-label" style="margin-bottom:.75rem;">Layanan Lainnya</div>
-                <h2 class="sh-related-title">Layanan Lainnya</h2>
+                <div class="cv-section-label" style="margin-bottom:.75rem;">Produk Lainnya</div>
+                <h2 class="sh-related-title">Produk Lainnya</h2>
                 <div class="sh-related-grid">
                     @foreach($related as $r)
                         <a href="{{ route('products.show', $r->slug) }}" class="sh-related-card">
@@ -2069,7 +2069,7 @@
                 <div class="ar-related-header">
                     <div>
                         <div class="ar-related-label">Edukasi & Standar Teknis</div>
-                        <h2 class="ar-related-title">Artikel & Panduan Terkait Layanan Ini</h2>
+                        <h2 class="ar-related-title">Artikel & Panduan Terkait Produk Ini</h2>
                     </div>
                     <a href="{{ route('articles') }}" class="ar-related-link">
                         Semua Artikel

@@ -106,7 +106,7 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 
     // 4. Columns: Useful Links & Quick Services (Bahasa Indonesia & Canonical URLs)
     $col1Title = !empty($s['footer_col_1_title']) ? $s['footer_col_1_title'] : 'Tautan Penting';
-    $defaultCol1Raw = "Tentang Kami | /about\nLayanan Spesialis | /product\nGaleri Proyek | /gallery\nPeralatan Kerja | /equipment\nArtikel & Berita | /articles\nHubungi Kami | /contact";
+    $defaultCol1Raw = "Tentang Kami | /about\nKatalog Produk | /product\nGaleri Proyek | /gallery\nPeralatan Kerja | /equipment\nArtikel & Berita | /articles\nHubungi Kami | /contact";
     $col1Raw = !empty($s['footer_col_1_links']) ? $s['footer_col_1_links'] : $defaultCol1Raw;
     if (!str_contains(strtolower($col1Raw), 'equipment')) {
         $col1Raw .= "\nPeralatan Kerja | /equipment";
