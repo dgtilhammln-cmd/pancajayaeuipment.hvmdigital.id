@@ -19,7 +19,7 @@
             background: var(--ar-bg);
             font-family: var(--ar-font);
             color: var(--ar-text);
-            padding: 7.75rem 1.5rem 5.5rem;
+            padding: 2rem 1.5rem 4.5rem;
         }
 
         .ar-container {
@@ -31,9 +31,9 @@
         .ar-top-grid {
             display: grid;
             grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
-            gap: 2.25rem;
+            gap: 2rem;
             align-items: stretch;
-            margin-bottom: 4.25rem;
+            margin-bottom: 3.5rem;
         }
 
         /* Featured Card */
@@ -41,7 +41,7 @@
             position: relative;
             border-radius: 22px;
             overflow: hidden;
-            min-height: 440px;
+            min-height: 390px;
             display: flex;
             align-items: flex-end;
             text-decoration: none !important;
@@ -139,17 +139,17 @@
         }
 
         .ar-latest-heading {
-            font-size: 1.375rem;
+            font-size: 1.3rem;
             font-weight: 600;
             letter-spacing: -0.02em;
             color: var(--ar-text);
-            margin: 0 0 1.25rem;
+            margin: 0 0 1rem;
         }
 
         .ar-latest-list {
             display: flex;
             flex-direction: column;
-            gap: 1.125rem;
+            gap: 0.8rem;
             flex: 1;
             justify-content: space-between;
         }
@@ -157,11 +157,11 @@
         .ar-latest-item {
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: 0.9rem;
             text-decoration: none !important;
-            padding: 0.375rem;
-            margin: -0.375rem;
-            border-radius: 16px;
+            padding: 0.3rem;
+            margin: -0.3rem;
+            border-radius: 14px;
             transition: background 0.25s var(--ar-ease);
         }
 
@@ -170,9 +170,9 @@
         }
 
         .ar-latest-thumb {
-            width: 76px;
-            height: 76px;
-            border-radius: 14px;
+            width: 66px;
+            height: 66px;
+            border-radius: 12px;
             overflow: hidden;
             flex-shrink: 0;
             background: var(--ar-blue-soft);
@@ -294,6 +294,8 @@
             border-radius: 9999px;
             font-size: 0.78rem;
             font-weight: 600;
+            font-family: var(--ar-font);
+            cursor: pointer;
             text-decoration: none !important;
             white-space: nowrap;
             border: 1px solid var(--ar-border);
@@ -443,17 +445,17 @@
         /* ════ RESPONSIVE ════ */
         @media (max-width: 1023px) {
             .ar-page {
-                padding: 6.5rem 1.25rem 4.5rem;
+                padding: 1.5rem 1.25rem 4rem;
             }
 
             .ar-top-grid {
                 grid-template-columns: 1fr;
-                gap: 2.25rem;
-                margin-bottom: 3.25rem;
+                gap: 2rem;
+                margin-bottom: 3rem;
             }
 
             .ar-featured {
-                min-height: 360px;
+                min-height: 340px;
             }
 
             .ar-cards-track {
@@ -464,7 +466,7 @@
 
         @media (max-width: 639px) {
             .ar-page {
-                padding: 5.5rem 1rem 3.75rem;
+                padding: 1.25rem 1rem 3.5rem;
             }
 
             .ar-featured {
@@ -601,20 +603,20 @@
 
                     @if($categories->count() > 1)
                         <div class="ar-cats-bar" data-aos="fade-up">
-                            <a href="{{ route('articles') }}" class="ar-cat-chip {{ !$activeCategory ? 'is-active' : '' }}">
+                            <button type="button" class="ar-cat-chip {{ !$activeCategory ? 'is-active' : '' }}" data-filter="all">
                                 Semua Artikel
-                            </a>
+                            </button>
                             @foreach($categories as $cat)
-                                <a href="{{ route('articles', ['category' => $cat]) }}" class="ar-cat-chip {{ $activeCategory === $cat ? 'is-active' : '' }}">
+                                <button type="button" class="ar-cat-chip {{ $activeCategory === $cat ? 'is-active' : '' }}" data-filter="{{ $cat }}">
                                     {{ $cat }}
-                                </a>
+                                </button>
                             @endforeach
                         </div>
                     @endif
 
                     <div class="ar-cards-track" id="arCardsTrack">
                         @foreach($articles as $i => $article)
-                            <a href="{{ route('articles.show', $article->slug) }}" class="ar-card" data-aos="fade-up" data-aos-delay="{{ ($i % 3) * 60 }}">
+                            <a href="{{ route('articles.show', $article->slug) }}" class="ar-card" data-category="{{ $article->category ?? '' }}" data-aos="fade-up" data-aos-delay="{{ ($i % 3) * 60 }}">
                                 <div class="ar-card-img-wrap">
                                     @if($article->image)
                                         <img src="{{ $article->image_url }}" alt="{{ $article->alt_text }}" loading="{{ $i < 3 ? 'eager' : 'lazy' }}">
@@ -670,33 +672,64 @@
             const track = document.getElementById('arCardsTrack');
             const prevBtn = document.getElementById('arPrevBtn');
             const nextBtn = document.getElementById('arNextBtn');
-            if (!track || !prevBtn || !nextBtn) return;
+            const filterBtns = document.querySelectorAll('.ar-cat-chip[data-filter]');
+            const bottomTitle = document.querySelector('.ar-bottom-title');
 
             const updateButtons = () => {
+                if (!track || !prevBtn || !nextBtn) return;
                 const maxScroll = track.scrollWidth - track.clientWidth;
                 prevBtn.disabled = track.scrollLeft <= 4;
                 nextBtn.disabled = track.scrollLeft >= maxScroll - 4;
+                const navWrap = prevBtn.closest('.ar-nav-arrows');
+                if (navWrap) {
+                    const visibleCount = track.querySelectorAll('.ar-card:not([style*="display: none"])').length;
+                    navWrap.style.visibility = visibleCount > 3 ? 'visible' : 'hidden';
+                }
             };
 
-            const getStep = () => {
-                const card = track.querySelector('.ar-card');
-                if (!card) return 380;
-                const style = window.getComputedStyle(track);
-                const gap = parseFloat(style.columnGap || style.gap || '24') || 24;
-                return card.getBoundingClientRect().width + gap;
-            };
+            if (filterBtns.length && track) {
+                filterBtns.forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const selected = btn.getAttribute('data-filter');
+                        filterBtns.forEach((b) => b.classList.remove('is-active'));
+                        btn.classList.add('is-active');
 
-            prevBtn.addEventListener('click', () => {
-                track.scrollBy({ left: -getStep(), behavior: 'smooth' });
-            });
+                        track.querySelectorAll('.ar-card').forEach((card) => {
+                            const cat = card.getAttribute('data-category') || '';
+                            card.style.display = (selected === 'all' || cat === selected) ? '' : 'none';
+                        });
 
-            nextBtn.addEventListener('click', () => {
-                track.scrollBy({ left: getStep(), behavior: 'smooth' });
-            });
+                        if (bottomTitle) {
+                            bottomTitle.textContent = selected === 'all' ? 'Panduan & Tips Bengkel' : selected;
+                        }
 
-            track.addEventListener('scroll', updateButtons, { passive: true });
-            window.addEventListener('resize', updateButtons);
-            updateButtons();
+                        track.scrollTo({ left: 0, behavior: 'smooth' });
+                        setTimeout(updateButtons, 50);
+                    });
+                });
+            }
+
+            if (track && prevBtn && nextBtn) {
+                const getStep = () => {
+                    const card = track.querySelector('.ar-card:not([style*="display: none"])');
+                    if (!card) return 380;
+                    const style = window.getComputedStyle(track);
+                    const gap = parseFloat(style.columnGap || style.gap || '24') || 24;
+                    return card.getBoundingClientRect().width + gap;
+                };
+
+                prevBtn.addEventListener('click', () => {
+                    track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+                });
+
+                nextBtn.addEventListener('click', () => {
+                    track.scrollBy({ left: getStep(), behavior: 'smooth' });
+                });
+
+                track.addEventListener('scroll', updateButtons, { passive: true });
+                window.addEventListener('resize', updateButtons);
+                updateButtons();
+            }
         });
     </script>
 

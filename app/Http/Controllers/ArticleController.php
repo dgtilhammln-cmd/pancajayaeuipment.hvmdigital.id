@@ -24,9 +24,13 @@ class ArticleController extends Controller
             ->limit(4)
             ->get();
 
-        // Fallback so Latest Post tetap terisi jika total artikel <= 4
-        if ($latestPosts->isEmpty() && $featured) {
-            $latestPosts = collect([$featured]);
+        // Pastikan Artikel Terbaru selalu tampil 4 item jika total artikel >= 4
+        if ($latestPosts->count() < 4) {
+            $latestPosts = Article::published()
+                ->latest('published_at')
+                ->latest('id')
+                ->limit(4)
+                ->get();
         }
 
         $articles = Article::published()
@@ -57,6 +61,11 @@ class ArticleController extends Controller
             'canonical'   => route('articles'),
             'keywords'    => $settings['meta_keywords_articles'] ?? '',
         ];
+
+        // Lindungi GSC agar URL berparameter (?category=..., ?page=..., dll.) tidak terindex
+        if (!empty(request()->query())) {
+            $seo['robots'] = 'noindex, follow';
+        }
 
         $breadcrumbs = [
             ['name' => 'Home',    'url' => route('home')],
