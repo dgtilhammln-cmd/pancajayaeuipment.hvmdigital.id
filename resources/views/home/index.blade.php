@@ -1401,1435 +1401,787 @@
         }
     </style>
 
-    {{-- ════ HERO SECTION: MODEL 1 vs MODEL 2 ════ --}}
+    {{-- ════ HERO SECTION: MODERN CLEAN WORKSHOP + CATEGORY DOCK ════ --}}
     @if(($settings['section_show_hero'] ?? '1') === '1')
-        @php
-            $heroModel = $settings['hero_model'] ?? 'model_1';
-        @endphp
+        <style>
+            .pje-hero {
+                background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+                padding: 2.25rem 0 3.25rem;
+                position: relative;
+                overflow: hidden;
+            }
+            .pje-hero-container {
+                max-width: 1320px;
+                margin: 0 auto;
+                padding: 0 1.5rem;
+            }
+            .pje-hero-grid {
+                display: grid;
+                grid-template-columns: 0.88fr 1.12fr;
+                gap: 2.25rem;
+                align-items: stretch;
+                position: relative;
+            }
+            .pje-hero-left {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                padding: 0.5rem 0 0.75rem;
+                z-index: 2;
+            }
+            .pje-hero-eyebrow {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-size: 0.82rem;
+                font-weight: 600;
+                color: #475569;
+                margin-bottom: 1.1rem;
+            }
+            .pje-hero-eyebrow svg {
+                color: #0084ff;
+                flex-shrink: 0;
+            }
+            .pje-hero-title {
+                font-size: clamp(2.15rem, 3.8vw, 3.35rem);
+                font-weight: 800;
+                line-height: 1.08;
+                letter-spacing: -0.03em;
+                color: #0f172a;
+                margin: 0 0 1.25rem;
+            }
+            .pje-hero-title .pje-hero-accent {
+                color: #0084ff;
+            }
+            .pje-hero-trust {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                margin-bottom: 1.5rem;
+                flex-wrap: wrap;
+            }
+            .pje-hero-avatars {
+                display: flex;
+                align-items: center;
+            }
+            .pje-hero-avatar {
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                border: 2px solid #ffffff;
+                background: #e2e8f0;
+                color: #0f172a;
+                font-size: 0.7rem;
+                font-weight: 700;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                margin-left: -8px;
+                box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+            }
+            .pje-hero-avatar:first-child {
+                margin-left: 0;
+                background: #dbeafe;
+                color: #0084ff;
+            }
+            .pje-hero-avatar:nth-child(2) {
+                background: #eff6ff;
+                color: #0369a1;
+            }
+            .pje-hero-avatar:nth-child(3) {
+                background: #f1f5f9;
+                color: #334155;
+            }
+            .pje-hero-avatar-pill {
+                height: 34px;
+                padding: 0 0.7rem;
+                border-radius: 999px;
+                border: 2px solid #ffffff;
+                background: #0084ff;
+                color: #ffffff;
+                font-size: 0.72rem;
+                font-weight: 800;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                margin-left: -8px;
+                box-shadow: 0 4px 12px rgba(0, 132, 255, 0.28);
+            }
+            .pje-hero-trust-label {
+                font-size: 0.85rem;
+                font-weight: 600;
+                color: #334155;
+            }
+            .pje-hero-divider-cta {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                margin: 0.5rem 0 2rem;
+            }
+            .pje-hero-dashed-line {
+                flex: 1;
+                height: 1px;
+                border-top: 1.5px dashed #cbd5e1;
+            }
+            .pje-hero-circle-btn {
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                border: 1.5px dashed #94a3b8;
+                background: #ffffff;
+                color: #0f172a;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                text-decoration: none;
+                transition: all 0.25s ease;
+                box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+                flex-shrink: 0;
+            }
+            .pje-hero-circle-btn:hover {
+                background: #0084ff;
+                border-color: #0084ff;
+                border-style: solid;
+                color: #ffffff;
+                transform: translateX(3px);
+                box-shadow: 0 8px 20px rgba(0, 132, 255, 0.25);
+            }
+            .pje-hero-why {
+                max-width: 255px;
+            }
+            .pje-hero-why-icon {
+                width: 26px;
+                height: 26px;
+                border-radius: 7px;
+                background: #eff6ff;
+                color: #0084ff;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 0.65rem;
+            }
+            .pje-hero-why-label {
+                font-size: 0.72rem;
+                font-weight: 800;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: #0f172a;
+                margin-bottom: 0.35rem;
+            }
+            .pje-hero-why-text {
+                font-size: 0.84rem;
+                line-height: 1.55;
+                color: #64748b;
+                margin: 0 0 1.4rem;
+            }
+            .pje-hero-dots {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.45rem;
+            }
+            .pje-hero-dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 999px;
+                background: #cbd5e1;
+                border: none;
+                padding: 0;
+                cursor: pointer;
+                transition: all 0.25s ease;
+            }
+            .pje-hero-dot.is-active {
+                width: 22px;
+                background: #0084ff;
+            }
 
-        @if($heroModel === 'model_2')
-            {{-- ══════════════════════════════════════════════════
-            HERO MODEL 2: MODERN EDITORIAL HEADLINE & BIG SLIDER (100% PERSIS REFERENSI)
-            ══════════════════════════════════════════════════ --}}
-            @php
-                $h2Line1 = !empty($settings['hero_model2_line1']) ? $settings['hero_model2_line1'] : 'We design solutions';
-                $h2Prefix = !empty($settings['hero_model2_prefix']) ? $settings['hero_model2_prefix'] : 'that drive';
-                $h2Highlight = !empty($settings['hero_model2_highlight']) ? $settings['hero_model2_highlight'] : 'business.';
-                $h2HighlightColor = $settings['hero_model2_highlight_color'] ?? '#0084ff';
-                $h2HighlightTextColor = $settings['hero_model2_highlight_text_color'] ?? '#FFFFFF';
-                $h2Line1Bold = ($settings['hero_model2_line1_bold'] ?? '0') === '1';
-                $h2PrefixBold = ($settings['hero_model2_prefix_bold'] ?? '1') === '1';
-                $h2HighlightBold = ($settings['hero_model2_highlight_bold'] ?? '1') === '1';
-                $h2HasShape = $settings['hero_model2_has_shape'] ?? 'highlight';
-                $h2FontSize = $settings['hero_model2_font_size'] ?? 'medium';
+            .pje-hero-right {
+                position: relative;
+                display: flex;
+                flex-direction: column;
+            }
+            .pje-hero-visual {
+                position: relative;
+                border-radius: 28px;
+                overflow: hidden;
+                height: 520px;
+                background: #0f172a;
+                box-shadow: 0 24px 48px rgba(15, 23, 42, 0.14);
+            }
+            .pje-hero-visual-img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+                display: block;
+            }
+            .pje-hero-visual-scrim {
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.12) 55%, rgba(15, 23, 42, 0.62) 100%);
+                pointer-events: none;
+            }
+            .pje-hero-featured-pill {
+                position: absolute;
+                top: 1.25rem;
+                left: 1.25rem;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(8px);
+                border-radius: 999px;
+                padding: 0.9rem 0.45rem 0.4rem;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 0.6rem;
+                box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+                z-index: 3;
+            }
+            .pje-hero-featured-text {
+                writing-mode: vertical-rl;
+                transform: rotate(180deg);
+                font-size: 0.68rem;
+                font-weight: 800;
+                letter-spacing: 0.08em;
+                color: #0f172a;
+                text-transform: uppercase;
+            }
+            .pje-hero-featured-star {
+                width: 28px;
+                height: 28px;
+                border-radius: 50%;
+                background: #0084ff;
+                color: #ffffff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .pje-hero-spec-pill {
+                position: absolute;
+                top: 5.25rem;
+                right: 1.75rem;
+                background: rgba(255, 255, 255, 0.94);
+                backdrop-filter: blur(10px);
+                border-radius: 14px;
+                padding: 0.65rem 1.05rem;
+                display: inline-flex;
+                align-items: center;
+                gap: 0.55rem;
+                font-size: 0.85rem;
+                font-weight: 700;
+                color: #0f172a;
+                box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+                z-index: 3;
+            }
+            .pje-hero-spec-pill svg {
+                color: #0084ff;
+            }
+            .pje-hero-highlight-card {
+                position: absolute;
+                bottom: 7.25rem;
+                right: 1.75rem;
+                background: rgba(255, 255, 255, 0.96);
+                backdrop-filter: blur(10px);
+                border-radius: 16px;
+                padding: 0.8rem 1.15rem;
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+                z-index: 3;
+                max-width: 260px;
+            }
+            .pje-hero-highlight-icon {
+                width: 34px;
+                height: 34px;
+                border-radius: 10px;
+                background: #eff6ff;
+                color: #0084ff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+            .pje-hero-highlight-title {
+                font-size: 0.95rem;
+                font-weight: 800;
+                color: #0f172a;
+                line-height: 1.2;
+            }
+            .pje-hero-highlight-sub {
+                font-size: 0.74rem;
+                font-weight: 600;
+                color: #64748b;
+                margin-top: 2px;
+            }
+            .pje-hero-glass-grid {
+                position: absolute;
+                bottom: 1.25rem;
+                right: 1.5rem;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(145px, 1fr));
+                gap: 0.55rem;
+                z-index: 3;
+            }
+            .pje-hero-glass-pill {
+                background: rgba(15, 23, 42, 0.52);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.24);
+                border-radius: 999px;
+                padding: 0.45rem 0.85rem;
+                display: inline-flex;
+                align-items: center;
+                gap: 0.45rem;
+                color: #ffffff;
+                font-size: 0.74rem;
+                font-weight: 600;
+                white-space: nowrap;
+            }
+            .pje-hero-glass-pill svg {
+                color: #60a5fa;
+                flex-shrink: 0;
+            }
 
-                $h2IconType = $settings['hero_model2_icon_type'] ?? 'sparkle';
-                $h2IconBg = $settings['hero_model2_icon_bg'] ?? '#0084ff';
-                $h2IconColor = $settings['hero_model2_icon_color'] ?? '#FFFFFF';
-                $h2IconCustomSvg = $settings['hero_model2_icon_svg'] ?? '';
+            .pje-hero-dock-wrap {
+                position: relative;
+                margin-top: -115px;
+                margin-left: -175px;
+                z-index: 4;
+                width: fit-content;
+                max-width: calc(100% + 175px);
+            }
+            .pje-hero-dock {
+                background: #ffffff;
+                border-radius: 22px;
+                padding: 12px;
+                display: grid;
+                grid-template-columns: repeat(3, 152px);
+                gap: 10px;
+                box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+                border: 1px solid #e2e8f0;
+            }
+            .pje-hero-cat-card {
+                position: relative;
+                background: #f8fafc;
+                border: 2px solid transparent;
+                border-radius: 16px;
+                padding: 0.65rem 0.6rem 0.55rem;
+                text-decoration: none;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                transition: all 0.25s ease;
+                overflow: hidden;
+            }
+            .pje-hero-cat-card:hover {
+                transform: translateY(-2px);
+                background: #ffffff;
+                border-color: #93c5fd;
+            }
+            .pje-hero-cat-card.is-active {
+                background: #ffffff;
+                border-color: #0084ff;
+                box-shadow: 0 8px 18px rgba(0, 132, 255, 0.14);
+            }
+            .pje-hero-cat-thumb {
+                position: relative;
+                width: 100%;
+                height: 76px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 0.45rem;
+            }
+            .pje-hero-cat-thumb::before {
+                content: '';
+                position: absolute;
+                width: 58px;
+                height: 58px;
+                border-radius: 50%;
+                background: rgba(0, 132, 255, 0.12);
+                z-index: 0;
+            }
+            .pje-hero-cat-thumb img {
+                position: relative;
+                z-index: 1;
+                max-width: 92%;
+                max-height: 74px;
+                object-fit: contain;
+            }
+            .pje-hero-cat-label {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.35rem;
+                font-size: 0.78rem;
+                font-weight: 700;
+                color: #0f172a;
+                text-align: center;
+                line-height: 1.2;
+            }
+            .pje-hero-cat-label svg {
+                color: #0084ff;
+                flex-shrink: 0;
+            }
+            .pje-hero-dock-footer {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0.85rem 0.25rem 0;
+                max-width: 310px;
+            }
+            .pje-hero-counter {
+                font-size: 1.35rem;
+                font-weight: 800;
+                color: #0f172a;
+                letter-spacing: -0.02em;
+            }
+            .pje-hero-counter span {
+                font-size: 0.9rem;
+                font-weight: 600;
+                color: #94a3b8;
+            }
+            .pje-hero-arrows {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            .pje-hero-arrow-btn {
+                width: 38px;
+                height: 38px;
+                border-radius: 10px;
+                border: 1px solid #e2e8f0;
+                background: #ffffff;
+                color: #0f172a;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+            .pje-hero-arrow-btn:hover {
+                border-color: #0084ff;
+                background: #0084ff;
+                color: #ffffff;
+            }
 
-                $h2Desc = !empty($settings['hero_model2_desc']) ? $settings['hero_model2_desc'] : 'At Opus, we help companies build stronger brands, better products, and websites that actually perform.';
-                $h2LinkText = !empty($settings['hero_model2_link_text']) ? $settings['hero_model2_link_text'] : 'Browse our services';
-                $h2LinkUrl = !empty($settings['hero_model2_link_url']) ? $settings['hero_model2_link_url'] : route('products');
-                $h2Bg = !empty($settings['hero_model2_bg']) ? $settings['hero_model2_bg'] : '#FAF9F6';
-                $h2SliderRadius = $settings['hero_model2_slider_radius'] ?? '16px';
-                $h2AutoplaySec = (int) ($settings['hero_model2_slider_autoplay'] ?? 5);
-                $h2AutoplayMs = $h2AutoplaySec > 0 ? $h2AutoplaySec * 1000 : 5000;
-
-                // Collect Slider Images with descriptive per-slide alt attributes
-                $h2DefaultAlts = [
-                    'Distributor Peralatan Bengkel Otomotif — ' . ($companyName ?? 'Panca Jaya Equipment'),
-                    'Car Lift, Two Post Lift & Four Post Lift — ' . ($companyName ?? 'Panca Jaya Equipment'),
-                    'Tyre Changer, Wheel Balancer & Spooring 3D — ' . ($companyName ?? 'Panca Jaya Equipment'),
-                    'Workshop Tools, Compressor & Car Wash Equipment — ' . ($companyName ?? 'Panca Jaya Equipment'),
-                ];
-                $h2SliderImages = [];
-                for ($si = 1; $si <= 4; $si++) {
-                    $k = 'hero_model2_slide_' . $si;
-                    if (!empty($settings[$k])) {
-                        $idx = count($h2SliderImages);
-                        $h2SliderImages[] = [
-                            'url' => asset('storage/' . $settings[$k]),
-                            'alt' => $h2DefaultAlts[$idx] ?? ($h2Line1 . ' — Slide ' . ($idx + 1)),
-                        ];
-                    }
+            @media (max-width: 1140px) {
+                .pje-hero-dock-wrap {
+                    margin-left: -95px;
                 }
-                $includeHeroSlides = ($settings['hero_model2_include_hero_slides'] ?? '1') === '1';
-                if (($includeHeroSlides || count($h2SliderImages) === 0) && isset($heroSlides) && $heroSlides->count() > 0) {
-                    foreach ($heroSlides as $hs) {
-                        if (!empty($hs->image)) {
-                            $idx = count($h2SliderImages);
-                            $slideAlt = !empty($hs->title)
-                                ? trim(preg_replace('/\s+/', ' ', $hs->title)) . (!empty($hs->subtitle) ? ' — ' . trim($hs->subtitle) : '')
-                                : ($h2DefaultAlts[$idx] ?? ($h2Line1 . ' — Slide ' . ($idx + 1)));
-                            $h2SliderImages[] = [
-                                'url' => asset('storage/' . $hs->image),
-                                'alt' => $slideAlt,
-                            ];
-                        }
-                    }
+                .pje-hero-dock {
+                    grid-template-columns: repeat(3, 132px);
                 }
-                if (count($h2SliderImages) === 0) {
-                    if (!empty($settings['hero_featured_image'])) {
-                        $idx = count($h2SliderImages);
-                        $h2SliderImages[] = [
-                            'url' => asset('storage/' . $settings['hero_featured_image']),
-                            'alt' => $h2DefaultAlts[$idx] ?? ($h2Line1 . ' — Slide ' . ($idx + 1)),
-                        ];
-                    }
-                    foreach (['hero_bg_image_1', 'hero_bg_image_2', 'hero_bg_image_3', 'hero_bg_image_4'] as $bgk) {
-                        if (!empty($settings[$bgk])) {
-                            $idx = count($h2SliderImages);
-                            $h2SliderImages[] = [
-                                'url' => asset('storage/' . $settings[$bgk]),
-                                'alt' => $h2DefaultAlts[$idx] ?? ($h2Line1 . ' — Slide ' . ($idx + 1)),
-                            ];
-                        }
-                    }
+            }
+            @media (max-width: 991px) {
+                .pje-hero {
+                    padding: 1.5rem 0 2.5rem;
                 }
-                if (count($h2SliderImages) === 0) {
-                    $h2SliderImages[] = [
-                        'url' => asset('images/about-featured-default.jpg'),
-                        'alt' => $h2DefaultAlts[0],
-                    ];
+                .pje-hero-grid {
+                    grid-template-columns: 1fr;
+                    gap: 1.5rem;
                 }
-
-                $h2IconSvg = match ($h2IconType) {
-                    'bolt' => '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
-                    'shield' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>',
-                    'check' => '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>',
-                    'gear' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
-                    'custom' => !empty($h2IconCustomSvg) ? $h2IconCustomSvg : '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>',
-                    default => '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>',
-                };
-            @endphp
-
-            <style>
-                .mse-h2-hero {
-                    background-color:
-                        {{ $h2Bg }}
-                    ;
-                    padding: 3.5rem 0 4.5rem;
-                    position: relative;
-                    font-family: 'Montserrat', sans-serif;
-                    overflow: hidden;
+                .pje-hero-why {
+                    max-width: 100%;
                 }
-
-                .mse-h2-container {
-                    max-width: 1240px;
-                    margin: 0 auto;
-                    padding: 0 1.5rem;
+                .pje-hero-dots {
+                    display: none;
                 }
-
-                /* ── Top Row: Headline Kiri + Deskripsi Kanan ── */
-                .mse-h2-top-row {
-                    display: flex;
-                    align-items: flex-start;
-                    justify-content: space-between;
-                    gap: 2.5rem;
-                    margin-bottom: 2.75rem;
+                .pje-hero-visual {
+                    height: 360px;
+                    border-radius: 22px;
                 }
-
-                .mse-h2-headline-col {
-                    flex: 1 1 60%;
-                    min-width: 0;
+                .pje-hero-spec-pill {
+                    top: 1.15rem;
+                    right: 1rem;
+                    font-size: 0.78rem;
+                    padding: 0.5rem 0.85rem;
                 }
-
-                .mse-h2-title {
-                    margin: 0;
-                    font-family: 'Montserrat', sans-serif;
-                    font-size: {{ match($h2FontSize) {
-                        'small' => 'clamp(1.4rem, 2.5vw, 2.15rem)',
-                        'large' => 'clamp(1.95rem, 3.8vw, 3.25rem)',
-                        default => 'clamp(1.65rem, 3.1vw, 2.65rem)',
-                    } }};
-                    font-weight: 400;
-                    line-height: 1.18;
-                    letter-spacing: -0.02em;
-                    color: #0f172a;
+                .pje-hero-highlight-card {
+                    bottom: 1rem;
+                    left: 1rem;
+                    right: auto;
+                    max-width: 240px;
+                    padding: 0.65rem 0.9rem;
                 }
-
-                .mse-h2-line1 {
-                    display: block;
-                    margin-bottom: 0.35rem;
-                    color: #0f172a;
+                .pje-hero-glass-grid {
+                    display: none;
                 }
-
-                .mse-h2-line1.is-bold,
-                .mse-h2-prefix.is-bold,
-                .mse-h2-highlight-box.is-bold {
-                    font-weight: 700;
-                }
-
-                .mse-h2-line1.is-normal,
-                .mse-h2-prefix.is-normal,
-                .mse-h2-highlight-box.is-normal {
-                    font-weight: 400;
-                }
-
-                .mse-h2-line2 {
-                    display: inline-flex;
-                    align-items: center;
-                    flex-wrap: nowrap;
-                    gap: 0.45rem 0.65rem;
-                    color: #0f172a;
-                    white-space: nowrap;
-                }
-
-                /* ── Icon Badge Bulat ── */
-                .mse-h2-icon-badge {
-                    display: inline-flex;
-                    align-items: center;
-                    justify-content: center;
-                    width: clamp(34px, 3.6vw, 46px);
-                    height: clamp(34px, 3.6vw, 46px);
-                    border-radius: 50%;
-                    background: {{ $h2IconBg }};
-                    color: {{ $h2IconColor }};
-                    flex-shrink: 0;
-                    box-shadow: 0 4px 14px rgba(0, 132, 255, 0.25);
-                    transition: transform 0.3s ease;
-                }
-
-                .mse-h2-icon-badge svg {
-                    width: 55%;
-                    height: 55%;
-                }
-
-                .mse-h2-title:hover .mse-h2-icon-badge {
-                    transform: rotate(15deg) scale(1.05);
-                }
-
-                .mse-h2-prefix {
-                    display: inline-block;
-                    color: #0f172a;
-                }
-
-                /* ── Shape Kotak Highlight (Default Merah / Custom) ── */
-                .mse-h2-highlight-box {
-                    display: inline-block;
-                    line-height: 1.1;
-                    letter-spacing: -0.02em;
-                    transition: all 0.2s ease;
-                }
-
-                .mse-h2-highlight-box.mse-h2-shape-active,
-                .mse-h2-line1.mse-h2-shape-active {
-                    background: {{ $h2HighlightColor }};
-                    color: {{ $h2HighlightTextColor }} !important;
-                    padding: 0.12em 0.42em;
-                    border-radius: 4px;
-                    box-shadow: 0 4px 14px rgba(0, 132, 255, 0.2);
-                }
-
-                .mse-h2-highlight-box.mse-h2-shape-none {
-                    background: transparent;
-                    color: #0f172a;
-                    padding: 0;
-                    box-shadow: none;
-                }
-
-                /* ── Kolom Kanan: Deskripsi & Link ── */
-                .mse-h2-desc-col {
-                    flex: 0 0 380px;
-                    max-width: 380px;
-                    display: flex;
-                    flex-direction: column;
-                    justify-content: space-between;
-                    align-items: flex-start;
-                    padding-top: 0.5rem;
-                }
-
-                .mse-h2-desc-text {
-                    font-family: 'Montserrat', sans-serif;
-                    font-size: clamp(0.92rem, 1.1vw, 1.02rem);
-                    color: #4B5563;
-                    line-height: 1.65;
-                    margin: 0 0 1.5rem;
-                    font-weight: 400;
-                }
-
-                .mse-h2-link {
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 0.35rem;
-                    font-family: 'Montserrat', sans-serif;
-                    font-size: 0.95rem;
-                    font-weight: 600;
-                    color: #111827;
-                    text-decoration: underline;
-                    text-underline-offset: 5px;
-                    text-decoration-thickness: 1.5px;
-                    transition: all 0.25s ease;
-                }
-
-                .mse-h2-link:hover {
-                    color: #0084ff;
-                    text-decoration-color: #0084ff;
-                }
-
-                .mse-h2-link svg {
-                    transition: transform 0.25s ease;
-                }
-
-                .mse-h2-link:hover svg {
-                    transform: translate(3px, -3px);
-                    color: #0084ff;
-                }
-
-                /* ── Big Slider Banner (100% Mobile Friendly) ── */
-                .mse-h2-slider-card {
+                .pje-hero-dock-wrap {
+                    margin-top: 1rem;
+                    margin-left: 0;
                     width: 100%;
-                    border-radius:
-                        {{ $h2SliderRadius }}
-                    ;
-                    overflow: hidden;
-                    position: relative;
-                    background: #E5E7EB;
-                    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+                    max-width: 100%;
                 }
-
-                .mse-h2-swiper {
-                    width: 100%;
-                    height: clamp(320px, 46vw, 560px);
-                    position: relative;
+                .pje-hero-dock {
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    padding: 10px;
+                    gap: 8px;
                 }
-
-                .mse-h2-swiper .swiper-slide {
-                    width: 100%;
-                    height: 100%;
-                    overflow: hidden;
+                .pje-hero-cat-thumb {
+                    height: 62px;
                 }
-
-                .mse-h2-slide-img {
-                    width: 100%;
-                    height: 100%;
-                    object-fit: cover;
-                    object-position: center;
-                    display: block;
-                    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+                .pje-hero-cat-thumb img {
+                    max-height: 58px;
                 }
-
-                .mse-h2-slider-card:hover .mse-h2-slide-img {
-                    transform: scale(1.02);
+                .pje-hero-cat-label {
+                    font-size: 0.72rem;
                 }
-
-                /* Slider Controls */
-                .mse-h2-swiper .swiper-pagination-bullet {
-                    width: 10px;
-                    height: 10px;
-                    background: #ffffff;
-                    opacity: 0.65;
-                    transition: all 0.3s ease;
+                .pje-hero-dock-footer {
+                    max-width: 100%;
                 }
-
-                .mse-h2-swiper .swiper-pagination-bullet-active {
-                    opacity: 1;
-                    width: 28px;
-                    border-radius: 8px;
-                    background: #0084ff;
+            }
+            @media (max-width: 520px) {
+                .pje-hero-visual {
+                    height: 290px;
                 }
-
-                .mse-h2-swiper-btn {
-                    width: 44px;
-                    height: 44px;
-                    border-radius: 50%;
-                    background: rgba(255, 255, 255, 0.85);
-                    backdrop-filter: blur(8px);
-                    color: #0F172A;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    transition: all 0.25s ease;
-                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                .pje-hero-featured-pill {
+                    display: none;
                 }
-
-                .mse-h2-swiper-btn::after {
-                    font-size: 16px;
-                    font-weight: 900;
+                .pje-hero-dock {
+                    gap: 6px;
+                    padding: 8px;
                 }
-
-                .mse-h2-swiper-btn:hover {
-                    background: #0084ff;
-                    color: #ffffff;
-                    transform: scale(1.08);
+                .pje-hero-cat-card {
+                    padding: 0.5rem 0.35rem;
+                    border-radius: 12px;
                 }
-
-                /* Responsive Breakpoints */
-                @media (max-width: 991px) {
-                    .mse-h2-top-row {
-                        flex-direction: column;
-                        gap: 1.75rem;
-                        margin-bottom: 2rem;
-                    }
-
-                    .mse-h2-desc-col {
-                        flex: 1 1 100%;
-                        max-width: 100%;
-                        padding-top: 0;
-                    }
-
-                    .mse-h2-swiper {
-                        height: 380px;
-                    }
+                .pje-hero-cat-label svg {
+                    display: none;
                 }
+            }
+        </style>
 
-                @media (max-width: 640px) {
-                    .mse-h2-hero {
-                        padding: 2.25rem 0 3rem;
-                    }
+        <section class="pje-hero" id="home">
+            <div class="pje-hero-container">
+                <div class="pje-hero-grid">
+                    <div class="pje-hero-left">
+                        <div>
+                            <div class="pje-hero-eyebrow">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                </svg>
+                                <span>Distributor Resmi Sejak 2004 · Garansi Terjamin</span>
+                            </div>
 
-                    .mse-h2-title {
-                        font-size: 1.65rem;
-                        line-height: 1.25;
-                    }
-
-                    .mse-h2-line2 {
-                        white-space: normal;
-                        flex-wrap: wrap;
-                    }
-
-                    .mse-h2-icon-badge {
-                        width: 32px;
-                        height: 32px;
-                    }
-
-                    .mse-h2-swiper {
-                        height: 260px;
-                    }
-
-                    .mse-h2-swiper-btn {
-                        display: none;
-                    }
-                }
-            </style>
-
-            <section class="mse-h2-hero" id="home">
-                <div class="mse-h2-container">
-                    {{-- Top Row: Headline Kiri + Deskripsi Kanan --}}
-                    <div class="mse-h2-top-row">
-                        <div class="mse-h2-headline-col" data-aos="fade-up">
-                            <h1 class="mse-h2-title">
-                                <span class="mse-h2-line1 {{ $h2HasShape === 'line1' || $h2HasShape === 'both' ? 'mse-h2-shape-active' : '' }} {{ $h2Line1Bold ? 'is-bold' : 'is-normal' }}">{{ $h2Line1 }} </span>
-                                <span class="mse-h2-line2">
-                                    <span class="mse-h2-icon-badge" title="Icon Badge">
-                                        {!! $h2IconSvg !!}
-                                    </span>
-                                    <span class="mse-h2-prefix {{ $h2PrefixBold ? 'is-bold' : 'is-normal' }}">{{ $h2Prefix }}</span>
-                                    @if(!empty($h2Highlight))
-                                        <span class="mse-h2-highlight-box {{ $h2HasShape === 'highlight' || $h2HasShape === 'both' ? 'mse-h2-shape-active' : 'mse-h2-shape-none' }} {{ $h2HighlightBold ? 'is-bold' : 'is-normal' }}">{{ $h2Highlight }}</span>
-                                    @endif
-                                </span>
+                            <h1 class="pje-hero-title">
+                                Peralatan Bengkel,<br>
+                                Standar Industri.<br>
+                                <span class="pje-hero-accent">Solusi</span> Terbaik.
                             </h1>
-                        </div>
 
-                        <div class="mse-h2-desc-col" data-aos="fade-up" data-aos-delay="100">
-                            <p class="mse-h2-desc-text">
-                                {{ $h2Desc }}
-                            </p>
-                            @if(!empty($h2LinkText))
-                                <a href="{{ $h2LinkUrl }}" class="mse-h2-link">
-                                    <span>{{ $h2LinkText }}</span>
-                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                                        stroke-linecap="round" stroke-linejoin="round">
-                                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                                        <polyline points="7 7 17 7 17 17"></polyline>
+                            <div class="pje-hero-trust">
+                                <div class="pje-hero-avatars">
+                                    <span class="pje-hero-avatar">BU</span>
+                                    <span class="pje-hero-avatar">AT</span>
+                                    <span class="pje-hero-avatar">SM</span>
+                                    <span class="pje-hero-avatar-pill">22+ Thn</span>
+                                </div>
+                                <span class="pje-hero-trust-label">Dipercaya Bengkel, ATPM &amp; SMK</span>
+                            </div>
+
+                            <div class="pje-hero-divider-cta">
+                                <span class="pje-hero-dashed-line"></span>
+                                <a href="{{ route('products') }}" class="pje-hero-circle-btn" title="Lihat Semua Katalog Produk" aria-label="Lihat Semua Katalog Produk">
+                                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
                                     </svg>
                                 </a>
-                            @endif
-                        </div>
-                    </div>
-
-                    {{-- Slider Banner Row --}}
-                    <div class="mse-h2-slider-card" data-aos="zoom-in" data-aos-delay="150">
-                        <div class="swiper mse-h2-swiper">
-                            <div class="swiper-wrapper">
-                                @foreach($h2SliderImages as $sImg)
-                                    <div class="swiper-slide">
-                                        <img src="{{ is_array($sImg) ? $sImg['url'] : $sImg }}" alt="{{ is_array($sImg) ? $sImg['alt'] : $h2Line1 }}" class="mse-h2-slide-img" @if($loop->first) fetchpriority="high" loading="eager" @else loading="lazy" @endif>
-                                    </div>
-                                @endforeach
+                                <span class="pje-hero-dashed-line"></span>
                             </div>
-                            @if(count($h2SliderImages) > 1)
-                                <div class="swiper-pagination mse-h2-swiper-pagination"></div>
-                                <div class="swiper-button-prev mse-h2-swiper-btn mse-h2-swiper-prev"></div>
-                                <div class="swiper-button-next mse-h2-swiper-btn mse-h2-swiper-next"></div>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            @if(count($h2SliderImages) > 1)
-                <script>
-                    document.addEventListener('DOMContentLoaded', function () {
-                        if (typeof Swiper !== 'undefined') {
-                            new Swiper('.mse-h2-swiper', {
-                                loop: true,
-                                speed: 800,
-                                grabCursor: true,
-                                autoplay: {
-                                    delay: {{ $h2AutoplayMs }},
-                                    disableOnInteraction: false,
-                                    pauseOnMouseEnter: true
-                                },
-                                pagination: {
-                                    el: '.mse-h2-swiper-pagination',
-                                    clickable: true
-                                },
-                                navigation: {
-                                    nextEl: '.mse-h2-swiper-next',
-                                    prevEl: '.mse-h2-swiper-prev'
-                                }
-                            });
-                        }
-                    });
-                </script>
-            @endif
-
-        @else
-            {{-- ════ MODEL 1: SPLIT FORM & BANNER (ORIGINAL) ════ --}}
-            @php
-                // 1. Data Teks Hero
-                $heroTitle = !empty($settings['page_home_hero_title'])
-                    ? $settings['page_home_hero_title']
-                    : "Solusi Lengkap Peralatan Bengkel\nModern untuk Bisnis Otomotif Anda";
-
-                $heroDesc = !empty($settings['page_home_hero_desc'])
-                    ? $settings['page_home_hero_desc']
-                    : "Panca Jaya Equipment (PJE) menyediakan car lift, tyre changer, wheel balancer, wheel alignment (spooring), nitrogen generator, engine scanner, car wash equipment, dan workshop tools sejak 2004.";
-
-                $heroBadgeText = $settings['page_home_hero_badge_text'] ?? 'Konsultasi Cepat';
-
-                // 2. Background Images (Bisa Lebih dari 1)
-                $heroBgImages = array_values(array_filter([
-                    !empty($settings['hero_bg_image_1']) ? asset('storage/' . $settings['hero_bg_image_1']) : null,
-                    !empty($settings['hero_bg_image_2']) ? asset('storage/' . $settings['hero_bg_image_2']) : null,
-                    !empty($settings['hero_bg_image_3']) ? asset('storage/' . $settings['hero_bg_image_3']) : null,
-                    !empty($settings['hero_bg_image_4']) ? asset('storage/' . $settings['hero_bg_image_4']) : null,
-                ]));
-
-                if (count($heroBgImages) === 0 && isset($heroSlides) && $heroSlides->count() > 0) {
-                    foreach ($heroSlides as $hs) {
-                        if (!empty($hs->image)) {
-                            $heroBgImages[] = asset('storage/' . $hs->image);
-                        }
-                    }
-                }
-
-                // 3. Foto Utama / vBanner (Kolom Kiri)
-                $heroFeatImg = !empty($settings['hero_featured_image'])
-                    ? asset('storage/' . $settings['hero_featured_image'])
-                    : (isset($heroSlides) && $heroSlides->count() > 0 && !empty($heroSlides->first()->image)
-                        ? asset('storage/' . $heroSlides->first()->image)
-                        : asset('images/about-featured-default.jpg'));
-
-                // 4. WhatsApp Setting untuk Form Lead
-                $waSetting = \App\Models\WaSetting::primary() ?? \App\Models\WaSetting::where('is_active', true)->first();
-                $waNumber = $waSetting?->nomor_wa ?? ($settings['company_whatsapp'] ?? ($settings['phone_number'] ?? ($settings['phone'] ?? '082241162788')));
-                $cleanWa = preg_replace('/[^0-9]/', '', $waNumber);
-                if (str_starts_with($cleanWa, '0')) {
-                    $cleanWa = '62' . substr($cleanWa, 1);
-                }
-
-                $heroBgColor = $settings['page_home_hero_bg'] ?? 'linear-gradient(135deg, #072B61 0%, #0B4592 50%, #083474 100%)';
-
-                // 5. Opacity & Visual Settings from Admin
-                $heroBgImgOpacity = number_format(($settings['hero_bg_image_opacity'] ?? 35) / 100, 2);
-                $heroOverlayOpacity = number_format(($settings['hero_overlay_opacity'] ?? 85) / 100, 2);
-                $heroFadeoutHeight = (int) ($settings['hero_fadeout_height'] ?? 240);
-            @endphp
-
-            <style>
-                /* ══════════════════════════════════════════════════
-                       MSE HERO SECTION (100% PERSIS REFERENSI)
-                       ══════════════════════════════════════════════════ */
-                .mse-hero-section {
-                    position: relative;
-                    background:
-                        {{ $heroBgColor }}
-                    ;
-                    padding: 5.5rem 0 7rem;
-                    padding: 4.5rem 0 2rem;
-                    overflow: hidden;
-                    font-family: 'Montserrat', sans-serif;
-                    color: #ffffff;
-                }
-
-                /* ── BACKGROUND LAYER & MULTIPLE IMAGES CROSSFADE ── */
-                .mse-hero-bg-layer {
-                    position: absolute;
-                    inset: 0;
-                    z-index: 1;
-                    overflow: hidden;
-                    pointer-events: none;
-                }
-
-                .mse-hero-bg-slide {
-                    position: absolute;
-                    inset: 0;
-                    background-size: cover;
-                    background-position: center;
-                    opacity:
-                        {{ $heroBgImgOpacity }}
-                    ;
-                    mix-blend-mode: overlay;
-                    transition: opacity 1.5s ease-in-out;
-                }
-
-                @if(count($heroBgImages) > 1)
-                    .mse-hero-bg-slide {
-                        animation: mseHeroBgFade
-                            {{ count($heroBgImages) * 5 }}
-                            s infinite;
-                    }
-
-                    @keyframes mseHeroBgFade {
-                        0% {
-                            opacity: 0;
-                        }
-
-                        15% {
-                            opacity: 0.35;
-                        }
-
-                        45% {
-                            opacity: 0.35;
-                        }
-
-                        60% {
-                            opacity: 0;
-                        }
-
-                        100% {
-                            opacity: 0;
-                        }
-                    }
-
-                @endif .mse-hero-blue-overlay {
-                    position: absolute;
-                    inset: 0;
-                    background: rgba(0, 0, 0,
-                            {{ $heroOverlayOpacity }}
-                        );
-                    z-index: 2;
-                    pointer-events: none;
-                }
-
-                /* ── FADEOUT TO BOTTOM (Seamless Fade into Next Section) ── */
-                .mse-hero-fadeout {
-                    display: none !important;
-                }
-
-                .mse-hero-container {
-                    position: relative;
-                    z-index: 5;
-                    max-width: 1220px;
-                    margin: 0 auto;
-                    padding: 0 1.5rem;
-                }
-
-                /* ── TOP HEADER ROW: TITLE LEFT ONLY ── */
-                .mse-hero-top-row {
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                    gap: 2rem;
-                    margin-bottom: 3.25rem;
-                    margin-bottom: 2rem;
-                }
-
-                .mse-hero-header-left {
-                    flex: 1;
-                    max-width: 880px;
-                }
-
-                .mse-hero-header-right {
-                    display: flex;
-                    align-items: center;
-                    justify-content: flex-end;
-                    flex-shrink: 0;
-                }
-
-                .mse-hero-arrow-btn {
-                    width: 56px;
-                    height: 56px;
-                    background: #ffffff;
-                    color: #0084ff;
-                    border-radius: 12px;
-                    display: inline-flex;
-                    align-items: center;
-                    justify-content: center;
-                    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
-                    transition: all 0.25s ease;
-                    text-decoration: none;
-                    cursor: pointer;
-                }
-
-                .mse-hero-arrow-btn:hover {
-                    background: #0084ff;
-                    color: #ffffff;
-                    transform: translateY(-2px) scale(1.06);
-                    box-shadow: 0 8px 24px rgba(0, 132, 255, 0.35);
-                }
-
-                .mse-hero-title {
-                    font-family: 'Montserrat', sans-serif;
-                    font-size: clamp(1.9rem, 3.2vw, 3rem);
-                    font-weight: 500;
-                    color: #ffffff;
-                    line-height: 1.18;
-                    letter-spacing: -0.025em;
-                    margin: 0 0 1.25rem;
-                    white-space: pre-line;
-                }
-
-                .mse-hero-title strong {
-                    font-weight: 800;
-                }
-
-                .mse-hero-desc {
-                    font-family: 'Montserrat', sans-serif;
-                    font-size: 1rem;
-                    color: rgba(255, 255, 255, 0.88);
-                    line-height: 1.7;
-                    max-width: 660px;
-                    margin: 0;
-                }
-
-                /* ── 2 COLUMN CARDS ROW (FLOATING OVER BACKGROUND) ── */
-                .mse-hero-cards-row {
-                    display: grid;
-                    grid-template-columns: 1.15fr 0.85fr;
-                    gap: 2rem;
-                    align-items: stretch;
-                    position: relative;
-                    z-index: 5;
-                }
-
-                /* ── KOLOM KIRI: FOTO UTAMA / vBANNER (SUDUT TAJAM, TANPA OUTLINE, TINGGI SEJAJAR DENGAN FORM) ── */
-                .mse-hero-banner-card {
-                    background: #0B254E;
-                    border-radius: 0 !important;
-                    overflow: hidden;
-                    position: relative;
-                    box-shadow: none !important;
-                    border: none !important;
-                    outline: none !important;
-                    display: flex;
-                    flex-direction: column;
-                    width: 100%;
-                    height: 100%;
-                    min-height: 100%;
-                }
-
-                .mse-hero-banner-img {
-                    width: 100%;
-                    height: 100% !important;
-                    min-height: 100%;
-                    object-fit: cover !important;
-                    object-position: center;
-                    display: block;
-                    border-radius: 0 !important;
-                    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-                }
-
-                .mse-hero-banner-card:hover .mse-hero-banner-img {
-                    transform: scale(1.03);
-                }
-
-                /* ── KOLOM KANAN: FORM REQUEST PENAWARAN (SUDUT TAJAM, TANPA OUTLINE, TANPA JARAK KOSONG) ── */
-                .mse-hero-form-card {
-                    background: #ffffff;
-                    border-radius: 0 !important;
-                    padding: 2rem 2.25rem;
-                    box-shadow: none !important;
-                    border: none !important;
-                    outline: none !important;
-                    display: flex;
-                    flex-direction: column;
-                    justify-content: flex-start !important;
-                    gap: 0 !important;
-                }
-
-                .mse-hero-form-tag {
-                    font-size: 0.72rem;
-                    font-weight: 800;
-                    letter-spacing: 0.08em;
-                    text-transform: uppercase;
-                    color: #0084ff;
-                    margin-bottom: 0.25rem;
-                }
-
-                .mse-hero-form-title {
-                    font-family: 'Montserrat', sans-serif;
-                    font-size: 1.35rem;
-                    font-weight: 800;
-                    color: #0F172A;
-                    line-height: 1.25;
-                    margin: 0 0 0.35rem;
-                    letter-spacing: -0.01em;
-                }
-
-                .mse-hero-form-desc {
-                    font-size: 0.8rem;
-                    color: #64748B;
-                    line-height: 1.5;
-                    margin: 0 0 0.85rem;
-                }
-
-                .mse-hero-form-body {
-                    display: flex;
-                    flex-direction: column;
-                    gap: 0.85rem;
-                }
-
-                .mse-form-group {
-                    display: flex;
-                    flex-direction: column;
-                    gap: 0.3rem;
-                }
-
-                .mse-form-label {
-                    font-size: 0.78rem;
-                    font-weight: 700;
-                    color: #1E293B;
-                    letter-spacing: 0.01em;
-                }
-
-                .mse-req {
-                    color: #0084ff;
-                    font-weight: 800;
-                }
-
-                .mse-input-wrap {
-                    position: relative;
-                    display: flex;
-                    align-items: center;
-                }
-
-                .mse-input-wrap svg {
-                    position: absolute;
-                    left: 0.85rem;
-                    color: #94A3B8;
-                    pointer-events: none;
-                    flex-shrink: 0;
-                    transition: color 0.2s;
-                }
-
-                .mse-input-wrap.is-textarea svg {
-                    top: 0.75rem;
-                }
-
-                .mse-hero-input {
-                    width: 100%;
-                    background: #F8FAFC;
-                    border: 1px solid #CBD5E1;
-                    border-radius: 0 !important;
-                    padding: 0.65rem 0.85rem 0.65rem 2.45rem;
-                    font-size: 0.85rem;
-                    font-family: 'Montserrat', sans-serif;
-                    color: #0F172A;
-                    outline: none;
-                    transition: all 0.2s ease;
-                    box-sizing: border-box;
-                }
-
-                .mse-hero-input:focus {
-                    background: #ffffff;
-                    border-color: #0B4592;
-                    box-shadow: 0 0 0 2px rgba(11, 69, 146, 0.15);
-                }
-
-                .mse-hero-input:focus+svg,
-                .mse-input-wrap:focus-within svg {
-                    color: #0B4592;
-                }
-
-                .mse-form-row-2 {
-                    display: grid;
-                    grid-template-columns: 1fr 1fr;
-                    gap: 0.75rem;
-                }
-
-                /* Red CTA Submit Button - SUDUT TAJAM */
-                .mse-hero-submit-btn {
-                    background: #0084ff;
-                    color: #ffffff;
-                    border: none;
-                    border-radius: 0 !important;
-                    padding: 0.85rem 1.5rem;
-                    font-size: 0.875rem;
-                    font-weight: 800;
-                    letter-spacing: 0.04em;
-                    text-transform: uppercase;
-                    cursor: pointer;
-                    display: inline-flex;
-                    align-items: center;
-                    justify-content: center;
-                    gap: 0.6rem;
-                    margin-top: 0.35rem;
-                    transition: all 0.25s ease;
-                    box-shadow: 0 4px 14px rgba(0, 132, 255, 0.35);
-                    font-family: 'Montserrat', sans-serif;
-                    width: 100%;
-                }
-
-                .mse-hero-submit-btn:hover {
-                    background: #0084ff;
-                    transform: translateY(-2px);
-                    box-shadow: 0 8px 20px rgba(0, 132, 255, 0.5);
-                }
-
-                .mse-hero-submit-btn:active {
-                    transform: translateY(0);
-                }
-
-                .mse-form-alert {
-                    display: none;
-                    background: #DCFCE7;
-                    border: 1px solid #86EFAC;
-                    color: #15803D;
-                    padding: 0.65rem 0.85rem;
-                    border-radius: 8px;
-                    font-size: 0.8rem;
-                    font-weight: 700;
-                    text-align: center;
-                    margin-top: 0.5rem;
-                }
-
-                /* ── RESPONSIVE MOBILE FRIENDLY ── */
-                /* ── POPUP MODAL PENAWARAN (KHUSUS MOBILE) ── */
-                .mse-hero-modal-backdrop {
-                    position: fixed;
-                    inset: 0;
-                    background: rgba(15, 23, 42, 0.75);
-                    backdrop-filter: blur(4px);
-                    z-index: 999999;
-                    display: none;
-                    align-items: center;
-                    justify-content: center;
-                    padding: 1rem;
-                    opacity: 0;
-                    transition: opacity 0.25s ease;
-                }
-
-                .mse-hero-modal-backdrop.is-open {
-                    display: flex !important;
-                    opacity: 1 !important;
-                }
-
-                .mse-hero-modal-dialog {
-                    background: #ffffff;
-                    width: 100%;
-                    max-width: 500px;
-                    max-height: 90vh;
-                    overflow-y: auto;
-                    padding: 2rem 1.75rem;
-                    position: relative;
-                    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
-                }
-
-                .mse-hero-modal-close {
-                    position: absolute;
-                    top: 1rem;
-                    right: 1.25rem;
-                    background: #F1F5F9;
-                    border: none;
-                    color: #475569;
-                    font-size: 1.5rem;
-                    line-height: 1;
-                    width: 36px;
-                    height: 36px;
-                    border-radius: 50%;
-                    cursor: pointer;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    transition: all 0.2s;
-                }
-
-                .mse-hero-modal-close:hover {
-                    background: #0084ff;
-                    color: #ffffff;
-                }
-
-                @media (max-width: 991px) {
-                    .mse-hero-section {
-                        padding: 4.5rem 0 5rem;
-                        padding: 3.5rem 0 2rem;
-                    }
-
-                    .mse-hero-top-row {
-                        flex-direction: row;
-                        align-items: center;
-                        justify-content: space-between;
-                        gap: 1.25rem;
-                        margin-bottom: 2rem;
-                        margin-bottom: 1.5rem;
-                    }
-
-                    .mse-hero-cards-row {
-                        grid-template-columns: 1fr;
-                        gap: 0;
-                    }
-
-                    .mse-hero-banner-card {
-                        height: auto;
-                        min-height: unset;
-                        aspect-ratio: 4 / 3;
-                    }
-
-                    .mse-hero-banner-img {
-                        height: 100% !important;
-                        aspect-ratio: 4 / 3 !important;
-                    }
-
-                    /* Khusus Mobile: Sembunyikan Form Card Inline */
-                    .mse-hero-form-card {
-                        display: none !important;
-                    }
-                }
-
-                @media (max-width: 640px) {
-                    .mse-hero-section {
-                        padding: 3rem 0 3.5rem;
-                        padding: 2.5rem 0 1.5rem;
-                    }
-
-                    .mse-hero-title {
-                        font-size: 1.75rem;
-                    }
-
-                    .mse-hero-desc {
-                        font-size: 0.875rem;
-                    }
-
-                    .mse-hero-arrow-btn {
-                        width: 48px;
-                        height: 48px;
-                    }
-
-                    .mse-hero-modal-dialog {
-                        padding: 1.5rem 1.25rem;
-                    }
-
-                    .mse-form-row-2 {
-                        grid-template-columns: 1fr;
-                    }
-                }
-            </style>
-
-            <section class="mse-hero-section" id="home">
-                {{-- Background Layer & Fadeout --}}
-                <div class="mse-hero-bg-layer">
-                    @if(count($heroBgImages) > 0)
-                        @foreach($heroBgImages as $idx => $bgImg)
-                            <div class="mse-hero-bg-slide" style="background-image: url('{{ $bgImg }}'); animation-delay: {{ $idx * 5 }}s;">
-                            </div>
-                        @endforeach
-                    @endif
-                    <div class="mse-hero-blue-overlay"></div>
-                    <div class="mse-hero-fadeout"></div>
-                </div>
-
-                <div class="mse-hero-container">
-                    {{-- Top Header Row: Headline left, Arrow Button right --}}
-                    <div class="mse-hero-top-row">
-                        <div class="mse-hero-header-left">
-                            <h1 class="mse-hero-title">
-                                {!! nl2br(e(str_replace("\n", " \n", $heroTitle))) !!}
-                            </h1>
-                            <p class="mse-hero-desc">
-                                {{ $heroDesc }}
-                            </p>
-                        </div>
-                        <div class="mse-hero-header-right">
-                            <a href="#request-penawaran" class="mse-hero-arrow-btn" id="mseHeroArrowTrigger"
-                                title="Request Penawaran Cepat" aria-label="Request Penawaran Cepat">
-                                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-
-                    {{-- 2 Columns Floating Cards: Kiri Foto Utama, Kanan Form Penawaran --}}
-                    <div class="mse-hero-cards-row">
-                        {{-- Kolom Kiri: Foto Utama / vBanner --}}
-                        <div class="mse-hero-banner-card">
-                            <img src="{{ $heroFeatImg }}" alt="Distributor Peralatan Bengkel Otomotif Surabaya - Panca Jaya Equipment" class="mse-hero-banner-img"
-                                loading="eager" fetchpriority="high" width="600" height="450">
                         </div>
 
-                        {{-- Kolom Kanan: Form Request Penawaran --}}
-                        <div class="mse-hero-form-card" id="request-penawaran">
-                            <div>
-                                <div class="mse-hero-form-tag">LAYANAN & ESTIMASI RESMI</div>
-                                <h3 class="mse-hero-form-title">{{ $settings['hero_form_title'] ?? 'Request Penawaran Harga' }}</h3>
-                                <p class="mse-hero-form-desc">
-                                    {{ $settings['hero_form_desc'] ?? 'Isi data proyek Anda untuk mendapatkan estimasi biaya dan proposal resmi dari teknisi kami.' }}
+                        <div>
+                            <div class="pje-hero-why">
+                                <div class="pje-hero-why-icon">
+                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                                    </svg>
+                                </div>
+                                <div class="pje-hero-why-label">KENAPA PILIH KAMI</div>
+                                <p class="pje-hero-why-text">
+                                    Peralatan bengkel resmi berstandar internasional, harga transparan, instalasi &amp; purna jual se-Indonesia.
                                 </p>
                             </div>
 
-                            <form id="hero-penawaran-form" class="mse-hero-form-body">
-                                {{-- 1. Nama Lengkap (Wajib) --}}
-                                <div class="mse-form-group">
-                                    <label class="mse-form-label">Nama Lengkap <span class="mse-req">*</span></label>
-                                    <div class="mse-input-wrap">
-                                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
-                                            viewBox="0 0 24 24">
-                                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
-                                            <circle cx="12" cy="7" r="4" />
-                                        </svg>
-                                        <input type="text" name="nama" id="hero_f_nama" required placeholder="Nama Lengkap Anda"
-                                            class="mse-hero-input">
-                                    </div>
-                                </div>
-
-                                {{-- 2. Perusahaan / Instansi (Wajib) --}}
-                                <div class="mse-form-group">
-                                    <label class="mse-form-label">Perusahaan / Pabrik <span class="mse-req">*</span></label>
-                                    <div class="mse-input-wrap">
-                                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
-                                            viewBox="0 0 24 24">
-                                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-                                            <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16" />
-                                        </svg>
-                                        <input type="text" name="perusahaan" id="hero_f_perusahaan" required
-                                            placeholder="PT / CV / Pabrik Anda" class="mse-hero-input">
-                                    </div>
-                                </div>
-
-                                {{-- 3 & 4. Lokasi & No WhatsApp (Wajib) --}}
-                                <div class="mse-form-row-2">
-                                    <div class="mse-form-group">
-                                        <label class="mse-form-label">Lokasi Proyek / Kota <span class="mse-req">*</span></label>
-                                        <div class="mse-input-wrap">
-                                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
-                                                viewBox="0 0 24 24">
-                                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
-                                                <circle cx="12" cy="10" r="3" />
-                                            </svg>
-                                            <input type="text" name="lokasi" id="hero_f_lokasi" required
-                                                placeholder="Kota / Lokasi Bengkel (mis. Surabaya)" class="mse-hero-input">
-                                        </div>
-                                    </div>
-                                    <div class="mse-form-group">
-                                        <label class="mse-form-label">No. WhatsApp <span class="mse-req">*</span></label>
-                                        <div class="mse-input-wrap">
-                                            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24">
-                                                <path
-                                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                                            </svg>
-                                            <input type="tel" name="no_wa" id="hero_f_no_wa" required placeholder="08xxxxxxxxxx"
-                                                class="mse-hero-input">
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {{-- 5. Kebutuhan Layanan (Wajib) --}}
-                                <div class="mse-form-group">
-                                    <label class="mse-form-label">Kebutuhan Peralatan Bengkel <span class="mse-req">*</span></label>
-                                    <div class="mse-input-wrap is-textarea">
-                                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
-                                            viewBox="0 0 24 24">
-                                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-                                            <polyline points="14 2 14 8 20 8" />
-                                            <line x1="16" y1="13" x2="8" y2="13" />
-                                            <line x1="16" y1="17" x2="8" y2="17" />
-                                        </svg>
-                                        <textarea name="kebutuhan" id="hero_f_kebutuhan" required rows="2"
-                                            placeholder="Uraikan kebutuhan Anda (misal: Two Post Lift, Tyre Changer, Spooring 3D)..."
-                                            class="mse-hero-input"></textarea>
-                                    </div>
-                                </div>
-
-                                {{-- Tombol Submit Merah --}}
-                                <button type="submit" id="hero-submit-btn" class="mse-hero-submit-btn">
-                                    <span>{{ $settings['hero_form_btn_text'] ?? 'KIRIM REQUEST PENAWARAN' }}</span>
-                                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"
-                                        viewBox="0 0 24 24">
-                                        <path d="M5 12h14M12 5l7 7-7 7" />
-                                    </svg>
-                                </button>
-
-                                <div id="hero-form-alert" class="mse-form-alert"></div>
-                            </form>
+                            <div class="pje-hero-dots" id="pjeHeroDots">
+                                <button type="button" class="pje-hero-dot is-active" data-idx="0" aria-label="Kategori 1"></button>
+                                <button type="button" class="pje-hero-dot" data-idx="1" aria-label="Kategori 2"></button>
+                                <button type="button" class="pje-hero-dot" data-idx="2" aria-label="Kategori 3"></button>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                {{-- Pop-up Modal Khusus Mobile: Form Request Penawaran --}}
-                <div id="mseHeroOfferModal" class="mse-hero-modal-backdrop">
-                    <div class="mse-hero-modal-dialog">
-                        <button type="button" class="mse-hero-modal-close" id="mseHeroModalClose"
-                            aria-label="Tutup">&times;</button>
-                        <div style="margin-bottom: 1.25rem;">
-                            <div class="mse-hero-form-tag">LAYANAN & ESTIMASI RESMI</div>
-                            <h3 class="mse-hero-form-title" style="font-size:1.25rem;">
-                                {{ $settings['hero_form_title'] ?? 'Request Penawaran Harga' }}</h3>
-                            <p class="mse-hero-form-desc" style="font-size:0.8rem;">
-                                {{ $settings['hero_form_desc'] ?? 'Isi data proyek Anda untuk mendapatkan estimasi biaya dan proposal resmi dari teknisi kami.' }}
-                            </p>
-                        </div>
+                    <div class="pje-hero-right">
+                        <div class="pje-hero-visual">
+                            <img src="{{ asset('images/hero-workshop-pje.jpg') }}"
+                                 alt="Bengkel Modern Panca Jaya Equipment dengan Two Post Lift dan Wheel Alignment"
+                                 class="pje-hero-visual-img"
+                                 width="1200" height="750"
+                                 loading="eager" fetchpriority="high">
+                            <div class="pje-hero-visual-scrim"></div>
 
-                        <form id="hero-modal-penawaran-form" class="mse-hero-form-body">
-                            {{-- 1. Nama Lengkap (Wajib) --}}
-                            <div class="mse-form-group">
-                                <label class="mse-form-label">Nama Lengkap <span class="mse-req">*</span></label>
-                                <div class="mse-input-wrap">
-                                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
-                                        viewBox="0 0 24 24">
-                                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
-                                        <circle cx="12" cy="7" r="4" />
+                            <div class="pje-hero-featured-pill">
+                                <span class="pje-hero-featured-text">PRODUK UNGGULAN</span>
+                                <span class="pje-hero-featured-star">
+                                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
                                     </svg>
-                                    <input type="text" name="nama" id="hero_m_nama" required placeholder="Nama Lengkap Anda"
-                                        class="mse-hero-input">
-                                </div>
+                                </span>
                             </div>
 
-                            {{-- 2. Perusahaan / Instansi (Wajib) --}}
-                            <div class="mse-form-group">
-                                <label class="mse-form-label">Perusahaan / Pabrik <span class="mse-req">*</span></label>
-                                <div class="mse-input-wrap">
-                                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
-                                        viewBox="0 0 24 24">
-                                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-                                        <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16" />
-                                    </svg>
-                                    <input type="text" name="perusahaan" id="hero_m_perusahaan" required
-                                        placeholder="PT / CV / Pabrik Anda" class="mse-hero-input">
-                                </div>
-                            </div>
-
-                            {{-- 3 & 4. Lokasi & No WhatsApp (Wajib) --}}
-                            <div class="mse-form-row-2">
-                                <div class="mse-form-group">
-                                    <label class="mse-form-label">Lokasi Proyek / Kota <span class="mse-req">*</span></label>
-                                    <div class="mse-input-wrap">
-                                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
-                                            viewBox="0 0 24 24">
-                                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
-                                            <circle cx="12" cy="10" r="3" />
-                                        </svg>
-                                        <input type="text" name="lokasi" id="hero_m_lokasi" required
-                                            placeholder="Kota / Lokasi Bengkel (mis. Surabaya)" class="mse-hero-input">
-                                    </div>
-                                </div>
-                                <div class="mse-form-group">
-                                    <label class="mse-form-label">No. WhatsApp <span class="mse-req">*</span></label>
-                                    <div class="mse-input-wrap">
-                                        <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24">
-                                            <path
-                                                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                                        </svg>
-                                        <input type="tel" name="no_wa" id="hero_m_no_wa" required placeholder="08xxxxxxxxxx"
-                                            class="mse-hero-input">
-                                    </div>
-                                </div>
-                            </div>
-
-                            {{-- 5. Kebutuhan Layanan (Wajib) --}}
-                            <div class="mse-form-group">
-                                <label class="mse-form-label">Kebutuhan Peralatan Bengkel <span class="mse-req">*</span></label>
-                                <div class="mse-input-wrap is-textarea">
-                                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
-                                        viewBox="0 0 24 24">
-                                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-                                        <polyline points="14 2 14 8 20 8" />
-                                        <line x1="16" y1="13" x2="8" y2="13" />
-                                        <line x1="16" y1="17" x2="8" y2="17" />
-                                    </svg>
-                                    <textarea name="kebutuhan" id="hero_m_kebutuhan" required rows="2"
-                                        placeholder="Uraikan kebutuhan Anda (misal: Two Post Lift, Tyre Changer, Spooring 3D)..."
-                                        class="mse-hero-input"></textarea>
-                                </div>
-                            </div>
-
-                            <button type="submit" id="hero-modal-submit-btn" class="mse-hero-submit-btn">
-                                <span>{{ $settings['hero_form_btn_text'] ?? 'KIRIM REQUEST PENAWARAN' }}</span>
-                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"
-                                    viewBox="0 0 24 24">
-                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                            <div class="pje-hero-spec-pill" id="pjeHeroSpecPill">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                                 </svg>
-                            </button>
+                                <span id="pjeHeroSpecText">Kapasitas 4.000 kg</span>
+                            </div>
 
-                            <div id="hero-modal-form-alert" class="mse-form-alert"></div>
-                        </form>
+                            <div class="pje-hero-highlight-card">
+                                <div class="pje-hero-highlight-icon">
+                                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="pje-hero-highlight-title" id="pjeHeroHighlightTitle">Heshbon HL-26K</div>
+                                    <div class="pje-hero-highlight-sub" id="pjeHeroHighlightSub">Clear Base Two Post Lift</div>
+                                </div>
+                            </div>
+
+                            <div class="pje-hero-glass-grid">
+                                <div class="pje-hero-glass-pill">
+                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                    <span>Konsultasi Gratis</span>
+                                </div>
+                                <div class="pje-hero-glass-pill">
+                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                    <span>Layanan Teknisi</span>
+                                </div>
+                                <div class="pje-hero-glass-pill">
+                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/>
+                                    </svg>
+                                    <span>Suku Cadang Resmi</span>
+                                </div>
+                                <div class="pje-hero-glass-pill">
+                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                                    </svg>
+                                    <span>Kirim Se-Indonesia</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pje-hero-dock-wrap">
+                            <div class="pje-hero-dock" id="pjeHeroDock">
+                                <a href="{{ route('products.category', 'two-post-lift-545654') }}"
+                                   class="pje-hero-cat-card is-active"
+                                   data-idx="0"
+                                   data-spec="Kapasitas 4.000 kg"
+                                   data-title="Heshbon HL-26K"
+                                   data-sub="Clear Base Two Post Lift">
+                                    <div class="pje-hero-cat-thumb">
+                                        <img src="{{ asset('images/catalog/two-post-lift-clear-base-frame-heshbon-hl26k-lift-perbaikan-mobil-1351456.png') }}"
+                                             alt="Kategori Lift Equipment" width="140" height="74">
+                                    </div>
+                                    <div class="pje-hero-cat-label">
+                                        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+                                        </svg>
+                                        <span>Lift Equipment</span>
+                                    </div>
+                                </a>
+
+                                <a href="{{ route('products.category', 'mesin-pembuka-ban-545646') }}"
+                                   class="pje-hero-cat-card"
+                                   data-idx="1"
+                                   data-spec="Assist Arm Otomatis"
+                                   data-title="Heshbon HT-230"
+                                   data-sub="Tyre Changer Profesional">
+                                    <div class="pje-hero-cat-thumb">
+                                        <img src="{{ asset('images/prod-tyre-changer.png') }}"
+                                             alt="Kategori Tyre Changer" width="140" height="74">
+                                    </div>
+                                    <div class="pje-hero-cat-label">
+                                        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                        <span>Tyre Changer</span>
+                                    </div>
+                                </a>
+
+                                <a href="{{ route('products.category', 'mesin-spooring-545649') }}"
+                                   class="pje-hero-cat-card"
+                                   data-idx="2"
+                                   data-spec="3D Kamera Presisi"
+                                   data-title="Heshbon HA-8000M"
+                                   data-sub="3D Wheel Alignment">
+                                    <div class="pje-hero-cat-thumb">
+                                        <img src="{{ asset('images/prod-spooring.png') }}"
+                                             alt="Kategori Wheel Alignment" width="140" height="74">
+                                    </div>
+                                    <div class="pje-hero-cat-label">
+                                        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                        </svg>
+                                        <span>Wheel Alignment</span>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <div class="pje-hero-dock-footer">
+                                <div class="pje-hero-counter" id="pjeHeroCounter">01 <span>/ 03</span></div>
+                                <div class="pje-hero-arrows">
+                                    <button type="button" class="pje-hero-arrow-btn" id="pjeHeroPrev" aria-label="Kategori Sebelumnya">
+                                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6l-6-6 6-6"/>
+                                        </svg>
+                                    </button>
+                                    <button type="button" class="pje-hero-arrow-btn" id="pjeHeroNext" aria-label="Kategori Berikutnya">
+                                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <script>
-                document.addEventListener('DOMContentLoaded', function () {
-                    // Trigger Arrow Button (Desktop: Scroll, Mobile: Open Popup Modal)
-                    var arrowTrigger = document.getElementById('mseHeroArrowTrigger');
-                    var modal = document.getElementById('mseHeroOfferModal');
-                    var modalClose = document.getElementById('mseHeroModalClose');
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const cards = Array.from(document.querySelectorAll('#pjeHeroDock .pje-hero-cat-card'));
+                const dots = Array.from(document.querySelectorAll('#pjeHeroDots .pje-hero-dot'));
+                const counter = document.getElementById('pjeHeroCounter');
+                const specEl = document.getElementById('pjeHeroSpecText');
+                const titleEl = document.getElementById('pjeHeroHighlightTitle');
+                const subEl = document.getElementById('pjeHeroHighlightSub');
+                const prevBtn = document.getElementById('pjeHeroPrev');
+                const nextBtn = document.getElementById('pjeHeroNext');
+                if (!cards.length) return;
 
-                    if (arrowTrigger) {
-                        arrowTrigger.addEventListener('click', function (e) {
-                            if (window.innerWidth <= 991 && modal) {
-                                e.preventDefault();
-                                modal.classList.add('is-open');
-                                document.body.style.overflow = 'hidden';
-                            } else {
-                                var targetCard = document.getElementById('request-penawaran');
-                                if (targetCard) {
-                                    e.preventDefault();
-                                    targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                                }
-                            }
-                        });
-                    }
+                let current = 0;
+                function setActive(idx) {
+                    current = (idx + cards.length) % cards.length;
+                    cards.forEach((c, i) => c.classList.toggle('is-active', i === current));
+                    dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
+                    const activeCard = cards[current];
+                    if (counter) counter.innerHTML = `0${current + 1} <span>/ 0${cards.length}</span>`;
+                    if (specEl && activeCard.dataset.spec) specEl.textContent = activeCard.dataset.spec;
+                    if (titleEl && activeCard.dataset.title) titleEl.textContent = activeCard.dataset.title;
+                    if (subEl && activeCard.dataset.sub) subEl.textContent = activeCard.dataset.sub;
+                }
 
-                    if (modalClose && modal) {
-                        modalClose.addEventListener('click', function () {
-                            modal.classList.remove('is-open');
-                            document.body.style.overflow = '';
-                        });
-                        modal.addEventListener('click', function (e) {
-                            if (e.target === modal) {
-                                modal.classList.remove('is-open');
-                                document.body.style.overflow = '';
-                            }
-                        });
-                    }
-
-                    // Handler Form Inline Desktop
-                    var form = document.getElementById('hero-penawaran-form');
-                    if (form) {
-                        form.addEventListener('submit', function (e) {
-                            e.preventDefault();
-                            var btn = document.getElementById('hero-submit-btn');
-                            var nama = document.getElementById('hero_f_nama').value.trim();
-                            var perusahaan = document.getElementById('hero_f_perusahaan').value.trim();
-                            var lokasi = document.getElementById('hero_f_lokasi').value.trim();
-                            var noWa = document.getElementById('hero_f_no_wa').value.trim();
-                            var kebutuhan = document.getElementById('hero_f_kebutuhan').value.trim();
-                            var alertBox = document.getElementById('hero-form-alert');
-
-                            if (!nama || !perusahaan || !lokasi || !noWa || !kebutuhan) {
-                                alert('Mohon lengkapi semua field yang tersedia (semua field wajib diisi).');
-                                return;
-                            }
-
-                            btn.disabled = true;
-                            btn.innerHTML = '<span>Mengirim Permintaan...</span>';
-
-                            var waText = "Halo Panca Jaya Equipment | " + window.location.hostname + "\n\n" +
-                                "Nama: " + nama + "\n" +
-                                "Perusahaan: " + perusahaan + "\n" +
-                                "Lokasi: " + lokasi + "\n" +
-                                "Telepon: " + noWa + "\n\n" +
-                                "Pesan: " + kebutuhan + "\n\n" +
-                                "Terima kasih.";
-
-                            var waTargetUrl = "https://wa.me/{{ $cleanWa }}?text=" + encodeURIComponent(waText);
-
-                            fetch("{{ route('lead.store') }}", {
-                                method: "POST",
-                                headers: {
-                                    "Content-Type": "application/json",
-                                    "X-CSRF-TOKEN": "{{ csrf_token() }}",
-                                    "Accept": "application/json"
-                                },
-                                body: JSON.stringify({
-                                    name: nama,
-                                    company: perusahaan,
-                                    location: lokasi,
-                                    phone: noWa,
-                                    product: "Request Penawaran Peralatan (" + lokasi + ")",
-                                    message: kebutuhan + " | Lokasi: " + lokasi,
-                                    source: "Hero Section Form Penawaran"
-                                })
-                            }).then(function () {
-                                alertBox.style.display = 'block';
-                                alertBox.textContent = '✓ Permintaan berhasil dikirim! Menghubungkan ke WhatsApp...';
-                                setTimeout(function () {
-                                    window.open(waTargetUrl, '_blank');
-                                    btn.disabled = false;
-                                    btn.innerHTML = '<span>KIRIM REQUEST PENAWARAN</span><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg>';
-                                }, 500);
-                            }).catch(function () {
-                                window.open(waTargetUrl, '_blank');
-                                btn.disabled = false;
-                                btn.innerHTML = '<span>KIRIM REQUEST PENAWARAN</span><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg>';
-                            });
-                        });
-                    }
-
-                    // Handler Form Modal Mobile
-                    var modalForm = document.getElementById('hero-modal-penawaran-form');
-                    if (modalForm) {
-                        modalForm.addEventListener('submit', function (e) {
-                            e.preventDefault();
-                            var mBtn = document.getElementById('hero-modal-submit-btn');
-                            var mNama = document.getElementById('hero_m_nama').value.trim();
-                            var mPerusahaan = document.getElementById('hero_m_perusahaan').value.trim();
-                            var mLokasi = document.getElementById('hero_m_lokasi').value.trim();
-                            var mNoWa = document.getElementById('hero_m_no_wa').value.trim();
-                            var mKebutuhan = document.getElementById('hero_m_kebutuhan').value.trim();
-                            var mAlertBox = document.getElementById('hero-modal-form-alert');
-
-                            if (!mNama || !mPerusahaan || !mLokasi || !mNoWa || !mKebutuhan) {
-                                alert('Mohon lengkapi semua field yang tersedia.');
-                                return;
-                            }
-
-                            mBtn.disabled = true;
-                            mBtn.innerHTML = '<span>Mengirim Permintaan...</span>';
-
-                            var waText = "Halo Panca Jaya Equipment | " + window.location.hostname + "\n\n" +
-                                "Nama: " + mNama + "\n" +
-                                "Perusahaan: " + mPerusahaan + "\n" +
-                                "Lokasi: " + mLokasi + "\n" +
-                                "Telepon: " + mNoWa + "\n\n" +
-                                "Pesan: " + mKebutuhan + "\n\n" +
-                                "Terima kasih.";
-
-                            var waTargetUrl = "https://wa.me/{{ $cleanWa }}?text=" + encodeURIComponent(waText);
-
-                            fetch("{{ route('lead.store') }}", {
-                                method: "POST",
-                                headers: {
-                                    "Content-Type": "application/json",
-                                    "X-CSRF-TOKEN": "{{ csrf_token() }}",
-                                    "Accept": "application/json"
-                                },
-                                body: JSON.stringify({
-                                    name: mNama,
-                                    company: mPerusahaan,
-                                    location: mLokasi,
-                                    phone: mNoWa,
-                                    product: "Request Penawaran Peralatan (" + mLokasi + ")",
-                                    message: mKebutuhan + " | Lokasi: " + mLokasi,
-                                    source: "Hero Section Modal Mobile"
-                                })
-                            }).then(function () {
-                                mAlertBox.style.display = 'block';
-                                mAlertBox.textContent = '✓ Permintaan berhasil dikirim! Menghubungkan ke WhatsApp...';
-                                setTimeout(function () {
-                                    window.open(waTargetUrl, '_blank');
-                                    mBtn.disabled = false;
-                                    mBtn.innerHTML = '<span>KIRIM REQUEST PENAWARAN</span><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg>';
-                                    if (modal) {
-                                        modal.classList.remove('is-open');
-                                        document.body.style.overflow = '';
-                                    }
-                                }, 500);
-                            }).catch(function () {
-                                window.open(waTargetUrl, '_blank');
-                                mBtn.disabled = false;
-                                mBtn.innerHTML = '<span>KIRIM REQUEST PENAWARAN</span><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg>';
-                            });
-                        });
-                    }
-                });
-            </script>
-        @endif {{-- END MODEL 1 vs MODEL 2 --}}
+                cards.forEach((c, i) => c.addEventListener('mouseenter', () => setActive(i)));
+                dots.forEach((d, i) => d.addEventListener('click', () => setActive(i)));
+                if (prevBtn) prevBtn.addEventListener('click', () => setActive(current - 1));
+                if (nextBtn) nextBtn.addEventListener('click', () => setActive(current + 1));
+            });
+        </script>
     @endif {{-- END section_show_hero --}}
 
     {{-- ════ PREMIUM CLIENTS BAR (MINIMALIST & ELEGANT SLOW MARQUEE) ════ --}}
