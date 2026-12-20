@@ -18,7 +18,6 @@
         </div>
 
         <div class="sv-card-visual">
-            <div class="sv-card-circle" aria-hidden="true"></div>
             <img src="{{ $service->image_url }}"
                  alt="{{ $service->alt_text }}"
                  class="sv-card-main-img"

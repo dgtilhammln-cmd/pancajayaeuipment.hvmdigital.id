@@ -1443,8 +1443,8 @@
                 position: absolute;
                 inset: 0;
                 background:
-                    linear-gradient(180deg, rgba(15, 23, 42, 0.12) 0%, rgba(15, 23, 42, 0.08) 48%, rgba(15, 23, 42, 0.72) 100%),
-                    linear-gradient(90deg, rgba(15, 23, 42, 0.45) 0%, rgba(15, 23, 42, 0) 55%);
+                    linear-gradient(180deg, rgba(15, 23, 42, 0.04) 0%, rgba(15, 23, 42, 0.06) 44%, rgba(10, 15, 28, 0.62) 72%, rgba(10, 15, 28, 0.92) 100%),
+                    linear-gradient(90deg, rgba(10, 15, 28, 0.42) 0%, rgba(10, 15, 28, 0) 60%);
                 z-index: 1;
                 pointer-events: none;
             }
@@ -3754,7 +3754,6 @@
                                     <p class="pje-prod-desc">{{ $cp['desc'] }}</p>
                                 </div>
                                 <div class="pje-prod-visual">
-                                    <div class="pje-prod-circle" aria-hidden="true"></div>
                                     <img src="{{ $cp['img'] }}" alt="{{ $cp['title'] }} - Panca Jaya Equipment" loading="lazy">
                                 </div>
                             </a>
