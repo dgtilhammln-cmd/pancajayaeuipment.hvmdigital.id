@@ -20,14 +20,15 @@ class AdminAnalyticsController extends Controller
             ->where('created_at', '>=', $since)
             ->count();
 
-        $locations = AnalyticsEvent::ofType('pageview')
-            ->where('created_at', '>=', $since)
-            ->whereNotNull('country')
-            ->distinct('country')
+        $locations = \App\Models\Lead::where('created_at', '>=', $since)
+            ->whereNotNull('location')
             ->orderByDesc('created_at')
-            ->limit(5)
-            ->pluck('country')
+            ->limit(10)
+            ->get(['location', 'latitude', 'longitude'])
+            ->map(fn($l) => \App\Support\LocationNormalizer::normalize($l->location, $l->latitude ? (float)$l->latitude : null, $l->longitude ? (float)$l->longitude : null)['label'] ?? null)
+            ->filter()
             ->unique()
+            ->take(5)
             ->values();
 
         return response()->json([
@@ -103,15 +104,44 @@ class AdminAnalyticsController extends Controller
         // Top pages (normalized by path so http/https/domains/UTM don't split '/')
         $topPages = AnalyticsEvent::topPagesByPath($from, $to, 10);
 
-        // Top Locations
-        $locations = AnalyticsEvent::ofType('pageview')
-            ->whereBetween('created_at', [$from, $to])
-            ->whereNotNull('country')
-            ->selectRaw('country, COUNT(*) as count')
-            ->groupBy('country')
-            ->orderByDesc('count')
-            ->limit(10)
-            ->pluck('count', 'country');
+        // Top Locations from GPS & Lead Form (Smart Normalized: sby/surabay -> Surabaya - Jawa Timur)
+        $leadRows = \App\Models\Lead::whereBetween('created_at', [$from, $to])
+            ->where(function ($q) {
+                $q->whereNotNull('location')->where('location', '!=', '')
+                  ->orWhere(function ($q2) {
+                      $q2->whereNotNull('latitude')->whereNotNull('longitude');
+                  });
+            })
+            ->get(['location', 'latitude', 'longitude']);
+
+        $locBuckets = [];
+        foreach ($leadRows as $lr) {
+            $norm = \App\Support\LocationNormalizer::normalize(
+                $lr->location,
+                $lr->latitude !== null ? (float) $lr->latitude : null,
+                $lr->longitude !== null ? (float) $lr->longitude : null
+            );
+            if (!$norm || empty($norm['label'])) continue;
+            $lbl = $norm['label'];
+            if (!isset($locBuckets[$lbl])) {
+                $locBuckets[$lbl] = [
+                    'label' => $lbl,
+                    'count' => 0,
+                    'lat'   => $norm['lat'],
+                    'lng'   => $norm['lng'],
+                ];
+            }
+            $locBuckets[$lbl]['count']++;
+            if ($locBuckets[$lbl]['lat'] === null && $norm['lat'] !== null) {
+                $locBuckets[$lbl]['lat'] = $norm['lat'];
+                $locBuckets[$lbl]['lng'] = $norm['lng'];
+            }
+        }
+
+        uasort($locBuckets, fn($a, $b) => $b['count'] <=> $a['count']);
+        $topLocBuckets = array_slice(array_values($locBuckets), 0, 12);
+        $locations = collect($topLocBuckets)->pluck('count', 'label');
+        $mapLocations = $topLocBuckets;
 
         // AI Search Tracking breakdown & recent entries
         $aiSources = AnalyticsEvent::aiSourceBreakdown($from, $to);
@@ -143,6 +173,7 @@ class AdminAnalyticsController extends Controller
             'devices'       => $devices,
             'top_pages'     => $topPages,
             'locations'     => $locations,
+            'map_locations' => $mapLocations,
             'ai_total'      => $aiTotal,
             'ai_sources'    => $aiSources,
             'ai_recent'     => $aiRecent,

@@ -155,25 +155,35 @@
                 <h3 class="premium-title">Informasi Kontak & Metadata</h3>
                 <div style="display:flex;flex-direction:column;">
                     @php
-                        $isSuperAdmin = auth()->check() && auth()->user()->role === 'superadmin';
-                        $gpsLink = ($isSuperAdmin && $lead->latitude && $lead->longitude)
+                        $isSuperAdmin = auth()->check() && (auth()->user()->role === 'superadmin' || is_null(auth()->user()->permissions));
+                        $hasGpsCoords = !empty($lead->latitude) && !empty($lead->longitude);
+                        $gpsLink = ($isSuperAdmin && $hasGpsCoords)
                             ? ' <span style="font-family:monospace;font-size:0.78rem;color:#0084ff;margin-left:6px;">(' . e(number_format((float)$lead->latitude, 5) . ', ' . number_format((float)$lead->longitude, 5)) . ')</span> <a href="https://maps.google.com/?q='.$lead->latitude.','.$lead->longitude.'" target="_blank" style="color:#0084ff;font-weight:700;text-decoration:underline;margin-left:4px;">Buka Maps</a>'
                             : '';
+                        $leadRows = [
+                            ['Nomor Telepon / WA', $lead->phone],
+                            ['Lokasi / Kota', e($lead->location ?: '-') . $gpsLink],
+                            ['Email', $lead->email ?: '-'],
+                            ['Produk Diminati', $lead->product ?: '-'],
+                            ['Halaman Asal (URL)', $lead->page_url ? '<a href="'.$lead->page_url.'" target="_blank" style="color:#3B82F6;font-weight:700;">'.$lead->page_url.'</a>' : '-'],
+                            ['Sumber Referensi', $lead->source],
+                            ['UTM Source', $lead->utm_source ?: '-'],
+                            ['UTM Medium', $lead->utm_medium ?: '-'],
+                            ['UTM Campaign', $lead->utm_campaign ?: '-'],
+                            ['UTM Content', $lead->utm_content ?: '-'],
+                            ['Perangkat yang Digunakan', ucfirst($lead->device_type)],
+                            ['Alamat IP', $lead->ip_address]
+                        ];
+                        if ($isSuperAdmin) {
+                            $leadRows[] = [
+                                'Koordinat GPS',
+                                $hasGpsCoords
+                                    ? ('<span style="font-family:monospace;color:#0084ff;">' . e($lead->latitude . ', ' . $lead->longitude) . '</span> <a href="https://maps.google.com/?q='.$lead->latitude.','.$lead->longitude.'" target="_blank" style="color:#0084ff;font-weight:700;text-decoration:underline;margin-left:6px;">Buka Google Maps</a>')
+                                    : '<span style="color:#94A3B8;">Tidak tersedia (GPS tidak aktif / lead lama)</span>'
+                            ];
+                        }
                     @endphp
-                    @foreach([
-                        ['Nomor Telepon / WA', $lead->phone],
-                        ['Lokasi / Kota', e($lead->location ?: '-') . $gpsLink],
-                        ['Email', $lead->email ?: '-'],
-                        ['Produk Diminati', $lead->product ?: '-'],
-                        ['Halaman Asal (URL)', $lead->page_url ? '<a href="'.$lead->page_url.'" target="_blank" style="color:#3B82F6;font-weight:700;">'.$lead->page_url.'</a>' : '-'],
-                        ['Sumber Referensi', $lead->source],
-                        ['UTM Source', $lead->utm_source ?: '-'],
-                        ['UTM Medium', $lead->utm_medium ?: '-'],
-                        ['UTM Campaign', $lead->utm_campaign ?: '-'],
-                        ['UTM Content', $lead->utm_content ?: '-'],
-                        ['Perangkat yang Digunakan', ucfirst($lead->device_type)],
-                        ['Alamat IP', $lead->ip_address]
-                    ] as $row)
+                    @foreach($leadRows as $row)
                     <div class="info-row">
                         <span class="info-label">{{ $row[0] }}</span>
                         <span class="info-value">{!! $row[1] !!}</span>

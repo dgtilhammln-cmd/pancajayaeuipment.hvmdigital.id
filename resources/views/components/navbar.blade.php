@@ -1036,12 +1036,12 @@
                     @media (min-width: 1024px) {
                         .pje-mega-panel {
                             display: block;
-                            position: absolute;
-                            top: 100%;
+                            position: fixed;
+                            top: 74px;
                             left: 0;
                             right: 0;
-                            z-index: 9990;
-                            padding: 0.65rem 1.5rem 0;
+                            z-index: 9998;
+                            padding: 0.45rem 1.5rem 0;
                             opacity: 0;
                             visibility: hidden;
                             transform: translateY(8px);
@@ -1888,20 +1888,35 @@
             var panel = document.getElementById('pjeMegaPanel');
             if (!item || !panel) return;
             var trigger = item.querySelector('.pje-mega-trigger');
+            var mainNavEl = document.querySelector('.corp-main-nav');
             var closeTimer = null;
 
             function isDesktopOrTabLandscape() {
                 return window.innerWidth >= 1024;
             }
 
+            function syncMegaTop() {
+                if (!mainNavEl) return;
+                var rect = mainNavEl.getBoundingClientRect();
+                panel.style.top = Math.max(0, Math.round(rect.bottom)) + 'px';
+            }
+
             function openMega() {
                 if (!isDesktopOrTabLandscape()) return;
                 clearTimeout(closeTimer);
+                syncMegaTop();
                 item.classList.add('is-open');
                 panel.classList.add('is-open');
                 panel.setAttribute('aria-hidden', 'false');
                 if (trigger) trigger.setAttribute('aria-expanded', 'true');
             }
+
+            window.addEventListener('scroll', function() {
+                if (panel.classList.contains('is-open')) syncMegaTop();
+            }, { passive: true });
+            window.addEventListener('resize', function() {
+                if (panel.classList.contains('is-open')) syncMegaTop();
+            });
 
             function scheduleClose() {
                 clearTimeout(closeTimer);

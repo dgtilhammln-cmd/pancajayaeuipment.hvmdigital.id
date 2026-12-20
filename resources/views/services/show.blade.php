@@ -1215,7 +1215,7 @@
 
     <script defer src="{{ asset('vendor/swiper/swiper-bundle.min.js') }}"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', functio               n() {
+        document.addEventListener('DOMContentLoaded', function () {
             // Tabs switching
             var tabBtns = document.querySelectorAll('.sh-tab-btn');
             var tabPanels = document.querySelectorAll('.sh-tab-panel');
@@ -1257,8 +1257,8 @@
                 if(mainEl) mainSwiper = new Swiper('#sh-swiper-main', { spaceBetween: 0 });
             }
 
-                                                                    // Lightbox
-                                                                    var lb = document.getElementById(                    'sh-ligh                tbox');
+                    // Lightbox
+                    var lb = document.getElementById('sh-lightbox');
                     var lbImg = document.getElementById('sh-lightbox-img');
                     var lbCounter = document.getElementById('sh-lightbox-counter');
                     var lbIdx = 0;

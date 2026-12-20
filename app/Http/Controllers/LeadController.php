@@ -12,10 +12,11 @@ class LeadController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name'      => 'required|min:2|max:100',
-            'company'   => 'required|min:2|max:150',
-            'location'  => 'required|min:2|max:150',
-            'latitude'  => 'nullable|numeric|between:-90,90',
+            'name'          => 'required|min:2|max:100',
+            'company'       => 'required|min:2|max:150',
+            'location'      => 'required|min:2|max:150',
+            'full_location' => 'nullable|max:255',
+            'latitude'      => 'nullable|numeric|between:-90,90',
             'longitude' => 'nullable|numeric|between:-180,180',
             'email'     => 'nullable|email|max:100',
             'phone'     => 'required|min:7|max:20',
@@ -56,8 +57,13 @@ class LeadController extends Controller
 
         $marketingName = $wa?->label ?: 'CS Utama';
 
-        // Save lead
-        $lead = Lead::create(array_merge($validated, [
+        // Save lead (store full administrative location internally if GPS detected)
+        $storedLocation = !empty($validated['full_location']) ? $validated['full_location'] : $validated['location'];
+        $leadData = $validated;
+        unset($leadData['full_location']);
+        $leadData['location'] = $storedLocation;
+
+        $lead = Lead::create(array_merge($leadData, [
             'source'       => $request->input('source', 'Website'),
             'page_url'     => $request->header('Referer'),
             'ip_address'   => $request->ip(),

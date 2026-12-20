@@ -253,6 +253,7 @@
             <input type="hidden" name="source" id="order-source" value="Website">
             <input type="hidden" name="latitude" id="order-latitude" value="">
             <input type="hidden" name="longitude" id="order-longitude" value="">
+            <input type="hidden" name="full_location" id="order-full-location" value="">
 
             <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:1.25rem;">
                 <div>
@@ -367,8 +368,9 @@
                     }
                 });
                 const fullLabel = parts.join(', ');
+                const publicLabel = regency || province || village;
                 if (fullLabel) {
-                    return { label: fullLabel, city: regency || province || village, countryCode: cc };
+                    return { publicLabel: publicLabel, label: fullLabel, city: regency || province || village, countryCode: cc };
                 }
             }
         } catch (e) {}
@@ -393,13 +395,14 @@
                 });
                 const cc = d.countryCode || 'ID';
                 const fullLabel = parts.join(', ');
+                const publicLabel = regObj?.name || d.city || provObj?.name || '';
                 if (fullLabel) {
-                    return { label: fullLabel, city: regObj?.name || d.city || provObj?.name || '', countryCode: cc };
+                    return { publicLabel: publicLabel, label: fullLabel, city: publicLabel, countryCode: cc };
                 }
             }
         } catch (e) {}
 
-        return { label: `${lat.toFixed(5)}, ${lng.toFixed(5)}`, city: '', countryCode: 'ID' };
+        return { publicLabel: '', label: `${lat.toFixed(5)}, ${lng.toFixed(5)}`, city: '', countryCode: 'ID' };
     }
 
     function requestOrderGpsLocation(force = false) {
@@ -436,8 +439,12 @@
                 if (lngInput) lngInput.value = lng.toFixed(7);
 
                 const geo = await reverseGeocodeOrder(lat, lng);
+                const fullLocInput = document.getElementById('order-full-location');
+                if (fullLocInput) {
+                    fullLocInput.value = geo.label || '';
+                }
                 if (locInput && (force || !locInput.value.trim())) {
-                    locInput.value = geo.label;
+                    locInput.value = geo.publicLabel || geo.city || geo.label;
                 }
                 if (statusEl) {
                     statusEl.textContent = '✓ Lokasi GPS terisi otomatis.';

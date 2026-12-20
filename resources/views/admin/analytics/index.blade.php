@@ -3,16 +3,23 @@
 @section('page-title','Analytics & Statistik')
 @section('content')
 
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
 @keyframes pulse-dot {
     0%, 100% { opacity: 1; transform: scale(1); }
     50%       { opacity: 0.4; transform: scale(0.8); }
 }
-.an-grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; margin-bottom:2rem; }
-.an-grid-2-1 { display:grid; grid-template-columns:2fr 1fr; gap:1.5rem; margin-bottom:2rem; }
-.an-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:2rem; }
+.an-grid-4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0.875rem; margin-bottom:1rem; }
+.an-grid-2-1 { display:grid; grid-template-columns:1.85fr 1fr; gap:1rem; margin-bottom:1rem; }
+.an-grid-2 { display:grid; grid-template-columns:1.25fr 1fr; gap:1rem; margin-bottom:1rem; }
+.an-card { background:#FFFFFF; border-radius:14px; padding:1rem 1.15rem; box-shadow:0 2px 12px rgba(15,23,42,0.04); border:1px solid #EEF2F6; }
+.an-kpi-card { background:#FFFFFF; border-radius:14px; padding:0.9rem 1rem; box-shadow:0 2px 12px rgba(15,23,42,0.04); border:1px solid #EEF2F6; display:flex; align-items:center; gap:0.85rem; transition:transform 0.2s; }
+.an-kpi-card:hover { transform:translateY(-2px); }
+.an-kpi-icon { width:40px; height:40px; border-radius:11px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.an-loc-row { padding:0.35rem 0.5rem; border-radius:9px; cursor:pointer; transition:background 0.18s; }
+.an-loc-row:hover { background:#F8FAFC; }
 @media (max-width: 1024px) {
-    .an-grid-4 { grid-template-columns:repeat(2,1fr); }
+    .an-grid-4 { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .an-grid-2-1, .an-grid-2 { grid-template-columns:1fr; }
 }
 @media (max-width: 600px) {
@@ -20,158 +27,163 @@
 }
 </style>
 
-<div style="margin-bottom:2rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
+<div style="margin-bottom:0.85rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
   <div>
-    <h1 style="font-size:1.5rem;font-weight:800;color:var(--text1);margin:0 0 .25rem;letter-spacing:-.02em;">Analytics & Statistik</h1>
-    <p style="font-size:.875rem;color:var(--text3);margin:0;">Laporan performa website dan konversi Leads</p>
+    <h1 style="font-size:1.22rem;font-weight:700;color:var(--text1);margin:0 0 .15rem;letter-spacing:-.02em;">Analytics &amp; Statistik</h1>
+    <p style="font-size:.78rem;color:var(--text3);margin:0;">Laporan performa website, AI Search, &amp; sebaran kontak (GPS/Form)</p>
   </div>
-  <div style="display: flex; gap: 0.5rem; align-items: center; background:#FFFFFF; padding:0.5rem; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.03);">
-    <input type="date" id="date-from" style="padding: 0.375rem 0.5rem; font-size: 0.8rem; background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; color: var(--text1); font-family: inherit; font-weight:600; outline:none;">
-    <span style="color: var(--text3); font-weight:600; font-size:0.8rem;">s/d</span>
-    <input type="date" id="date-to" style="padding: 0.375rem 0.5rem; font-size: 0.8rem; background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; color: var(--text1); font-family: inherit; font-weight:600; outline:none;">
-    <button onclick="loadCustomData()" style="padding: 0.4rem 1rem; font-size: 0.8rem; background:#3B82F6; color:#fff; border:none; border-radius:6px; font-weight:700; cursor:pointer; transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">Filter</button>
-    
-    <div style="border-left: 1px solid var(--border); margin: 0 0.5rem; height: 30px;"></div>
-    
-    <button onclick="downloadReport('xls')" style="padding: 0.4rem 1rem; font-size: 0.8rem; background:rgba(16, 185, 129, 0.1); color: #10B981; border:none; border-radius:6px; font-weight:700; cursor:pointer; transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">↓ XLS</button>
-    <button onclick="downloadReport('pdf')" style="padding: 0.4rem 1rem; font-size: 0.8rem; background:rgba(15, 23, 42, 0.1); color: #334155; border:none; border-radius:6px; font-weight:700; cursor:pointer; transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">↓ PDF</button>
+  <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap; background:#FFFFFF; padding:0.35rem 0.5rem; border-radius:10px; border:1px solid #EEF2F6;">
+    <input type="date" id="date-from" style="padding:0.3rem 0.45rem; font-size:0.75rem; background:var(--bg3); border:1px solid var(--border); border-radius:6px; color:var(--text1); font-family:inherit; font-weight:600; outline:none;">
+    <span style="color:var(--text3); font-weight:600; font-size:0.75rem;">s/d</span>
+    <input type="date" id="date-to" style="padding:0.3rem 0.45rem; font-size:0.75rem; background:var(--bg3); border:1px solid var(--border); border-radius:6px; color:var(--text1); font-family:inherit; font-weight:600; outline:none;">
+    <button onclick="loadCustomData()" style="padding:0.35rem 0.75rem; font-size:0.75rem; background:#0084FF; color:#fff; border:none; border-radius:6px; font-weight:600; cursor:pointer;">Filter</button>
+    <div style="border-left:1px solid var(--border); margin:0 0.25rem; height:22px;"></div>
+    <button onclick="downloadReport('xls')" style="padding:0.35rem 0.7rem; font-size:0.75rem; background:rgba(16,185,129,0.1); color:#10B981; border:none; border-radius:6px; font-weight:700; cursor:pointer;">↓ XLS</button>
+    <button onclick="downloadReport('pdf')" style="padding:0.35rem 0.7rem; font-size:0.75rem; background:rgba(15,23,42,0.08); color:#334155; border:none; border-radius:6px; font-weight:700; cursor:pointer;">↓ PDF</button>
   </div>
-</div>
-<div style="font-size:0.75rem; color:var(--text3); margin-top:-1.5rem; margin-bottom:2rem; text-align:right;">
-  *Silakan filter periode tanggal terlebih dahulu sebelum men-download laporan.
 </div>
 
-<div style="display:flex;gap:0.75rem;margin-bottom:2rem;flex-wrap:wrap;align-items:center;">
-    <span style="font-size:0.875rem;color:var(--text3);font-weight:700;">Periode Cepat:</span>
+<div style="display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap;align-items:center;">
+    <span style="font-size:0.76rem;color:var(--text3);font-weight:700;">Periode:</span>
     @foreach(['7'=>'7 Hari','30'=>'30 Hari','365'=>'1 Tahun'] as $p=>$l)
-    <button onclick="loadData('{{ $p }}')" id="btn-{{ $p }}" style="padding:0.4rem 1rem;font-size:0.8rem;font-weight:700;border:none;background:{{ $p==='30'?'rgba(59, 130, 246, 0.1)':'#FFFFFF' }};color:{{ $p==='30'?'#3B82F6':'var(--text3)' }};border-radius:100px;cursor:pointer;transition:all 0.2s;box-shadow:0 2px 10px rgba(0,0,0,0.02);">{{ $l }}</button>
+    <button onclick="loadData('{{ $p }}')" id="btn-{{ $p }}" style="padding:0.3rem 0.8rem;font-size:0.75rem;font-weight:700;border:1px solid #EEF2F6;background:{{ $p==='30'?'rgba(0,132,255,0.1)':'#FFFFFF' }};color:{{ $p==='30'?'#0084FF':'var(--text3)' }};border-radius:100px;cursor:pointer;transition:all 0.2s;">{{ $l }}</button>
     @endforeach
 </div>
 
 {{-- Summary Cards --}}
 <div class="an-grid-4">
-    <div style="background:#FFFFFF;border-radius:20px;padding:1.5rem;box-shadow:0 4px 15px rgba(0,0,0,0.03);display:flex;align-items:center;gap:1.25rem;transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
-      <div style="width:50px;height:50px;background:rgba(59, 130, 246, 0.1);border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-        <svg width="24" height="24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+    <div class="an-kpi-card">
+      <div class="an-kpi-icon" style="background:rgba(0,132,255,0.1);">
+        <svg width="20" height="20" fill="none" stroke="#0084FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
       </div>
       <div>
-        <div style="font-size:.75rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem;">Visitor</div>
-        <div id="stat-pageview" style="font-size:1.5rem;font-weight:800;color:var(--text1);line-height:1;">—</div>
-      </div>
-    </div>
-    
-    <div style="background:#FFFFFF;border-radius:20px;padding:1.5rem;box-shadow:0 4px 15px rgba(0,0,0,0.03);display:flex;align-items:center;gap:1.25rem;transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
-      <div style="width:50px;height:50px;background:rgba(16, 185, 129, 0.1);border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-        <svg width="24" height="24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
-      </div>
-      <div>
-        <div style="font-size:.75rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem;">Klik WA</div>
-        <div id="stat-wa" style="font-size:1.5rem;font-weight:800;color:var(--text1);line-height:1;">—</div>
+        <div style="font-size:.68rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.15rem;">Visitor</div>
+        <div id="stat-pageview" style="font-size:1.3rem;font-weight:800;color:var(--text1);line-height:1;">—</div>
       </div>
     </div>
 
-    <div style="background:#FFFFFF;border-radius:20px;padding:1.5rem;box-shadow:0 4px 15px rgba(0,0,0,0.03);display:flex;align-items:center;gap:1.25rem;transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
-      <div style="width:50px;height:50px;background:rgba(245, 158, 11, 0.1);border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-        <svg width="24" height="24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+    <div class="an-kpi-card">
+      <div class="an-kpi-icon" style="background:rgba(16,185,129,0.1);">
+        <svg width="20" height="20" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
       </div>
       <div>
-        <div style="font-size:.75rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem;">Leads</div>
-        <div id="stat-leads" style="font-size:1.5rem;font-weight:800;color:var(--text1);line-height:1;">—</div>
+        <div style="font-size:.68rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.15rem;">Klik WA</div>
+        <div id="stat-wa" style="font-size:1.3rem;font-weight:800;color:var(--text1);line-height:1;">—</div>
       </div>
     </div>
 
-    <div style="background:#FFFFFF;border-radius:20px;padding:1.5rem;box-shadow:0 4px 15px rgba(0,0,0,0.03);display:flex;align-items:center;gap:1.25rem;transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
-      <div style="width:50px;height:50px;background:rgba(139, 92, 246, 0.1);border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-        <svg width="24" height="24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+    <div class="an-kpi-card">
+      <div class="an-kpi-icon" style="background:rgba(245,158,11,0.1);">
+        <svg width="20" height="20" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
       </div>
       <div>
-        <div style="font-size:.75rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem;">CTR Conversi Leads</div>
-        <div id="stat-ctr" style="font-size:1.5rem;font-weight:800;color:var(--text1);line-height:1;">—</div>
+        <div style="font-size:.68rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.15rem;">Leads</div>
+        <div id="stat-leads" style="font-size:1.3rem;font-weight:800;color:var(--text1);line-height:1;">—</div>
+      </div>
+    </div>
+
+    <div class="an-kpi-card">
+      <div class="an-kpi-icon" style="background:rgba(139,92,246,0.1);">
+        <svg width="20" height="20" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <div>
+        <div style="font-size:.68rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.15rem;">CTR Leads</div>
+        <div id="stat-ctr" style="font-size:1.3rem;font-weight:800;color:var(--text1);line-height:1;">—</div>
       </div>
     </div>
 </div>
 
 {{-- Chart + Top Pages --}}
 <div class="an-grid-2-1">
-    <div style="display:flex;flex-direction:column;gap:1.5rem;">
-        <div style="background:#FFFFFF;border-radius:24px;padding:1.75rem 1.75rem 1.5rem;box-shadow:0 2px 20px rgba(0,0,0,0.04);">
-            <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.75rem;">
+    <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div class="an-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.85rem;gap:0.5rem;flex-wrap:wrap;">
               <div>
-                <div style="font-size:.8rem;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.35rem;">Grafik Performa</div>
-                <div id="chart-period-label" style="font-size:1.35rem;font-weight:800;color:#1E293B;line-height:1;">30 Hari Terakhir</div>
+                <div style="font-size:.7rem;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:.08em;">Grafik Performa</div>
+                <div id="chart-period-label" style="font-size:1.05rem;font-weight:700;color:#1E293B;line-height:1.2;">30 Hari Terakhir</div>
               </div>
-              <div style="display:flex;gap:.625rem;align-items:center;padding:.5rem .875rem;background:#F8FAFC;border-radius:100px;">
-                <div style="display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;color:#64748B;"><span style="display:inline-block;width:10px;height:3px;background:#A3AED0;border-radius:2px;"></span>Visitor</div>
-                <div style="display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;color:#64748B;"><span style="display:inline-block;width:10px;height:3px;background:#10B981;border-radius:2px;"></span>WA</div>
-                <div style="display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;color:#64748B;"><span style="display:inline-block;width:10px;height:3px;background:#3B82F6;border-radius:2px;"></span>Leads</div>
+              <div style="display:flex;gap:.55rem;align-items:center;padding:.35rem .7rem;background:#F8FAFC;border-radius:100px;">
+                <div style="display:flex;align-items:center;gap:.3rem;font-size:.68rem;font-weight:700;color:#64748B;"><span style="display:inline-block;width:9px;height:3px;background:#A3AED0;border-radius:2px;"></span>Visitor</div>
+                <div style="display:flex;align-items:center;gap:.3rem;font-size:.68rem;font-weight:700;color:#64748B;"><span style="display:inline-block;width:9px;height:3px;background:#10B981;border-radius:2px;"></span>WA</div>
+                <div style="display:flex;align-items:center;gap:.3rem;font-size:.68rem;font-weight:700;color:#64748B;"><span style="display:inline-block;width:9px;height:3px;background:#0084FF;border-radius:2px;"></span>Leads</div>
               </div>
             </div>
-            <canvas id="visits-chart" height="100"></canvas>
+            <canvas id="visits-chart" height="74"></canvas>
         </div>
-        
-        <div style="background:#FFFFFF;border-radius:20px;padding:1.5rem;box-shadow:0 4px 15px rgba(0,0,0,0.03);">
-            <h3 style="font-size:.875rem;font-weight:800;color:var(--text1);text-transform:uppercase;letter-spacing:.05em;margin:0 0 1.25rem;">Tipe Perangkat</h3>
-            <div id="device-breakdown" style="display:flex;flex-direction:column;gap:1rem;">
-                <div style="text-align:center;padding:1rem;color:var(--text3);font-weight:500;">Memuat...</div>
+
+        <div class="an-card">
+            <h3 style="font-size:.78rem;font-weight:800;color:var(--text1);text-transform:uppercase;letter-spacing:.05em;margin:0 0 0.75rem;">Tipe Perangkat</h3>
+            <div id="device-breakdown" style="display:flex;flex-direction:column;gap:0.65rem;">
+                <div style="text-align:center;padding:0.75rem;color:var(--text3);font-size:0.8rem;">Memuat...</div>
             </div>
         </div>
     </div>
-    
-    <div style="display:flex;flex-direction:column;gap:1.5rem;">
-        <div style="background:#FFFFFF;border-radius:20px;padding:1.5rem;box-shadow:0 4px 15px rgba(0,0,0,0.03);flex:1;">
-            <h3 style="font-size:.875rem;font-weight:800;color:var(--text1);text-transform:uppercase;letter-spacing:.05em;margin:0 0 1.25rem;">Top Halaman</h3>
-            <div id="top-pages" style="display:flex;flex-direction:column;gap:0.75rem;">
-                <div style="text-align:center;padding:2rem;color:var(--text3);font-weight:500;">Memuat...</div>
+
+    <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div class="an-card" style="flex:1;">
+            <h3 style="font-size:.78rem;font-weight:800;color:var(--text1);text-transform:uppercase;letter-spacing:.05em;margin:0 0 0.75rem;">Top Halaman</h3>
+            <div id="top-pages" style="display:flex;flex-direction:column;gap:0.55rem;">
+                <div style="text-align:center;padding:1.25rem;color:var(--text3);font-size:0.8rem;">Memuat...</div>
             </div>
         </div>
     </div>
 </div>
 
-{{-- Location & AI Search Tracking Cards --}}
+{{-- Location Intensity Map & AI Search Tracking --}}
 <div class="an-grid-2">
-    {{-- Top Locations --}}
-    <div style="background:#FFFFFF;border-radius:20px;padding:1.5rem;box-shadow:0 4px 15px rgba(0,0,0,0.03);">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+    {{-- Interactive Map + Normalized GPS/Form Locations --}}
+    <div class="an-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.85rem;gap:0.5rem;">
             <div>
-                <h3 style="font-size:.875rem;font-weight:800;color:#1E293B;text-transform:uppercase;letter-spacing:.05em;margin:0 0 .2rem;">Lokasi Pengunjung</h3>
-                <p style="font-size:.75rem;color:#64748B;margin:0;">Deteksi kota berdasarkan IP</p>
+                <h3 style="font-size:.78rem;font-weight:800;color:#1E293B;text-transform:uppercase;letter-spacing:.05em;margin:0 0 .15rem;">Peta Sebaran Wilayah Kontak</h3>
+                <p style="font-size:.72rem;color:#64748B;margin:0;">Dari GPS &amp; Form User (normalisasi typo otomatis)</p>
             </div>
-            <div id="loc-realtime-badge" style="display:flex;align-items:center;gap:0.4rem;background:rgba(16,185,129,0.1);padding:.35rem .75rem;border-radius:100px;">
-                <span style="width:7px;height:7px;background:#10B981;border-radius:50%;animation:pulse-dot 1.5s infinite;"></span>
-                <span style="font-size:.7rem;font-weight:700;color:#10B981;">REALTIME</span>
+            <div id="loc-realtime-badge" style="display:flex;align-items:center;gap:0.35rem;background:rgba(0,132,255,0.1);padding:.28rem .65rem;border-radius:100px;flex-shrink:0;">
+                <span style="width:6px;height:6px;background:#0084FF;border-radius:50%;animation:pulse-dot 1.5s infinite;"></span>
+                <span style="font-size:.66rem;font-weight:700;color:#0084FF;">GPS + FORM</span>
             </div>
         </div>
-        <div id="location-list" style="display:flex;flex-direction:column;gap:0.75rem;">
-            <div style="text-align:center;padding:2rem;color:#94A3B8;font-weight:500;">Memuat data lokasi...</div>
+        <div id="analytics-map" style="width:100%;height:230px;border-radius:12px;border:1px solid #EEF2F6;margin-bottom:0.85rem;z-index:1;"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.68rem;color:#64748B;margin-bottom:0.75rem;padding:0 0.25rem;">
+            <span>Intensitas warna:</span>
+            <div style="display:flex;align-items:center;gap:0.65rem;">
+                <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:50%;background:#60A5FA;"></span>Rendah</span>
+                <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:50%;background:#0084FF;"></span>Sedang</span>
+                <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:9px;height:9px;border-radius:50%;background:#EF4444;"></span>Tersering</span>
+            </div>
+        </div>
+        <div id="location-list" style="display:flex;flex-direction:column;gap:0.45rem;max-height:190px;overflow-y:auto;">
+            <div style="text-align:center;padding:1rem;color:#94A3B8;font-size:0.8rem;">Memuat data lokasi...</div>
         </div>
     </div>
 
     {{-- AI Search Tracking --}}
-    <div style="background:#FFFFFF;border-radius:20px;padding:1.5rem;box-shadow:0 4px 15px rgba(0,0,0,0.03);display:flex;flex-direction:column;">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;gap:0.75rem;">
+    <div class="an-card" style="display:flex;flex-direction:column;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.85rem;gap:0.5rem;">
             <div>
-                <h3 style="font-size:.875rem;font-weight:800;color:#1E293B;text-transform:uppercase;letter-spacing:.05em;margin:0 0 .2rem;">AI Search Tracking</h3>
-                <p style="font-size:.75rem;color:#64748B;margin:0;">Deteksi trafik AI via UTM &amp; Referrer (ChatGPT, Perplexity, Gemini, Claude, Copilot)</p>
+                <h3 style="font-size:.78rem;font-weight:800;color:#1E293B;text-transform:uppercase;letter-spacing:.05em;margin:0 0 .15rem;">AI Search Tracking</h3>
+                <p style="font-size:.72rem;color:#64748B;margin:0;">Trafik AI via UTM &amp; Referrer (ChatGPT, Gemini, Perplexity, Claude)</p>
             </div>
-            <div style="display:flex;align-items:center;gap:0.4rem;background:rgba(139,92,246,0.1);padding:.35rem .75rem;border-radius:100px;flex-shrink:0;">
-                <span style="width:7px;height:7px;background:#8B5CF6;border-radius:50%;animation:pulse-dot 1.5s infinite;"></span>
-                <span style="font-size:.7rem;font-weight:700;color:#8B5CF6;">AI TRACKING</span>
+            <div style="display:flex;align-items:center;gap:0.35rem;background:rgba(139,92,246,0.1);padding:.28rem .65rem;border-radius:100px;flex-shrink:0;">
+                <span style="width:6px;height:6px;background:#8B5CF6;border-radius:50%;animation:pulse-dot 1.5s infinite;"></span>
+                <span style="font-size:.66rem;font-weight:700;color:#8B5CF6;">AI</span>
             </div>
         </div>
-        <div style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.35rem;padding:0.75rem 0 1.25rem;border-bottom:1px solid #F1F5F9;margin-bottom:1rem;">
-            <div id="ai-total-count" style="font-size:3rem;font-weight:900;color:#1E293B;line-height:1;">—</div>
-            <div style="font-size:.8rem;color:#64748B;font-weight:600;">Total kunjungan dari AI Search</div>
+        <div style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.2rem;padding:0.5rem 0 0.85rem;border-bottom:1px solid #F1F5F9;margin-bottom:0.75rem;">
+            <div id="ai-total-count" style="font-size:2.1rem;font-weight:800;color:#1E293B;line-height:1;">—</div>
+            <div style="font-size:.75rem;color:#64748B;font-weight:600;">Total kunjungan dari AI Search</div>
         </div>
-        <div id="ai-source-list" style="display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1rem;">
-            <div style="text-align:center;padding:1rem;color:#94A3B8;font-weight:500;">Memuat data AI Search...</div>
+        <div id="ai-source-list" style="display:flex;flex-direction:column;gap:0.55rem;margin-bottom:0.75rem;">
+            <div style="text-align:center;padding:0.75rem;color:#94A3B8;font-size:0.8rem;">Memuat data AI Search...</div>
         </div>
-        <div id="ai-recent-list" style="display:flex;flex-direction:column;gap:0.5rem;max-height:180px;overflow-y:auto;margin-top:auto;">
+        <div id="ai-recent-list" style="display:flex;flex-direction:column;gap:0.4rem;max-height:160px;overflow-y:auto;margin-top:auto;">
         </div>
     </div>
 </div>
 
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 let chart = null;
 let currentPeriod = '30';
@@ -376,40 +388,42 @@ function renderData(data) {
         deviceEl.innerHTML = '<p style="color:var(--text3);text-align:center;padding:1rem;">Belum ada data.</p>';
     }
 
-    // Location Breakdown
-
+    // Location Breakdown & Interactive Intensity Map
     const locEl = document.getElementById('location-list');
-    if (data.locations && Object.keys(data.locations).length) {
-        const totalLoc = Object.values(data.locations).reduce((a, b) => a + b, 0);
-        const colors = ['#3B82F6','#10B981','#F59E0B','#334155','#8B5CF6','#EC4899','#06B6D4','#F97316','#6366F1','#14B8A6'];
-        locEl.innerHTML = Object.entries(data.locations).map(([loc, count], i) => {
-            const pct = Math.round((count / totalLoc) * 100);
-            const color = colors[i % colors.length];
-            const parts = loc.split(', ');
-            const city = parts[0];
-            const countryCode = parts[1] || '';
+    const mapItems = Array.isArray(data.map_locations) ? data.map_locations : [];
+
+    if (typeof window.initPjeAnalyticsMap === 'function') {
+        window.initPjeAnalyticsMap(mapItems);
+    }
+
+    if (mapItems.length) {
+        const totalLoc = mapItems.reduce((a, b) => a + (b.count || 0), 0);
+        const maxLoc = Math.max(...mapItems.map(m => m.count || 0), 1);
+        locEl.innerHTML = mapItems.map((item) => {
+            const count = item.count || 0;
+            const pct = totalLoc > 0 ? Math.round((count / totalLoc) * 100) : 0;
+            const intensity = count / maxLoc;
+            const color = intensity >= 0.75 ? '#EF4444' : (intensity >= 0.4 ? '#0084FF' : '#60A5FA');
+            const clickAttr = (item.lat && item.lng) ? `onclick="window.focusPjeMapCity(${item.lat}, ${item.lng}, '${item.label.replace(/'/g, "\\'")}')"` : '';
             return `
-            <div style="margin-bottom:.25rem;">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.35rem;">
-                    <div style="display:flex;align-items:center;gap:.625rem;">
-                        <span style="width:10px;height:10px;background:${color};border-radius:50%;flex-shrink:0;"></span>
-                        <div>
-                            <span style="font-size:.875rem;font-weight:700;color:#1E293B;">${city}</span>
-                            ${countryCode ? `<span style="font-size:.7rem;color:#94A3B8;margin-left:.25rem;">${countryCode}</span>` : ''}
-                        </div>
+            <div class="an-loc-row" ${clickAttr}>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.25rem;">
+                    <div style="display:flex;align-items:center;gap:.5rem;min-width:0;">
+                        <span style="width:9px;height:9px;background:${color};border-radius:50%;flex-shrink:0;"></span>
+                        <span style="font-size:.8rem;font-weight:700;color:#1E293B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.label}</span>
                     </div>
-                    <div style="display:flex;align-items:center;gap:.5rem;flex-shrink:0;">
-                        <span style="font-size:.8rem;font-weight:700;color:${color};">${count.toLocaleString()}</span>
-                        <span style="font-size:.7rem;color:#94A3B8;">(${pct}%)</span>
+                    <div style="display:flex;align-items:center;gap:.4rem;flex-shrink:0;">
+                        <span style="font-size:.76rem;font-weight:700;color:${color};">${count.toLocaleString()}</span>
+                        <span style="font-size:.68rem;color:#94A3B8;">(${pct}%)</span>
                     </div>
                 </div>
-                <div style="width:100%;background:#F1F5F9;border-radius:100px;height:5px;overflow:hidden;">
-                    <div style="height:100%;background:${color};border-radius:100px;width:${pct}%;transition:width .6s ease;"></div>
+                <div style="width:100%;background:#F1F5F9;border-radius:100px;height:4px;overflow:hidden;">
+                    <div style="height:100%;background:${color};border-radius:100px;width:${pct}%;transition:width .5s ease;"></div>
                 </div>
             </div>`;
         }).join('');
     } else {
-        locEl.innerHTML = '<p style="color:#94A3B8;text-align:center;padding:1rem;font-size:.875rem;">Belum ada data lokasi.<br><small>Data lokasi akan muncul pada kunjungan berikutnya.</small></p>';
+        locEl.innerHTML = '<p style="color:#94A3B8;text-align:center;padding:0.85rem;font-size:.78rem;margin:0;">Belum ada data lokasi dari GPS / Form Leads pada periode ini.</p>';
     }
 
     // AI Search Tracking
@@ -473,6 +487,74 @@ function renderData(data) {
         }
     }
 }
+
+// Interactive Leaflet Intensity Map
+let pjeMap = null;
+let pjeMapLayer = null;
+let pjeMarkers = {};
+
+window.initPjeAnalyticsMap = function(items) {
+    const mapEl = document.getElementById('analytics-map');
+    if (!mapEl || typeof L === 'undefined') return;
+
+    if (!pjeMap) {
+        pjeMap = L.map('analytics-map', { scrollWheelZoom: false }).setView([-2.5, 114.5], 4);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap &copy; CARTO',
+            maxZoom: 18
+        }).addTo(pjeMap);
+        pjeMapLayer = L.layerGroup().addTo(pjeMap);
+    }
+
+    pjeMapLayer.clearLayers();
+    pjeMarkers = {};
+
+    const valid = items.filter(i => i.lat && i.lng);
+    if (!valid.length) return;
+
+    const maxCount = Math.max(...valid.map(i => i.count || 1), 1);
+    const bounds = [];
+
+    valid.forEach(item => {
+        const ratio = (item.count || 1) / maxCount;
+        const fillColor = ratio >= 0.75 ? '#EF4444' : (ratio >= 0.4 ? '#0084FF' : '#60A5FA');
+        const radius = 8 + Math.round(ratio * 14);
+
+        // Outer soft glow halo
+        L.circleMarker([item.lat, item.lng], {
+            radius: radius + 7,
+            color: 'transparent',
+            fillColor: fillColor,
+            fillOpacity: 0.18
+        }).addTo(pjeMapLayer);
+
+        // Core intensity marker
+        const marker = L.circleMarker([item.lat, item.lng], {
+            radius: radius,
+            color: '#FFFFFF',
+            weight: 2,
+            fillColor: fillColor,
+            fillOpacity: 0.85
+        }).bindPopup(`<strong>${item.label}</strong><br>${item.count} Kontak / Leads`).addTo(pjeMapLayer);
+
+        pjeMarkers[item.label] = marker;
+        bounds.push([item.lat, item.lng]);
+    });
+
+    if (bounds.length === 1) {
+        pjeMap.setView(bounds[0], 8);
+    } else if (bounds.length > 1) {
+        pjeMap.fitBounds(bounds, { padding: [24, 24], maxZoom: 8 });
+    }
+};
+
+window.focusPjeMapCity = function(lat, lng, label) {
+    if (!pjeMap) return;
+    pjeMap.flyTo([lat, lng], 9, { duration: 0.6 });
+    if (pjeMarkers[label]) {
+        setTimeout(() => pjeMarkers[label].openPopup(), 350);
+    }
+};
 
 // Load on page init
 loadData('30');
