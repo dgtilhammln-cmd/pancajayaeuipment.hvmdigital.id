@@ -294,12 +294,19 @@
         </div>
     </div>
 
-    {{-- AI Search Tracking --}}
-    <div class="an-card" style="display:flex;flex-direction:column;">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.85rem;gap:0.5rem;">
-            <div>
-                <h3 style="font-size:.78rem;font-weight:800;color:#1E293B;text-transform:uppercase;letter-spacing:.05em;margin:0 0 .15rem;">AI Search Tracking</h3>
-                <p style="font-size:.72rem;color:#64748B;margin:0;">Deteksi trafik via UTM &amp; Referrer</p>
+    {{-- Map & AI Search Tracking --}}
+    <div class="an-grid-2">
+        {{-- Interactive Location Map --}}
+        <div class="an-card" style="display:flex;flex-direction:column;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.85rem;gap:0.5rem;">
+                <div>
+                    <h3 style="font-size:.78rem;font-weight:800;color:#1E293B;text-transform:uppercase;letter-spacing:.05em;margin:0 0 .15rem;">Peta Sebaran Wilayah Kontak</h3>
+                    <p style="font-size:.72rem;color:#64748B;margin:0;">Dari GPS &amp; Form User (normalisasi typo otomatis)</p>
+                </div>
+                <div style="display:flex;align-items:center;gap:0.35rem;background:rgba(0,132,255,0.08);padding:.28rem .65rem;border-radius:100px;flex-shrink:0;">
+                    <span style="width:6px;height:6px;background:#0084FF;border-radius:50%;"></span>
+                    <span style="font-size:.66rem;font-weight:700;color:#0084FF;">GPS + FORM</span>
+                </div>
             </div>
             <div id="analytics-map"
                 style="width:100%;height:230px;border-radius:12px;border:1px solid #EEF2F6;margin-bottom:0.85rem;z-index:1;">
@@ -360,6 +367,10 @@
         <script>
             let chart = null;
             let currentPeriod = '30';
+            let pjeMap = null;
+            let pjeMapLayer = null;
+            let pjeMarkers = {};
+            const pjeBoundaryCache = {};
 
             async function loadCustomData() {
                 const from = document.getElementById('date-from').value;
@@ -527,9 +538,9 @@
                     topPagesEl.innerHTML = data.top_pages.map(p => {
                         const path = p.path || (p.page_url ? (new URL(p.page_url, window.location.origin)).pathname : '/');
                         return `<div style="display:flex;justify-content:space-between;align-items:center;gap:0.65rem;padding:0.48rem 0;border-bottom:1px solid var(--border);font-size:0.78rem;min-width:0;">
-                                <span style="color:var(--text2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;" title="${path}">${path}</span>
-                                <span style="font-weight:700;color:#0084FF;flex-shrink:0;">${parseInt(p.views).toLocaleString()}</span>
-                            </div>`;
+                                                                        <span style="color:var(--text2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;" title="${path}">${path}</span>
+                                                                        <span style="font-weight:700;color:#0084FF;flex-shrink:0;">${parseInt(p.views).toLocaleString()}</span>
+                                                                    </div>`;
                     }).join('');
                 } else {
                     topPagesEl.innerHTML = '<p style="color:var(--text3);text-align:center;padding:1rem;">Belum ada data.</p>';
@@ -545,17 +556,17 @@
                             ? '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>'
                             : '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>';
                         return `
-                            <div style="margin-bottom:1rem;">
-                                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.375rem;font-size:0.875rem;">
-                                    <div style="display:flex;align-items:center;gap:0.375rem;color:var(--text1);font-weight:600;">
-                                        ${icon} <span style="text-transform:capitalize;">${dev}</span>
-                                    </div>
-                                    <div style="font-weight:700;color:var(--text2);">${pct}% <span style="color:var(--text3);font-size:0.75rem;font-weight:500;">(${count})</span></div>
-                                </div>
-                                <div style="width:100%;background:var(--bg3);border-radius:100px;height:6px;overflow:hidden;">
-                                    <div style="height:100%;background:#3B82F6;border-radius:100px;width:${pct}%;"></div>
-                                </div>
-                            </div>`;
+                                                                    <div style="margin-bottom:1rem;">
+                                                                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.375rem;font-size:0.875rem;">
+                                                                            <div style="display:flex;align-items:center;gap:0.375rem;color:var(--text1);font-weight:600;">
+                                                                                ${icon} <span style="text-transform:capitalize;">${dev}</span>
+                                                                            </div>
+                                                                            <div style="font-weight:700;color:var(--text2);">${pct}% <span style="color:var(--text3);font-size:0.75rem;font-weight:500;">(${count})</span></div>
+                                                                        </div>
+                                                                        <div style="width:100%;background:var(--bg3);border-radius:100px;height:6px;overflow:hidden;">
+                                                                            <div style="height:100%;background:#3B82F6;border-radius:100px;width:${pct}%;"></div>
+                                                                        </div>
+                                                                    </div>`;
                     }).join('');
                 } else {
                     deviceEl.innerHTML = '<p style="color:var(--text3);text-align:center;padding:1rem;">Belum ada data.</p>';
@@ -579,21 +590,21 @@
                         const color = intensity >= 0.75 ? '#EF4444' : (intensity >= 0.4 ? '#0084FF' : '#60A5FA');
                         const clickAttr = (item.lat && item.lng) ? `onclick="window.focusPjeMapCity(${item.lat}, ${item.lng}, '${item.label.replace(/'/g, "\\'")}')"` : '';
                         return `
-                            <div class="an-loc-row" ${clickAttr}>
-                                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.25rem;">
-                                    <div style="display:flex;align-items:center;gap:.5rem;min-width:0;">
-                                        <span style="width:9px;height:9px;background:${color};border-radius:50%;flex-shrink:0;"></span>
-                                        <span style="font-size:.8rem;font-weight:700;color:#1E293B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.label}</span>
-                                    </div>
-                                    <div style="display:flex;align-items:center;gap:.4rem;flex-shrink:0;">
-                                        <span style="font-size:.76rem;font-weight:700;color:${color};">${count.toLocaleString()}</span>
-                                        <span style="font-size:.68rem;color:#94A3B8;">(${pct}%)</span>
-                                    </div>
-                                </div>
-                                <div style="width:100%;background:#F1F5F9;border-radius:100px;height:4px;overflow:hidden;">
-                                    <div style="height:100%;background:${color};border-radius:100px;width:${pct}%;transition:width .5s ease;"></div>
-                                </div>
-                            </div>`;
+                                                                    <div class="an-loc-row" ${clickAttr}>
+                                                                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.25rem;">
+                                                                            <div style="display:flex;align-items:center;gap:.5rem;min-width:0;">
+                                                                                <span style="width:9px;height:9px;background:${color};border-radius:50%;flex-shrink:0;"></span>
+                                                                                <span style="font-size:.8rem;font-weight:700;color:#1E293B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.label}</span>
+                                                                            </div>
+                                                                            <div style="display:flex;align-items:center;gap:.4rem;flex-shrink:0;">
+                                                                                <span style="font-size:.76rem;font-weight:700;color:${color};">${count.toLocaleString()}</span>
+                                                                                <span style="font-size:.68rem;color:#94A3B8;">(${pct}%)</span>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div style="width:100%;background:#F1F5F9;border-radius:100px;height:4px;overflow:hidden;">
+                                                                            <div style="height:100%;background:${color};border-radius:100px;width:${pct}%;transition:width .5s ease;"></div>
+                                                                        </div>
+                                                                    </div>`;
                     }).join('');
                 } else {
                     locEl.innerHTML = '<p style="color:#94A3B8;text-align:center;padding:0.85rem;font-size:.78rem;margin:0;">Belum ada data lokasi dari GPS / Form Leads pada periode ini.</p>';
@@ -607,95 +618,58 @@
                 if (aiTotalEl) aiTotalEl.textContent = aiTotalVal.toLocaleString();
 
                 if (aiSourceEl) {
-                    if (data.ai_sources && Object.keys(data.ai_sources).length) {
-                        const aiColors = {
-                            'ChatGPT': '#10A37F',
-                            'Perplexity AI': '#20808D',
-                            'Google Gemini': '#4285F4',
-                            'Claude': '#D97757',
-                            'Microsoft Copilot': '#0078D4',
-                            'DeepSeek': '#4F46E5',
-                            'Grok (xAI)': '#0F172A',
-                        };
-                        const fallbackColors = ['#8B5CF6', '#3B82F6', '#10B981', '#F59E0B', '#EC4899'];
-                        aiSourceEl.innerHTML = Object.entries(data.ai_sources).map(([platform, count], idx) => {
-                            const pct = aiTotalVal > 0 ? Math.round((count / aiTotalVal) * 100) : 0;
-                            const color = aiColors[platform] || fallbackColors[idx % fallbackColors.length];
-                            return `
-                                <div style="margin-bottom:.2rem;">
-                                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.35rem;">
-                                        <div style="display:flex;align-items:center;gap:.625rem;">
-                                            <span style="width:10px;height:10px;background:${color};border-radius:50%;flex-shrink:0;"></span>
-                                            <span style="font-size:.875rem;font-weight:700;color:#1E293B;">${platform}</span>
-                                        </div>
-                                        <div style="display:flex;align-items:center;gap:.5rem;flex-shrink:0;">
-                                            <span style="font-size:.8rem;font-weight:700;color:${color};">${count.toLocaleString()}</span>
-                                            <span style="font-size:.7rem;color:#94A3B8;">(${pct}%)</span>
-                                        </div>
-                                    </div>
-                                    <div style="width:100%;background:#F1F5F9;border-radius:100px;height:5px;overflow:hidden;">
-                                        <div style="height:100%;background:${color};border-radius:100px;width:${pct}%;transition:width .6s ease;"></div>
-                                    </div>
-                                </div>`;
-                        }).join('');
-                    } else {
-                        aiSourceEl.innerHTML = '<p style="color:#94A3B8;text-align:center;padding:0.75rem;font-size:.8rem;margin:0;">Belum ada trafik AI Search pada periode ini.<br><small>Kunjungan via <code>utm_source</code> maupun referrer langsung (ChatGPT, Perplexity, Gemini, Claude, Copilot) otomatis tercatat.</small></p>';
-                    }
+                    const aiMeta = [
+                        { name: 'ChatGPT', color: '#10A37F', icon: '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2a4 4 0 014 4v1h1a4 4 0 010 8h-1v1a4 4 0 01-8 0v-1H7a4 4 0 010-8h1V6a4 4 0 014-4z"/></svg>' },
+                        { name: 'Google Gemini', color: '#4285F4', icon: '<svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L14.8 9.2 22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8L12 2z"/></svg>' },
+                        { name: 'Perplexity AI', color: '#20808D', icon: '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' },
+                        { name: 'Claude', color: '#D97757', icon: '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg>' },
+                        { name: 'Microsoft Copilot', color: '#0078D4', icon: '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><circle cx="9" cy="12" r="1.5" fill="currentColor"/><circle cx="15" cy="12" r="1.5" fill="currentColor"/></svg>' }
+                    ];
+                    const srcMap = data.ai_sources || {};
+                    const merged = aiMeta.map(m => ({ ...m, count: srcMap[m.name] || 0 }));
+                    Object.entries(srcMap).forEach(([k, v]) => {
+                        if (!merged.some(m => m.name === k)) {
+                            merged.push({ name: k, color: '#8B5CF6', count: v, icon: '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>' });
+                        }
+                    });
+                    aiSourceEl.innerHTML = merged.map(m => {
+                        const pct = aiTotalVal > 0 ? Math.round((m.count / aiTotalVal) * 100) : 0;
+                        return `
+                        <div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.25rem;">
+                                <div style="display:flex;align-items:center;gap:.45rem;">
+                                    <span style="width:24px;height:24px;border-radius:7px;background:${m.color}18;color:${m.color};display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${m.icon}</span>
+                                    <span style="font-size:.78rem;font-weight:700;color:#1E293B;">${m.name}</span>
+                                </div>
+                                <div style="display:flex;align-items:center;gap:.35rem;flex-shrink:0;">
+                                    <span style="font-size:.76rem;font-weight:700;color:${m.count > 0 ? m.color : '#64748B'};">${m.count.toLocaleString()}</span>
+                                    <span style="font-size:.68rem;color:#94A3B8;">(${pct}%)</span>
+                                </div>
+                            </div>
+                            <div style="width:100%;background:#F1F5F9;border-radius:100px;height:4px;overflow:hidden;">
+                                <div style="height:100%;background:${m.color};border-radius:100px;width:${pct}%;transition:width .5s ease;"></div>
+                            </div>
+                        </div>`;
+                    }).join('');
                 }
 
                 if (aiRecentEl) {
                     if (data.ai_recent && data.ai_recent.length) {
                         aiRecentEl.innerHTML = data.ai_recent.map(item => `
-                                <div style="display:flex;align-items:center;justify-content:space-between;gap:.625rem;padding:.5rem .75rem;background:#F8FAFC;border-radius:10px;">
-                                    <div style="display:flex;align-items:center;gap:.5rem;min-width:0;">
-                                        <span style="width:7px;height:7px;background:#8B5CF6;border-radius:50%;flex-shrink:0;"></span>
-                                        <span style="font-size:.75rem;font-weight:700;color:#1E293B;white-space:nowrap;">${item.source}</span>
-                                        <span style="font-size:.72rem;color:#64748B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.path}</span>
-                                    </div>
-                                    <span style="font-size:.68rem;font-weight:600;color:#94A3B8;white-space:nowrap;flex-shrink:0;">${item.via} · ${item.time_ago}</span>
-                                </div>
-                            `).join('');
+                                                                        <div style="display:flex;align-items:center;justify-content:space-between;gap:.625rem;padding:.5rem .75rem;background:#F8FAFC;border-radius:10px;">
+                                                                            <div style="display:flex;align-items:center;gap:.5rem;min-width:0;">
+                                                                                <span style="width:7px;height:7px;background:#8B5CF6;border-radius:50%;flex-shrink:0;"></span>
+                                                                                <span style="font-size:.75rem;font-weight:700;color:#1E293B;white-space:nowrap;">${item.source}</span>
+                                                                                <span style="font-size:.72rem;color:#64748B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.path}</span>
+                                                                            </div>
+                                                                            <span style="font-size:.68rem;font-weight:600;color:#94A3B8;white-space:nowrap;flex-shrink:0;">${item.via} · ${item.time_ago}</span>
+                                                                        </div>
+                                                                    `).join('');
                     } else {
                         aiRecentEl.innerHTML = '';
                     }
                 }
             }
-
-    if (aiSourceEl) {
-        const aiMeta = [
-            { name: 'ChatGPT', color: '#10A37F', icon: '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2a4 4 0 014 4v1h1a4 4 0 010 8h-1v1a4 4 0 01-8 0v-1H7a4 4 0 010-8h1V6a4 4 0 014-4z"/></svg>' },
-            { name: 'Google Gemini', color: '#4285F4', icon: '<svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L14.8 9.2 22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8L12 2z"/></svg>' },
-            { name: 'Perplexity AI', color: '#20808D', icon: '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' },
-            { name: 'Claude', color: '#D97757', icon: '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg>' },
-            { name: 'Microsoft Copilot', color: '#0078D4', icon: '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><circle cx="9" cy="12" r="1.5" fill="currentColor"/><circle cx="15" cy="12" r="1.5" fill="currentColor"/></svg>' }
-        ];
-        const srcMap = data.ai_sources || {};
-        const merged = aiMeta.map(m => ({ ...m, count: srcMap[m.name] || 0 }));
-        Object.entries(srcMap).forEach(([k, v]) => {
-            if (!merged.some(m => m.name === k)) {
-                merged.push({ name: k, color: '#8B5CF6', count: v, icon: '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>' });
-            }
-        });
-        aiSourceEl.innerHTML = merged.map(m => {
-            const pct = aiTotalVal > 0 ? Math.round((m.count / aiTotalVal) * 100) : 0;
-            return `
-            <div>
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.25rem;">
-                    <div style="display:flex;align-items:center;gap:.45rem;">
-                        <span style="width:24px;height:24px;border-radius:7px;background:${m.color}18;color:${m.color};display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${m.icon}</span>
-                        <span style="font-size:.78rem;font-weight:700;color:#1E293B;">${m.name}</span>
-                    </div>
-                    <div style="display:flex;align-items:center;gap:.35rem;flex-shrink:0;">
-                        <span style="font-size:.76rem;font-weight:700;color:${m.count > 0 ? m.color : '#64748B'};">${m.count.toLocaleString()}</span>
-                        <span style="font-size:.68rem;color:#94A3B8;">(${pct}%)</span>
-                    </div>
-                </div>
-                <div style="width:100%;background:#F1F5F9;border-radius:100px;height:4px;overflow:hidden;">
-                    <div style="height:100%;background:${m.color};border-radius:100px;width:${pct}%;transition:width .5s ease;"></div>
-                </div>
-            </div>`;
-        }).join('');
-    }
 
             window.initPjeAnalyticsMap = async function (items) {
                 const mapEl = document.getElementById('analytics-map');
