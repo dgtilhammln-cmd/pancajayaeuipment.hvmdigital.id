@@ -235,13 +235,7 @@ $adminName = session('admin_name', 'Administrator');
       
       <!-- Weather & Location Details -->
       <div id="weather-info" style="font-size: 0.775rem; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; color: #E2E8F0;">
-        <span style="color:#FBBF24;"><svg width="15" height="15" fill="none" stroke="#FBBF24" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:-2px;"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414M16.95 16.95l1.414 1.414M7.05 7.05L5.636 5.636M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg></span> 
-        <strong style="color:#FFFFFF; font-weight:700;">28°C</strong> 
-        <span style="color:#E2E8F0; font-weight:500;">Cerah</span> 
-        <span style="color:rgba(255,255,255,0.25); margin: 0 2px;">·</span> 
-        <span style="color:#CBD5E1; font-weight:500; display:inline-flex; align-items:center; gap:3px;"><svg width="14" height="14" fill="none" stroke="#38BDF8" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:-2px;"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg> 77%</span> 
-        <span style="color:rgba(255,255,255,0.25); margin: 0 2px;">·</span> 
-        <span style="color:#94A3B8; font-weight:500; display:inline-flex; align-items:center; gap:3px;"><svg width="14" height="14" fill="none" stroke="#94A3B8" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:-2px;"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg> Surabaya, Jawa Timur</span>
+        <span style="color:#94A3B8; font-weight:500;">Mendeteksi lokasi & cuaca...</span>
       </div>
     </div>
   </div>
@@ -514,30 +508,70 @@ function getWeatherIconAndDesc(code) {
     return { icon: sunSvg, desc: 'Cerah' };
 }
 
+async function reverseGeocode(lat, lon) {
+    try {
+        const bdcRes = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=id`);
+        if (bdcRes.ok) {
+            const d = await bdcRes.json();
+            const city = d.city || d.locality || '';
+            const state = d.principalSubdivision || '';
+            if (city && state && city !== state) return `${city}, ${state}`;
+            if (city || state) return city || state;
+        }
+    } catch (e) {}
+
+    try {
+        const geoRes = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=id`);
+        if (geoRes.ok) {
+            const geoData = await geoRes.json();
+            const addr = geoData.address || {};
+            const city = addr.city || addr.regency || addr.town || addr.county || addr.city_district || addr.municipality || '';
+            const state = addr.state || addr.region || '';
+            if (city && state) return `${city}, ${state}`;
+            if (city || state) return city || state;
+        }
+    } catch (geoErr) {
+        console.warn('Reverse geocoding error:', geoErr);
+    }
+    return null;
+}
+
+async function detectLocationByIp() {
+    try {
+        const r1 = await fetch('https://ipapi.co/json/');
+        if (r1.ok) {
+            const d = await r1.json();
+            if (d.latitude && d.longitude) {
+                const label = [d.city, d.region].filter(Boolean).join(', ');
+                return { lat: d.latitude, lon: d.longitude, label: label || null };
+            }
+        }
+    } catch (e) {}
+
+    try {
+        const r2 = await fetch('https://ipwho.is/');
+        if (r2.ok) {
+            const d = await r2.json();
+            if (d.success && d.latitude && d.longitude) {
+                const label = [d.city, d.region].filter(Boolean).join(', ');
+                return { lat: d.latitude, lon: d.longitude, label: label || null };
+            }
+        }
+    } catch (e) {}
+    return null;
+}
+
 async function loadWeatherAndLocation(lat, lon, fallbackCity = null) {
     try {
         let locationLabel = fallbackCity;
         if (!locationLabel) {
-            try {
-                const geoRes = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`);
-                if (geoRes.ok) {
-                    const geoData = await geoRes.json();
-                    const addr = geoData.address || {};
-                    const city = addr.city || addr.regency || addr.town || addr.county || addr.city_district || addr.municipality || '';
-                    const state = addr.state || addr.region || '';
-                    if (city && state) {
-                        locationLabel = `${city}, ${state}`;
-                    } else if (city) {
-                        locationLabel = city;
-                    } else if (state) {
-                        locationLabel = state;
-                    }
-                }
-            } catch (geoErr) {
-                console.warn('Reverse geocoding error:', geoErr);
-            }
+            locationLabel = await reverseGeocode(lat, lon);
         }
-        if (!locationLabel) locationLabel = 'Surabaya, Jawa Timur';
+        if (!locationLabel) {
+            const ipLoc = await detectLocationByIp();
+            if (ipLoc && ipLoc.label) locationLabel = ipLoc.label;
+        }
+        if (!locationLabel) locationLabel = 'Lokasi Terdeteksi';
 
         const weatherRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&hourly=relative_humidity_2m&timezone=auto`);
         if (weatherRes.ok) {
@@ -570,24 +604,38 @@ async function loadWeatherAndLocation(lat, lon, fallbackCity = null) {
     }
 }
 
-function initDashboardWeather() {
-    updateDashboardClock();
-    setInterval(updateDashboardClock, 1000);
-
+async function resolveAndLoadWeather() {
     if ("geolocation" in navigator) {
         navigator.geolocation.getCurrentPosition(
             function(pos) {
                 loadWeatherAndLocation(pos.coords.latitude, pos.coords.longitude);
             },
-            function(err) {
-                console.warn('Geolocation denied or failed, using fallback location:', err);
-                loadWeatherAndLocation(-7.2575, 112.7521, 'Surabaya, Jawa Timur');
+            async function(err) {
+                console.warn('Geolocation denied/timeout, falling back to IP geolocation:', err);
+                const ipLoc = await detectLocationByIp();
+                if (ipLoc) {
+                    loadWeatherAndLocation(ipLoc.lat, ipLoc.lon, ipLoc.label);
+                } else {
+                    loadWeatherAndLocation(-7.2575, 112.7521, 'Surabaya, Jawa Timur');
+                }
             },
-            { enableHighAccuracy: true, timeout: 8000 }
+            { enableHighAccuracy: false, maximumAge: 300000, timeout: 6000 }
         );
     } else {
-        loadWeatherAndLocation(-7.2575, 112.7521, 'Surabaya, Jawa Timur');
+        const ipLoc = await detectLocationByIp();
+        if (ipLoc) {
+            loadWeatherAndLocation(ipLoc.lat, ipLoc.lon, ipLoc.label);
+        } else {
+            loadWeatherAndLocation(-7.2575, 112.7521, 'Surabaya, Jawa Timur');
+        }
     }
+}
+
+function initDashboardWeather() {
+    updateDashboardClock();
+    setInterval(updateDashboardClock, 1000);
+    resolveAndLoadWeather();
+    setInterval(resolveAndLoadWeather, 600000);
 }
 
 initDashboardWeather();
