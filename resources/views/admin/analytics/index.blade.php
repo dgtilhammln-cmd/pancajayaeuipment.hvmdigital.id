@@ -10,9 +10,10 @@
     50%       { opacity: 0.4; transform: scale(0.8); }
 }
 .an-grid-4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0.875rem; margin-bottom:1rem; }
-.an-grid-2-1 { display:grid; grid-template-columns:1.85fr 1fr; gap:1rem; margin-bottom:1rem; }
-.an-grid-2 { display:grid; grid-template-columns:1.25fr 1fr; gap:1rem; margin-bottom:1rem; }
-.an-card { background:#FFFFFF; border-radius:14px; padding:1rem 1.15rem; box-shadow:0 2px 12px rgba(15,23,42,0.04); border:1px solid #EEF2F6; }
+.an-grid-2-1 { display:grid; grid-template-columns:minmax(0,1.75fr) minmax(0,1fr); gap:1rem; margin-bottom:1rem; }
+.an-grid-2 { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:1rem; margin-bottom:1rem; }
+.an-grid-2-1 > *, .an-grid-2 > * { min-width:0; }
+.an-card { background:#FFFFFF; border-radius:14px; padding:1rem 1.15rem; box-shadow:0 2px 12px rgba(15,23,42,0.04); border:1px solid #EEF2F6; min-width:0; overflow:hidden; }
 .an-kpi-card { background:#FFFFFF; border-radius:14px; padding:0.9rem 1rem; box-shadow:0 2px 12px rgba(15,23,42,0.04); border:1px solid #EEF2F6; display:flex; align-items:center; gap:0.85rem; transition:transform 0.2s; }
 .an-kpi-card:hover { transform:translateY(-2px); }
 .an-kpi-icon { width:40px; height:40px; border-radius:11px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
@@ -353,9 +354,9 @@ function renderData(data) {
     if (data.top_pages && data.top_pages.length) {
         topPagesEl.innerHTML = data.top_pages.map(p => {
             const path = p.path || (p.page_url ? (new URL(p.page_url, window.location.origin)).pathname : '/');
-            return `<div style="display:flex;justify-content:space-between;align-items:center;padding:0.625rem 0;border-bottom:1px solid var(--border);font-size:0.875rem;">
-                <span style="color:var(--text2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:75%;" title="${path}">${path}</span>
-                <span style="font-weight:800;color:#3B82F6;flex-shrink:0;">${parseInt(p.views).toLocaleString()}</span>
+            return `<div style="display:flex;justify-content:space-between;align-items:center;gap:0.65rem;padding:0.48rem 0;border-bottom:1px solid var(--border);font-size:0.78rem;min-width:0;">
+                <span style="color:var(--text2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;" title="${path}">${path}</span>
+                <span style="font-weight:700;color:#0084FF;flex-shrink:0;">${parseInt(p.views).toLocaleString()}</span>
             </div>`;
         }).join('');
     } else {
@@ -499,8 +500,8 @@ window.initPjeAnalyticsMap = function(items) {
 
     if (!pjeMap) {
         pjeMap = L.map('analytics-map', { scrollWheelZoom: false }).setView([-2.5, 114.5], 4);
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-            attribution: '&copy; OpenStreetMap &copy; CARTO',
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
             maxZoom: 18
         }).addTo(pjeMap);
         pjeMapLayer = L.layerGroup().addTo(pjeMap);
