@@ -314,10 +314,10 @@ function downloadReport(format) {
         <div style="font-size:.8rem;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.35rem;">Traffic &amp; Leads</div>
         <div style="font-size:1.85rem;font-weight:800;color:#1E293B;line-height:1;"><span class="count-up-val" data-target="{{ $monthLeads }}">0</span> <span style="font-size:.875rem;font-weight:500;color:#94A3B8;">leads bulan ini</span></div>
       </div>
-      <div style="display:flex;gap:.625rem;align-items:center;padding:.5rem .875rem;background:#F8FAFC;border-radius:100px;">
-        <div style="display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;color:#64748B;"><span style="display:inline-block;width:10px;height:3px;background:#A3AED0;border-radius:2px;"></span>Visitor</div>
-        <div style="display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;color:#64748B;"><span style="display:inline-block;width:10px;height:3px;background:#10B981;border-radius:2px;"></span>WA</div>
-        <div style="display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;color:#64748B;"><span style="display:inline-block;width:10px;height:3px;background:#3B82F6;border-radius:2px;"></span>Leads</div>
+      <div style="display:flex;gap:.75rem;align-items:center;padding:.4rem .8rem;background:#F8FAFC;border-radius:10px;">
+        <div style="display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;color:#475569;"><span style="display:inline-block;width:9px;height:9px;background:#1E3A8A;border-radius:3px;"></span>Visitor</div>
+        <div style="display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;color:#475569;"><span style="display:inline-block;width:9px;height:9px;background:#38BDF8;border-radius:3px;"></span>WA</div>
+        <div style="display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;color:#475569;"><span style="display:inline-block;width:9px;height:9px;background:repeating-linear-gradient(-45deg,#0084FF,#0084FF 2px,#60A5FA 2px,#60A5FA 4px);border-radius:3px;"></span>Leads</div>
       </div>
     </div>
     <canvas id="leads-chart" height="105"></canvas>
@@ -640,90 +640,70 @@ function initDashboardWeather() {
 
 initDashboardWeather();
 
-// ─── PREMIUM CHART CONFIG ───
+// ─── SEGMENTED ROUNDED BAR CHART (BLUE THEME) ───
 Chart.defaults.font.family = "'Inter','Segoe UI',sans-serif";
 
-// Crosshair plugin
-const crosshairPlugin = {
-  id: 'crosshair',
-  afterDraw(chart) {
-    if (chart.tooltip._active && chart.tooltip._active.length) {
-      const ctx = chart.ctx;
-      const x = chart.tooltip._active[0].element.x;
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(x, chart.scales.y.top);
-      ctx.lineTo(x, chart.scales.y.bottom);
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(59,130,246,0.2)';
-      ctx.setLineDash([5, 4]);
-      ctx.stroke();
-      ctx.restore();
-    }
-  }
-};
-Chart.register(crosshairPlugin);
+function createDashStripePattern(bgColor, stripeColor) {
+  const pCanvas = document.createElement('canvas');
+  pCanvas.width = 10;
+  pCanvas.height = 10;
+  const pCtx = pCanvas.getContext('2d');
+  pCtx.fillStyle = bgColor;
+  pCtx.fillRect(0, 0, 10, 10);
+  pCtx.strokeStyle = stripeColor;
+  pCtx.lineWidth = 2.2;
+  pCtx.beginPath();
+  pCtx.moveTo(-2, 10);
+  pCtx.lineTo(10, -2);
+  pCtx.moveTo(0, 12);
+  pCtx.lineTo(12, 0);
+  pCtx.stroke();
+  return pCtx.createPattern(pCanvas, 'repeat');
+}
 
-// Build gradients
 const dashCtx = document.getElementById('leads-chart').getContext('2d');
-const gVisitor = dashCtx.createLinearGradient(0, 0, 0, 280);
-gVisitor.addColorStop(0, 'rgba(163,174,208,0.20)');
-gVisitor.addColorStop(1, 'rgba(163,174,208,0.00)');
-
-const gWa = dashCtx.createLinearGradient(0, 0, 0, 280);
-gWa.addColorStop(0, 'rgba(16,185,129,0.15)');
-gWa.addColorStop(1, 'rgba(16,185,129,0.00)');
-
-const gLeads = dashCtx.createLinearGradient(0, 0, 0, 280);
-gLeads.addColorStop(0, 'rgba(59,130,246,0.25)');
-gLeads.addColorStop(1, 'rgba(59,130,246,0.00)');
+const dashLeadsStripe = createDashStripePattern('#0084FF', 'rgba(255,255,255,0.34)');
 
 new Chart(dashCtx, {
-  type: 'line',
+  type: 'bar',
   data: {
     labels: {!! json_encode($labels) !!},
     datasets: [
       {
         label: 'Visitor',
         data: {!! json_encode($visitorValues) !!},
-        borderColor: '#A3AED0',
-        backgroundColor: gVisitor,
-        borderWidth: 2.5,
-        tension: 0.45,
-        fill: true,
-        pointRadius: 0,
-        pointHoverRadius: 5,
-        pointHoverBackgroundColor: '#fff',
-        pointHoverBorderColor: '#A3AED0',
-        pointHoverBorderWidth: 2.5,
+        backgroundColor: '#1E3A8A',
+        borderColor: '#FFFFFF',
+        borderWidth: 3,
+        borderRadius: 9,
+        borderSkipped: false,
+        maxBarThickness: 28,
+        barPercentage: 0.72,
+        categoryPercentage: 0.8,
       },
       {
-        label: 'WA Click',
+        label: 'WA',
         data: {!! json_encode($waValues) !!},
-        borderColor: '#10B981',
-        backgroundColor: gWa,
-        borderWidth: 2.5,
-        tension: 0.45,
-        fill: true,
-        pointRadius: 0,
-        pointHoverRadius: 5,
-        pointHoverBackgroundColor: '#fff',
-        pointHoverBorderColor: '#10B981',
-        pointHoverBorderWidth: 2.5,
+        backgroundColor: '#38BDF8',
+        borderColor: '#FFFFFF',
+        borderWidth: 3,
+        borderRadius: 9,
+        borderSkipped: false,
+        maxBarThickness: 28,
+        barPercentage: 0.72,
+        categoryPercentage: 0.8,
       },
       {
         label: 'Leads',
         data: {!! json_encode($values) !!},
-        borderColor: '#3B82F6',
-        backgroundColor: gLeads,
-        borderWidth: 2.5,
-        tension: 0.45,
-        fill: true,
-        pointRadius: 0,
-        pointHoverRadius: 6,
-        pointHoverBackgroundColor: '#fff',
-        pointHoverBorderColor: '#3B82F6',
-        pointHoverBorderWidth: 2.5,
+        backgroundColor: dashLeadsStripe,
+        borderColor: '#FFFFFF',
+        borderWidth: 3,
+        borderRadius: 9,
+        borderSkipped: false,
+        maxBarThickness: 28,
+        barPercentage: 0.72,
+        categoryPercentage: 0.8,
       }
     ]
   },
@@ -731,7 +711,7 @@ new Chart(dashCtx, {
     responsive: true,
     maintainAspectRatio: true,
     animation: {
-      duration: 4000,
+      duration: 900,
       easing: 'easeOutQuart'
     },
     interaction: { mode: 'index', intersect: false },
@@ -741,7 +721,7 @@ new Chart(dashCtx, {
         enabled: true,
         backgroundColor: '#FFFFFF',
         titleColor: '#1E293B',
-        bodyColor: '#64748B',
+        bodyColor: '#475569',
         borderColor: '#E4E7F0',
         borderWidth: 1,
         padding: { x: 14, y: 10 },
@@ -750,7 +730,6 @@ new Chart(dashCtx, {
         bodyFont: { size: 12, weight: '600' },
         callbacks: {
           label: function(ctx) {
-            const dots = { 'Visitor': '⬤ ', 'WA Click': '⬤ ', 'Leads': '⬤ ' };
             return `  ${ctx.parsed.y}  ${ctx.dataset.label}`;
           }
         }
@@ -758,14 +737,27 @@ new Chart(dashCtx, {
     },
     scales: {
       x: {
+        stacked: true,
         grid: { display: false },
         border: { display: false },
-        ticks: { color: '#94A3B8', font: { size: 11 }, maxRotation: 0, maxTicksLimit: 8 }
+        ticks: { color: '#94A3B8', font: { size: 11, weight: '500' }, maxRotation: 0, maxTicksLimit: 8 }
       },
       y: {
-        grid: { color: '#F1F5F9', lineWidth: 1, borderDash: [5, 4] },
-        border: { display: false },
-        ticks: { color: '#94A3B8', font: { size: 11 }, stepSize: 1, precision: 0 }
+        stacked: true,
+        beginAtZero: true,
+        grid: { color: '#EEF2F6', lineWidth: 1 },
+        border: { display: false, dash: [4, 4] },
+        ticks: {
+          color: '#94A3B8',
+          font: { size: 11, weight: '500' },
+          padding: 8,
+          precision: 0,
+          callback: function(value) {
+            if (value === 0) return '00';
+            if (value >= 1000) return (value / 1000) + 'k';
+            return value;
+          }
+        }
       }
     }
   }

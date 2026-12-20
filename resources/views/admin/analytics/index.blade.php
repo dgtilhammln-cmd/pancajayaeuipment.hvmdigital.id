@@ -251,21 +251,21 @@
                             style="font-size:1.05rem;font-weight:700;color:#1E293B;line-height:1.2;">30 Hari Terakhir</div>
                     </div>
                     <div
-                        style="display:flex;gap:.55rem;align-items:center;padding:.35rem .7rem;background:#F8FAFC;border-radius:100px;">
+                        style="display:flex;gap:.75rem;align-items:center;padding:.35rem .75rem;background:#F8FAFC;border-radius:10px;">
                         <div
-                            style="display:flex;align-items:center;gap:.3rem;font-size:.68rem;font-weight:700;color:#64748B;">
+                            style="display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;color:#475569;">
                             <span
-                                style="display:inline-block;width:9px;height:3px;background:#A3AED0;border-radius:2px;"></span>Visitor
+                                style="display:inline-block;width:9px;height:9px;background:#1E3A8A;border-radius:3px;"></span>Visitor
                         </div>
                         <div
-                            style="display:flex;align-items:center;gap:.3rem;font-size:.68rem;font-weight:700;color:#64748B;">
+                            style="display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;color:#475569;">
                             <span
-                                style="display:inline-block;width:9px;height:3px;background:#10B981;border-radius:2px;"></span>WA
+                                style="display:inline-block;width:9px;height:9px;background:#38BDF8;border-radius:3px;"></span>WA
                         </div>
                         <div
-                            style="display:flex;align-items:center;gap:.3rem;font-size:.68rem;font-weight:700;color:#64748B;">
+                            style="display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;color:#475569;">
                             <span
-                                style="display:inline-block;width:9px;height:3px;background:#0084FF;border-radius:2px;"></span>Leads
+                                style="display:inline-block;width:9px;height:9px;background:repeating-linear-gradient(-45deg,#0084FF,#0084FF 2px,#60A5FA 2px,#60A5FA 4px);border-radius:3px;"></span>Leads
                         </div>
                     </div>
                 </div>
@@ -300,10 +300,14 @@
         <div class="an-card" style="display:flex;flex-direction:column;">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.85rem;gap:0.5rem;">
                 <div>
-                    <h3 style="font-size:.78rem;font-weight:800;color:#1E293B;text-transform:uppercase;letter-spacing:.05em;margin:0 0 .15rem;">Peta Sebaran Wilayah Kontak</h3>
-                    <p style="font-size:.72rem;color:#64748B;margin:0;">Dari GPS &amp; Form User (normalisasi typo otomatis)</p>
+                    <h3
+                        style="font-size:.78rem;font-weight:800;color:#1E293B;text-transform:uppercase;letter-spacing:.05em;margin:0 0 .15rem;">
+                        Peta Sebaran Wilayah Kontak</h3>
+                    <p style="font-size:.72rem;color:#64748B;margin:0;">Dari GPS &amp; Form User (normalisasi typo otomatis)
+                    </p>
                 </div>
-                <div style="display:flex;align-items:center;gap:0.35rem;background:rgba(0,132,255,0.08);padding:.28rem .65rem;border-radius:100px;flex-shrink:0;">
+                <div
+                    style="display:flex;align-items:center;gap:0.35rem;background:rgba(0,132,255,0.08);padding:.28rem .65rem;border-radius:100px;flex-shrink:0;">
                     <span style="width:6px;height:6px;background:#0084FF;border-radius:50%;"></span>
                     <span style="font-size:.66rem;font-weight:700;color:#0084FF;">GPS + FORM</span>
                 </div>
@@ -415,6 +419,24 @@
                 renderData(data);
             }
 
+            function createPjeStripePattern(bgColor, stripeColor) {
+                const pCanvas = document.createElement('canvas');
+                pCanvas.width = 10;
+                pCanvas.height = 10;
+                const pCtx = pCanvas.getContext('2d');
+                pCtx.fillStyle = bgColor;
+                pCtx.fillRect(0, 0, 10, 10);
+                pCtx.strokeStyle = stripeColor;
+                pCtx.lineWidth = 2.2;
+                pCtx.beginPath();
+                pCtx.moveTo(-2, 10);
+                pCtx.lineTo(10, -2);
+                pCtx.moveTo(0, 12);
+                pCtx.lineTo(12, 0);
+                pCtx.stroke();
+                return pCtx.createPattern(pCanvas, 'repeat');
+            }
+
             function renderData(data) {
                 // Stats
                 document.getElementById('stat-pageview').textContent = (data.summary.pageview || 0).toLocaleString();
@@ -422,23 +444,11 @@
                 document.getElementById('stat-leads').textContent = (data.summary.leads || 0).toLocaleString();
                 document.getElementById('stat-ctr').textContent = (data.summary.ctr || 0) + '%';
 
-                // Chart — Premium GA Style
+                // Chart — Segmented Rounded Stacked Bar (Blue Theme)
                 if (chart) chart.destroy();
                 const canvasEl = document.getElementById('visits-chart');
                 const chartCtx = canvasEl.getContext('2d');
-
-                // Build gradients fresh each time
-                const gV = chartCtx.createLinearGradient(0, 0, 0, 300);
-                gV.addColorStop(0, 'rgba(163,174,208,0.20)');
-                gV.addColorStop(1, 'rgba(163,174,208,0.00)');
-
-                const gW = chartCtx.createLinearGradient(0, 0, 0, 300);
-                gW.addColorStop(0, 'rgba(16,185,129,0.15)');
-                gW.addColorStop(1, 'rgba(16,185,129,0.00)');
-
-                const gL = chartCtx.createLinearGradient(0, 0, 0, 300);
-                gL.addColorStop(0, 'rgba(59,130,246,0.25)');
-                gL.addColorStop(1, 'rgba(59,130,246,0.00)');
+                const leadsStripePattern = createPjeStripePattern('#0084FF', 'rgba(255,255,255,0.34)');
 
                 // Update period label
                 const periods = { '7': '7 Hari Terakhir', '30': '30 Hari Terakhir', '365': '1 Tahun Terakhir', 'custom': 'Rentang Kustom' };
@@ -446,51 +456,45 @@
                 if (lbl) lbl.textContent = periods[currentPeriod] || '30 Hari Terakhir';
 
                 chart = new Chart(chartCtx, {
-                    type: 'line',
+                    type: 'bar',
                     data: {
                         labels: data.labels,
                         datasets: [
                             {
                                 label: 'Visitor',
                                 data: data.visitorValues,
-                                borderColor: '#A3AED0',
-                                backgroundColor: gV,
-                                borderWidth: 2.5,
-                                tension: 0.45,
-                                fill: true,
-                                pointRadius: 0,
-                                pointHoverRadius: 5,
-                                pointHoverBackgroundColor: '#fff',
-                                pointHoverBorderColor: '#A3AED0',
-                                pointHoverBorderWidth: 2.5,
+                                backgroundColor: '#1E3A8A',
+                                borderColor: '#FFFFFF',
+                                borderWidth: 3,
+                                borderRadius: 9,
+                                borderSkipped: false,
+                                maxBarThickness: 28,
+                                barPercentage: 0.72,
+                                categoryPercentage: 0.8,
                             },
                             {
-                                label: 'WA Click',
+                                label: 'WA',
                                 data: data.waValues,
-                                borderColor: '#10B981',
-                                backgroundColor: gW,
-                                borderWidth: 2.5,
-                                tension: 0.45,
-                                fill: true,
-                                pointRadius: 0,
-                                pointHoverRadius: 5,
-                                pointHoverBackgroundColor: '#fff',
-                                pointHoverBorderColor: '#10B981',
-                                pointHoverBorderWidth: 2.5,
+                                backgroundColor: '#38BDF8',
+                                borderColor: '#FFFFFF',
+                                borderWidth: 3,
+                                borderRadius: 9,
+                                borderSkipped: false,
+                                maxBarThickness: 28,
+                                barPercentage: 0.72,
+                                categoryPercentage: 0.8,
                             },
                             {
                                 label: 'Leads',
                                 data: data.leadsValues,
-                                borderColor: '#3B82F6',
-                                backgroundColor: gL,
-                                borderWidth: 2.5,
-                                tension: 0.45,
-                                fill: true,
-                                pointRadius: 0,
-                                pointHoverRadius: 6,
-                                pointHoverBackgroundColor: '#fff',
-                                pointHoverBorderColor: '#3B82F6',
-                                pointHoverBorderWidth: 2.5,
+                                backgroundColor: leadsStripePattern,
+                                borderColor: '#FFFFFF',
+                                borderWidth: 3,
+                                borderRadius: 9,
+                                borderSkipped: false,
+                                maxBarThickness: 28,
+                                barPercentage: 0.72,
+                                categoryPercentage: 0.8,
                             }
                         ]
                     },
@@ -503,7 +507,7 @@
                                 enabled: true,
                                 backgroundColor: '#FFFFFF',
                                 titleColor: '#1E293B',
-                                bodyColor: '#64748B',
+                                bodyColor: '#475569',
                                 borderColor: '#E4E7F0',
                                 borderWidth: 1,
                                 padding: { x: 14, y: 10 },
@@ -519,14 +523,27 @@
                         },
                         scales: {
                             x: {
+                                stacked: true,
                                 grid: { display: false },
                                 border: { display: false },
-                                ticks: { color: '#94A3B8', font: { size: 11 }, maxRotation: 0, maxTicksLimit: 10 }
+                                ticks: { color: '#94A3B8', font: { size: 11, weight: '500' }, maxRotation: 0, maxTicksLimit: 10 }
                             },
                             y: {
-                                grid: { color: '#F1F5F9', lineWidth: 1, borderDash: [5, 4] },
-                                border: { display: false },
-                                ticks: { color: '#94A3B8', font: { size: 11 }, stepSize: 1, precision: 0 }
+                                stacked: true,
+                                beginAtZero: true,
+                                grid: { color: '#EEF2F6', lineWidth: 1 },
+                                border: { display: false, dash: [4, 4] },
+                                ticks: {
+                                    color: '#94A3B8',
+                                    font: { size: 11, weight: '500' },
+                                    padding: 8,
+                                    precision: 0,
+                                    callback: function (value) {
+                                        if (value === 0) return '00';
+                                        if (value >= 1000) return (value / 1000) + 'k';
+                                        return value;
+                                    }
+                                }
                             }
                         }
                     }
@@ -538,9 +555,9 @@
                     topPagesEl.innerHTML = data.top_pages.map(p => {
                         const path = p.path || (p.page_url ? (new URL(p.page_url, window.location.origin)).pathname : '/');
                         return `<div style="display:flex;justify-content:space-between;align-items:center;gap:0.65rem;padding:0.48rem 0;border-bottom:1px solid var(--border);font-size:0.78rem;min-width:0;">
-                                                                        <span style="color:var(--text2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;" title="${path}">${path}</span>
-                                                                        <span style="font-weight:700;color:#0084FF;flex-shrink:0;">${parseInt(p.views).toLocaleString()}</span>
-                                                                    </div>`;
+                                                                                        <span style="color:var(--text2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;" title="${path}">${path}</span>
+                                                                                        <span style="font-weight:700;color:#0084FF;flex-shrink:0;">${parseInt(p.views).toLocaleString()}</span>
+                                                                                    </div>`;
                     }).join('');
                 } else {
                     topPagesEl.innerHTML = '<p style="color:var(--text3);text-align:center;padding:1rem;">Belum ada data.</p>';
@@ -556,17 +573,17 @@
                             ? '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>'
                             : '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>';
                         return `
-                                                                    <div style="margin-bottom:1rem;">
-                                                                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.375rem;font-size:0.875rem;">
-                                                                            <div style="display:flex;align-items:center;gap:0.375rem;color:var(--text1);font-weight:600;">
-                                                                                ${icon} <span style="text-transform:capitalize;">${dev}</span>
-                                                                            </div>
-                                                                            <div style="font-weight:700;color:var(--text2);">${pct}% <span style="color:var(--text3);font-size:0.75rem;font-weight:500;">(${count})</span></div>
-                                                                        </div>
-                                                                        <div style="width:100%;background:var(--bg3);border-radius:100px;height:6px;overflow:hidden;">
-                                                                            <div style="height:100%;background:#3B82F6;border-radius:100px;width:${pct}%;"></div>
-                                                                        </div>
-                                                                    </div>`;
+                                                                                    <div style="margin-bottom:1rem;">
+                                                                                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.375rem;font-size:0.875rem;">
+                                                                                            <div style="display:flex;align-items:center;gap:0.375rem;color:var(--text1);font-weight:600;">
+                                                                                                ${icon} <span style="text-transform:capitalize;">${dev}</span>
+                                                                                            </div>
+                                                                                            <div style="font-weight:700;color:var(--text2);">${pct}% <span style="color:var(--text3);font-size:0.75rem;font-weight:500;">(${count})</span></div>
+                                                                                        </div>
+                                                                                        <div style="width:100%;background:var(--bg3);border-radius:100px;height:6px;overflow:hidden;">
+                                                                                            <div style="height:100%;background:#3B82F6;border-radius:100px;width:${pct}%;"></div>
+                                                                                        </div>
+                                                                                    </div>`;
                     }).join('');
                 } else {
                     deviceEl.innerHTML = '<p style="color:var(--text3);text-align:center;padding:1rem;">Belum ada data.</p>';
@@ -590,21 +607,21 @@
                         const color = intensity >= 0.75 ? '#EF4444' : (intensity >= 0.4 ? '#0084FF' : '#60A5FA');
                         const clickAttr = (item.lat && item.lng) ? `onclick="window.focusPjeMapCity(${item.lat}, ${item.lng}, '${item.label.replace(/'/g, "\\'")}')"` : '';
                         return `
-                                                                    <div class="an-loc-row" ${clickAttr}>
-                                                                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.25rem;">
-                                                                            <div style="display:flex;align-items:center;gap:.5rem;min-width:0;">
-                                                                                <span style="width:9px;height:9px;background:${color};border-radius:50%;flex-shrink:0;"></span>
-                                                                                <span style="font-size:.8rem;font-weight:700;color:#1E293B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.label}</span>
-                                                                            </div>
-                                                                            <div style="display:flex;align-items:center;gap:.4rem;flex-shrink:0;">
-                                                                                <span style="font-size:.76rem;font-weight:700;color:${color};">${count.toLocaleString()}</span>
-                                                                                <span style="font-size:.68rem;color:#94A3B8;">(${pct}%)</span>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div style="width:100%;background:#F1F5F9;border-radius:100px;height:4px;overflow:hidden;">
-                                                                            <div style="height:100%;background:${color};border-radius:100px;width:${pct}%;transition:width .5s ease;"></div>
-                                                                        </div>
-                                                                    </div>`;
+                                                                                    <div class="an-loc-row" ${clickAttr}>
+                                                                                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.25rem;">
+                                                                                            <div style="display:flex;align-items:center;gap:.5rem;min-width:0;">
+                                                                                                <span style="width:9px;height:9px;background:${color};border-radius:50%;flex-shrink:0;"></span>
+                                                                                                <span style="font-size:.8rem;font-weight:700;color:#1E293B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.label}</span>
+                                                                                            </div>
+                                                                                            <div style="display:flex;align-items:center;gap:.4rem;flex-shrink:0;">
+                                                                                                <span style="font-size:.76rem;font-weight:700;color:${color};">${count.toLocaleString()}</span>
+                                                                                                <span style="font-size:.68rem;color:#94A3B8;">(${pct}%)</span>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div style="width:100%;background:#F1F5F9;border-radius:100px;height:4px;overflow:hidden;">
+                                                                                            <div style="height:100%;background:${color};border-radius:100px;width:${pct}%;transition:width .5s ease;"></div>
+                                                                                        </div>
+                                                                                    </div>`;
                     }).join('');
                 } else {
                     locEl.innerHTML = '<p style="color:#94A3B8;text-align:center;padding:0.85rem;font-size:.78rem;margin:0;">Belum ada data lokasi dari GPS / Form Leads pada periode ini.</p>';
@@ -635,36 +652,36 @@
                     aiSourceEl.innerHTML = merged.map(m => {
                         const pct = aiTotalVal > 0 ? Math.round((m.count / aiTotalVal) * 100) : 0;
                         return `
-                        <div>
-                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.25rem;">
-                                <div style="display:flex;align-items:center;gap:.45rem;">
-                                    <span style="width:24px;height:24px;border-radius:7px;background:${m.color}18;color:${m.color};display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${m.icon}</span>
-                                    <span style="font-size:.78rem;font-weight:700;color:#1E293B;">${m.name}</span>
-                                </div>
-                                <div style="display:flex;align-items:center;gap:.35rem;flex-shrink:0;">
-                                    <span style="font-size:.76rem;font-weight:700;color:${m.count > 0 ? m.color : '#64748B'};">${m.count.toLocaleString()}</span>
-                                    <span style="font-size:.68rem;color:#94A3B8;">(${pct}%)</span>
-                                </div>
-                            </div>
-                            <div style="width:100%;background:#F1F5F9;border-radius:100px;height:4px;overflow:hidden;">
-                                <div style="height:100%;background:${m.color};border-radius:100px;width:${pct}%;transition:width .5s ease;"></div>
-                            </div>
-                        </div>`;
+                                        <div>
+                                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.25rem;">
+                                                <div style="display:flex;align-items:center;gap:.45rem;">
+                                                    <span style="width:24px;height:24px;border-radius:7px;background:${m.color}18;color:${m.color};display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${m.icon}</span>
+                                                    <span style="font-size:.78rem;font-weight:700;color:#1E293B;">${m.name}</span>
+                                                </div>
+                                                <div style="display:flex;align-items:center;gap:.35rem;flex-shrink:0;">
+                                                    <span style="font-size:.76rem;font-weight:700;color:${m.count > 0 ? m.color : '#64748B'};">${m.count.toLocaleString()}</span>
+                                                    <span style="font-size:.68rem;color:#94A3B8;">(${pct}%)</span>
+                                                </div>
+                                            </div>
+                                            <div style="width:100%;background:#F1F5F9;border-radius:100px;height:4px;overflow:hidden;">
+                                                <div style="height:100%;background:${m.color};border-radius:100px;width:${pct}%;transition:width .5s ease;"></div>
+                                            </div>
+                                        </div>`;
                     }).join('');
                 }
 
                 if (aiRecentEl) {
                     if (data.ai_recent && data.ai_recent.length) {
                         aiRecentEl.innerHTML = data.ai_recent.map(item => `
-                                                                        <div style="display:flex;align-items:center;justify-content:space-between;gap:.625rem;padding:.5rem .75rem;background:#F8FAFC;border-radius:10px;">
-                                                                            <div style="display:flex;align-items:center;gap:.5rem;min-width:0;">
-                                                                                <span style="width:7px;height:7px;background:#8B5CF6;border-radius:50%;flex-shrink:0;"></span>
-                                                                                <span style="font-size:.75rem;font-weight:700;color:#1E293B;white-space:nowrap;">${item.source}</span>
-                                                                                <span style="font-size:.72rem;color:#64748B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.path}</span>
-                                                                            </div>
-                                                                            <span style="font-size:.68rem;font-weight:600;color:#94A3B8;white-space:nowrap;flex-shrink:0;">${item.via} · ${item.time_ago}</span>
-                                                                        </div>
-                                                                    `).join('');
+                                                                                        <div style="display:flex;align-items:center;justify-content:space-between;gap:.625rem;padding:.5rem .75rem;background:#F8FAFC;border-radius:10px;">
+                                                                                            <div style="display:flex;align-items:center;gap:.5rem;min-width:0;">
+                                                                                                <span style="width:7px;height:7px;background:#8B5CF6;border-radius:50%;flex-shrink:0;"></span>
+                                                                                                <span style="font-size:.75rem;font-weight:700;color:#1E293B;white-space:nowrap;">${item.source}</span>
+                                                                                                <span style="font-size:.72rem;color:#64748B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.path}</span>
+                                                                                            </div>
+                                                                                            <span style="font-size:.68rem;font-weight:600;color:#94A3B8;white-space:nowrap;flex-shrink:0;">${item.via} · ${item.time_ago}</span>
+                                                                                        </div>
+                                                                                    `).join('');
                     } else {
                         aiRecentEl.innerHTML = '';
                     }
