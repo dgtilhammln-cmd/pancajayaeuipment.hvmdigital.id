@@ -2,1185 +2,417 @@
 @section('content')
 
     <style>
-        /* ═══════════════════════════════════════
-               DESIGN TOKENS
-            ═══════════════════════════════════════ */
         :root {
             --c-bg: #ffffff;
-            --c-surface: #F8FAFC;
-            --c-card: #ffffff;
-            --c-border: #E2E8F0;
-            --c-text: #0F172A;
-            --c-muted: #64748B;
-            --c-accent: #0F172A;
-            --c-accent-hover: #1E293B;
-            --c-white: #ffffff;
-            --radius-sm: 8px;
-            --radius-md: 14px;
-            --radius-lg: 20px;
-            --font: 'Montserrat', sans-serif;
-            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --c-surface: #f8fafc;
+            --c-border: #e2e8f0;
+            --c-text: #0f172a;
+            --c-muted: #64748b;
+            --c-blue: #0084ff;
         }
 
         body {
-            background-color: var(--c-bg);
+            background-color: #ffffff;
         }
 
-        /* PAGE HERO (digantikan oleh komponen page-hero) */
-
-
-        .sv-breadcrumb {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: var(--c-muted);
-            margin-bottom: 2.5rem;
-            font-family: var(--font);
-        }
-
-        .sv-breadcrumb a {
-            color: var(--c-muted);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .sv-breadcrumb a:hover {
-            color: var(--c-accent);
-        }
-
-        .sv-breadcrumb-sep {
-            font-size: 0.6rem;
-            color: var(--c-muted);
-            opacity: 0.5;
-        }
-
-        .sv-breadcrumb-current {
-            color: var(--c-text);
-            font-weight: 600;
-        }
-
-        .sv-label {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--c-muted);
-            margin-bottom: 1.25rem;
-            font-family: var(--font);
-        }
-
-        .sv-label::before {
-            content: '';
-            display: block;
-            width: 5px;
-            height: 5px;
-            background: #0F172A;
-            border-radius: 50%;
-        }
-
-        .sv-title {
-            font-size: clamp(2rem, 4vw, 3.5rem);
-            font-weight: 500;
-            color: var(--c-text);
-            line-height: 1.15;
-            letter-spacing: -0.03em;
-            font-family: var(--font);
-            margin-bottom: 1.5rem;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .sv-intro {
+        .sv-catalog-wrap {
+            max-width: 1340px;
             margin: 0 auto;
-            max-width: 650px;
-            font-size: 1rem;
-            font-weight: 400;
-            color: var(--c-muted);
-            line-height: 1.7;
-            font-family: var(--font);
+            padding: 2.25rem 1.5rem 4.5rem;
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr);
+            gap: 2rem;
+            align-items: start;
         }
 
-        /* ══════════════════════════════════════════════════
-               UNIFIED 1-ROW GEOMETRIC INDUSTRIAL SEARCH & FILTER BAR
-               ══════════════════════════════════════════════════ */
-        .sv-unified-bar-wrap {
-            max-width: 960px;
-            margin: 0 auto 2.25rem;
-            position: relative;
-            z-index: 50;
-        }
-
-        .sv-unified-bar {
-            display: flex;
-            align-items: stretch;
-            height: 52px;
+        /* Left Vertical Category Sidebar */
+        .sv-sidebar {
+            position: sticky;
+            top: 90px;
             background: #ffffff;
-            border: 1.5px solid #CBD5E1;
-            border-radius: 0 !important;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-            transition: border-color 0.25s, box-shadow 0.25s;
-            box-sizing: border-box;
-            position: relative;
+            border: 1px solid #f1f5f9;
+            border-radius: 16px;
+            padding: 1.15rem 0.9rem;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
         }
-
-        .sv-unified-bar:focus-within {
-            border-color: #0084ff !important;
-            box-shadow: 0 6px 24px rgba(0, 132, 255, 0.12);
-        }
-
-        /* Left: Category Filter Dropdown */
-        .sv-cat-unified-dropdown {
-            position: relative;
-            flex-shrink: 0;
-            display: flex;
-            align-items: stretch;
-        }
-
-        .sv-cat-unified-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            background: #F8FAFC;
-            border: none;
-            border-right: 1.5px solid #E2E8F0;
-            border-radius: 0 !important;
-            padding: 0 1.25rem;
-            font-size: 0.85rem;
+        .sv-sidebar-title {
+            font-size: 0.92rem;
             font-weight: 700;
-            font-family: var(--font);
-            color: #0F172A;
-            cursor: pointer;
-            outline: none;
+            color: #0f172a;
+            padding: 0 0.5rem 0.75rem;
+            margin: 0 0 0.6rem;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .sv-sidebar-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        .sv-sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.5rem 0.6rem;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #334155;
+            font-size: 0.81rem;
+            font-weight: 500;
             transition: all 0.2s ease;
-            user-select: none;
-            white-space: nowrap;
-            height: 100%;
-            box-sizing: border-box;
+            border: 1px solid transparent;
         }
-
-        .sv-cat-unified-btn:hover,
-        .sv-cat-unified-dropdown.is-open .sv-cat-unified-btn {
-            background: #F1F5F9;
+        .sv-sidebar-link:hover {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        .sv-sidebar-link.is-active {
+            background: #eff6ff;
             color: #0084ff;
+            font-weight: 700;
+            border-color: rgba(0, 132, 255, 0.2);
         }
-
-        .sv-filter-icon {
-            color: #0084ff;
-            flex-shrink: 0;
-        }
-
-        .sv-cat-btn-text {
-            max-width: 160px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .sv-cat-badge-count {
+        .sv-sidebar-thumb {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background: #0F172A;
-            color: #ffffff;
+            flex-shrink: 0;
+            overflow: hidden;
+            padding: 3px;
+        }
+        .sv-sidebar-link.is-active .sv-sidebar-thumb {
+            border-color: rgba(0, 132, 255, 0.35);
+            background: #ffffff;
+        }
+        .sv-sidebar-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .sv-sidebar-name {
+            flex: 1;
+            min-width: 0;
+            line-height: 1.3;
+        }
+        .sv-sidebar-count {
             font-size: 0.7rem;
-            font-weight: 800;
-            padding: 2px 7px;
-            border-radius: 0 !important;
+            font-weight: 600;
+            color: #94a3b8;
             flex-shrink: 0;
         }
-
-        .sv-cat-chevron {
-            width: 12px;
-            height: 12px;
-            color: #64748B;
-            transition: transform 0.25s ease;
-            flex-shrink: 0;
-        }
-
-        .sv-cat-unified-dropdown.is-open .sv-cat-chevron,
-        .sv-cat-unified-dropdown:hover .sv-cat-chevron {
-            transform: rotate(180deg);
+        .sv-sidebar-link.is-active .sv-sidebar-count {
             color: #0084ff;
         }
 
-        /* Dropdown Menu (Industrial Geometric) */
-        .sv-cat-dropdown-menu-bridge {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            height: 8px;
-            display: block;
+        /* Right Main Area */
+        .sv-main {
+            min-width: 0;
         }
-
-        .sv-cat-dropdown-menu {
+        .sv-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.35rem;
+            flex-wrap: wrap;
+        }
+        .sv-grid-count {
+            font-size: 0.84rem;
+            color: #64748b;
+            margin: 0;
+        }
+        .sv-grid-count strong {
+            color: #0f172a;
+            font-weight: 700;
+        }
+        .sv-search-form {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            max-width: 380px;
+        }
+        .sv-search-icon {
             position: absolute;
-            left: 0;
-            top: calc(100% + 4px);
-            min-width: 290px;
-            max-width: 360px;
-            background: #ffffff;
-            border: 1.5px solid #CBD5E1;
-            border-top: 3px solid #0084ff;
-            border-radius: 0 !important;
-            box-shadow: 0 16px 36px rgba(15, 23, 42, 0.15);
-            padding: 0.5rem 0;
-            z-index: 1050;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(6px);
-            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+            left: 0.9rem;
+            color: #94a3b8;
             pointer-events: none;
         }
-
-        .sv-cat-unified-dropdown:hover .sv-cat-dropdown-menu,
-        .sv-cat-unified-dropdown.is-open .sv-cat-dropdown-menu {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-            pointer-events: auto;
-        }
-
-        .sv-cat-menu-header {
-            font-size: 0.7rem;
-            font-weight: 800;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: #64748B;
-            padding: 0.6rem 1rem 0.4rem;
-            border-bottom: 1px solid #F1F5F9;
-        }
-
-        .sv-cat-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            max-height: 320px;
-            overflow-y: auto;
-        }
-
-        .sv-cat-item-link {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            padding: 0.65rem 1rem;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: #1E293B;
-            text-decoration: none !important;
-            transition: all 0.15s ease;
-            border-left: 3px solid transparent;
-        }
-
-        .sv-cat-item-link:hover,
-        .sv-cat-item-link.is-active {
-            background: #FEF2F2;
-            color: #0084ff;
-            border-left-color: #0084ff;
-        }
-
-        .sv-cat-item-name {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .sv-cat-item-count {
-            font-size: 0.72rem;
-            font-weight: 700;
-            background: #F1F5F9;
-            color: #64748B;
-            padding: 2px 7px;
-            border-radius: 0 !important;
-        }
-
-        .sv-cat-item-link.is-active .sv-cat-item-count {
-            background: #0084ff;
-            color: #ffffff;
-        }
-
-        /* Middle: Search Form Unified */
-        .sv-unified-search-form {
-            flex: 1;
-            min-width: 0;
-            display: flex;
-            align-items: center;
-            height: 100%;
-            margin: 0;
-            padding: 0;
-        }
-
-        .sv-search-icon {
-            color: #94A3B8;
-            flex-shrink: 0;
-            margin-left: 1rem;
-            margin-right: 0.5rem;
-            transition: color 0.2s;
-        }
-
-        .sv-unified-bar:focus-within .sv-search-icon {
-            color: #0084ff;
-        }
-
-        .sv-unified-search-input {
-            flex: 1;
-            min-width: 0;
-            border: none;
-            outline: none;
-            font-family: var(--font);
-            font-size: 0.925rem;
-            color: #0F172A;
-            background: transparent;
-            padding: 0 0.5rem;
-            height: 100%;
-            box-sizing: border-box;
-        }
-
-        .sv-unified-search-input::placeholder {
-            color: #94A3B8;
-            font-weight: 400;
-        }
-
-        .sv-search-clear {
-            display: none;
-            align-items: center;
-            justify-content: center;
-            width: 26px;
-            height: 26px;
-            border-radius: 0 !important;
-            background: #F1F5F9;
-            color: #64748B;
-            border: 1px solid #E2E8F0;
-            cursor: pointer;
-            transition: all 0.2s;
-            margin-right: 0.5rem;
-            flex-shrink: 0;
-        }
-
-        .sv-search-clear:hover {
-            background: #0084ff;
-            color: #ffffff;
-            border-color: #0084ff;
-        }
-
-        /* Right: Search Button (Geometric Industrial Red) */
-        .sv-unified-search-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            background: linear-gradient(135deg, #0084ff 0%, #0084ff 100%);
-            color: #ffffff;
-            font-family: var(--font);
-            font-size: 0.85rem;
-            font-weight: 800;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            padding: 0 1.5rem;
-            border: none;
-            border-radius: 0 !important;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            flex-shrink: 0;
-            height: 100%;
-            box-sizing: border-box;
-        }
-
-        .sv-unified-search-btn:hover {
-            background: linear-gradient(135deg, #0084ff 0%, #0084ff 100%);
-        }
-
-        /* Mobile Responsive for Unified Bar */
-        @media (max-width: 640px) {
-            .sv-unified-bar-wrap {
-                margin-bottom: 1.5rem;
-            }
-
-            .sv-unified-bar {
-                height: 46px;
-            }
-
-            .sv-cat-unified-btn {
-                padding: 0 0.65rem;
-                font-size: 0.775rem;
-                gap: 0.35rem;
-            }
-
-            .sv-cat-btn-text {
-                max-width: 80px;
-                font-size: 0.75rem;
-            }
-
-            .sv-cat-badge-count {
-                display: none !important;
-            }
-
-            .sv-search-icon {
-                margin-left: 0.5rem;
-                margin-right: 0.25rem;
-                width: 15px;
-                height: 15px;
-            }
-
-            .sv-unified-search-input {
-                font-size: 0.825rem;
-                padding: 0 0.25rem;
-            }
-
-            .sv-unified-search-btn {
-                padding: 0 0.9rem;
-                font-size: 0.75rem;
-                gap: 0.3rem;
-            }
-
-            .sv-cat-dropdown-menu {
-                min-width: 100%;
-                width: 100%;
-                left: 0;
-                right: 0;
-            }
-        }
-
-        .sv-cat-menu-header {
-            font-size: 0.65rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: #94A3B8;
-            padding: 0.35rem 0.6rem 0.45rem;
-            border-bottom: 1px solid #F1F5F9;
-            margin-bottom: 0.35rem;
-        }
-
-        .sv-cat-list {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            max-height: 280px;
-            overflow-y: auto;
-            overscroll-behavior: contain;
-            scrollbar-width: thin;
-            scrollbar-color: #E2E8F0 transparent;
-        }
-
-        .sv-cat-list::-webkit-scrollbar {
-            width: 4px;
-        }
-
-        .sv-cat-list::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        .sv-cat-list::-webkit-scrollbar-thumb {
-            background: #CBD5E1;
-            border-radius: 4px;
-        }
-
-        .sv-cat-item-link {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            padding: 0.55rem 0.75rem;
+        .sv-search-input {
+            width: 100%;
+            height: 40px;
+            padding: 0 2.25rem 0 2.5rem;
             border-radius: 10px;
-            font-size: 0.8125rem;
-            font-weight: 500;
-            color: #334155;
-            text-decoration: none !important;
-            transition: all 0.15s ease;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            font-size: 0.82rem;
+            color: #0f172a;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+        .sv-search-input:focus {
+            background: #ffffff;
+            border-color: #0084ff;
+            box-shadow: 0 0 0 3px rgba(0, 132, 255, 0.12);
+        }
+        .sv-search-clear {
+            position: absolute;
+            right: 0.65rem;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            display: none;
+            padding: 4px;
         }
 
-        .sv-cat-item-link:hover {
-            background: #F8FAFC;
-            color: #0F172A;
-            transform: translateX(2px);
-        }
-
-        .sv-cat-item-link.is-active {
-            background: #0F172A;
-            color: #ffffff;
-            font-weight: 600;
-        }
-
-        .sv-cat-item-name {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .sv-cat-item-count {
-            flex-shrink: 0;
-            font-size: 0.6875rem;
-            font-weight: 600;
-            padding: 0.15rem 0.45rem;
-            border-radius: 12px;
-            background: #F1F5F9;
-            color: #64748B;
-            transition: all 0.15s;
-        }
-
-        .sv-cat-item-link.is-active .sv-cat-item-count {
-            background: rgba(255, 255, 255, 0.2);
-            color: #ffffff;
-        }
-
-        /* GRID */
-        .sv-section {
-            padding: 3rem 1.5rem 7rem;
-            max-width: 1200px;
-            margin: 0 auto;
-            background: var(--c-bg);
-        }
-
-        .sv-grid-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
-
-        .sv-grid-count {
-            font-size: 0.875rem;
-            font-weight: 500;
-            color: var(--c-muted);
-            font-family: var(--font);
-        }
-
+        /* Minimalist E-Commerce Product Grid */
         .sv-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.15rem;
         }
-
-        /* SERVICE CARD: WHITE EDITORIAL + BLUE CIRCLE + HD PNG (SERAGAM HOME) */
         .sv-card {
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0 !important;
-            border-radius: 16px !important;
-            padding: 1.5rem 1.35rem 0;
-            min-height: 410px;
+            background: #ffffff;
+            border: 1px solid #f1f5f9;
+            border-radius: 14px;
+            padding: 0.75rem;
+            text-decoration: none;
+            transition: all 0.24s ease;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+        }
+        .sv-card:hover {
+            transform: translateY(-3px);
+            border-color: #bfdbfe;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+        }
+        .sv-card-thumb {
+            width: 100%;
+            height: 176px;
+            background: #f8fafc;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem;
+            margin-bottom: 0.8rem;
             overflow: hidden;
-            text-decoration: none !important;
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.25s ease;
-            position: relative;
-            outline: none !important;
-            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
         }
-
-        .sv-card * {
-            text-decoration: none !important;
+        .sv-card-thumb img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
         }
-
-        .sv-card:hover,
-        .sv-card:focus {
-            border-color: #0084ff !important;
-            outline: none !important;
-            transform: translateY(-5px) !important;
-            box-shadow: 0 18px 40px rgba(0, 132, 255, 0.14) !important;
+        .sv-card:hover .sv-card-thumb img {
+            transform: scale(1.04);
         }
-
-        .sv-card-top {
-            position: relative;
-            z-index: 3;
+        .sv-card-body {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 0 0.2rem 0.15rem;
         }
-
-        .sv-card-arrow {
-            position: absolute;
-            top: 0;
-            right: 0;
-            color: #CBD5E1;
-            transition: color 0.25s ease, transform 0.25s ease;
-        }
-
-        .sv-card:hover .sv-card-arrow {
-            color: #0084ff;
-            transform: translate(2px, -2px);
-        }
-
-        .sv-card-cat {
-            display: inline-block;
-            background: rgba(0, 132, 255, 0.08);
-            color: #0084ff;
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            padding: 0.28rem 0.7rem;
-            border-radius: 99px !important;
-            margin-bottom: 0.7rem;
-            font-family: var(--font);
-        }
-
-        .sv-card-name {
-            font-size: 1.02rem;
-            font-weight: 700;
-            color: #0F172A;
-            margin: 0 1.25rem 0.55rem 0;
-            line-height: 1.38;
-            font-family: var(--font);
+        .sv-card-title {
+            font-size: 0.84rem;
+            font-weight: 600;
+            line-height: 1.4;
+            color: #0f172a;
+            margin: 0 0 0.45rem;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
-            transition: color 0.25s ease;
+            min-height: 2.35rem;
         }
-
-        .sv-card:hover .sv-card-name {
+        .sv-card-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.35rem;
+            flex-wrap: wrap;
+        }
+        .sv-card-stars {
+            display: inline-flex;
+            align-items: center;
+            gap: 1px;
+        }
+        .sv-card-reviews {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #64748b;
+        }
+        .sv-card-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.71rem;
+            color: #64748b;
+            margin-bottom: 0.65rem;
+        }
+        .sv-card-meta svg {
+            color: #94a3b8;
+            flex-shrink: 0;
+        }
+        .sv-card-meta span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .sv-card-action {
+            margin-top: auto;
+            padding-top: 0.5rem;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        .sv-card-detail-btn {
+            font-size: 0.74rem;
+            font-weight: 700;
             color: #0084ff;
+            transition: transform 0.2s ease;
+        }
+        .sv-card:hover .sv-card-detail-btn {
+            transform: translateX(3px);
         }
 
-        .sv-card-desc {
-            font-size: 0.82rem;
-            font-weight: 400;
-            color: #475569;
-            line-height: 1.58;
-            margin: 0;
-            font-family: var(--font);
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .sv-card-visual {
-            position: relative;
-            height: 225px;
-            margin-top: 0.75rem;
-            display: flex;
-            align-items: flex-end;
-            justify-content: flex-end;
-        }
-
-        .sv-card-circle {
-            position: absolute;
-            left: -16px;
-            bottom: 24px;
-            width: 112px;
-            height: 112px;
-            border-radius: 50%;
-            background: linear-gradient(145deg, #0084ff 0%, #004ea8 100%);
-            z-index: 1;
-            transition: transform 0.35s ease;
-        }
-
-        .sv-card:hover .sv-card-circle {
-            transform: scale(1.06);
-        }
-
-        .sv-card-main-img {
-            position: relative;
-            z-index: 2;
-            height: 215px;
-            max-height: 215px;
-            width: 96%;
-            max-width: 104%;
-            object-fit: contain;
-            object-position: right bottom;
-            display: block;
-            margin-right: -0.85rem;
-            filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.16));
-            transition: transform 0.35s ease;
-        }
-
-        .sv-card:hover .sv-card-main-img {
-            transform: scale(1.04) translateY(-3px);
-        }
-
-        /* EMPTY STATE */
         .sv-empty {
-            grid-column: 1/-1;
+            grid-column: 1 / -1;
             text-align: center;
-            padding: 5rem 1rem;
-            color: var(--c-muted);
-            font-family: var(--font);
+            padding: 3.5rem 1rem;
+            color: #64748b;
+            background: #f8fafc;
+            border-radius: 14px;
         }
-
         .sv-empty svg {
-            width: 48px;
-            height: 48px;
-            margin: 0 auto 1rem;
-            opacity: 0.3;
-        }
-
-        .sv-empty h3 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: var(--c-text);
-        }
-
-        /* PAGINATION */
-        .sv-pagination {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            margin-top: 4rem;
-            font-family: var(--font);
-            flex-wrap: wrap;
-        }
-
-        .sv-pagination a,
-        .sv-pagination span {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 40px;
+            width: 40px;
             height: 40px;
-            padding: 0 0.75rem;
-            border-radius: var(--radius-sm);
-            font-size: 0.875rem;
-            font-weight: 600;
-            border: 1.5px solid var(--c-border);
-            text-decoration: none !important;
-            transition: all 0.2s;
-            color: var(--c-muted);
-        }
-
-        .sv-pagination a:hover {
-            border-color: var(--c-accent);
-            color: var(--c-accent);
-        }
-
-        .sv-pagination .active-page,
-        .sv-pagination [aria-current] {
-            background: var(--c-accent);
-            border-color: var(--c-accent);
-            color: white !important;
-        }
-
-        .sv-pagination .disabled {
-            opacity: 0.4;
-            pointer-events: none;
-        }
-
-        /* CTA BANNER */
-        .sv-cta-premium {
-            background: var(--c-surface);
-            padding: 5rem 1.5rem;
-            border-top: 1px solid var(--c-border);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .sv-cta-glow {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 800px;
-            height: 800px;
-            background: radial-gradient(circle, rgba(14, 165, 233, 0.06) 0%, transparent 60%);
-            pointer-events: none;
-        }
-
-        .sv-cta-inner {
-            max-width: 1000px;
-            margin: 0 auto;
-            text-align: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        .sv-cta-h2 {
-            font-size: clamp(1.75rem, 3vw, 2.5rem);
-            font-weight: 500;
-            line-height: 1.2;
-            letter-spacing: -0.02em;
-            color: var(--c-text);
-            margin-bottom: 1rem;
-            font-family: var(--font);
-        }
-
-        .sv-cta-sub {
-            font-size: 1rem;
-            font-weight: 400;
-            color: var(--c-muted);
-            max-width: 600px;
-            margin: 0 auto 2.5rem;
-            line-height: 1.6;
-            font-family: var(--font);
-        }
-
-        .sv-cta-btns {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn-primary-v2 {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: var(--c-accent);
-            color: var(--c-white);
-            font-family: var(--font);
-            font-size: 0.9375rem;
-            font-weight: 600;
-            padding: 1rem 2rem;
-            border-radius: 50px;
-            border: none;
-            cursor: pointer;
-            text-decoration: none !important;
-            transition: all 0.3s;
-            box-shadow: 0 8px 20px rgba(14, 165, 233, 0.25);
-        }
-
-        .btn-primary-v2:hover {
-            background: var(--c-accent-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(14, 165, 233, 0.35);
-            color: var(--c-white) !important;
-        }
-
-        .btn-outline-v2 {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: transparent;
-            color: var(--c-text);
-            font-family: var(--font);
-            font-size: 0.9375rem;
-            font-weight: 600;
-            padding: 1rem 2rem;
-            border-radius: 50px;
-            border: 1.5px solid var(--c-border);
-            cursor: pointer;
-            text-decoration: none !important;
-            transition: all 0.3s;
-        }
-
-        .btn-outline-v2:hover {
-            border-color: var(--c-text);
-            color: var(--c-text) !important;
-        }
-
-        /* RESPONSIVE & MOBILE 2 CARDS PER ROW */
-        @media (max-width: 1024px) {
-            .sv-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 1.5rem;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .sv-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 0.75rem;
-            }
-
-            .sv-section {
-                padding: 1.5rem 0.75rem 4rem;
-            }
-
-
-
-            .sv-card {
-                border-radius: 0 !important;
-            }
-
-            .sv-card-body {
-                padding: 0.75rem 0.65rem;
-            }
-
-            .sv-card-name {
-                font-size: 0.85rem;
-                margin-bottom: 0.25rem;
-                line-height: 1.3;
-            }
-
-            .sv-card-desc {
-                font-size: 0.72rem;
-                margin-bottom: 0.5rem;
-                display: -webkit-box;
-                -webkit-line-clamp: 2;
-                -webkit-box-orient: vertical;
-                overflow: hidden;
-                line-height: 1.35;
-            }
-
-            .sv-card-cat {
-                font-size: 0.55rem;
-                padding: 0.18rem 0.4rem;
-                margin-bottom: 0.35rem;
-            }
-
-            .sv-card-link {
-                font-size: 0.68rem !important;
-                padding: 0.5rem 0 0 0 !important;
-                border-top: 1px solid #F1F5F9 !important;
-                background: transparent !important;
-                box-shadow: none !important;
-            }
-
-            .sv-card-link svg {
-                width: 12px;
-                height: 12px;
-            }
-
-            .sv-card-badge-top {
-                top: 6px;
-                left: 6px;
-                right: 6px;
-            }
-
-            .sv-card-rating-badge {
-                font-size: 0.6rem;
-                padding: 2px 6px;
-            }
-
-            .sv-card-price-badge {
-                font-size: 0.65rem;
-                padding: 2px 6px;
-            }
-
-            .sv-cta-premium {
-                padding: 3.5rem 1rem;
-            }
-
-            .sv-cta-btns {
-                flex-direction: column;
-                width: 100%;
-            }
-
-            .btn-primary-v2,
-            .btn-outline-v2 {
-                width: 100%;
-                justify-content: center;
-            }
-        }
-
-        /* ═══ SKELETON SHIMMER LOADING (PERSIS LAYOUT PRODUK) ═══ */
-        .sv-skeleton-container {
-            width: 100%;
-            margin-top: 1.5rem;
-        }
-
-        .sv-skeleton-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            width: 100%;
-        }
-
-        @media (max-width: 1024px) {
-            .sv-skeleton-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 1.5rem;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .sv-skeleton-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 0.75rem;
-                margin-top: 0.5rem;
-            }
-        }
-
-        .sv-skeleton-card {
-            background: #ffffff;
-            border-radius: 20px;
-            overflow: hidden;
-            border: 1px solid rgba(226, 232, 240, 0.7);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
-            display: flex;
-            flex-direction: column;
-            position: relative;
-        }
-
-        @media (max-width: 640px) {
-            .sv-skeleton-card {
-                border-radius: 14px;
-            }
-        }
-
-        .sv-shimmer {
-            background: linear-gradient(90deg, #F1F5F9 0%, #E2E8F0 50%, #F1F5F9 100%);
-            background-size: 200% 100%;
-            animation: svShimmer 1.4s ease-in-out infinite;
-        }
-
-        @keyframes svShimmer {
-            0% {
-                background-position: 200% 0;
-            }
-
-            100% {
-                background-position: -200% 0;
-            }
-        }
-
-        .sv-skel-img {
-            width: 100%;
-            aspect-ratio: 4/3;
-            min-height: 180px;
-        }
-
-        @media (max-width: 640px) {
-            .sv-skel-img {
-                min-height: 120px;
-            }
-        }
-
-        .sv-skel-body {
-            padding: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
-
-        @media (max-width: 640px) {
-            .sv-skel-body {
-                padding: 0.875rem;
-            }
-        }
-
-        .sv-skel-cat {
-            width: 75px;
-            height: 14px;
-            border-radius: 20px;
+            color: #94a3b8;
             margin-bottom: 0.75rem;
         }
 
-        @media (max-width: 640px) {
-            .sv-skel-cat {
-                width: 55px;
-                height: 11px;
-                margin-bottom: 0.4rem;
-            }
+        /* Skeleton & Infinite End */
+        .sv-skeleton-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.15rem;
+            margin-top: 1.15rem;
         }
-
-        .sv-skel-title-1 {
-            width: 92%;
-            height: 16px;
-            border-radius: 5px;
-            margin-bottom: 0.45rem;
+        .sv-skeleton-card {
+            background: #ffffff;
+            border: 1px solid #f1f5f9;
+            border-radius: 14px;
+            padding: 0.75rem;
         }
-
-        .sv-skel-title-2 {
-            width: 65%;
-            height: 16px;
-            border-radius: 5px;
-            margin-bottom: 0.85rem;
+        .sv-shimmer {
+            background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+            background-size: 200% 100%;
+            animation: svShimmer 1.3s infinite;
+            border-radius: 8px;
         }
-
-        @media (max-width: 640px) {
-            .sv-skel-title-1 {
-                height: 13px;
-                margin-bottom: 0.3rem;
-            }
-
-            .sv-skel-title-2 {
-                height: 13px;
-                margin-bottom: 0.6rem;
-            }
+        @keyframes svShimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
         }
-
-        .sv-skel-desc-1 {
-            width: 100%;
-            height: 11px;
-            border-radius: 4px;
-            margin-bottom: 0.35rem;
-        }
-
-        .sv-skel-desc-2 {
-            width: 78%;
-            height: 11px;
-            border-radius: 4px;
-            margin-bottom: 1rem;
-        }
-
-        @media (max-width: 640px) {
-            .sv-skel-desc-1 {
-                height: 9px;
-                margin-bottom: 0.25rem;
-            }
-
-            .sv-skel-desc-2 {
-                height: 9px;
-                margin-bottom: 0.75rem;
-            }
-        }
-
-        .sv-skel-link {
-            width: 75px;
-            height: 12px;
-            border-radius: 4px;
-            margin-top: auto;
-            padding-top: 0.75rem;
-            border-top: 1px solid #F1F5F9;
-        }
-
-        @media (max-width: 640px) {
-            .sv-skel-link {
-                width: 60px;
-                height: 10px;
-            }
-        }
-
+        .sv-skel-img { height: 176px; margin-bottom: 0.75rem; }
+        .sv-skel-title { height: 14px; width: 88%; margin-bottom: 0.45rem; }
+        .sv-skel-meta { height: 12px; width: 60%; }
         .sv-infinite-end {
-            padding: 3rem 0 1rem;
-            text-align: center;
-            color: #94A3B8;
-            font-size: 0.8125rem;
-            font-weight: 500;
-            font-family: var(--font);
-            display: flex;
-            align-items: center;
             justify-content: center;
-            gap: 0.75rem;
+            padding: 2rem 0 0.5rem;
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+        .sv-fade-in {
+            animation: svFadeIn 0.3s ease forwards;
+        }
+        @keyframes svFadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .sv-infinite-end::before,
-        .sv-infinite-end::after {
-            content: '';
-            height: 1px;
-            width: 60px;
-            background: #E2E8F0;
-        }
-
-        .sv-card.sv-fade-in {
-            animation: svCardFadeIn 0.35s ease-out forwards;
-        }
-
-        @keyframes svCardFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(14px);
+        @media (max-width: 1199px) {
+            .sv-grid,
+            .sv-skeleton-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
             }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
+        }
+        @media (max-width: 991px) {
+            .sv-catalog-wrap {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+                padding: 1.5rem 1rem 3.5rem;
+            }
+            .sv-sidebar {
+                position: static;
+                padding: 0.85rem;
+            }
+            .sv-sidebar-title {
+                padding: 0 0.25rem 0.5rem;
+                margin-bottom: 0.55rem;
+            }
+            .sv-sidebar-list {
+                flex-direction: row;
+                overflow-x: auto;
+                gap: 0.5rem;
+                padding-bottom: 0.25rem;
+                scrollbar-width: none;
+            }
+            .sv-sidebar-list::-webkit-scrollbar { display: none; }
+            .sv-sidebar-link {
+                flex: 0 0 auto;
+                white-space: nowrap;
+                background: #f8fafc;
+                border-color: #e2e8f0;
+                padding: 0.42rem 0.7rem;
+            }
+            .sv-sidebar-name {
+                flex: initial;
+            }
+            .sv-search-form {
+                max-width: 100%;
+            }
+        }
+        @media (max-width: 640px) {
+            .sv-grid,
+            .sv-skeleton-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.75rem;
+            }
+            .sv-card {
+                padding: 0.55rem;
+                border-radius: 12px;
+            }
+            .sv-card-thumb {
+                height: 132px;
+                padding: 0.55rem;
+            }
+            .sv-card-title {
+                font-size: 0.78rem;
+                min-height: 2.15rem;
+            }
+            .sv-card-reviews,
+            .sv-card-meta {
+                font-size: 0.68rem;
             }
         }
     </style>
 
     @php
         $currentCat = $activeCategory ?? ($categories->firstWhere('slug', request('category')));
-    @endphp
-
-    {{-- ═══ PAGE HERO (Breadcrumb) ═══ --}}
-    @php
         $rawHeroLabel = $currentCat ? $currentCat->name : ($settings['page_product_hero_label'] ?? 'Produk Kami');
         $lowerLabel = strtolower(trim($rawHeroLabel));
         if (str_contains($lowerLabel, 'produk') || str_contains($lowerLabel, 'katalog') || $lowerLabel === 'layanan kami' || $lowerLabel === 'layanan & produk' || empty($lowerLabel)) {
@@ -1189,185 +421,135 @@
             $pageHeroTitle = (ctype_upper(str_replace([' ', '&', '-', '_', '/'], '', $rawHeroLabel))) ? ucwords(strtolower($rawHeroLabel)) : $rawHeroLabel;
         }
 
-        $crumbs = [
-            ['label' => 'Beranda', 'url' => route('home')],
-        ];
+        $crumbs = [['label' => 'Beranda', 'url' => route('home')]];
         if ($currentCat) {
             $crumbs[] = ['label' => 'Produk', 'url' => route('products')];
             $crumbs[] = ['label' => $currentCat->name];
         } else {
             $crumbs[] = ['label' => 'Produk'];
         }
+
+        $catThumbs = [
+            'air-compressor-135739'                => 'images/prod-compressor.png',
+            'air-conditioning-system-135899'       => 'images/prod-ac-recycler.png',
+            'peralatan-bengkel-553749'             => 'images/cat-peralatan-bengkel.png',
+            'peralatan-body-repair-135865'         => 'images/cat-body-repair.png',
+            'peralatan-cuci-mobil-motor-135757'    => 'images/cat-car-wash.png',
+            'peralatan-hidrolik-556607'            => 'images/cat-hidrolik.png',
+            'peralatan-oil-grease-pumps-556618'    => 'images/cat-oil-grease.png',
+            'peralatan-perbaikan-ban-556628'       => 'images/cat-perbaikan-ban.png',
+            'peralatan-tune-up-556637'             => 'images/cat-tune-up.png',
+            'two-post-lift-556588'                 => 'images/cat-two-post-lift.png',
+            'four-post-lift-556594'                => 'images/cat-four-post-lift.png',
+            'scissor-lift-556598'                  => 'images/pje-about-lift.png',
+            'mesin-balancing-wheel-balancer-556657'=> 'images/prod-wheel-balancer.png',
+            'mesin-pembuka-ban-tyre-changer-556669'=> 'images/prod-tyre-changer.png',
+            'mesin-spooring-wheel-alignment-556680'=> 'images/prod-spooring.png',
+            'pompa-nitrogen-nitrogen-generator-556693' => 'images/prod-nitrogen.png',
+        ];
+        $allCatalogCount = \App\Models\Service::active()->catalog()->count();
     @endphp
+
     @include('components.page-hero', [
         'pageTitle'          => $pageHeroTitle,
         'heroSettingPrefix'  => 'services',
         'crumbs'             => $crumbs,
     ])
 
-    {{-- ═══ PRODUCTS GRID WITH UNIFIED 1-ROW INDUSTRIAL SEARCH & FILTER BAR ═══ --}}
-    <section class="sv-section">
-        <div class="sv-unified-bar-wrap">
-            <div class="sv-unified-bar">
-                {{-- Category Filter Dropdown (Geometric Industrial) --}}
-                <div class="sv-cat-unified-dropdown" id="svCategoryDropdown">
-                    <button type="button" class="sv-cat-unified-btn" id="svCatToggleBtn" aria-haspopup="true"
-                        aria-expanded="false" title="Pilih Kategori">
-                        <svg class="sv-filter-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="4" y1="6" x2="20" y2="6" />
-                            <line x1="4" y1="12" x2="14" y2="12" />
-                            <line x1="4" y1="18" x2="18" y2="18" />
-                        </svg>
-                        <span class="sv-cat-btn-text">
-                            {{ $currentCat ? $currentCat->name : 'Semua Kategori' }}
+    <section class="sv-catalog-wrap">
+        {{-- Left Vertical Category Sidebar --}}
+        <aside class="sv-sidebar" aria-label="Kategori Produk">
+            <div class="sv-sidebar-title">
+                <span>Kategori Produk</span>
+                <span style="font-size:0.75rem;color:#94a3b8;font-weight:600;">{{ $categories->count() }}</span>
+            </div>
+            <ul class="sv-sidebar-list">
+                <li>
+                    <a href="{{ route('products') }}" class="sv-sidebar-link {{ !$currentCat ? 'is-active' : '' }}">
+                        <span class="sv-sidebar-thumb">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                            </svg>
                         </span>
-                        <span class="sv-cat-badge-count">
-                            {{ $currentCat ? $currentCat->services()->where('is_active', true)->count() : \App\Models\Service::active()->count() }}
-                        </span>
-                        <svg class="sv-cat-chevron" width="12" height="12" fill="none" stroke="currentColor"
-                            stroke-width="2.5" viewBox="0 0 24 24">
-                            <polyline points="6 9 12 15 18 9" />
-                        </svg>
-                    </button>
+                        <span class="sv-sidebar-name">Semua Produk</span>
+                        <span class="sv-sidebar-count">{{ $allCatalogCount }}</span>
+                    </a>
+                </li>
+                @foreach($categories as $cat)
+                    @php
+                        $catCount = $cat->services()->where('is_active', true)->where('show_in_catalog', true)->count();
+                        $isActive = ($currentCat && $currentCat->slug === $cat->slug);
+                        $thumbRel = $catThumbs[$cat->slug] ?? 'images/pje-about-lift.png';
+                    @endphp
+                    <li>
+                        <a href="{{ route('products.category', $cat->slug) }}"
+                           class="sv-sidebar-link {{ $isActive ? 'is-active' : '' }}">
+                            <span class="sv-sidebar-thumb">
+                                <img src="{{ asset($thumbRel) }}" alt="{{ $cat->name }}" loading="lazy">
+                            </span>
+                            <span class="sv-sidebar-name">{{ $cat->name }}</span>
+                            <span class="sv-sidebar-count">{{ $catCount }}</span>
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
+        </aside>
 
-                    <div class="sv-cat-dropdown-menu-bridge"></div>
+        {{-- Right Main Product Grid --}}
+        <div class="sv-main">
+            <div class="sv-topbar">
+                <p class="sv-grid-count">
+                    Menampilkan <strong>{{ $services->firstItem() ?? 0 }}–{{ $services->lastItem() ?? 0 }}</strong>
+                    dari <strong>{{ $services->total() }}</strong> produk
+                </p>
 
-                    <div class="sv-cat-dropdown-menu" id="svCatMenu" role="menu">
-                        <div class="sv-cat-menu-header">Kategori Produk</div>
-                        <ul class="sv-cat-list">
-                            <li>
-                                <a href="{{ route('products') }}"
-                                    class="sv-cat-item-link {{ !$currentCat ? 'is-active' : '' }}" role="menuitem">
-                                    <span class="sv-cat-item-name">
-                                        @if(!$currentCat)
-                                            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"
-                                                viewBox="0 0 24 24">
-                                                <polyline points="20 6 9 17 4 12" />
-                                            </svg>
-                                        @endif
-                                        Semua Kategori
-                                    </span>
-                                    <span class="sv-cat-item-count">{{ \App\Models\Service::active()->count() }}</span>
-                                </a>
-                            </li>
-                            @foreach($categories as $cat)
-                                @php
-                                    $catCount = $cat->services()->where('is_active', true)->count();
-                                    $isActive = ($currentCat && $currentCat->slug === $cat->slug);
-                                @endphp
-                                <li>
-                                    <a href="{{ route('products.category', $cat->slug) }}"
-                                        class="sv-cat-item-link {{ $isActive ? 'is-active' : '' }}" role="menuitem">
-                                        <span class="sv-cat-item-name">
-                                            @if($isActive)
-                                                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"
-                                                    viewBox="0 0 24 24">
-                                                    <polyline points="20 6 9 17 4 12" />
-                                                </svg>
-                                            @endif
-                                            {{ $cat->name }}
-                                        </span>
-                                        <span class="sv-cat-item-count">{{ $catCount }}</span>
-                                    </a>
-                                </li>
-                            @endforeach
-                        </ul>
-                    </div>
-                </div>
-
-                {{-- Unified Search Form --}}
-                <form id="productSearchForm" class="sv-unified-search-form"
-                    onsubmit="event.preventDefault(); window.triggerSearch();">
-                    <svg class="sv-search-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
-                        viewBox="0 0 24 24">
+                <form id="productSearchForm" class="sv-search-form" onsubmit="event.preventDefault(); window.triggerSearch();">
+                    <svg class="sv-search-icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <circle cx="11" cy="11" r="8"></circle>
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                     </svg>
-                    <input type="text" id="productSearchInput" class="sv-unified-search-input"
-                        placeholder="Cari car lift, tyre changer, spooring, balancer, compressor..." value="{{ request('q') }}"
-                        autocomplete="off">
+                    <input type="text" id="productSearchInput" class="sv-search-input"
+                           placeholder="Cari produk bengkel..." value="{{ request('q') }}" autocomplete="off">
                     <button type="button" id="productSearchClear" class="sv-search-clear" title="Hapus pencarian">
-                        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"
-                            viewBox="0 0 24 24">
+                        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <line x1="18" y1="6" x2="6" y2="18"></line>
                             <line x1="6" y1="6" x2="18" y2="18"></line>
                         </svg>
                     </button>
-                    <button type="submit" class="sv-unified-search-btn">
-                        <span>Cari</span>
-                        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                        </svg>
-                    </button>
                 </form>
             </div>
-        </div>
 
-        <div class="sv-grid-header">
-            <p class="sv-grid-count">
-                Menampilkan <strong>{{ $services->firstItem() ?? 0 }}-{{ $services->lastItem() ?? 0 }}</strong>
-                dari <strong>{{ $services->total() }}</strong> produk
-            </p>
-        </div>
-
-        <div class="sv-grid" id="productsGrid">
-            @include('services._items', ['services' => $services])
-        </div>
-
-        {{-- Infinite Scroll Sentinel & Loading Indicator --}}
-        <div id="infiniteSentinel" style="height: 20px; margin-top: 1.5rem;"></div>
-
-        {{-- Skeleton Shimmer Loading (Persis Layout Produk Asli, Mobile-Friendly) --}}
-        <div id="infiniteSkeleton" class="sv-skeleton-container" style="display: none;">
-            <div class="sv-skeleton-grid">
-                @for($k = 0; $k < 6; $k++)
-                    <div class="sv-skeleton-card">
-                        <div class="sv-skel-img sv-shimmer"></div>
-                        <div class="sv-skel-body">
-                            <div class="sv-skel-cat sv-shimmer"></div>
-                            <div class="sv-skel-title-1 sv-shimmer"></div>
-                            <div class="sv-skel-title-2 sv-shimmer"></div>
-                            <div class="sv-skel-desc-1 sv-shimmer"></div>
-                            <div class="sv-skel-desc-2 sv-shimmer"></div>
-                            <div class="sv-skel-link sv-shimmer"></div>
-                        </div>
-                    </div>
-                @endfor
+            <div class="sv-grid" id="productsGrid">
+                @include('services._items', ['services' => $services])
             </div>
-        </div>
 
-        <div id="infiniteEnd" class="sv-infinite-end"
-            style="{{ !$services->hasMorePages() && $services->total() > 0 ? 'display:flex;' : 'display:none;' }}">
-            <span>Semua produk telah ditampilkan</span>
+            <div id="infiniteSentinel" style="height: 20px; margin-top: 1.5rem;"></div>
+
+            <div id="infiniteSkeleton" style="display: none;">
+                <div class="sv-skeleton-grid">
+                    @for($k = 0; $k < 4; $k++)
+                        <div class="sv-skeleton-card">
+                            <div class="sv-skel-img sv-shimmer"></div>
+                            <div class="sv-skel-title sv-shimmer"></div>
+                            <div class="sv-skel-meta sv-shimmer"></div>
+                        </div>
+                    @endfor
+                </div>
+            </div>
+
+            <div id="infiniteEnd" class="sv-infinite-end"
+                style="{{ !$services->hasMorePages() && $services->total() > 0 ? 'display:flex;' : 'display:none;' }}">
+                <span>Semua produk telah ditampilkan</span>
+            </div>
         </div>
     </section>
 
-
     @push('scripts')
-
         <script>
             document.addEventListener('DOMContentLoaded', function () {
-                // 1. Kategori Dropdown Toggle
-                const catWrap = document.getElementById('svCategoryDropdown');
-                const catBtn = document.getElementById('svCatToggleBtn');
-                if (catWrap && catBtn) {
-                    catBtn.addEventListener('click', function (e) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        const isOpen = catWrap.classList.toggle('is-open');
-                        catBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-                    });
-                    document.addEventListener('click', function (e) {
-                        if (!catWrap.contains(e.target)) {
-                            catWrap.classList.remove('is-open');
-                            catBtn.setAttribute('aria-expanded', 'false');
-                        }
-                    });
-                }
-
-                // 2. INFINITE SCROLLING & LIVE SEARCH
                 const grid = document.getElementById('productsGrid');
                 const sentinel = document.getElementById('infiniteSentinel');
                 const skeleton = document.getElementById('infiniteSkeleton');
@@ -1379,7 +561,6 @@
                 let nextPageUrl = @json($services->nextPageUrl());
                 let isLoading = false;
                 let searchDebounceTimer = null;
-                let currentSearch = @json(request('q', ''));
 
                 function updateClearButton() {
                     if (searchClear && searchInput) {
@@ -1388,13 +569,10 @@
                 }
                 updateClearButton();
 
-                // Fetch products (for search or initial page reset)
                 window.triggerSearch = function () {
                     const query = searchInput ? searchInput.value.trim() : '';
-                    currentSearch = query;
                     updateClearButton();
 
-                    // Update browser URL query param without reload
                     const url = new URL(window.location.href);
                     if (query) {
                         url.searchParams.set('q', query);
@@ -1404,7 +582,6 @@
                     url.searchParams.delete('page');
                     window.history.replaceState({}, '', url.toString());
 
-                    // Perform AJAX request
                     url.searchParams.set('ajax', '1');
                     if (skeleton) skeleton.style.display = 'block';
                     if (endNotice) endNotice.style.display = 'none';
@@ -1449,7 +626,6 @@
                     });
                 }
 
-                // Infinite Scroll IntersectionObserver
                 function loadMoreProducts() {
                     if (!nextPageUrl || isLoading) return;
                     isLoading = true;
@@ -1506,7 +682,5 @@
                 }
             });
         </script>
-
     @endpush
-
 @endsection

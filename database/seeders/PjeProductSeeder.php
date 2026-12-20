@@ -253,6 +253,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'diesel timing light sincro ds88 (tachometer), peralatan tune up, panca jaya equipment, alat bengkel surabaya',
                 'order' => 1,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 1391,
             ],
             [
                 'name' => 'WHEEL ALIGNMENT 8 SENSOR (WIRELESS) HESHBON HA-710 (MESIN SPOORING 3D)',
@@ -266,6 +268,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'wheel alignment 8 sensor (wireless) heshbon ha-710 (mesin spooring 3d), mesin spooring / wheel alignment, panca jaya equipment, alat bengkel surabaya',
                 'order' => 2,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 1413,
             ],
             [
                 'name' => 'SPOORING / WHEEL ALIGNMENT 3D HESHBON HA-8000 (MESIN SPOORING 3D)',
@@ -279,6 +283,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'spooring / wheel alignment 3d heshbon ha-8000 (mesin spooring 3d), mesin spooring / wheel alignment, panca jaya equipment, alat bengkel surabaya',
                 'order' => 3,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 2608,
             ],
             [
                 'name' => 'OIL PUMP MANUAL',
@@ -292,6 +298,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'oil pump manual, peralatan oil & grease pumps, panca jaya equipment, alat bengkel surabaya',
                 'order' => 4,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 2227,
             ],
             [
                 'name' => 'AIR DRYER KERNEL (PERALATAN CAT MOBIL)',
@@ -305,6 +313,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'air dryer kernel (peralatan cat mobil), peralatan body repair, panca jaya equipment, alat bengkel surabaya',
                 'order' => 5,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 3332,
             ],
             [
                 'name' => 'BUBUT DISC BRAKE / ON CAR BRAKE DISC LATHE (TOOLS SET)',
@@ -318,6 +328,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'bubut disc brake / on car brake disc lathe (tools set), peralatan perbaikan ban, panca jaya equipment, alat bengkel surabaya',
                 'order' => 6,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 3504,
             ],
             [
                 'name' => 'BRAKE LATHE DISC & DRUM (553 GD) - DISC BRAKES',
@@ -331,6 +343,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'brake lathe disc & drum (553 gd) - disc brakes, peralatan bengkel otomotif, panca jaya equipment, alat bengkel surabaya',
                 'order' => 7,
                 'show_in_catalog' => true,
+                'rating' => 4.7,
+                'sold_count' => 3493,
             ],
             [
                 'name' => 'CHASSIS ROAD SIMULATOR - LIFT KIT KAKI KAKI MOBIL',
@@ -344,6 +358,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'chassis road simulator - lift kit kaki kaki mobil, peralatan bengkel otomotif, panca jaya equipment, alat bengkel surabaya',
                 'order' => 8,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 3244,
             ],
             [
                 'name' => 'ENERGY BOX - TOUMORI TOOLS SET',
@@ -357,6 +373,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'energy box - toumori tools set, air compressor, panca jaya equipment, alat bengkel surabaya',
                 'order' => 9,
                 'show_in_catalog' => true,
+                'rating' => 4.7,
+                'sold_count' => 2287,
             ],
             [
                 'name' => 'AIR HOSE REEL - TOOLS SET',
@@ -370,6 +388,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'air hose reel - tools set, air compressor, panca jaya equipment, alat bengkel surabaya',
                 'order' => 10,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 1759,
             ],
             [
                 'name' => 'HYDRAULIC STRUT SPRING COMPRESSOR (SPRING KOMPRESOR)',
@@ -383,6 +403,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'hydraulic strut spring compressor (spring kompresor), peralatan hidrolik, panca jaya equipment, alat bengkel surabaya',
                 'order' => 11,
                 'show_in_catalog' => true,
+                'rating' => 5.0,
+                'sold_count' => 2964,
             ],
             [
                 'name' => 'HYDRAULIC PRESS (MESIN PRESS HIDROLIK)',
@@ -396,6 +418,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'hydraulic press (mesin press hidrolik), peralatan hidrolik, panca jaya equipment, alat bengkel surabaya',
                 'order' => 12,
                 'show_in_catalog' => true,
+                'rating' => 4.9,
+                'sold_count' => 2067,
             ],
             [
                 'name' => 'Oil Suction & Drainer 72 Liter 3197-W',
@@ -409,6 +433,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'oil suction & drainer 72 liter 3197-w, peralatan oil & grease pumps, panca jaya equipment, alat bengkel surabaya',
                 'order' => 13,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 1717,
             ],
             [
                 'name' => 'TIRE CHANGER CAR AND MOTOR - MESIN PEMBUKA BAN',
@@ -422,6 +448,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'tire changer car and motor - mesin pembuka ban, mesin pembuka ban / tyre changer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 14,
                 'show_in_catalog' => true,
+                'rating' => 4.9,
+                'sold_count' => 1323,
             ],
             [
                 'name' => 'TWO POST LIFT CLEAR BASE FRAME SBE-40 (LIFT SERVICE KENDARAAN)',
@@ -435,6 +463,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'two post lift clear base frame sbe-40 (lift service kendaraan), two post lift, panca jaya equipment, alat bengkel surabaya',
                 'order' => 15,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 1532,
             ],
             [
                 'name' => 'LEAK DETECTOR - HANATECH (TOOLS SET)',
@@ -448,6 +478,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'leak detector - hanatech (tools set), peralatan tune up, panca jaya equipment, alat bengkel surabaya',
                 'order' => 16,
                 'show_in_catalog' => false,
+                'rating' => 5.0,
+                'sold_count' => 3268,
             ],
             [
                 'name' => 'SPOORING / WHEEL ALIGNMENT 3D LAWRENCE X-58 (MESIN SPOORING 3D)',
@@ -461,6 +493,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'spooring / wheel alignment 3d lawrence x-58 (mesin spooring 3d), mesin spooring / wheel alignment, panca jaya equipment, alat bengkel surabaya',
                 'order' => 17,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 1955,
             ],
             [
                 'name' => 'ENGINE STAND (STAND DUDUKAN MESIN UNTUK OVERHAUL/TOOLS SET)',
@@ -474,6 +508,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'engine stand (stand dudukan mesin untuk overhaul/tools set), peralatan hidrolik, panca jaya equipment, alat bengkel surabaya',
                 'order' => 18,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 1132,
             ],
             [
                 'name' => 'INFRARED LAMP + STAND FOR BODY REPAIR',
@@ -487,6 +523,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'infrared lamp + stand for body repair, peralatan bengkel otomotif, panca jaya equipment, alat bengkel surabaya',
                 'order' => 19,
                 'show_in_catalog' => true,
+                'rating' => 4.7,
+                'sold_count' => 2054,
             ],
             [
                 'name' => 'NITROGEN GENERATOR FS-8000 (POMPA GAS NITROGEN TRUK/BUS)',
@@ -500,6 +538,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'nitrogen generator fs-8000 (pompa gas nitrogen truk/bus), pompa nitrogen / nitrogen generator, panca jaya equipment, alat bengkel surabaya',
                 'order' => 20,
                 'show_in_catalog' => true,
+                'rating' => 4.9,
+                'sold_count' => 1309,
             ],
             [
                 'name' => 'TOOLS TROLLEY CABINET',
@@ -513,6 +553,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'tools trolley cabinet, peralatan tune up, panca jaya equipment, alat bengkel surabaya',
                 'order' => 21,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 1246,
             ],
             [
                 'name' => 'STEMPEL BAN /TIRE BRANDING (STEMPEL BAN TRUK/MOBIL)',
@@ -526,6 +568,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'stempel ban /tire branding (stempel ban truk/mobil), peralatan perbaikan ban, panca jaya equipment, alat bengkel surabaya',
                 'order' => 22,
                 'show_in_catalog' => true,
+                'rating' => 5.0,
+                'sold_count' => 3856,
             ],
             [
                 'name' => 'ALAT UJI EMISI GAS BUANG KNDARAAN BERMOTOR 4GAS ANALYZER HESHBON HG520',
@@ -539,6 +583,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'alat uji emisi gas buang kndaraan bermotor 4gas analyzer heshbon hg520, peralatan tune up, panca jaya equipment, alat bengkel surabaya',
                 'order' => 23,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 2076,
             ],
             [
                 'name' => 'NITROGEN GENERATOR FS-4000 (POMPA NITROGEN)',
@@ -552,6 +598,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'nitrogen generator fs-4000 (pompa nitrogen), pompa nitrogen / nitrogen generator, panca jaya equipment, alat bengkel surabaya',
                 'order' => 24,
                 'show_in_catalog' => true,
+                'rating' => 4.7,
+                'sold_count' => 2529,
             ],
             [
                 'name' => 'ATF EXCHANGER (OLI TRANSMISI MATIC)-KERNEL (PERKAKAS BENGKEL)',
@@ -565,6 +613,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'atf exchanger (oli transmisi matic)-kernel (perkakas bengkel), peralatan oil & grease pumps, panca jaya equipment, alat bengkel surabaya',
                 'order' => 25,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 1851,
             ],
             [
                 'name' => 'TWO POST LIFT BASE FRAME EAGLE LIFT SAE-40 (LIFT MOBIL)',
@@ -578,6 +628,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'two post lift base frame eagle lift sae-40 (lift mobil), two post lift, panca jaya equipment, alat bengkel surabaya',
                 'order' => 26,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 1653,
             ],
             [
                 'name' => 'ENGINE CRANE CAP. 2 TON (TOOLS SET)',
@@ -591,6 +643,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'engine crane cap. 2 ton (tools set), peralatan hidrolik, panca jaya equipment, alat bengkel surabaya',
                 'order' => 27,
                 'show_in_catalog' => true,
+                'rating' => 4.9,
+                'sold_count' => 1072,
             ],
             [
                 'name' => 'DIGITAL TIRE INFLATOR HESHBON HT-110 (POMPA BAN & VELG MOBIL)',
@@ -604,6 +658,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'digital tire inflator heshbon ht-110 (pompa ban & velg mobil), peralatan bengkel otomotif, panca jaya equipment, alat bengkel surabaya',
                 'order' => 28,
                 'show_in_catalog' => true,
+                'rating' => 4.9,
+                'sold_count' => 3280,
             ],
             [
                 'name' => 'TIRE CHANGER-ALAT BONGKAR PASANG BAN (PERKAKAS BENGKEL)',
@@ -617,6 +673,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'tire changer-alat bongkar pasang ban (perkakas bengkel), mesin pembuka ban / tyre changer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 29,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 2003,
             ],
             [
                 'name' => 'Engine Cooling System Cleaning DC-600XD - Pembersih sistem pendingin',
@@ -630,6 +688,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'engine cooling system cleaning dc-600xd - pembersih sistem pendingin, air conditioning system, panca jaya equipment, alat bengkel surabaya',
                 'order' => 30,
                 'show_in_catalog' => true,
+                'rating' => 4.9,
+                'sold_count' => 1418,
             ],
             [
                 'name' => 'ATF Exchanger DT-800XA - Oli Transmisi Matic',
@@ -643,6 +703,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'atf exchanger dt-800xa - oli transmisi matic, peralatan oil & grease pumps, panca jaya equipment, alat bengkel surabaya',
                 'order' => 31,
                 'show_in_catalog' => true,
+                'rating' => 4.7,
+                'sold_count' => 2263,
             ],
             [
                 'name' => 'FINISH BALANCE CEMB L-88 (MESIN BALANCING RODA MOBIL)',
@@ -656,6 +718,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'finish balance cemb l-88 (mesin balancing roda mobil), mesin balancing / wheel balancer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 32,
                 'show_in_catalog' => true,
+                'rating' => 4.7,
+                'sold_count' => 1748,
             ],
             [
                 'name' => 'PART WASHER 40 GALLON (TEMPAT PEMBERSIH PERALATAN & SPAREPART)',
@@ -669,6 +733,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'part washer 40 gallon (tempat pembersih peralatan & sparepart), peralatan oil & grease pumps, panca jaya equipment, alat bengkel surabaya',
                 'order' => 33,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 2157,
             ],
             [
                 'name' => 'CAR WHEEL BALANCING CEMB C-71 EVO (MESIN BALANCING RODA MOBIL)',
@@ -682,6 +748,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'car wheel balancing cemb c-71 evo (mesin balancing roda mobil), mesin balancing / wheel balancer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 34,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 2937,
             ],
             [
                 'name' => 'CAMBER CASTER & KINGPIN GAUGE (CCKG) BAN & VELG MOBIL',
@@ -695,6 +763,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'camber caster & kingpin gauge (cckg) ban & velg mobil, peralatan perbaikan ban, panca jaya equipment, alat bengkel surabaya',
                 'order' => 35,
                 'show_in_catalog' => false,
+                'rating' => 4.7,
+                'sold_count' => 1960,
             ],
             [
                 'name' => 'MID RISE LIFT (LIFT MOBIL)',
@@ -708,6 +778,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'mid rise lift (lift mobil), two post lift, panca jaya equipment, alat bengkel surabaya',
                 'order' => 36,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 1592,
             ],
             [
                 'name' => 'PNEUMATIC TIRE SPREADER (REPAIR BAN & VELG MOBIL)',
@@ -721,6 +793,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'pneumatic tire spreader (repair ban & velg mobil), peralatan perbaikan ban, panca jaya equipment, alat bengkel surabaya',
                 'order' => 37,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 2479,
             ],
             [
                 'name' => 'AIR COMPRESSOR KOHANDS (KOMPRESOR UDARA BENGKEL)',
@@ -734,6 +808,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'air compressor (kompresor), air compressor, panca jaya equipment, alat bengkel surabaya',
                 'order' => 38,
                 'show_in_catalog' => true,
+                'rating' => 4.9,
+                'sold_count' => 3216,
             ],
             [
                 'name' => 'ALAT UJI EMISI GAS BUANG KNDARAAN BERMOTOR 2GAS ANALYZER HESHBON HG510',
@@ -747,6 +823,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'alat uji emisi gas buang kndaraan bermotor 2gas analyzer heshbon hg510, peralatan tune up, panca jaya equipment, alat bengkel surabaya',
                 'order' => 39,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 2490,
             ],
             [
                 'name' => 'DIESEL SMOKE OPACITY HESHBON HD-410 (DETEKTOR GAS BUANG DIESEL)',
@@ -760,6 +838,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'diesel smoke opacity heshbon hd-410 (detektor gas buang diesel), peralatan tune up, panca jaya equipment, alat bengkel surabaya',
                 'order' => 40,
                 'show_in_catalog' => true,
+                'rating' => 4.7,
+                'sold_count' => 3216,
             ],
             [
                 'name' => 'MINI SCISSOR LIFT HESHBON HL-32X INGROUND (LIFT PERBAIKAN MOBIL)',
@@ -773,6 +853,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'mini scissor lift heshbon hl-32x inground (lift perbaikan mobil), scissor lift, panca jaya equipment, alat bengkel surabaya',
                 'order' => 41,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 2476,
             ],
             [
                 'name' => 'Air conditioner inside cleaning of car Greens DK-900XD',
@@ -786,6 +868,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'air conditioner inside cleaning of car greens dk-900xd, air conditioning system, panca jaya equipment, alat bengkel surabaya',
                 'order' => 42,
                 'show_in_catalog' => true,
+                'rating' => 4.9,
+                'sold_count' => 1630,
             ],
             [
                 'name' => 'Engine Fuel System Cleaning Machine(five-in-one Greens DF-888XD',
@@ -799,6 +883,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'engine fuel system cleaning machine(five-in-one greens df-888xd, peralatan bengkel otomotif, panca jaya equipment, alat bengkel surabaya',
                 'order' => 43,
                 'show_in_catalog' => true,
+                'rating' => 4.7,
+                'sold_count' => 1727,
             ],
             [
                 'name' => 'TIMING LIGHT - OKUDA / JOHSAI (JEPANG) (LAMPU & PERLENGKAPANNYA)',
@@ -812,6 +898,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'timing light - okuda / johsai (jepang) (lampu & perlengkapannya), peralatan tune up, panca jaya equipment, alat bengkel surabaya',
                 'order' => 44,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 1846,
             ],
             [
                 'name' => 'CAR WHEEL BALANCING HESHBON HW-113 (BALANCING MOBIL)',
@@ -825,6 +913,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'car wheel balancing heshbon hw-113 (balancing mobil), mesin balancing / wheel balancer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 45,
                 'show_in_catalog' => false,
+                'rating' => 5.0,
+                'sold_count' => 1116,
             ],
             [
                 'name' => 'High Pressure Cleaner CNP | Steam Cleaner',
@@ -838,6 +928,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'high pressure cleaner cnp | steam cleaner, peralatan cuci mobil motor, panca jaya equipment, alat bengkel surabaya',
                 'order' => 46,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 1103,
             ],
             [
                 'name' => 'Snow Wash Tank Stainless Steel 40L',
@@ -851,6 +943,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'snow wash tank stainless steel 40l, peralatan cuci mobil motor, panca jaya equipment, alat bengkel surabaya',
                 'order' => 47,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 2927,
             ],
             [
                 'name' => 'NITROGEN GENERATOR FS-6000 (POMPA NITROGEN)',
@@ -864,6 +958,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'nitrogen generator fs-6000 (pompa nitrogen), pompa nitrogen / nitrogen generator, panca jaya equipment, alat bengkel surabaya',
                 'order' => 48,
                 'show_in_catalog' => true,
+                'rating' => 4.7,
+                'sold_count' => 3284,
             ],
             [
                 'name' => 'IMPACT BEAD BREAKERS (PERALATAN PERBAIKAN BAN & VELG MOBIL)',
@@ -877,6 +973,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'impact bead breakers (peralatan perbaikan ban & velg mobil), peralatan perbaikan ban, panca jaya equipment, alat bengkel surabaya',
                 'order' => 49,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 3651,
             ],
             [
                 'name' => 'SPECIAL TOOLS YAMAHA (SPAREPART MOTOR)',
@@ -890,6 +988,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'special tools yamaha (sparepart motor), peralatan bengkel otomotif, panca jaya equipment, alat bengkel surabaya',
                 'order' => 50,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 2278,
             ],
             [
                 'name' => 'SPOT WELDING AUTO REPAIR MACHINE PORTABLE KERNEL KL-155014A(TOOLS SET)',
@@ -903,6 +1003,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'spot welding auto repair machine portable kernel kl-155014a(tools set), peralatan body repair, panca jaya equipment, alat bengkel surabaya',
                 'order' => 51,
                 'show_in_catalog' => false,
+                'rating' => 4.7,
+                'sold_count' => 2298,
             ],
             [
                 'name' => 'ENGINE SUPPORT (TOOLS SET)',
@@ -916,6 +1018,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'engine support (tools set), peralatan hidrolik, panca jaya equipment, alat bengkel surabaya',
                 'order' => 52,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 2004,
             ],
             [
                 'name' => 'Alat alat Bengkel',
@@ -929,6 +1033,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'alat alat bengkel, peralatan bengkel otomotif, panca jaya equipment, alat bengkel surabaya',
                 'order' => 53,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 2233,
             ],
             [
                 'name' => 'Alat Bengkel Sepeda Motor',
@@ -942,6 +1048,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'alat bengkel sepeda motor, peralatan bengkel otomotif, panca jaya equipment, alat bengkel surabaya',
                 'order' => 54,
                 'show_in_catalog' => false,
+                'rating' => 5.0,
+                'sold_count' => 2945,
             ],
             [
                 'name' => 'Alat Perbengkelan Surabaya',
@@ -955,6 +1063,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'alat perbengkelan surabaya, peralatan bengkel otomotif, panca jaya equipment, alat bengkel surabaya',
                 'order' => 55,
                 'show_in_catalog' => false,
+                'rating' => 5.0,
+                'sold_count' => 2812,
             ],
             [
                 'name' => 'ALAT TAMBAL BAN DALAM LISTRIK',
@@ -968,6 +1078,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'alat tambal ban dalam listrik, peralatan perbaikan ban, panca jaya equipment, alat bengkel surabaya',
                 'order' => 56,
                 'show_in_catalog' => false,
+                'rating' => 5.0,
+                'sold_count' => 3326,
             ],
             [
                 'name' => 'Peralatan Tangan Bengkel Otomotif',
@@ -981,6 +1093,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'peralatan tangan bengkel otomotif, peralatan bengkel otomotif, panca jaya equipment, alat bengkel surabaya',
                 'order' => 57,
                 'show_in_catalog' => false,
+                'rating' => 5.0,
+                'sold_count' => 1155,
             ],
             [
                 'name' => 'TRAINER OTOMOTIF UNTUK SMK / BLK',
@@ -994,6 +1108,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'trainer otomotif untuk smk / blk, peralatan tune up, panca jaya equipment, alat bengkel surabaya',
                 'order' => 58,
                 'show_in_catalog' => false,
+                'rating' => 5.0,
+                'sold_count' => 3254,
             ],
             [
                 'name' => 'TWO POST LIFT CLEAR BASE HESHBON HL-26K (LIFT PERBAIKAN MOBIL)',
@@ -1007,6 +1123,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'two post lift clear base heshbon hl-26k (lift perbaikan mobil), two post lift, panca jaya equipment, alat bengkel surabaya',
                 'order' => 59,
                 'show_in_catalog' => true,
+                'rating' => 5.0,
+                'sold_count' => 3544,
             ],
             [
                 'name' => 'TUBELESS TRUCK DEMOUNTING TOOLS SET',
@@ -1020,6 +1138,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'tubeless truck demounting tools set, peralatan perbaikan ban, panca jaya equipment, alat bengkel surabaya',
                 'order' => 60,
                 'show_in_catalog' => true,
+                'rating' => 4.9,
+                'sold_count' => 2559,
             ],
             [
                 'name' => 'Peralatan Bengkel Otomotif',
@@ -1033,6 +1153,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'peralatan bengkel otomotif, peralatan bengkel otomotif, panca jaya equipment, alat bengkel surabaya',
                 'order' => 61,
                 'show_in_catalog' => false,
+                'rating' => 4.7,
+                'sold_count' => 2288,
             ],
             [
                 'name' => 'Peralatan Praktek SMK Otomotif',
@@ -1046,6 +1168,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'peralatan praktek smk otomotif, peralatan bengkel otomotif, panca jaya equipment, alat bengkel surabaya',
                 'order' => 62,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 3263,
             ],
             [
                 'name' => 'Peralatan Bengkel',
@@ -1059,6 +1183,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'peralatan bengkel, peralatan bengkel otomotif, panca jaya equipment, alat bengkel surabaya',
                 'order' => 63,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 1369,
             ],
             [
                 'name' => 'SCISSOR LIFT-MIRAGE LIFT MS-35 (LIFT PERBAIKAN/SPOORING MOBIL)',
@@ -1072,6 +1198,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'scissor lift-mirage lift ms-35 (lift perbaikan/spooring mobil), scissor lift, panca jaya equipment, alat bengkel surabaya',
                 'order' => 64,
                 'show_in_catalog' => true,
+                'rating' => 4.7,
+                'sold_count' => 2983,
             ],
             [
                 'name' => 'INJECTOR CLEANER & ANALYZER (TOOLS SET)',
@@ -1085,6 +1213,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'injector cleaner & analyzer (tools set), peralatan tune up, panca jaya equipment, alat bengkel surabaya',
                 'order' => 65,
                 'show_in_catalog' => true,
+                'rating' => 4.9,
+                'sold_count' => 1707,
             ],
             [
                 'name' => 'RAASM Air Operated Oil Drain & Suction - Alat Sedot Oli',
@@ -1098,6 +1228,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'raasm air operated oil drain & suction - alat sedot oli, peralatan oil & grease pumps, panca jaya equipment, alat bengkel surabaya',
                 'order' => 66,
                 'show_in_catalog' => true,
+                'rating' => 4.7,
+                'sold_count' => 3862,
             ],
             [
                 'name' => 'RAASM Oil Dispenser Pneumatic Wheel Mounted 33024 - Pompa Oli',
@@ -1111,6 +1243,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'raasm oil dispenser pneumatic wheel mounted 33024 - pompa oli, peralatan oil & grease pumps, panca jaya equipment, alat bengkel surabaya',
                 'order' => 67,
                 'show_in_catalog' => true,
+                'rating' => 4.9,
+                'sold_count' => 2918,
             ],
             [
                 'name' => 'Oil Suction & Oil Drain 72 Liter 3194 - Pompa Oli',
@@ -1124,6 +1258,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'oil suction & oil drain 72 liter 3194 - pompa oli, peralatan oil & grease pumps, panca jaya equipment, alat bengkel surabaya',
                 'order' => 68,
                 'show_in_catalog' => true,
+                'rating' => 4.7,
+                'sold_count' => 1933,
             ],
             [
                 'name' => 'REFRIGERANT RECYCLER HESHBON HR-375 (RECYCLE AC TOOLS SET)',
@@ -1137,6 +1273,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'refrigerant recycler heshbon hr-375 (recycle ac tools set), air conditioning system, panca jaya equipment, alat bengkel surabaya',
                 'order' => 69,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 1476,
             ],
             [
                 'name' => 'Car Wheel Balancing Cemb ER-60PRO (Mesin Balancing)',
@@ -1150,6 +1288,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'car wheel balancing cemb er-60pro (mesin balancing), mesin balancing / wheel balancer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 70,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 1812,
             ],
             [
                 'name' => 'CAR WHEEL BALANCING HESHBON HW-102B (MESIN BALANCING RODA MOBIL)',
@@ -1163,6 +1303,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'car wheel balancing heshbon hw-102b (mesin balancing roda mobil), mesin balancing / wheel balancer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 71,
                 'show_in_catalog' => true,
+                'rating' => 4.9,
+                'sold_count' => 1183,
             ],
             [
                 'name' => 'WHEEL ALIGNMENT WIRE HESHBON HA-700 (MESIN SPOORING 3D)',
@@ -1176,6 +1318,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'wheel alignment wire heshbon ha-700 (mesin spooring 3d), mesin spooring / wheel alignment, panca jaya equipment, alat bengkel surabaya',
                 'order' => 72,
                 'show_in_catalog' => false,
+                'rating' => 5.0,
+                'sold_count' => 1291,
             ],
             [
                 'name' => 'DIGITAL TIRE INFLATOR HESHBON HT-115 (POMPA BAN & VELG MOBIL)',
@@ -1189,6 +1333,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'digital tire inflator heshbon ht-115 (pompa ban & velg mobil), peralatan bengkel otomotif, panca jaya equipment, alat bengkel surabaya',
                 'order' => 73,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 1904,
             ],
             [
                 'name' => 'Heshbon Wheel Balancer HW-130B',
@@ -1202,6 +1348,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'heshbon wheel balancer hw-130b, mesin balancing / wheel balancer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 74,
                 'show_in_catalog' => true,
+                'rating' => 4.9,
+                'sold_count' => 2051,
             ],
             [
                 'name' => 'Wheel Balancer B-608 Lawrence',
@@ -1215,6 +1363,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'wheel balancer b-608 lawrence, mesin balancing / wheel balancer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 75,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 3839,
             ],
             [
                 'name' => 'Medium Rise Mini ScissorLift SCR-6010C',
@@ -1228,6 +1378,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'medium rise mini scissorlift scr-6010c, scissor lift, panca jaya equipment, alat bengkel surabaya',
                 'order' => 76,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 2992,
             ],
             [
                 'name' => 'MINI SCISSOR LIFT',
@@ -1241,6 +1393,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'mini scissor lift, scissor lift, panca jaya equipment, alat bengkel surabaya',
                 'order' => 77,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 3881,
             ],
             [
                 'name' => 'Scissor Lift SCR-6109',
@@ -1254,6 +1408,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'scissor lift scr-6109, scissor lift, panca jaya equipment, alat bengkel surabaya',
                 'order' => 78,
                 'show_in_catalog' => true,
+                'rating' => 4.7,
+                'sold_count' => 3353,
             ],
             [
                 'name' => 'Scissor Lift Mirage SCR-6108',
@@ -1267,6 +1423,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'scissor lift mirage scr-6108, scissor lift, panca jaya equipment, alat bengkel surabaya',
                 'order' => 79,
                 'show_in_catalog' => true,
+                'rating' => 4.9,
+                'sold_count' => 1028,
             ],
             [
                 'name' => 'FOUR POST LIFT (LIFT MOBIL)',
@@ -1280,6 +1438,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'four post lift (lift mobil), four post lift, panca jaya equipment, alat bengkel surabaya',
                 'order' => 80,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 2421,
             ],
             [
                 'name' => 'FOUR POST LIFT HESHBON HL-3300W (LIFT MOBIL)',
@@ -1293,6 +1453,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'four post lift heshbon hl-3300w (lift mobil), four post lift, panca jaya equipment, alat bengkel surabaya',
                 'order' => 81,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 2094,
             ],
             [
                 'name' => 'FOUR POST LIFT HESHBON HL-46H (LIFT MOBIL)',
@@ -1306,6 +1468,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'four post lift heshbon hl-46h (lift mobil), four post lift, panca jaya equipment, alat bengkel surabaya',
                 'order' => 82,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 1576,
             ],
             [
                 'name' => 'Tire Changer Truck - Heshbon HT-56HB',
@@ -1319,6 +1483,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'tire changer truck - heshbon ht-56hb, mesin pembuka ban / tyre changer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 83,
                 'show_in_catalog' => true,
+                'rating' => 4.9,
+                'sold_count' => 1416,
             ],
             [
                 'name' => 'Tire Changer - Alat Pengganti Ban X-102',
@@ -1332,6 +1498,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'tire changer - alat pengganti ban x-102, mesin pembuka ban / tyre changer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 84,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 3620,
             ],
             [
                 'name' => 'TIRE CHANGER + 2 ASSISTANT - HESHBON HT-230 (ALAT GANTI BAN MOBIL)',
@@ -1345,6 +1513,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'tire changer + 2 assistant - heshbon ht-230 (alat ganti ban mobil), mesin pembuka ban / tyre changer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 85,
                 'show_in_catalog' => true,
+                'rating' => 5.0,
+                'sold_count' => 1417,
             ],
             [
                 'name' => 'TIRE CHANGER+ASSISTANT-HESHBON HT-220 (ALAT GANTI BAN MOBIL TOOLS SET)',
@@ -1358,6 +1528,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'tire changer+assistant-heshbon ht-220 (alat ganti ban mobil tools set), mesin pembuka ban / tyre changer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 86,
                 'show_in_catalog' => true,
+                'rating' => 4.9,
+                'sold_count' => 3007,
             ],
             [
                 'name' => 'TIRE CHANGER HESHBON HT-210 (Mesin Pembuka Ban)',
@@ -1371,6 +1543,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'tire changer heshbon ht-210 (mesin pembuka ban), mesin pembuka ban / tyre changer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 87,
                 'show_in_catalog' => true,
+                'rating' => 4.7,
+                'sold_count' => 3537,
             ],
             [
                 'name' => 'TIRE CHANGER HESHBON HT-200',
@@ -1384,6 +1558,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'tire changer heshbon ht-200, mesin pembuka ban / tyre changer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 88,
                 'show_in_catalog' => true,
+                'rating' => 4.9,
+                'sold_count' => 3274,
             ],
             [
                 'name' => 'Digital Tire Inflator Kernel 103880W',
@@ -1397,6 +1573,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'digital tire inflator kernel 103880w, peralatan bengkel otomotif, panca jaya equipment, alat bengkel surabaya',
                 'order' => 89,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 3536,
             ],
             [
                 'name' => 'HIDROLIS PRESS (MESIN PRESS HIDROLIK)',
@@ -1410,6 +1588,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'hidrolis press (mesin press hidrolik), peralatan hidrolik, panca jaya equipment, alat bengkel surabaya',
                 'order' => 90,
                 'show_in_catalog' => false,
+                'rating' => 4.7,
+                'sold_count' => 1542,
             ],
             [
                 'name' => 'TRUCK TIRE CHANGER - HESHBON HT-300 (ALAT GANTI BAN TRUK KARGO / BUS)',
@@ -1423,6 +1603,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'truck tire changer - heshbon ht-300 (alat ganti ban truk kargo / bus), mesin pembuka ban / tyre changer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 91,
                 'show_in_catalog' => true,
+                'rating' => 4.9,
+                'sold_count' => 3572,
             ],
             [
                 'name' => 'ATF HESHBON HO-211/ ALAT GANTI OLI TRANSMISI MATIC TOOLS SET',
@@ -1436,6 +1618,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'atf heshbon ho-211/ alat ganti oli transmisi matic tools set, peralatan oil & grease pumps, panca jaya equipment, alat bengkel surabaya',
                 'order' => 92,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 1410,
             ],
             [
                 'name' => 'AIR COMPRESSOR SUPER POWER (KOMPRESOR UDARA BENGKEL)',
@@ -1449,6 +1633,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'air compressor (kompresor), air compressor, panca jaya equipment, alat bengkel surabaya',
                 'order' => 93,
                 'show_in_catalog' => true,
+                'rating' => 4.9,
+                'sold_count' => 3451,
             ],
             [
                 'name' => 'TOUCH SCREEN DIESEL PUMP TEST BENCH (ALAT TEST BOSCH PUMP) TOOLS SET',
@@ -1462,6 +1648,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'touch screen diesel pump test bench (alat test bosch pump) tools set, peralatan tune up, panca jaya equipment, alat bengkel surabaya',
                 'order' => 94,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 3096,
             ],
             [
                 'name' => 'Lift Cuci Mobil',
@@ -1475,6 +1663,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'lift cuci mobil, peralatan cuci mobil motor, panca jaya equipment, alat bengkel surabaya',
                 'order' => 95,
                 'show_in_catalog' => false,
+                'rating' => 4.7,
+                'sold_count' => 3566,
             ],
             [
                 'name' => 'DONGKRAK BUAYA BODY PANJANG (TOOLS SET)',
@@ -1488,6 +1678,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'dongkrak buaya body panjang (tools set), peralatan hidrolik, panca jaya equipment, alat bengkel surabaya',
                 'order' => 96,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 1399,
             ],
             [
                 'name' => 'Wheel Alignment LS8',
@@ -1501,6 +1693,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'wheel alignment ls8, mesin spooring / wheel alignment, panca jaya equipment, alat bengkel surabaya',
                 'order' => 97,
                 'show_in_catalog' => false,
+                'rating' => 4.7,
+                'sold_count' => 2076,
             ],
             [
                 'name' => 'TIRE BEAD SEATER - TIRE BAZOKA (ALAT REPAIR BAN)',
@@ -1514,6 +1708,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'tire bead seater - tire bazoka (alat repair ban), peralatan perbaikan ban, panca jaya equipment, alat bengkel surabaya',
                 'order' => 98,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 1361,
             ],
             [
                 'name' => 'CAR WHEEL BALANCING CEMB K-10 (BALANCING MOBIL 4WD/TOOLS SET)',
@@ -1527,6 +1723,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'car wheel balancing cemb k-10 (balancing mobil 4wd/tools set), mesin balancing / wheel balancer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 99,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 3055,
             ],
             [
                 'name' => 'TRUCK TIRE CHANGER - KERNEL (ALAT GANTI BAN TRUK KARGO/ BUS)',
@@ -1540,6 +1738,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'truck tire changer - kernel (alat ganti ban truk kargo/ bus), mesin pembuka ban / tyre changer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 100,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 1101,
             ],
             [
                 'name' => 'DOUBLE BLOWER EXHAUST HESHBON HPB-700 (PERALATAN CAT MOBIL)',
@@ -1553,6 +1753,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'double blower exhaust heshbon hpb-700 (peralatan cat mobil), peralatan body repair, panca jaya equipment, alat bengkel surabaya',
                 'order' => 101,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 3843,
             ],
             [
                 'name' => 'CAR WHEEL BALANCING CEMB C-73 EVO (MESIN BALANCING RODA MOBIL)',
@@ -1566,6 +1768,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'car wheel balancing cemb c-73 evo (mesin balancing roda mobil), mesin balancing / wheel balancer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 102,
                 'show_in_catalog' => false,
+                'rating' => 4.7,
+                'sold_count' => 1356,
             ],
             [
                 'name' => 'SPOORING / WHEEL ALIGNMENT 3D CEMB DWA-3400 (MESIN SPOORING 3D)',
@@ -1579,6 +1783,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'spooring / wheel alignment 3d cemb dwa-3400 (mesin spooring 3d), mesin spooring / wheel alignment, panca jaya equipment, alat bengkel surabaya',
                 'order' => 103,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 2062,
             ],
             [
                 'name' => 'Automatic Lubricating Oil System Cleaning Machine DL-700XD',
@@ -1592,6 +1798,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'automatic lubricating oil system cleaning machine dl-700xd, peralatan bengkel otomotif, panca jaya equipment, alat bengkel surabaya',
                 'order' => 104,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 1119,
             ],
             [
                 'name' => 'Kompresor',
@@ -1605,6 +1813,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'kompresor, air compressor, panca jaya equipment, alat bengkel surabaya',
                 'order' => 105,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 3792,
             ],
             [
                 'name' => 'SPOORING / WHEEL ALIGNMENT 3D LAWRENCE RS-6 (Mesin Spooring 3D)',
@@ -1618,6 +1828,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'spooring / wheel alignment 3d lawrence rs-6 (mesin spooring 3d), mesin spooring / wheel alignment, panca jaya equipment, alat bengkel surabaya',
                 'order' => 106,
                 'show_in_catalog' => false,
+                'rating' => 4.7,
+                'sold_count' => 1393,
             ],
             [
                 'name' => 'High Pressure Cleaner Densin C-170 (Steam Cleaner)',
@@ -1631,6 +1843,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'high pressure cleaner densin c-170 (steam cleaner), peralatan cuci mobil motor, panca jaya equipment, alat bengkel surabaya',
                 'order' => 107,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 2908,
             ],
             [
                 'name' => 'CAR WHEEL BALANCING HESHBON HW-125 (MESIN BALANCING RODA MOBIL)',
@@ -1644,6 +1858,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'car wheel balancing heshbon hw-125 (mesin balancing roda mobil), mesin balancing / wheel balancer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 108,
                 'show_in_catalog' => false,
+                'rating' => 5.0,
+                'sold_count' => 3509,
             ],
             [
                 'name' => 'SCISSOR LIFT HESHBON HL 52X (LIFT PERBAIKAN / SPOORING MOBIL)',
@@ -1657,6 +1873,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'scissor lift heshbon hl 52x (lift perbaikan / spooring mobil), mesin spooring / wheel alignment, panca jaya equipment, alat bengkel surabaya',
                 'order' => 109,
                 'show_in_catalog' => true,
+                'rating' => 4.9,
+                'sold_count' => 2269,
             ],
             [
                 'name' => 'SCISSOR LIFT HESHBON HL 51G (LIFT PERBAIKAN / SPOORING MOBIL)',
@@ -1670,6 +1888,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'scissor lift heshbon hl 51g (lift perbaikan / spooring mobil), mesin spooring / wheel alignment, panca jaya equipment, alat bengkel surabaya',
                 'order' => 110,
                 'show_in_catalog' => false,
+                'rating' => 4.7,
+                'sold_count' => 3795,
             ],
             [
                 'name' => 'SCISSOR LIFT HESHBON HL-53X (LIFT PERBAIKAN / SPOORING MOBIL)',
@@ -1683,6 +1903,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'scissor lift heshbon hl-53x (lift perbaikan / spooring mobil), mesin spooring / wheel alignment, panca jaya equipment, alat bengkel surabaya',
                 'order' => 111,
                 'show_in_catalog' => false,
+                'rating' => 4.7,
+                'sold_count' => 3829,
             ],
             [
                 'name' => 'BODY FRAME STRAIGHTNER 10 TON (PERALATAN BENGKEL & KAROSERI)',
@@ -1696,6 +1918,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'body frame straightner 10 ton (peralatan bengkel & karoseri), peralatan body repair, panca jaya equipment, alat bengkel surabaya',
                 'order' => 112,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 3638,
             ],
             [
                 'name' => 'Alat Ganti Ban Mobil',
@@ -1709,6 +1933,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'alat ganti ban mobil, mesin pembuka ban / tyre changer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 113,
                 'show_in_catalog' => false,
+                'rating' => 4.7,
+                'sold_count' => 3393,
             ],
             [
                 'name' => 'LEAK DETECTOR AC (AIR CONDITIONER)',
@@ -1722,6 +1948,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'leak detector ac (air conditioner), air conditioning system, panca jaya equipment, alat bengkel surabaya',
                 'order' => 114,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 3486,
             ],
             [
                 'name' => 'Mesin Balancing',
@@ -1735,6 +1963,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'mesin balancing, mesin balancing / wheel balancer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 115,
                 'show_in_catalog' => false,
+                'rating' => 4.7,
+                'sold_count' => 3742,
             ],
             [
                 'name' => 'TRUCK TIRE CHANGER - HESHBON HT-56 (ALAT GANTI BAN TRUK KARGO / BUS)',
@@ -1748,6 +1978,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'truck tire changer - heshbon ht-56 (alat ganti ban truk kargo / bus), mesin pembuka ban / tyre changer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 116,
                 'show_in_catalog' => false,
+                'rating' => 4.7,
+                'sold_count' => 1968,
             ],
             [
                 'name' => 'RADIATOR CUP TESTER SET (TOOLS SET)',
@@ -1761,6 +1993,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'radiator cup tester set (tools set), peralatan tune up, panca jaya equipment, alat bengkel surabaya',
                 'order' => 117,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 1857,
             ],
             [
                 'name' => 'SCISSOR LIFT HESHBON HL 52F (LIFT PERBAIKAN / SPOORING MOBIL)',
@@ -1774,6 +2008,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'scissor lift heshbon hl 52f (lift perbaikan / spooring mobil), mesin spooring / wheel alignment, panca jaya equipment, alat bengkel surabaya',
                 'order' => 118,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 1301,
             ],
             [
                 'name' => 'TRANSMISION JACK STAND TYPE (DONGKRAK TRANSMISI)',
@@ -1787,6 +2023,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'transmision jack stand type (dongkrak transmisi), peralatan hidrolik, panca jaya equipment, alat bengkel surabaya',
                 'order' => 119,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 3540,
             ],
             [
                 'name' => 'CAR WHEEL BALANCING CEMB ER-80 (BALANCING MOBIL/TOOLS SET)',
@@ -1800,6 +2038,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'car wheel balancing cemb er-80 (balancing mobil/tools set), mesin balancing / wheel balancer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 120,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 1488,
             ],
             [
                 'name' => 'BRAKE FLUID EXCHANGER (TOOLS SET)',
@@ -1813,6 +2053,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'brake fluid exchanger (tools set), peralatan oil & grease pumps, panca jaya equipment, alat bengkel surabaya',
                 'order' => 121,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 3409,
             ],
             [
                 'name' => 'Mesin Pembuka Ban',
@@ -1826,6 +2068,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'mesin pembuka ban, mesin pembuka ban / tyre changer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 122,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 1743,
             ],
             [
                 'name' => 'HIGH PRESSURE CLEANER GRUNDFOS (ALAT SEMPROT UNTUK CUCI MOBIL)',
@@ -1839,6 +2083,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'high pressure cleaner grundfos (alat semprot untuk cuci mobil), peralatan cuci mobil motor, panca jaya equipment, alat bengkel surabaya',
                 'order' => 123,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 3128,
             ],
             [
                 'name' => 'Lift Cuci Mobil (Jack Rotary Model H-Beam)',
@@ -1852,6 +2098,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'lift cuci mobil (jack rotary model h-beam), peralatan cuci mobil motor, panca jaya equipment, alat bengkel surabaya',
                 'order' => 124,
                 'show_in_catalog' => true,
+                'rating' => 4.9,
+                'sold_count' => 3238,
             ],
             [
                 'name' => 'TRANSMISSION JACK FLOOR TYPE (DONGKRAK TRANSMISI)',
@@ -1865,6 +2113,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'transmission jack floor type (dongkrak transmisi), peralatan hidrolik, panca jaya equipment, alat bengkel surabaya',
                 'order' => 125,
                 'show_in_catalog' => false,
+                'rating' => 4.7,
+                'sold_count' => 2268,
             ],
             [
                 'name' => 'TWO POST LIFT BASE FRAME HESHBON HL-25H (LIFT MOBIL)',
@@ -1878,6 +2128,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'two post lift base frame heshbon hl-25h (lift mobil), two post lift, panca jaya equipment, alat bengkel surabaya',
                 'order' => 126,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 3017,
             ],
             [
                 'name' => 'Engine Tune Up (Sparepart Mobil)',
@@ -1891,6 +2143,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'engine tune up (sparepart mobil), peralatan tune up, panca jaya equipment, alat bengkel surabaya',
                 'order' => 127,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 1742,
             ],
             [
                 'name' => 'SPOT WELDING AUTO REPAIR MACHINE KERNEL KL-155016A PERALATAN CAT MOBIL',
@@ -1904,6 +2158,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'spot welding auto repair machine kernel kl-155016a peralatan cat mobil, peralatan body repair, panca jaya equipment, alat bengkel surabaya',
                 'order' => 128,
                 'show_in_catalog' => true,
+                'rating' => 4.8,
+                'sold_count' => 2098,
             ],
             [
                 'name' => 'TWO POST LIFT CLEAR BASE FRAME HESHBON HL-27M (LIFT MOBIL)',
@@ -1917,6 +2173,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'two post lift clear base frame heshbon hl-27m (lift mobil), two post lift, panca jaya equipment, alat bengkel surabaya',
                 'order' => 129,
                 'show_in_catalog' => false,
+                'rating' => 5.0,
+                'sold_count' => 2230,
             ],
             [
                 'name' => 'BATTERY CHARGER & STARTING (SPAREPART MOBIL)',
@@ -1930,6 +2188,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'battery charger & starting (sparepart mobil), peralatan tune up, panca jaya equipment, alat bengkel surabaya',
                 'order' => 130,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 1381,
             ],
             [
                 'name' => 'MINI SCISSOR LIFT HESHBON HL-32X ABOVE GROUND (LIFT PERBAIKAN MOBIL)',
@@ -1943,6 +2203,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'mini scissor lift heshbon hl-32x above ground (lift perbaikan mobil), scissor lift, panca jaya equipment, alat bengkel surabaya',
                 'order' => 131,
                 'show_in_catalog' => true,
+                'rating' => 4.9,
+                'sold_count' => 1038,
             ],
             [
                 'name' => 'CAR WHEEL BALANCING HESHBON HW-105 (MESIN BALANCING RODA MOBIL)',
@@ -1956,6 +2218,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'car wheel balancing heshbon hw-105 (mesin balancing roda mobil), mesin balancing / wheel balancer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 132,
                 'show_in_catalog' => false,
+                'rating' => 4.7,
+                'sold_count' => 3014,
             ],
             [
                 'name' => 'REFRIGERANT RECYCLER HESHBON HR-371 (RECYCLE AC TOOLS SET)',
@@ -1969,6 +2233,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'refrigerant recycler heshbon hr-371 (recycle ac tools set), air conditioning system, panca jaya equipment, alat bengkel surabaya',
                 'order' => 133,
                 'show_in_catalog' => false,
+                'rating' => 4.7,
+                'sold_count' => 3885,
             ],
             [
                 'name' => 'Peralatan Cuci Mobil dan Motor',
@@ -1982,6 +2248,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'peralatan cuci mobil dan motor, peralatan cuci mobil motor, panca jaya equipment, alat bengkel surabaya',
                 'order' => 134,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 3462,
             ],
             [
                 'name' => 'Automatic Car Wash | Steam Cleaner',
@@ -1995,6 +2263,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'automatic car wash | steam cleaner, peralatan cuci mobil motor, panca jaya equipment, alat bengkel surabaya',
                 'order' => 135,
                 'show_in_catalog' => false,
+                'rating' => 4.7,
+                'sold_count' => 3495,
             ],
             [
                 'name' => 'SPESIAL TOOLS HONDA',
@@ -2008,6 +2278,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'spesial tools honda, peralatan bengkel otomotif, panca jaya equipment, alat bengkel surabaya',
                 'order' => 136,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 3570,
             ],
             [
                 'name' => 'SPOORING / WHEEL ALIGNMENT 3D LAWRENCE RS-8 (MESIN SPOORING 3D)',
@@ -2021,6 +2293,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'spooring / wheel alignment 3d lawrence rs-8 (mesin spooring 3d), mesin spooring / wheel alignment, panca jaya equipment, alat bengkel surabaya',
                 'order' => 137,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 3844,
             ],
             [
                 'name' => 'LIFTING GARAGE EQUIPMENT',
@@ -2034,6 +2308,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'lifting garage equipment, peralatan hidrolik, panca jaya equipment, alat bengkel surabaya',
                 'order' => 138,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 1378,
             ],
             [
                 'name' => 'ALL PRODUCT TIRE REPAIR',
@@ -2047,6 +2323,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'all product tire repair, peralatan perbaikan ban, panca jaya equipment, alat bengkel surabaya',
                 'order' => 139,
                 'show_in_catalog' => true,
+                'rating' => 5.0,
+                'sold_count' => 2781,
             ],
             [
                 'name' => 'Lift Motor - Motocycle Wash Lift',
@@ -2060,6 +2338,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'lift motor - motocycle wash lift, peralatan cuci mobil motor, panca jaya equipment, alat bengkel surabaya',
                 'order' => 140,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 3344,
             ],
             [
                 'name' => 'AIR COMPRESSOR PUMA (KOMPRESOR UDARA BENGKEL)',
@@ -2073,6 +2353,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'air compressor (kompresor), air compressor, panca jaya equipment, alat bengkel surabaya',
                 'order' => 141,
                 'show_in_catalog' => true,
+                'rating' => 4.9,
+                'sold_count' => 2292,
             ],
             [
                 'name' => 'LIFT PERBAIKAN SEPEDA MOTOR (MOTORCYCLE LIFT/LIFT MOTOR)',
@@ -2086,6 +2368,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'lift perbaikan sepeda motor (motorcycle lift/lift motor), peralatan bengkel otomotif, panca jaya equipment, alat bengkel surabaya',
                 'order' => 142,
                 'show_in_catalog' => true,
+                'rating' => 4.7,
+                'sold_count' => 1999,
             ],
             [
                 'name' => 'OIL PUMP & GREASE PUMPS MANUAL',
@@ -2099,6 +2383,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'oil pump & grease pumps manual, peralatan oil & grease pumps, panca jaya equipment, alat bengkel surabaya',
                 'order' => 143,
                 'show_in_catalog' => false,
+                'rating' => 5.0,
+                'sold_count' => 2947,
             ],
             [
                 'name' => 'BODY REPAIR KIT 10 TON  (TOOLS SET)',
@@ -2112,6 +2398,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'body repair kit 10 ton  (tools set), peralatan body repair, panca jaya equipment, alat bengkel surabaya',
                 'order' => 144,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 3665,
             ],
             [
                 'name' => 'ULTRASCOPE (DIGITAL COUNTER)',
@@ -2125,6 +2413,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'ultrascope (digital counter), peralatan tune up, panca jaya equipment, alat bengkel surabaya',
                 'order' => 145,
                 'show_in_catalog' => false,
+                'rating' => 5.0,
+                'sold_count' => 3331,
             ],
             [
                 'name' => 'SPECIAL TOOLS SUZUKI (SPAREPART MOTOR)',
@@ -2138,6 +2428,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'special tools suzuki (sparepart motor), peralatan bengkel otomotif, panca jaya equipment, alat bengkel surabaya',
                 'order' => 146,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 1526,
             ],
             [
                 'name' => 'SCANNER MOTORCYCLE UNIVERSAL',
@@ -2151,6 +2443,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'scanner motorcycle universal, peralatan bengkel otomotif, panca jaya equipment, alat bengkel surabaya',
                 'order' => 147,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 2388,
             ],
             [
                 'name' => 'SCANNER MOTORCYCLE HONDA',
@@ -2164,6 +2458,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'scanner motorcycle honda, peralatan bengkel otomotif, panca jaya equipment, alat bengkel surabaya',
                 'order' => 148,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 2452,
             ],
             [
                 'name' => 'CAR WHEEL BALANCING CHANGYOONG (MESIN BALANCING RODA MOBIL)',
@@ -2177,6 +2473,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'car wheel balancing changyoong (mesin balancing roda mobil), mesin balancing / wheel balancer, panca jaya equipment, alat bengkel surabaya',
                 'order' => 149,
                 'show_in_catalog' => false,
+                'rating' => 5.0,
+                'sold_count' => 1543,
             ],
             [
                 'name' => 'HIGH PRESSURE CLEANER DENSIN C-200 (STEAM CLEANER)',
@@ -2190,6 +2488,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'high pressure cleaner densin c-200 (steam cleaner), peralatan cuci mobil motor, panca jaya equipment, alat bengkel surabaya',
                 'order' => 150,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 2329,
             ],
             [
                 'name' => 'High Pressure Cleaner - Densin C-110 (Steam Cleaner)',
@@ -2203,6 +2503,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'high pressure cleaner - densin c-110 (steam cleaner), peralatan cuci mobil motor, panca jaya equipment, alat bengkel surabaya',
                 'order' => 151,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 2839,
             ],
             [
                 'name' => 'Two Post Lift',
@@ -2216,6 +2518,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'two post lift, two post lift, panca jaya equipment, alat bengkel surabaya',
                 'order' => 152,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 2302,
             ],
             [
                 'name' => 'AIR OPERATED OIL DRAIN & SUCTION YAMATAKA (ALAT SEDOT OLI MOBIL)',
@@ -2229,6 +2533,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'air operated oil drain & suction yamataka (alat sedot oli mobil), peralatan oil & grease pumps, panca jaya equipment, alat bengkel surabaya',
                 'order' => 153,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 3448,
             ],
             [
                 'name' => 'GREASE PUMPS YAMADA SKR-55',
@@ -2242,6 +2548,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'grease pumps yamada skr-55, peralatan oil & grease pumps, panca jaya equipment, alat bengkel surabaya',
                 'order' => 154,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 3583,
             ],
             [
                 'name' => 'REFRIGERANT IDENTIFIER PLUS (SPAREPART MOBIL)',
@@ -2255,6 +2563,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'refrigerant identifier plus (sparepart mobil), air conditioning system, panca jaya equipment, alat bengkel surabaya',
                 'order' => 155,
                 'show_in_catalog' => false,
+                'rating' => 4.8,
+                'sold_count' => 3677,
             ],
             [
                 'name' => 'LIFT CUCI MOBIL (SINGLE POST LIFT)',
@@ -2268,6 +2578,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'lift cuci mobil (single post lift), peralatan cuci mobil motor, panca jaya equipment, alat bengkel surabaya',
                 'order' => 156,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 1824,
             ],
             [
                 'name' => 'CARBON ENGINE CLEANING FOR DIESEL - KERNEL (PERALATAN PEMBERSIH MESIN)',
@@ -2281,6 +2593,8 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'meta_keywords' => 'carbon engine cleaning for diesel - kernel (peralatan pembersih mesin), peralatan tune up, panca jaya equipment, alat bengkel surabaya',
                 'order' => 157,
                 'show_in_catalog' => false,
+                'rating' => 4.9,
+                'sold_count' => 1859,
             ],
         ];
 
