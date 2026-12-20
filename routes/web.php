@@ -60,7 +60,7 @@ Route::middleware(['track.pageview'])->group(function () {
 
     // Products & Categories
     Route::get('/product', [ServiceController::class, 'index'])->name('products');
-    Route::get('/k/{slug}', [ServiceController::class, 'category'])->name('products.category');
+    Route::get('/k/{slug}', function ($slug) { return redirect()->route('products.category', $slug, 301); });
     Route::get('/product/{slug}', [ServiceController::class, 'show'])->name('products.show');
 
     // Legacy redirects
@@ -433,4 +433,11 @@ Route::prefix('admin')->group(function () {
             'destroy' => 'admin.equipment.destroy',
         ])->except(['show']);
     });
+});
+
+// Category root-level slug (must stay at the very end so it never shadows static/admin routes)
+Route::middleware(['track.pageview'])->group(function () {
+    Route::get('/{slug}', [ServiceController::class, 'category'])
+        ->where('slug', '[a-z0-9\-]+')
+        ->name('products.category');
 });
