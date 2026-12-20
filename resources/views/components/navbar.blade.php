@@ -1184,15 +1184,39 @@
                             gap: 1rem 1.45rem;
                         }
                         .pje-mega-prod {
-                            display: block;
+                            display: flex;
+                            align-items: flex-start;
+                            gap: 0.75rem;
                             text-decoration: none !important;
-                            padding: 0.35rem 0.45rem;
-                            margin: -0.35rem -0.45rem;
-                            border-radius: 10px;
+                            padding: 0.45rem 0.5rem;
+                            margin: -0.45rem -0.5rem;
+                            border-radius: 12px;
                             transition: background 0.18s;
                         }
                         .pje-mega-prod:hover {
                             background: #F8FAFC;
+                        }
+                        .pje-mega-prod-thumb {
+                            width: 48px;
+                            height: 48px;
+                            border-radius: 10px;
+                            background: #F8FAFC;
+                            border: 1px solid #EEF2F6;
+                            overflow: hidden;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            padding: 3px;
+                            flex-shrink: 0;
+                        }
+                        .pje-mega-prod-thumb img {
+                            width: 100%;
+                            height: 100%;
+                            object-fit: contain;
+                        }
+                        .pje-mega-prod-body {
+                            min-width: 0;
+                            flex: 1;
                         }
                         .pje-mega-prod-title {
                             font-size: 0.84rem;
@@ -1276,9 +1300,17 @@
                                     </div>
                                     <div class="pje-mega-grid">
                                         @foreach($mc->services as $ms)
+                                            @php
+                                                $msCleanDesc = trim(preg_replace('/\s+/u', ' ', str_replace(['✔️', '☑️', '✅', '⚡', '🔥'], '', strip_tags($ms->short_desc ?: $ms->description))));
+                                            @endphp
                                             <a href="{{ route('products.show', $ms->slug) }}" class="pje-mega-prod">
-                                                <div class="pje-mega-prod-title">{{ $ms->name }}</div>
-                                                <div class="pje-mega-prod-desc">{{ Str::words(strip_tags($ms->short_desc ?: $ms->description), 13, '...') }}</div>
+                                                <div class="pje-mega-prod-thumb">
+                                                    <img src="{{ $ms->image_url }}" alt="{{ $ms->name }}" width="48" height="48" data-no-blur>
+                                                </div>
+                                                <div class="pje-mega-prod-body">
+                                                    <div class="pje-mega-prod-title">{{ $ms->name }}</div>
+                                                    <div class="pje-mega-prod-desc">{{ Str::words($msCleanDesc, 11, '...') }}</div>
+                                                </div>
                                             </a>
                                         @endforeach
                                     </div>
