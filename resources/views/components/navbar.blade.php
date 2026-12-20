@@ -922,7 +922,30 @@
                                         }
                                     }
                                 @endphp
-                                @if($hasChildren)
+                                @php
+                                    $isProductMenu = strtolower(trim((string)($link['label'] ?? ''))) === 'produk'
+                                        || str_contains(strtolower($targetUrl), '/product');
+                                @endphp
+                                @if($isProductMenu)
+                                    @php
+                                        $megaCategories = \App\Models\ServiceCategory::withCount(['services' => fn($q) => $q->active()])
+                                            ->with(['services' => fn($q) => $q->active()->ordered()->limit(9)])
+                                            ->orderBy('id')
+                                            ->get()
+                                            ->filter(fn($c) => $c->services_count > 0)
+                                            ->values();
+                                    @endphp
+                                    <div class="corp-nav-item pje-mega-item {{ $isActive ? 'active' : '' }}" id="pjeMegaItem">
+                                        <a href="{{ $targetUrl }}"
+                                            class="corp-nav-link pje-mega-trigger {{ $isActive ? 'active' : '' }}"
+                                            aria-haspopup="true" aria-expanded="false">
+                                            {{ $link['label'] ?? 'Produk' }}
+                                            <svg class="pje-mega-chev" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" style="margin-left:3px;transition:transform 0.2s;">
+                                                <polyline points="6 9 12 15 18 9"/>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                @elseif($hasChildren)
                                     <div class="corp-nav-item has-dropdown {{ $isActive ? 'active' : '' }}" data-corp-dropdown>
                                         <a href="{{ $targetUrl }}"
                                             class="corp-nav-link corp-nav-parent-trigger {{ $isActive ? 'active' : '' }}"
@@ -1003,13 +1026,591 @@
             </div>
         </div>
 
-        {{-- Dropdown Search Bar --}}
-        <div id="corp-search-bar" class="corp-search-bar-wrap">
-            <form action="{{ route('products') }}" method="GET" class="corp-search-inner">
-                <input type="text" name="q" placeholder="Cari car lift, tyre changer, spooring, balancer..."
-                    class="corp-search-input">
-                <button type="submit" class="corp-search-submit">Cari</button>
-            </form>
+        {{-- Desktop & Tablet Landscape Mega Menu for Produk --}}
+        @if(isset($megaCategories) && $megaCategories->count() > 0)
+            <div id="pjeMegaPanel" class="pje-mega-panel" aria-hidden="true">
+                <style>
+                    .pje-mega-panel {
+                        display: none;
+                    }
+                    @media (min-width: 1024px) {
+                        .pje-mega-panel {
+                            display: block;
+                            position: absolute;
+                            top: 100%;
+                            left: 0;
+                            right: 0;
+                            z-index: 9990;
+                            padding: 0.65rem 1.5rem 0;
+                            opacity: 0;
+                            visibility: hidden;
+                            transform: translateY(8px);
+                            pointer-events: none;
+                            transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+                            font-family: 'Montserrat', sans-serif;
+                        }
+                        .pje-mega-panel.is-open {
+                            opacity: 1;
+                            visibility: visible;
+                            transform: translateY(0);
+                            pointer-events: auto;
+                        }
+                        .pje-mega-item.is-open .pje-mega-chev {
+                            transform: rotate(180deg);
+                        }
+                        .pje-mega-card {
+                            max-width: 1140px;
+                            margin: 0 auto;
+                            background: #FFFFFF;
+                            border: 1px solid #EEF2F6;
+                            border-radius: 22px;
+                            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+                            display: grid;
+                            grid-template-columns: 270px minmax(0, 1fr);
+                            overflow: hidden;
+                        }
+                        .pje-mega-left {
+                            border-right: 1px solid #EEF2F6;
+                            padding: 1.15rem 0.9rem;
+                            display: flex;
+                            flex-direction: column;
+                            justify-content: space-between;
+                            background: #FFFFFF;
+                        }
+                        .pje-mega-cats {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 0.3rem;
+                            max-height: 360px;
+                            overflow-y: auto;
+                            padding-right: 0.25rem;
+                            scrollbar-width: thin;
+                            scrollbar-color: #CBD5E1 transparent;
+                        }
+                        .pje-mega-cat-btn {
+                            width: 100%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            gap: 0.65rem;
+                            padding: 0.68rem 0.9rem;
+                            border-radius: 12px;
+                            border: none;
+                            background: transparent;
+                            color: #334155;
+                            font-size: 0.82rem;
+                            font-weight: 600;
+                            font-family: 'Montserrat', sans-serif;
+                            text-align: left;
+                            cursor: pointer;
+                            transition: background 0.18s, color 0.18s;
+                        }
+                        .pje-mega-cat-btn:hover {
+                            background: #F8FAFC;
+                            color: #0F172A;
+                        }
+                        .pje-mega-cat-btn.is-active {
+                            background: linear-gradient(135deg, #0084FF 0%, #0066CC 100%);
+                            color: #FFFFFF;
+                            box-shadow: 0 6px 16px rgba(0, 132, 255, 0.25);
+                        }
+                        .pje-mega-cat-count {
+                            font-size: 0.72rem;
+                            font-weight: 700;
+                            color: #64748B;
+                            flex-shrink: 0;
+                        }
+                        .pje-mega-cat-btn.is-active .pje-mega-cat-count {
+                            color: rgba(255, 255, 255, 0.92);
+                        }
+                        .pje-mega-all-btn {
+                            margin-top: 0.85rem;
+                            padding-top: 0.85rem;
+                            border-top: 1px solid #F1F5F9;
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            padding-left: 0.5rem;
+                            padding-right: 0.5rem;
+                            font-size: 0.82rem;
+                            font-weight: 600;
+                            color: #0F172A;
+                            text-decoration: none !important;
+                            transition: color 0.18s;
+                        }
+                        .pje-mega-all-btn:hover {
+                            color: #0084FF;
+                        }
+                        .pje-mega-right {
+                            padding: 1.35rem 1.75rem 1.15rem;
+                            display: flex;
+                            flex-direction: column;
+                            justify-content: space-between;
+                            min-width: 0;
+                        }
+                        .pje-mega-pane {
+                            display: none;
+                        }
+                        .pje-mega-pane.is-active {
+                            display: block;
+                        }
+                        .pje-mega-pane-head {
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            gap: 1rem;
+                            margin-bottom: 1.1rem;
+                        }
+                        .pje-mega-pane-kicker {
+                            font-size: 0.72rem;
+                            font-weight: 700;
+                            letter-spacing: 0.08em;
+                            text-transform: uppercase;
+                            color: #64748B;
+                        }
+                        .pje-mega-pane-link {
+                            font-size: 0.8rem;
+                            font-weight: 600;
+                            color: #0084FF;
+                            text-decoration: none !important;
+                            transition: opacity 0.18s;
+                        }
+                        .pje-mega-pane-link:hover {
+                            opacity: 0.8;
+                        }
+                        .pje-mega-grid {
+                            display: grid;
+                            grid-template-columns: repeat(3, minmax(0, 1fr));
+                            gap: 1rem 1.45rem;
+                        }
+                        .pje-mega-prod {
+                            display: block;
+                            text-decoration: none !important;
+                            padding: 0.35rem 0.45rem;
+                            margin: -0.35rem -0.45rem;
+                            border-radius: 10px;
+                            transition: background 0.18s;
+                        }
+                        .pje-mega-prod:hover {
+                            background: #F8FAFC;
+                        }
+                        .pje-mega-prod-title {
+                            font-size: 0.84rem;
+                            font-weight: 700;
+                            color: #0F172A;
+                            line-height: 1.35;
+                            margin-bottom: 0.25rem;
+                            display: -webkit-box;
+                            -webkit-line-clamp: 1;
+                            -webkit-box-orient: vertical;
+                            overflow: hidden;
+                            transition: color 0.18s;
+                        }
+                        .pje-mega-prod:hover .pje-mega-prod-title {
+                            color: #0084FF;
+                        }
+                        .pje-mega-prod-desc {
+                            font-size: 0.75rem;
+                            line-height: 1.48;
+                            color: #64748B;
+                            display: -webkit-box;
+                            -webkit-line-clamp: 2;
+                            -webkit-box-orient: vertical;
+                            overflow: hidden;
+                        }
+                        .pje-mega-foot {
+                            margin-top: 1.25rem;
+                            padding-top: 0.9rem;
+                            border-top: 1px solid #F1F5F9;
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            gap: 1rem;
+                            font-size: 0.78rem;
+                            color: #64748B;
+                        }
+                        .pje-mega-consult {
+                            font-weight: 600;
+                            color: #0F172A;
+                            background: none;
+                            border: none;
+                            padding: 0;
+                            font-family: 'Montserrat', sans-serif;
+                            font-size: 0.8rem;
+                            cursor: pointer;
+                            transition: color 0.18s;
+                        }
+                        .pje-mega-consult:hover {
+                            color: #0084FF;
+                        }
+                    }
+                </style>
+
+                <div class="pje-mega-card">
+                    <div class="pje-mega-left">
+                        <div class="pje-mega-cats">
+                            @foreach($megaCategories as $idx => $mc)
+                                <button type="button"
+                                    class="pje-mega-cat-btn {{ $idx === 0 ? 'is-active' : '' }}"
+                                    data-mega-target="pje-mega-pane-{{ $mc->id }}">
+                                    <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ $mc->name }}</span>
+                                    <span class="pje-mega-cat-count">{{ $mc->services_count }}</span>
+                                </button>
+                            @endforeach
+                        </div>
+                        <a href="{{ route('products') }}" class="pje-mega-all-btn">
+                            <span>Lihat Semua Produk</span>
+                            <span>&rsaquo;</span>
+                        </a>
+                    </div>
+
+                    <div class="pje-mega-right">
+                        <div>
+                            @foreach($megaCategories as $idx => $mc)
+                                <div id="pje-mega-pane-{{ $mc->id }}" class="pje-mega-pane {{ $idx === 0 ? 'is-active' : '' }}">
+                                    <div class="pje-mega-pane-head">
+                                        <span class="pje-mega-pane-kicker">{{ $mc->name }}</span>
+                                        <a href="{{ route('products.category', $mc->slug) }}" class="pje-mega-pane-link">
+                                            Semua {{ $mc->name }} &rarr;
+                                        </a>
+                                    </div>
+                                    <div class="pje-mega-grid">
+                                        @foreach($mc->services as $ms)
+                                            <a href="{{ route('products.show', $ms->slug) }}" class="pje-mega-prod">
+                                                <div class="pje-mega-prod-title">{{ $ms->name }}</div>
+                                                <div class="pje-mega-prod-desc">{{ Str::words(strip_tags($ms->short_desc ?: $ms->description), 13, '...') }}</div>
+                                            </a>
+                                        @endforeach
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+
+                        <div class="pje-mega-foot">
+                            <span>Butuh rekomendasi kombinasi peralatan untuk bengkel Anda?</span>
+                            <button type="button" onclick="if(typeof openOrderModal==='function'){openOrderModal('Konsultasi Kustom Mega Menu');}" class="pje-mega-consult">
+                                Konsultasi Kustom &rsaquo;
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endif
+
+        {{-- Interactive Search Popup Modal --}}
+        <div id="pjeSearchModal" class="pje-search-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Pencarian Produk">
+            <style>
+                .pje-search-backdrop {
+                    position: fixed;
+                    inset: 0;
+                    z-index: 99990;
+                    background: rgba(15, 23, 42, 0.48);
+                    backdrop-filter: blur(4px);
+                    -webkit-backdrop-filter: blur(4px);
+                    display: none;
+                    align-items: flex-start;
+                    justify-content: center;
+                    padding: 4.5rem 1rem 1.5rem;
+                    font-family: 'Montserrat', sans-serif;
+                    overflow-y: auto;
+                }
+                .pje-search-backdrop.open {
+                    display: flex;
+                }
+                .pje-search-card {
+                    width: 100%;
+                    max-width: 780px;
+                    background: #FFFFFF;
+                    border-radius: 22px;
+                    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24);
+                    overflow: hidden;
+                    animation: pjeSearchPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+                }
+                @keyframes pjeSearchPop {
+                    from { opacity: 0; transform: translateY(-10px) scale(0.985); }
+                    to { opacity: 1; transform: translateY(0) scale(1); }
+                }
+                .pje-search-top {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.75rem;
+                    padding: 0.85rem 1rem 0.85rem 1.35rem;
+                    border-bottom: 1px solid #EEF2F6;
+                }
+                .pje-search-input {
+                    flex: 1;
+                    min-width: 0;
+                    border: none;
+                    outline: none;
+                    font-size: 0.95rem;
+                    font-family: 'Montserrat', sans-serif;
+                    color: #0F172A;
+                    background: transparent;
+                }
+                .pje-search-input::placeholder {
+                    color: #94A3B8;
+                }
+                .pje-search-go {
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 50%;
+                    border: none;
+                    background: #0084FF;
+                    color: #FFFFFF;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    cursor: pointer;
+                    flex-shrink: 0;
+                    transition: background 0.2s, transform 0.2s;
+                }
+                .pje-search-go:hover {
+                    background: #006CE0;
+                    transform: scale(1.04);
+                }
+                .pje-search-close {
+                    width: 34px;
+                    height: 34px;
+                    border-radius: 50%;
+                    border: none;
+                    background: #F1F5F9;
+                    color: #64748B;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    cursor: pointer;
+                    flex-shrink: 0;
+                    transition: background 0.2s, color 0.2s;
+                }
+                .pje-search-close:hover {
+                    background: #E2E8F0;
+                    color: #0F172A;
+                }
+                .pje-search-values {
+                    display: grid;
+                    grid-template-columns: repeat(4, minmax(0, 1fr));
+                    gap: 0.75rem;
+                    padding: 1.15rem 1.35rem;
+                    border-bottom: 1px solid #F1F5F9;
+                }
+                .pje-val-item {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    text-align: center;
+                    gap: 0.5rem;
+                    padding: 0.65rem 0.5rem;
+                    border-radius: 14px;
+                    text-decoration: none !important;
+                    color: #0F172A;
+                    transition: background 0.2s, transform 0.2s;
+                }
+                .pje-val-item:hover {
+                    background: #F8FAFC;
+                    transform: translateY(-2px);
+                }
+                .pje-val-icon {
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 12px;
+                    background: #EAF4FF;
+                    color: #0084FF;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+                .pje-val-label {
+                    font-size: 0.74rem;
+                    font-weight: 600;
+                    line-height: 1.3;
+                    color: #334155;
+                }
+                .pje-search-body {
+                    padding: 1.15rem 1.35rem 1.45rem;
+                }
+                .pje-search-pop-head {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 0.75rem;
+                    margin-bottom: 0.95rem;
+                }
+                .pje-search-pop-title {
+                    font-size: 0.95rem;
+                    font-weight: 700;
+                    color: #0F172A;
+                    margin: 0;
+                }
+                .pje-search-reload {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.35rem;
+                    border: none;
+                    background: transparent;
+                    color: #0084FF;
+                    font-size: 0.8rem;
+                    font-weight: 600;
+                    font-family: 'Montserrat', sans-serif;
+                    cursor: pointer;
+                    padding: 0.25rem 0.4rem;
+                    border-radius: 8px;
+                    transition: background 0.2s;
+                }
+                .pje-search-reload:hover {
+                    background: #EAF4FF;
+                }
+                .pje-search-grid {
+                    display: grid;
+                    grid-template-columns: repeat(5, minmax(0, 1fr));
+                    gap: 0.85rem;
+                }
+                .pje-sprod-card {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    text-align: center;
+                    text-decoration: none !important;
+                    padding: 0.45rem;
+                    border-radius: 14px;
+                    transition: background 0.2s, transform 0.2s;
+                }
+                .pje-sprod-card:hover {
+                    background: #F8FAFC;
+                    transform: translateY(-2px);
+                }
+                .pje-sprod-thumb {
+                    width: 100%;
+                    aspect-ratio: 1 / 1;
+                    border-radius: 14px;
+                    background: #F8FAFC;
+                    border: 1px solid #EEF2F6;
+                    overflow: hidden;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 0.45rem;
+                    margin-bottom: 0.55rem;
+                }
+                .pje-sprod-thumb img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: contain;
+                }
+                .pje-sprod-name {
+                    font-size: 0.76rem;
+                    font-weight: 600;
+                    line-height: 1.35;
+                    color: #0F172A;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 2;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                }
+                .pje-sprod-card:hover .pje-sprod-name {
+                    color: #0084FF;
+                }
+                .pje-search-empty {
+                    text-align: center;
+                    padding: 1.75rem 1rem;
+                    color: #64748B;
+                    font-size: 0.85rem;
+                }
+                @media (max-width: 720px) {
+                    .pje-search-backdrop {
+                        padding: 3.5rem 0.75rem 1rem;
+                    }
+                    .pje-search-values {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                        gap: 0.5rem;
+                        padding: 0.9rem 1rem;
+                    }
+                    .pje-search-grid {
+                        display: flex;
+                        overflow-x: auto;
+                        gap: 0.75rem;
+                        scrollbar-width: none;
+                        padding-bottom: 0.25rem;
+                    }
+                    .pje-search-grid::-webkit-scrollbar {
+                        display: none;
+                    }
+                    .pje-sprod-card {
+                        flex: 0 0 124px;
+                        min-width: 124px;
+                    }
+                }
+            </style>
+
+            <div class="pje-search-card" onclick="event.stopPropagation()">
+                <form action="{{ route('products') }}" method="GET" class="pje-search-top">
+                    <input type="text" id="pjeSearchInput" name="q" autocomplete="off"
+                        placeholder="Cari two post lift, spooring 3D, tyre changer, heshbon..."
+                        class="pje-search-input">
+                    <button type="submit" class="pje-search-go" aria-label="Cari Produk">
+                        <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="pje-search-close" onclick="closePjeSearchModal()" aria-label="Tutup Pencarian">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path d="M18 6L6 18M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </form>
+
+                {{-- Value Interaktif --}}
+                <div class="pje-search-values">
+                    <a href="{{ route('contact') }}" class="pje-val-item">
+                        <div class="pje-val-icon">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                                <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+                            </svg>
+                        </div>
+                        <span class="pje-val-label">Kirim Seluruh Indonesia</span>
+                    </a>
+                    <a href="{{ route('about') }}" class="pje-val-item">
+                        <div class="pje-val-icon" style="background:#ECFDF5;color:#10B981;">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <polyline points="9 12 11 14 15 10"/>
+                            </svg>
+                        </div>
+                        <span class="pje-val-label">Garansi &amp; Sparepart</span>
+                    </a>
+                    <button type="button" onclick="closePjeSearchModal(); if(typeof openOrderModal==='function'){openOrderModal('Konsultasi Instalasi & Training');} else {window.location='{{ route('contact') }}';}" class="pje-val-item" style="border:none;background:transparent;cursor:pointer;font-family:inherit;">
+                        <div class="pje-val-icon" style="background:#FFF7ED;color:#F97316;">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+                            </svg>
+                        </div>
+                        <span class="pje-val-label">Instalasi &amp; Training</span>
+                    </button>
+                    <a href="{{ route('products') }}" class="pje-val-item">
+                        <div class="pje-val-icon" style="background:#F5F3FF;color:#8B5CF6;">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                                <rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+                            </svg>
+                        </div>
+                        <span class="pje-val-label">Katalog Lengkap PJE</span>
+                    </a>
+                </div>
+
+                {{-- 1 Baris Produk Paling Dicari (Realtime) --}}
+                <div class="pje-search-body">
+                    <div class="pje-search-pop-head">
+                        <h3 class="pje-search-pop-title" id="pjeSearchPopTitle">Pencarian terpopuler</h3>
+                        <button type="button" class="pje-search-reload" id="pjeSearchReloadBtn">
+                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/>
+                            </svg>
+                            Muat ulang
+                        </button>
+                    </div>
+                    <div id="pjeSearchResults" class="pje-search-grid"></div>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -1145,15 +1746,165 @@
         }
 
         function toggleCorpSearchBar() {
-            const bar = document.getElementById('corp-search-bar');
-            if (bar) {
-                bar.classList.toggle('open');
-                if (bar.classList.contains('open')) {
-                    const input = bar.querySelector('input');
-                    if (input) input.focus();
+            var modal = document.getElementById('pjeSearchModal');
+            if (!modal) return;
+            var willOpen = !modal.classList.contains('open');
+            modal.classList.toggle('open', willOpen);
+            modal.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
+            document.body.style.overflow = willOpen ? 'hidden' : '';
+            if (willOpen) {
+                var input = document.getElementById('pjeSearchInput');
+                if (input) setTimeout(function() { input.focus(); }, 60);
+                if (typeof loadPjeSearchProducts === 'function' && !modal.dataset.loadedOnce) {
+                    modal.dataset.loadedOnce = '1';
+                    loadPjeSearchProducts('', false);
                 }
             }
         }
+
+        function closePjeSearchModal() {
+            var modal = document.getElementById('pjeSearchModal');
+            if (!modal) return;
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        (function() {
+            var modal = document.getElementById('pjeSearchModal');
+            var input = document.getElementById('pjeSearchInput');
+            var grid = document.getElementById('pjeSearchResults');
+            var titleEl = document.getElementById('pjeSearchPopTitle');
+            var reloadBtn = document.getElementById('pjeSearchReloadBtn');
+            var timer = null;
+
+            function esc(str) {
+                var d = document.createElement('div');
+                d.textContent = str || '';
+                return d.innerHTML;
+            }
+
+            window.loadPjeSearchProducts = function(q, shuffle) {
+                if (!grid) return;
+                var url = '{{ route('api.products.search') }}?q=' + encodeURIComponent(q || '') + (shuffle ? '&shuffle=1' : '');
+                fetch(url, { headers: { 'Accept': 'application/json' } })
+                    .then(function(r) { return r.json(); })
+                    .then(function(data) {
+                        var items = data.items || [];
+                        if (titleEl) {
+                            titleEl.textContent = data.is_search
+                                ? ('Hasil pencarian "' + data.query + '"')
+                                : 'Pencarian terpopuler';
+                        }
+                        if (reloadBtn) {
+                            reloadBtn.style.display = data.is_search ? 'none' : 'inline-flex';
+                        }
+                        if (!items.length) {
+                            grid.innerHTML = '<div class="pje-search-empty" style="grid-column:1/-1;width:100%;">Produk tidak ditemukan. Coba kata kunci lain seperti <strong>Lift</strong>, <strong>Spooring</strong>, atau <strong>Tyre Changer</strong>.</div>';
+                            return;
+                        }
+                        grid.innerHTML = items.map(function(item) {
+                            return '<a href="' + esc(item.url) + '" class="pje-sprod-card">' +
+                                '<div class="pje-sprod-thumb"><img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="eager"></div>' +
+                                '<span class="pje-sprod-name">' + esc(item.name) + '</span>' +
+                                '</a>';
+                        }).join('');
+                    })
+                    .catch(function() {});
+            };
+
+            if (modal) {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) closePjeSearchModal();
+                });
+            }
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
+                    closePjeSearchModal();
+                }
+            });
+            if (input) {
+                input.addEventListener('input', function() {
+                    clearTimeout(timer);
+                    var val = input.value.trim();
+                    timer = setTimeout(function() {
+                        loadPjeSearchProducts(val, false);
+                    }, 220);
+                });
+            }
+            if (reloadBtn) {
+                reloadBtn.addEventListener('click', function() {
+                    loadPjeSearchProducts('', true);
+                });
+            }
+        })();
+
+        // Desktop & Tablet Landscape Mega Menu for Produk
+        (function() {
+            var item = document.getElementById('pjeMegaItem');
+            var panel = document.getElementById('pjeMegaPanel');
+            if (!item || !panel) return;
+            var trigger = item.querySelector('.pje-mega-trigger');
+            var closeTimer = null;
+
+            function isDesktopOrTabLandscape() {
+                return window.innerWidth >= 1024;
+            }
+
+            function openMega() {
+                if (!isDesktopOrTabLandscape()) return;
+                clearTimeout(closeTimer);
+                item.classList.add('is-open');
+                panel.classList.add('is-open');
+                panel.setAttribute('aria-hidden', 'false');
+                if (trigger) trigger.setAttribute('aria-expanded', 'true');
+            }
+
+            function scheduleClose() {
+                clearTimeout(closeTimer);
+                closeTimer = setTimeout(function() {
+                    item.classList.remove('is-open');
+                    panel.classList.remove('is-open');
+                    panel.setAttribute('aria-hidden', 'true');
+                    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+                }, 140);
+            }
+
+            item.addEventListener('mouseenter', openMega);
+            item.addEventListener('mouseleave', scheduleClose);
+            panel.addEventListener('mouseenter', openMega);
+            panel.addEventListener('mouseleave', scheduleClose);
+
+            if (trigger) {
+                trigger.addEventListener('click', function(e) {
+                    if (!isDesktopOrTabLandscape()) return;
+                    if (!panel.classList.contains('is-open')) {
+                        e.preventDefault();
+                        openMega();
+                    }
+                });
+            }
+
+            document.addEventListener('click', function(e) {
+                if (!item.contains(e.target) && !panel.contains(e.target)) {
+                    scheduleClose();
+                }
+            });
+
+            panel.querySelectorAll('.pje-mega-cat-btn').forEach(function(btn) {
+                var activateCat = function() {
+                    var targetId = btn.getAttribute('data-mega-target');
+                    panel.querySelectorAll('.pje-mega-cat-btn').forEach(function(b) {
+                        b.classList.toggle('is-active', b === btn);
+                    });
+                    panel.querySelectorAll('.pje-mega-pane').forEach(function(p) {
+                        p.classList.toggle('is-active', p.id === targetId);
+                    });
+                };
+                btn.addEventListener('mouseenter', activateCat);
+                btn.addEventListener('click', activateCat);
+            });
+        })();
 
         function toggleCorpMobileSubmenu(btn) {
             if (!btn) return;

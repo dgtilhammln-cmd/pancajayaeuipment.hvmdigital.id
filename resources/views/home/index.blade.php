@@ -5199,10 +5199,11 @@
         <section class="pje-art-section" id="artikel">
             <style>
                 .pje-art-section {
-                    background: linear-gradient(135deg, #0084ff 0%, #0066cc 58%, #004ea8 100%) !important;
+                    background: #FFFFFF !important;
                     padding: 4.5rem 0 4rem;
                     position: relative;
                     overflow: hidden;
+                    border-top: 1px solid #EEF2F6;
                     font-family: 'Montserrat', sans-serif;
                 }
                 .pje-art-split {
@@ -5233,22 +5234,20 @@
                     letter-spacing: -0.04em;
                     line-height: 0.94;
                     margin: 0 0 0.65rem;
-                    color: #FFFFFF !important;
-                    text-shadow: 0 8px 26px rgba(0, 35, 90, 0.35);
-                    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0.55) 100%);
-                    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0.55) 100%);
+                    color: #0F172A !important;
+                    -webkit-mask-image: linear-gradient(to bottom, rgba(15, 23, 42, 1) 45%, rgba(15, 23, 42, 0.35) 100%);
+                    mask-image: linear-gradient(to bottom, rgba(15, 23, 42, 1) 45%, rgba(15, 23, 42, 0.35) 100%);
                 }
                 .pje-art-subhead {
                     font-size: 1.05rem;
                     font-weight: 700;
-                    color: #FFFFFF;
+                    color: #0F172A;
                     margin: 0 0 0.75rem;
-                    text-shadow: 0 2px 10px rgba(0, 25, 70, 0.45);
                 }
                 .pje-art-subdesc {
                     font-size: 0.85rem;
                     line-height: 1.65;
-                    color: rgba(255, 255, 255, 0.92);
+                    color: #64748B;
                     margin: 0;
                 }
                 .pje-art-right {
@@ -5268,15 +5267,14 @@
                     gap: 0.45rem;
                     font-size: 0.85rem;
                     font-weight: 600;
-                    color: #FFFFFF;
+                    color: #0084ff;
                     text-decoration: none;
-                    opacity: 0.92;
                     transition: opacity 0.2s ease, transform 0.2s ease;
                 }
                 .pje-art-all-link:hover {
-                    opacity: 1;
+                    opacity: 0.85;
                     transform: translateX(3px);
-                    color: #FFFFFF;
+                    color: #0084ff;
                 }
                 .pje-art-track {
                     display: flex;
@@ -5297,7 +5295,8 @@
                     min-height: 390px;
                     scroll-snap-align: start;
                     position: relative;
-                    background: #FFFFFF;
+                    background: #F8FAFC;
+                    border: 1px solid #E2E8F0;
                     border-radius: 16px;
                     padding: 1.5rem 1.35rem 1.25rem;
                     display: flex;
@@ -5305,12 +5304,13 @@
                     justify-content: space-between;
                     text-decoration: none !important;
                     overflow: hidden;
-                    box-shadow: 0 16px 38px rgba(0, 20, 60, 0.2);
-                    transition: transform 0.3s ease, box-shadow 0.3s ease;
+                    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+                    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
                 }
                 .pje-art-card:hover {
                     transform: translateY(-5px);
-                    box-shadow: 0 22px 46px rgba(0, 20, 60, 0.32);
+                    border-color: rgba(0, 132, 255, 0.35);
+                    box-shadow: 0 18px 36px rgba(0, 132, 255, 0.12);
                 }
                 .pje-art-card-top {
                     position: relative;
@@ -5383,7 +5383,7 @@
                 .pje-art-progress-wrap {
                     margin-right: 2rem;
                     height: 2px;
-                    background: rgba(255, 255, 255, 0.25);
+                    background: #E2E8F0;
                     margin-top: 0.5rem;
                     position: relative;
                     overflow: hidden;
@@ -5392,7 +5392,7 @@
                 .pje-art-progress-bar {
                     width: 28%;
                     height: 100%;
-                    background: #FFFFFF;
+                    background: #0084ff;
                     border-radius: 99px;
                     transform: translateX(0%);
                     transition: transform 0.15s ease-out;

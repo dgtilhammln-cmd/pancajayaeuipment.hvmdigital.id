@@ -395,4 +395,47 @@ class ServiceController extends Controller
 
         return view('services.show', compact('service', 'settings', 'similarProducts', 'related', 'wa', 'seo', 'schema', 'faq', 'breadcrumbs', 'testimonials', 'supportingArticles'));
     }
+
+    public function searchJson(Request $request)
+    {
+        $q = trim((string) $request->input('q', ''));
+        $shuffle = $request->boolean('shuffle');
+
+        if ($q !== '') {
+            $items = Service::active()
+                ->with('category')
+                ->where(function ($query) use ($q) {
+                    $query->where('name', 'like', "%{$q}%")
+                        ->orWhere('short_desc', 'like', "%{$q}%")
+                        ->orWhere('sku', 'like', "%{$q}%")
+                        ->orWhereHas('category', fn($cq) => $cq->where('name', 'like', "%{$q}%"));
+                })
+                ->orderByDesc('is_featured')
+                ->orderByDesc('views')
+                ->limit(5)
+                ->get();
+        } else {
+            $pool = Service::active()->catalog()->with('category')
+                ->orderByDesc('views')
+                ->orderByDesc('id')
+                ->limit(15)
+                ->get();
+            if ($pool->isEmpty()) {
+                $pool = Service::active()->with('category')->orderByDesc('views')->limit(15)->get();
+            }
+            $items = ($shuffle ? $pool->shuffle() : $pool)->take(5)->values();
+        }
+
+        return response()->json([
+            'is_search' => $q !== '',
+            'query'     => $q,
+            'items'     => $items->map(fn($s) => [
+                'id'       => $s->id,
+                'name'     => $s->name,
+                'category' => $s->category->name ?? 'Peralatan Bengkel',
+                'image'    => $s->image_url,
+                'url'      => route('products.show', $s->slug),
+            ])->values(),
+        ]);
+    }
 }

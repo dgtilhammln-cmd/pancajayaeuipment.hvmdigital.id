@@ -62,6 +62,7 @@ Route::middleware(['track.pageview'])->group(function () {
 
     // Products & Categories
     Route::get('/product', [ServiceController::class, 'index'])->name('products');
+    Route::get('/api/products/search', [ServiceController::class, 'searchJson'])->name('api.products.search');
     Route::get('/k/{slug}', function ($slug) { return redirect()->route('products.category', $slug, 301); });
     Route::get('/product/{slug}', [ServiceController::class, 'show'])->name('products.show');
 
