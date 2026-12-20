@@ -248,32 +248,59 @@ class ServiceController extends Controller
             $offerSchema['price'] = (float) $service->price;
         }
 
+        // Complete 1-2 sentence description for Product Schema (never truncated mid-word)
+        $schemaDesc = $cleanMeta($service->short_desc ?? '');
+        if ($schemaDesc === '' || str_ends_with($schemaDesc, '...') || strlen($schemaDesc) < 40) {
+            $schemaDesc = $decodeText($service->name) . ' — peralatan bengkel otomotif resmi bergaransi dari ' . $decodeText($comp) . ', lengkap dengan layanan konsultasi teknis, instalasi, serta pengiriman ke seluruh Indonesia.';
+        }
+
+        // Collect all product images for Product Schema
+        $schemaImgs = [];
+        if (!empty($productOgImage)) {
+            $schemaImgs[] = $productOgImage;
+        }
+        if (!empty($service->image)) {
+            $mainImgUrl = asset('storage/' . ltrim($service->image, '/'));
+            if (!in_array($mainImgUrl, $schemaImgs, true)) {
+                $schemaImgs[] = $mainImgUrl;
+            }
+        }
+        if (is_array($service->gallery)) {
+            foreach ($service->gallery as $gImg) {
+                $gUrl = asset('storage/' . ltrim($gImg, '/'));
+                if (!in_array($gUrl, $schemaImgs, true)) {
+                    $schemaImgs[] = $gUrl;
+                }
+            }
+        }
+
         $productSchema = [
-            '@context'    => 'https://schema.org',
-            '@type'       => 'Product',
-            '@id'         => route('products.show', $slug) . '#product',
-            'name'        => $decodeText($service->name),
-            'url'         => route('products.show', $slug),
-            'description' => $decodeText($serviceDesc),
-            'sku'         => !empty($service->sku) ? $decodeText($service->sku) : ('PJE-' . $service->id),
-            'category'    => $decodeText($service->category->name ?? 'Peralatan Bengkel Otomotif'),
-            'brand'       => [
+            '@context'         => 'https://schema.org',
+            '@type'            => 'Product',
+            '@id'              => route('products.show', $slug) . '#product',
+            'mainEntityOfPage' => ['@id' => route('products.show', $slug) . '#webpage'],
+            'name'             => $decodeText($service->name),
+            'url'              => route('products.show', $slug),
+            'description'      => $schemaDesc,
+            'sku'              => !empty($service->sku) ? $decodeText($service->sku) : ('PJE-' . $service->id),
+            'category'         => $decodeText($service->category->name ?? 'Peralatan Bengkel Otomotif'),
+            'brand'            => [
                 '@type' => 'Brand',
                 'name'  => $decodeText($service->brand ?? $comp),
             ],
-            'offers'      => $offerSchema,
+            'offers'           => $offerSchema,
         ];
 
-        if (!empty($productOgImage)) {
-            $productSchema['image'] = [$productOgImage];
+        if (!empty($schemaImgs)) {
+            $productSchema['image'] = $schemaImgs;
         }
 
+        $addProps = [];
         if (is_array($service->specifications) && !empty($service->specifications)) {
-            $addProps = [];
             foreach ($service->specifications as $specKey => $specVal) {
                 $pName = is_array($specVal) ? $decodeText($specVal['label'] ?? $specVal['name'] ?? $specKey) : $decodeText((string)$specKey);
                 $pVal  = is_array($specVal) ? $decodeText($specVal['value'] ?? '') : $decodeText((string)$specVal);
-                if ($pName !== '' && $pVal !== '') {
+                if ($pName !== '' && $pVal !== '' && strtolower($pName) !== 'marketplace') {
                     $addProps[] = [
                         '@type' => 'PropertyValue',
                         'name'  => $pName,
@@ -281,9 +308,26 @@ class ServiceController extends Controller
                     ];
                 }
             }
-            if (!empty($addProps)) {
-                $productSchema['additionalProperty'] = $addProps;
+        } else {
+            // Extract Key : Value specs (Model, Display, Clamp, Power, etc.) from description
+            $plainForSpec = html_entity_decode(strip_tags(preg_replace('/<\/(p|li|div|tr|h[1-6])>/i', "\n", (string) ($service->description ?? ''))), ENT_QUOTES, 'UTF-8');
+            foreach (preg_split('/\r\n|\r|\n/', $plainForSpec) as $sLine) {
+                $sClean = ltrim(trim(preg_replace('/\s+/', ' ', $sLine)), " \t\n\r\0\x0B-•*◉●▪▸►");
+                if (str_contains($sClean, ':') && strlen($sClean) <= 130) {
+                    [$sk, $sv] = array_map('trim', explode(':', $sClean, 2));
+                    $skLow = strtolower($sk);
+                    if (strlen($sk) >= 2 && strlen($sk) <= 40 && strlen($sv) >= 1 && strlen($sv) <= 100 && !in_array($skLow, ['marketplace', 'website', 'alamat', 'email', 'whatsapp', 'telepon', 'telp'], true)) {
+                        $addProps[] = [
+                            '@type' => 'PropertyValue',
+                            'name'  => $sk,
+                            'value' => $sv,
+                        ];
+                    }
+                }
             }
+        }
+        if (!empty($addProps)) {
+            $productSchema['additionalProperty'] = $addProps;
         }
 
         // 2. FAQ Schema (only if non-empty, with decoded HTML entities)

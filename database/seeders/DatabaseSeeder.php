@@ -198,7 +198,7 @@ class DatabaseSeeder extends Seeder
             ['key'=>'footer_col_1_title',         'value'=>'Tautan Penting', 'type'=>'text','group'=>'footer'],
             ['key'=>'footer_col_1_links',         'value'=>"Tentang Kami | /about\nKatalog Produk | /product\nGaleri Proyek | /gallery\nArtikel & Panduan | /articles\nHubungi Kami | /contact", 'type'=>'textarea','group'=>'footer'],
             ['key'=>'footer_col_2_title',         'value'=>'Kategori Utama', 'type'=>'text','group'=>'footer'],
-            ['key'=>'footer_col_2_links',         'value'=>"Two Post Lift | /k/two-post-lift-545654\nFour Post Lift | /k/four-post-lift-545657\nMesin Pembuka Ban | /k/mesin-pembuka-ban-545646\nMesin Balancing | /k/mesin-balancing-545650\nMesin Spooring | /k/mesin-spooring-545649", 'type'=>'textarea','group'=>'footer'],
+            ['key'=>'footer_col_2_links',         'value'=>"Two Post Lift | /two-post-lift-545654\nFour Post Lift | /four-post-lift-545657\nMesin Pembuka Ban | /mesin-pembuka-ban-545646\nMesin Balancing | /mesin-balancing-545650\nMesin Spooring | /mesin-spooring-wheel-alignment-556680", 'type'=>'textarea','group'=>'footer'],
             ['key'=>'footer_cta_bg',              'value'=>'#0084ff', 'type'=>'text','group'=>'footer'],
             ['key'=>'footer_bottom_bg',           'value'=>'#0084ff', 'type'=>'text','group'=>'footer'],
             ['key'=>'footer_bg_color',            'value'=>'#FFFFFF', 'type'=>'text','group'=>'footer'],

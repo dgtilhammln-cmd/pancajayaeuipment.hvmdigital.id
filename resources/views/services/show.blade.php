@@ -797,10 +797,10 @@
             ? (int) $service->sold_count
             : (1050 + (($service->id * 137) % 1950));
 
-        $faqs = is_array($service->faqs) && !empty($service->faqs) ? $service->faqs : [
-            ['q' => 'Apakah melayani pengiriman dan instalasi ke seluruh Indonesia?', 'a' => 'Ya, berbasis di Surabaya, kami melayani pengadaan, pengiriman, instalasi, serta pelatihan ke seluruh wilayah Indonesia.'],
-            ['q' => 'Apakah tersedia layanan purna jual dan suku cadang?', 'a' => 'Tentu saja. Panca Jaya Equipment menyediakan layanan perawatan berkala, perbaikan, serta suku cadang resmi.'],
-            ['q' => 'Bagaimana cara berkonsultasi dan mendapatkan penawaran harga?', 'a' => 'Anda dapat langsung menghubungi tim kami melalui tombol WhatsApp atau kontak yang tersedia untuk konsultasi gratis dan penawaran resmi.']
+        $faqs = !empty($faq) ? $faq : [
+            ['q' => 'Apakah melayani pengiriman dan instalasi ke seluruh Indonesia?', 'a' => 'Ya, Panca Jaya Equipment melayani pengiriman, instalasi, serta pelatihan penggunaan alat bengkel ke seluruh wilayah Indonesia dari basis kami di Surabaya.'],
+            ['q' => 'Apakah produk bergaransi resmi dan tersedia suku cadang?', 'a' => 'Tentu saja. Seluruh unit peralatan bengkel bergaransi resmi serta didukung teknisi berpengalaman dan ketersediaan suku cadang purna jual.'],
+            ['q' => 'Bagaimana cara berkonsultasi dan mendapatkan penawaran harga?', 'a' => 'Anda dapat menghubungi tim sales & teknis kami melalui tombol WhatsApp atau halaman kontak untuk konsultasi spesifikasi dan penawaran harga resmi.']
         ];
     @endphp
 
@@ -836,7 +836,12 @@
                             <div class="swiper-wrapper">
                                 @foreach($imgs as $img)
                                     <div class="swiper-slide">
-                                        <img src="{{ $img }}" alt="{{ $service->alt_text }}">
+                                        <img src="{{ $img }}"
+                                             alt="{{ $service->alt_text }}"
+                                             width="600"
+                                             height="600"
+                                             loading="{{ $loop->first ? 'eager' : 'lazy' }}"
+                                             @if($loop->first) fetchpriority="high" @endif>
                                     </div>
                                 @endforeach
                             </div>
@@ -880,7 +885,8 @@
                                 <span>{{ number_format($service->rating, 1) }}</span>
                                 <span>|</span>
                             @endif
-                            <span>Produk Resmi &bull; {{ \App\Models\Setting::get('company_name', 'Panca Jaya Equipment') }}</span>
+                            <span>Produk Resmi &bull;
+                                {{ \App\Models\Setting::get('company_name', 'Panca Jaya Equipment') }}</span>
                         </div>
 
                         <div class="sh-summary-lead">
@@ -947,16 +953,19 @@
             {{-- Tabbed Card: Deskripsi | Spesifikasi | FAQ (all visible for SEO/AEO, tabs act as quick nav) --}}
             <div class="sh-tabs-card">
                 <div class="sh-tabs-bar" role="tablist">
-                    <button type="button" id="sh-tab-desc" class="sh-tab-btn is-active" data-tab="desc" role="tab" aria-controls="sh-panel-desc" aria-selected="true">
+                    <button type="button" id="sh-tab-desc" class="sh-tab-btn is-active" data-tab="desc" role="tab"
+                        aria-controls="sh-panel-desc" aria-selected="true">
                         Deskripsi
                     </button>
-                    <button type="button" id="sh-tab-spec" class="sh-tab-btn" data-tab="spec" role="tab" aria-controls="sh-panel-spec" aria-selected="false">
+                    <button type="button" id="sh-tab-spec" class="sh-tab-btn" data-tab="spec" role="tab"
+                        aria-controls="sh-panel-spec" aria-selected="false">
                         Spesifikasi
                         @if(is_array($service->specifications) && count($service->specifications) > 0)
                             <span class="sh-tab-badge">{{ count($service->specifications) }}</span>
                         @endif
                     </button>
-                    <button type="button" id="sh-tab-faq" class="sh-tab-btn" data-tab="faq" role="tab" aria-controls="sh-panel-faq" aria-selected="false">
+                    <button type="button" id="sh-tab-faq" class="sh-tab-btn" data-tab="faq" role="tab"
+                        aria-controls="sh-panel-faq" aria-selected="false">
                         FAQ
                         <span class="sh-tab-badge">{{ count($faqs) }}</span>
                     </button>
@@ -973,7 +982,9 @@
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                         </svg>
-                        <span>Pembelian resmi melalui <strong>{{ parse_url(config('app.url'), PHP_URL_HOST) ?: request()->getHost() }}</strong> dilengkapi garansi unit,
+                        <span>Pembelian resmi melalui
+                            <strong>{{ parse_url(config('app.url'), PHP_URL_HOST) ?: request()->getHost() }}</strong>
+                            dilengkapi garansi unit,
                             instalasi teknisi, dan suku cadang resmi.</span>
                     </div>
                 </div>
@@ -1155,19 +1166,24 @@
                                 @if($art->image)
                                     <img src="{{ asset('storage/' . $art->image) }}" alt="{{ $art->title }}" loading="lazy">
                                 @else
-                                    <div style="width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#eaf4ff,#dbeafe);display:flex;align-items:center;justify-content:center;color:#0084ff;">
-                                        <svg width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
-                                            <polyline points="14 2 14 8 20 8"/>
-                                            <line x1="16" y1="13" x2="8" y2="13"/>
-                                            <line x1="16" y1="17" x2="8" y2="17"/>
+                                    <div
+                                        style="width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#eaf4ff,#dbeafe);display:flex;align-items:center;justify-content:center;color:#0084ff;">
+                                        <svg width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6"
+                                            viewBox="0 0 24 24">
+                                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                                            <polyline points="14 2 14 8 20 8" />
+                                            <line x1="16" y1="13" x2="8" y2="13" />
+                                            <line x1="16" y1="17" x2="8" y2="17" />
                                         </svg>
                                     </div>
                                 @endif
                                 <div class="sh-art-body">
                                     <h3 class="sh-art-title">{{ $art->title }}</h3>
                                     @if(!empty($art->excerpt))
-                                        <p style="font-size:0.8rem;color:#64748b;line-height:1.5;margin:0 0 0.65rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">{{ $art->excerpt }}</p>
+                                        <p
+                                            style="font-size:0.8rem;color:#64748b;line-height:1.5;margin:0 0 0.65rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
+                                            {{ $art->excerpt }}
+                                        </p>
                                     @endif
                                     <span class="sh-art-more">Baca Selengkapnya &rarr;</span>
                                 </div>
@@ -1203,7 +1219,7 @@
 
     <script defer src="{{ asset('vendor/swiper/swiper-bundle.min.js') }}"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', functio               n() {
             // Tabs quick-navigation (keeps all panels visible for SEO/AEO crawlers)
             var tabBtns = document.querySelectorAll('.sh-tab-btn');
             tabBtns.forEach(function (btn) {
@@ -1225,7 +1241,7 @@
             var imgs = @json($imgs ?? []);
             var thumbsEl = document.getElementById('sh-swiper-thumbs');
             var mainSwiper;
-            if (thumbsEl) {
+            if(thumbsEl) {
                 var swiperThumbs = new Swiper('#sh-swiper-thumbs', {
                     spaceBetween: 8,
                     slidesPerView: 'auto',
@@ -1242,68 +1258,68 @@
                 });
             } else {
                 var mainEl = document.getElementById('sh-swiper-main');
-                if (mainEl) mainSwiper = new Swiper('#sh-swiper-main', { spaceBetween: 0 });
+                if(mainEl) mainSwiper = new Swiper('#sh-swiper-main', { spaceBetween: 0 });
             }
 
-            // Lightbox
-            var lb = document.getElementById('sh-lightbox');
+                        // Lightbox
+                        var lb = document.getElementById('sh-lightbox');
             var lbImg = document.getElementById('sh-lightbox-img');
             var lbCounter = document.getElementById('sh-lightbox-counter');
             var lbIdx = 0;
 
             function lbOpen(idx) {
-                lbIdx = idx;
-                lbImg.src = imgs[lbIdx];
-                lbCounter.textContent = (lbIdx + 1) + ' / ' + imgs.length;
-                lb.classList.add('open');
-                document.body.style.overflow = 'hidden';
-            }
-            function lbClose() {
+            lbIdx = idx;
+            lbImg.src = imgs[lbIdx];
+            lbCounter.textContent = (lbIdx + 1) + ' / ' + imgs.length;
+            lb.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+                        function lbClose() {
                 lb.classList.remove('open');
                 lbImg.src = '';
                 document.body.style.overflow = '';
             }
-            function lbNext() {
+                        function lbNext() {
                 lbIdx = (lbIdx + 1) % imgs.length;
                 lbImg.src = imgs[lbIdx];
                 lbCounter.textContent = (lbIdx + 1) + ' / ' + imgs.length;
             }
-            function lbPrev() {
+                        function lbPrev() {
                 lbIdx = (lbIdx - 1 + imgs.length) % imgs.length;
                 lbImg.src = imgs[lbIdx];
                 lbCounter.textContent = (lbIdx + 1) + ' / ' + imgs.length;
             }
 
-            document.getElementById('sh-lightbox-close').onclick = lbClose;
-            document.getElementById('sh-lightbox-prev').onclick = function (e) { e.stopPropagation(); lbPrev(); };
-            document.getElementById('sh-lightbox-next').onclick = function (e) { e.stopPropagation(); lbNext(); };
-            lb.addEventListener('click', function (e) { if (e.target === lb) lbClose(); });
-            document.addEventListener('keydown', function (e) {
-                if (!lb.classList.contains('open')) return;
-                if (e.key === 'Escape') lbClose();
-                if (e.key === 'ArrowRight') lbNext();
-                if (e.key === 'ArrowLeft') lbPrev();
+                        document.getElementById('sh-lightbox-close').onclick = lbClose;
+        document.getElementById('sh-lightbox-prev').onclick = function (e) { e.stopPropagation(); lbPrev(); };
+        document.getElementById('sh-lightbox-next').onclick = function (e) { e.stopPropagation(); lbNext(); };
+        lb.addEventListener('click', function (e) { if (e.target === lb) lbClose(); });
+        document.addEventListener('keydown', function (e) {
+            if (!lb.classList.contains('open')) return;
+            if (e.key === 'Escape') lbClose();
+            if (e.key === 'ArrowRight') lbNext();
+            if (e.key === 'ArrowLeft') lbPrev();
+        });
+
+        var mainEl2 = document.getElementById('sh-swiper-main');
+        if (mainEl2 && imgs.length > 0) {
+            mainEl2.addEventListener('click', function () {
+                var active = mainSwiper ? mainSwiper.activeIndex : 0;
+                lbOpen(active);
             });
+        }
 
-            var mainEl2 = document.getElementById('sh-swiper-main');
-            if (mainEl2 && imgs.length > 0) {
-                mainEl2.addEventListener('click', function () {
-                    var active = mainSwiper ? mainSwiper.activeIndex : 0;
-                    lbOpen(active);
-                });
-            }
-
-            // Single-open FAQ accordion
-            var faqItems = document.querySelectorAll('.sh-faq-item');
-            faqItems.forEach(function (item) {
-                item.addEventListener('toggle', function () {
-                    if (item.open) {
-                        faqItems.forEach(function (other) {
-                            if (other !== item && other.open) other.removeAttribute('open');
-                        });
-                    }
-                });
+        // Single-open FAQ accordion
+        var faqItems = document.querySelectorAll('.sh-faq-item');
+        faqItems.forEach(function (item) {
+            item.addEventListener('toggle', function () {
+                if (item.open) {
+                    faqItems.forEach(function (other) {
+                        if (other !== item && other.open) other.removeAttribute('open');
+                    });
+                }
             });
         });
+                    });
     </script>
 @endsection

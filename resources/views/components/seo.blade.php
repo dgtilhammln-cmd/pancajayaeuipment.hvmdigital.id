@@ -361,6 +361,9 @@ if ($isArticleDetail && isset($article)) {
     if (!empty($articleFaqsCheck)) {
         $webPageEntity['hasPart'] = [['@id' => $canonical . '#faq']];
     }
+} elseif (isset($service) && ($service instanceof \App\Models\Service)) {
+    $webPageEntity['mainEntity'] = ['@id' => $canonical . '#product'];
+    $webPageEntity['hasPart'] = [['@id' => $canonical . '#faq']];
 }
 
 $graph[] = $webPageEntity;
@@ -428,7 +431,10 @@ if ($hasValidGeo) {
 }
 
 $openingDaysRaw = \App\Models\Setting::get('seo_opening_days', 'Monday,Tuesday,Wednesday,Thursday,Friday');
-$openingDays = array_values(array_filter(array_map('trim', explode(',', $openingDaysRaw))));
+$openingDays = array_values(array_filter(
+    array_map('trim', explode(',', $openingDaysRaw)),
+    fn($d) => $d !== '' && !in_array(strtolower($d), ['saturday', 'sunday'], true)
+));
 if (empty($openingDays)) {
     $openingDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
 }

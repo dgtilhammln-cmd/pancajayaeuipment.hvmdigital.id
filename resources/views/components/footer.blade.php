@@ -114,7 +114,9 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 
     $col2Title = !empty($s['footer_col_2_title']) ? $s['footer_col_2_title'] : 'Kategori Utama';
     $defaultCol2Raw = "Two Post Lift | /two-post-lift-556588\nFour Post Lift | /four-post-lift-556594\nMesin Pembuka Ban | /mesin-pembuka-ban-tyre-changer-556669\nMesin Balancing | /mesin-balancing-wheel-balancer-556657\nMesin Spooring | /mesin-spooring-wheel-alignment-556680";
-    $col2Raw = !empty($s['footer_col_2_links']) ? $s['footer_col_2_links'] : $defaultCol2Raw;
+    $col2Raw = (!empty($s['footer_col_2_links']) && !str_contains($s['footer_col_2_links'], '/k/'))
+        ? $s['footer_col_2_links']
+        : $defaultCol2Raw;
 
     // Helper parser for link lists
     $parseLinks = function ($text) {
