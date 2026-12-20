@@ -281,18 +281,20 @@
             var bar   = document.getElementById('pjeTestiProgress');
             if (!track || !bar) return;
             function updateProgress() {
+                var wrap = bar.parentElement;
                 var maxScroll = track.scrollWidth - track.clientWidth;
-                if (maxScroll <= 0) {
-                    bar.style.width = '35%';
-                    bar.style.transform = 'translateX(0%)';
+                if (maxScroll <= 2) {
+                    if (wrap) wrap.style.display = 'none';
                     return;
                 }
+                if (wrap) wrap.style.display = '';
                 var ratio = Math.min(1, Math.max(0, track.scrollLeft / maxScroll));
                 bar.style.width = '28%';
                 bar.style.transform = 'translateX(' + (ratio * 257) + '%)';
             }
             track.addEventListener('scroll', updateProgress, { passive: true });
             window.addEventListener('resize', updateProgress);
+            window.addEventListener('load', updateProgress);
             updateProgress();
         })();
     </script>

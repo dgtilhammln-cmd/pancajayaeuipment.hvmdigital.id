@@ -3440,44 +3440,96 @@
             }
             $catalogBtnText = !empty(trim($settings['product_cta1_text'] ?? '')) ? trim($settings['product_cta1_text']) : 'Lihat Semua';
 
-            $curatedProducts = [
-                [
-                    'title' => 'Lift Equipment',
-                    'desc'  => 'Two post lift, four post lift, dan scissor lift hidrolik berstandar internasional untuk bengkel umum hingga dealer resmi ATPM.',
-                    'img'   => asset('images/pje-about-lift.png') . '?v=' . (file_exists(public_path('images/pje-about-lift.png')) ? filemtime(public_path('images/pje-about-lift.png')) : '1'),
-                    'slug'  => 'two-post-lift-545654',
+            $catVisuals = [
+                'air-compressor-135739' => [
+                    'img'  => 'images/prod-compressor.png',
+                    'desc' => 'Kompresor udara heavy-duty berkapasitas andal untuk menyuplai tenaga alat pneumatik, tyre changer, dan bengkel otomotif.',
                 ],
-                [
-                    'title' => 'Tyre Changer',
-                    'desc'  => 'Mesin pembuka dan pasang ban mobil otomatis dengan assist arm presisi untuk mempercepat layanan bengkel ban modern.',
-                    'img'   => asset('images/prod-tyre-changer.png') . '?v=' . (file_exists(public_path('images/prod-tyre-changer.png')) ? filemtime(public_path('images/prod-tyre-changer.png')) : '1'),
-                    'slug'  => 'mesin-pembuka-ban-545646',
+                'air-conditioning-system-135899' => [
+                    'img'  => 'images/prod-ac-recycler.png',
+                    'desc' => 'Mesin recovery, recycle, dan flushing sistem AC mobil otomatis serta alat pembersih sistem pendingin kendaraan.',
                 ],
-                [
-                    'title' => 'Wheel Balancer',
-                    'desc'  => 'Mesin balancing roda komputerisasi dari brand terpercaya HESHBON dan CEMB dengan akurasi tinggi dan pengoperasian mudah.',
-                    'img'   => asset('images/prod-wheel-balancer.png') . '?v=' . (file_exists(public_path('images/prod-wheel-balancer.png')) ? filemtime(public_path('images/prod-wheel-balancer.png')) : '1'),
-                    'slug'  => 'mesin-balancing-545650',
+                'peralatan-bengkel-553749' => [
+                    'img'  => 'images/catalog/chassis-road-simulator-lift-kit-kaki-kaki-mobil-7608640.png',
+                    'desc' => 'Paket peralatan bengkel otomotif komplit, chassis simulator, digital tire inflator, dan alat praktik SMK/BLK.',
                 ],
-                [
-                    'title' => '3D Wheel Alignment',
-                    'desc'  => 'Mesin spooring 3D dan 8-sensor wireless untuk penyetelan geometri roda kendaraan penumpang maupun niaga secara cepat dan presisi.',
-                    'img'   => asset('images/prod-spooring.png') . '?v=' . (file_exists(public_path('images/prod-spooring.png')) ? filemtime(public_path('images/prod-spooring.png')) : '1'),
-                    'slug'  => 'mesin-spooring-545649',
+                'peralatan-body-repair-135865' => [
+                    'img'  => 'images/catalog/spot-welding-auto-repair-machine-kernel-kl155016a-3618337.png',
+                    'desc' => 'Mesin spot welding dent puller, infrared paint curing lamp, spray booth oven cat mobil, dan frame straightener.',
                 ],
-                [
-                    'title' => 'Nitrogen Generator',
-                    'desc'  => 'Pompa dan generator nitrogen otomatis untuk pengisian ban dengan kemurnian tinggi, menjaga tekanan dan usia pakai ban.',
-                    'img'   => asset('images/prod-nitrogen.png') . '?v=' . (file_exists(public_path('images/prod-nitrogen.png')) ? filemtime(public_path('images/prod-nitrogen.png')) : '1'),
-                    'slug'  => 'pompa-nitrogen-545647',
+                'peralatan-cuci-mobil-motor-135757' => [
+                    'img'  => 'images/catalog/lift-cuci-mobil-single-post-lift-jack-rotary-model-hbeam-3629266.png',
+                    'desc' => 'Single post lift hidrolik model H-beam, high pressure steam cleaner, dan tabung snow wash stainless untuk usaha car wash.',
                 ],
-                [
-                    'title' => 'Air Compressor',
-                    'desc'  => 'Kompresor udara heavy-duty berkapasitas andal untuk menyuplai tenaga alat pneumatik, tyre changer, dan bengkel otomotif.',
-                    'img'   => asset('images/prod-compressor.png') . '?v=' . (file_exists(public_path('images/prod-compressor.png')) ? filemtime(public_path('images/prod-compressor.png')) : '1'),
-                    'slug'  => 'air-compressor-135739',
+                'peralatan-hidrolik-556607' => [
+                    'img'  => 'images/catalog/hidrolis-press-kernel-6230168.png',
+                    'desc' => 'Hydraulic press 30 ton, engine crane, engine stand, dongkrak buaya long chassis, dan transmission jack profesional.',
+                ],
+                'peralatan-oil-grease-pumps-556618' => [
+                    'img'  => 'images/catalog/atf-heshbon-ho211-alat-ganti-oli-transmisi-matic-3292982.png',
+                    'desc' => 'ATF exchanger kuras oli transmisi matic, oil suction & drainer 72 liter, serta pompa gemuk/grease pneumatik.',
+                ],
+                'peralatan-perbaikan-ban-556628' => [
+                    'img'  => 'images/catalog/tire-bead-seater-tire-bazoka-kernel-6230202.png',
+                    'desc' => 'Tire bead seater bazoka, bubut disc brake, stempel ban, alat tambal ban elektrik, dan perlengkapan repair ban Maruni.',
+                ],
+                'peralatan-tune-up-556637' => [
+                    'img'  => 'images/catalog/uji-emisi-gas-buang-kendaraan-bermotor-4-gas-analyzer-heshbon-hg520-1353440.png',
+                    'desc' => 'Alat uji emisi 2/4 gas analyzer, diesel smoke opacity meter, injector cleaner, timing light, dan tools trolley cabinet.',
+                ],
+                'two-post-lift-556588' => [
+                    'img'  => 'images/catalog/two-post-lift-clear-base-frame-heshbon-hl26k-lift-perbaikan-mobil-1351456.png',
+                    'desc' => 'Two post lift clear base & base frame kapasitas 4 ton berstandar internasional dari HESHBON dan EAGLE LIFT.',
+                ],
+                'four-post-lift-556594' => [
+                    'img'  => 'images/catalog/four-post-lift-heshbon-hl46h-lift-perbaikan-mobil-6227922.png',
+                    'desc' => 'Four post lift heavy-duty untuk servis kendaraan, spooring, hingga parkir bertingkat dengan kapasitas hingga 6 ton.',
+                ],
+                'scissor-lift-556598' => [
+                    'img'  => 'images/catalog/scissor-lift-mirage-scr6108-7409233.png',
+                    'desc' => 'Scissor lift full rise, mid rise, dan mini scissor lift inground/above ground hemat ruang untuk bengkel modern.',
+                ],
+                'mesin-balancing-wheel-balancer-556657' => [
+                    'img'  => 'images/prod-wheel-balancer.png',
+                    'desc' => 'Mesin balancing roda komputerisasi dari brand terpercaya HESHBON dan CEMB dengan akurasi tinggi dan pengoperasian mudah.',
+                ],
+                'mesin-pembuka-ban-tyre-changer-556669' => [
+                    'img'  => 'images/prod-tyre-changer.png',
+                    'desc' => 'Mesin pembuka dan pasang ban mobil & truk otomatis dengan assist arm presisi untuk mempercepat layanan bengkel ban.',
+                ],
+                'mesin-spooring-wheel-alignment-556680' => [
+                    'img'  => 'images/prod-spooring.png',
+                    'desc' => 'Mesin spooring 3D dan 8-sensor wireless untuk penyetelan geometri roda kendaraan penumpang maupun niaga secara cepat.',
+                ],
+                'pompa-nitrogen-nitrogen-generator-556693' => [
+                    'img'  => 'images/prod-nitrogen.png',
+                    'desc' => 'Pompa dan generator nitrogen otomatis untuk pengisian ban dengan kemurnian tinggi, menjaga tekanan dan usia pakai ban.',
                 ],
             ];
+
+            $dbCats = \App\Models\ServiceCategory::orderBy('id')->get();
+            $curatedProducts = [];
+            if ($dbCats->count() > 0) {
+                foreach ($dbCats as $c) {
+                    $vis = $catVisuals[$c->slug] ?? null;
+                    $imgRel = $vis['img'] ?? 'images/pje-about-lift.png';
+                    $curatedProducts[] = [
+                        'title' => $c->name,
+                        'desc'  => $vis['desc'] ?? \Illuminate\Support\Str::limit(strip_tags($c->description ?? ''), 125),
+                        'img'   => asset($imgRel) . '?v=' . (file_exists(public_path($imgRel)) ? filemtime(public_path($imgRel)) : '1'),
+                        'slug'  => $c->slug,
+                    ];
+                }
+            } else {
+                foreach ($catVisuals as $slug => $vis) {
+                    $curatedProducts[] = [
+                        'title' => ucwords(str_replace('-', ' ', preg_replace('/-\d+$/', '', $slug))),
+                        'desc'  => $vis['desc'],
+                        'img'   => asset($vis['img']) . '?v=' . (file_exists(public_path($vis['img'])) ? filemtime(public_path($vis['img'])) : '1'),
+                        'slug'  => $slug,
+                    ];
+                }
+            }
         @endphp
 
         <section class="pje-prod-section" id="produk">
@@ -3772,18 +3824,20 @@
                     var bar   = document.getElementById('pjeProdProgress');
                     if (!track || !bar) return;
                     function updateProdProgress() {
+                        var wrap = bar.parentElement;
                         var maxScroll = track.scrollWidth - track.clientWidth;
-                        if (maxScroll <= 0) {
-                            bar.style.width = '35%';
-                            bar.style.transform = 'translateX(0%)';
+                        if (maxScroll <= 2) {
+                            if (wrap) wrap.style.display = 'none';
                             return;
                         }
+                        if (wrap) wrap.style.display = '';
                         var ratio = Math.min(1, Math.max(0, track.scrollLeft / maxScroll));
                         bar.style.width = '28%';
                         bar.style.transform = 'translateX(' + (ratio * 257) + '%)';
                     }
                     track.addEventListener('scroll', updateProdProgress, { passive: true });
                     window.addEventListener('resize', updateProdProgress);
+                    window.addEventListener('load', updateProdProgress);
                     updateProdProgress();
                 })();
             </script>
@@ -5243,7 +5297,7 @@
                         $aText = $faq['answer'] ?? ($faq['a'] ?? '');
                     @endphp
                     @if(!empty($qText) && !empty($aText))
-                        <details class="pje-faq-card" {{ $fIndex === 0 ? 'open' : '' }}>
+                        <details class="pje-faq-card">
                             <summary class="pje-faq-summary">
                                 <span class="pje-faq-num">{{ str_pad($fIndex + 1, 2, '0', STR_PAD_LEFT) }}</span>
                                 <span class="pje-faq-q">{{ $qText }}</span>
@@ -5416,6 +5470,23 @@
             }
         }
     </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var faqCards = document.querySelectorAll('.pje-faq-card');
+            faqCards.forEach(function (card) {
+                card.addEventListener('toggle', function () {
+                    if (card.open) {
+                        faqCards.forEach(function (other) {
+                            if (other !== card && other.open) {
+                                other.removeAttribute('open');
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
 
     @include('components.lightbox-assets')
 
