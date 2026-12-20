@@ -222,9 +222,178 @@
             width: 100%;
             aspect-ratio: 16/9;
             object-fit: cover;
-            border-radius: 8px;
+            border-radius: 10px;
             margin-bottom: 0.75rem;
             border: 1px solid #E2E8F0;
+        }
+
+        /* Featured Image Dropzone */
+        .featured-dropzone {
+            border: 2px dashed #CBD5E1;
+            border-radius: 12px;
+            padding: 1.25rem 1rem;
+            text-align: center;
+            background: #F8FAFC;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .featured-dropzone:hover,
+        .featured-dropzone.is-dragover {
+            border-color: #0084FF;
+            background: #EFF6FF;
+        }
+
+        /* Editor Stage & Drag Drop Overlay */
+        .editor-stage {
+            position: relative;
+        }
+
+        .editor-drop-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(239, 246, 255, 0.92);
+            border: 2px dashed #0084FF;
+            border-radius: 0 0 12px 12px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 0.5rem;
+            z-index: 30;
+            pointer-events: none;
+            color: #0084FF;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .editor-stage.is-dragover .editor-drop-overlay {
+            display: flex;
+        }
+
+        .editor-area img {
+            cursor: pointer;
+            transition: box-shadow 0.15s ease;
+        }
+
+        .editor-area img:hover {
+            box-shadow: 0 0 0 2px rgba(0, 132, 255, 0.35);
+        }
+
+        /* Interactive Image Resizer Overlay (kept outside #editor) */
+        .img-resizer-box {
+            position: absolute;
+            border: 2px solid #0084FF;
+            pointer-events: none;
+            z-index: 25;
+            display: none;
+            box-sizing: border-box;
+        }
+
+        .img-resize-handle {
+            position: absolute;
+            width: 11px;
+            height: 11px;
+            background: #FFFFFF;
+            border: 2px solid #0084FF;
+            border-radius: 3px;
+            pointer-events: auto;
+        }
+
+        .img-resize-handle.nw { top: -6px; left: -6px; cursor: nwse-resize; }
+        .img-resize-handle.ne { top: -6px; right: -6px; cursor: nesw-resize; }
+        .img-resize-handle.sw { bottom: -6px; left: -6px; cursor: nesw-resize; }
+        .img-resize-handle.se { bottom: -6px; right: -6px; cursor: nwse-resize; }
+
+        .img-size-badge {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(15, 23, 42, 0.82);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 6px;
+        }
+
+        .img-float-toolbar {
+            position: absolute;
+            z-index: 40;
+            display: none;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.35rem;
+            background: #0F172A;
+            color: #fff;
+            padding: 0.45rem 0.6rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+            font-size: 0.74rem;
+            max-width: min(94%, 560px);
+        }
+
+        .img-tb-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #F8FAFC;
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .img-tb-btn:hover,
+        .img-tb-btn.is-active {
+            background: #0084FF;
+            border-color: #0084FF;
+            color: #fff;
+        }
+
+        .img-tb-btn.is-danger:hover {
+            background: #EF4444;
+            border-color: #EF4444;
+        }
+
+        .img-tb-alt {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border-radius: 6px;
+            padding: 0.25rem 0.5rem;
+            font-size: 0.72rem;
+            width: 145px;
+            outline: none;
+        }
+
+        .img-tb-alt::placeholder {
+            color: #94A3B8;
+        }
+
+        .img-tb-alt:focus {
+            border-color: #38BDF8;
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .hotlink-btn {
+            font-size: 0.76rem;
+            gap: 0.35rem;
+        }
+
+        .hotlink-btn.has-hotlinks {
+            background: #FEF3C7;
+            border-color: #F59E0B;
+            color: #B45309;
+        }
+
+        .hotlink-btn.is-clean {
+            background: #ECFDF5;
+            border-color: #A7F3D0;
+            color: #047857;
         }
     </style>
 
@@ -330,13 +499,60 @@
                             </button>
                             <button type="button" class="editor-btn" onclick="insertCode()"
                                 style="font-family:monospace;">&lt;/&gt;</button>
+                            <div class="editor-divider"></div>
+                            <button type="button" class="editor-btn hotlink-btn is-clean" id="hotlink-clean-btn"
+                                onclick="cleanEditorHotlinks()" title="Unduh & konversi gambar eksternal/base64 menjadi WebP lokal">
+                                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                </svg>
+                                <span id="hotlink-btn-label">Hotlink Bersih</span>
+                            </button>
                             <div style="flex-grow:1;"></div>
                             <button type="button" class="editor-btn" id="html-btn" onclick="toggleHtml()"
                                 style="color:#64748B;">HTML</button>
                         </div>
 
-                        <div id="editor" class="editor-area" contenteditable="true" oninput="syncContent()">
-                            {!! old('content', $a?->content) !!}
+                        <div id="editor-stage" class="editor-stage">
+                            <div class="editor-drop-overlay" id="editor-drop-overlay">
+                                <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                                </svg>
+                                <span>Lepas gambar untuk mengunggah ke artikel</span>
+                            </div>
+
+                            {{-- Floating Image Toolbar (Outside #editor so HTML stays clean) --}}
+                            <div id="img-float-toolbar" class="img-float-toolbar">
+                                <button type="button" class="img-tb-btn" onclick="setSelectedImgWidth(25)">25%</button>
+                                <button type="button" class="img-tb-btn" onclick="setSelectedImgWidth(50)">50%</button>
+                                <button type="button" class="img-tb-btn" onclick="setSelectedImgWidth(75)">75%</button>
+                                <button type="button" class="img-tb-btn" onclick="setSelectedImgWidth(100)">100%</button>
+                                <span style="width:1px;height:14px;background:rgba(255,255,255,0.2);"></span>
+                                <button type="button" class="img-tb-btn" onclick="setSelectedImgAlign('left')" title="Rata Kiri">Kiri</button>
+                                <button type="button" class="img-tb-btn" onclick="setSelectedImgAlign('center')" title="Rata Tengah">Tengah</button>
+                                <button type="button" class="img-tb-btn" onclick="setSelectedImgAlign('right')" title="Rata Kanan">Kanan</button>
+                                <span style="width:1px;height:14px;background:rgba(255,255,255,0.2);"></span>
+                                <button type="button" class="img-tb-btn" onclick="openCropModal()" title="Crop Gambar">
+                                    <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path d="M6.13 1L6 16a2 2 0 002 2h15"/><path d="M1 6.13L16 6a2 2 0 012 2v15"/>
+                                    </svg>
+                                    Crop
+                                </button>
+                                <input type="text" id="img-tb-alt-input" class="img-tb-alt" placeholder="Alt text (opsional)..." oninput="updateSelectedImgAlt(this.value)">
+                                <button type="button" class="img-tb-btn is-danger" onclick="removeSelectedImg()" title="Hapus Gambar">Hapus</button>
+                            </div>
+
+                            {{-- Selection Resize Box --}}
+                            <div id="img-resizer-box" class="img-resizer-box">
+                                <span class="img-resize-handle nw" data-dir="nw"></span>
+                                <span class="img-resize-handle ne" data-dir="ne"></span>
+                                <span class="img-resize-handle sw" data-dir="sw"></span>
+                                <span class="img-resize-handle se" data-dir="se"></span>
+                                <span id="img-size-badge" class="img-size-badge">100%</span>
+                            </div>
+
+                            <div id="editor" class="editor-area" contenteditable="true" oninput="syncContent()">
+                                {!! old('content', $a?->content) !!}
+                            </div>
                         </div>
                         <textarea id="html-editor" name="content"
                             style="display:none;width:100%;min-height:450px;padding:1.5rem;color:#1E293B;font-size:.85rem;line-height:1.6;font-family:'Fira Code',monospace;background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:0 0 12px 12px;outline:none;resize:vertical;">{{ old('content', $a?->content) }}</textarea>
@@ -514,9 +730,13 @@
                         @else
                             <img id="img-prev" class="img-preview" style="display:none;">
                         @endif
-                        <div style="position:relative;">
-                            <input type="file" name="image" accept="image/*" class="form-input"
-                                style="padding:0.6rem;background:#fff;" onchange="previewImg(this,'img-prev')">
+                        <div id="featured-dropzone" class="featured-dropzone" onclick="document.getElementById('featured-image-input').click()">
+                            <input type="file" name="image" id="featured-image-input" accept="image/*" style="display:none;" onchange="handleFeaturedFileSelect(this.files)">
+                            <svg width="24" height="24" fill="none" stroke="#0084FF" stroke-width="2" viewBox="0 0 24 24" style="margin:0 auto 0.4rem;display:block;">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                            </svg>
+                            <div style="font-size:0.8rem;font-weight:700;color:#1E293B;">Seret &amp; lepas gambar di sini</div>
+                            <div id="featured-file-label" style="font-size:0.72rem;color:#64748B;margin-top:0.2rem;">atau klik untuk memilih file (PNG, JPG, WebP)</div>
                         </div>
                         <p style="font-size:.75rem;color:#94A3B8;margin:.75rem 0 0;line-height:1.5;">Otomatis diubah menjadi
                             WebP dan dijadikan OpenGraph (OG) image secara otomatis.</p>
@@ -552,6 +772,46 @@
         </form>
     </div>
 
+    {{-- INTERACTIVE CROP MODAL --}}
+    <div id="img-crop-modal"
+        style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.72);z-index:9999;align-items:center;justify-content:center;padding:1.25rem;backdrop-filter:blur(4px);">
+        <div
+            style="background:#fff;border-radius:20px;width:100%;max-width:740px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.35);overflow:hidden;display:flex;flex-direction:column;max-height:92vh;">
+            <div
+                style="padding:1rem 1.35rem;border-bottom:1px solid #F1F5F9;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+                <div>
+                    <h3 style="margin:0;font-size:1rem;font-weight:800;color:#0F172A;">Crop Gambar Artikel</h3>
+                    <p style="margin:2px 0 0;font-size:0.74rem;color:#64748B;">Seret kotak seleksi atau pojoknya untuk memotong area gambar.</p>
+                </div>
+                <button type="button" onclick="closeCropModal()"
+                    style="background:none;border:none;color:#94A3B8;cursor:pointer;padding:4px;">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div style="padding:0.75rem 1.35rem;background:#F8FAFC;border-bottom:1px solid #F1F5F9;display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+                <span style="font-size:0.74rem;font-weight:700;color:#475569;margin-right:0.25rem;">Rasio:</span>
+                <button type="button" class="editor-btn crop-ratio-btn active" onclick="setCropRatio(0, this)">Bebas</button>
+                <button type="button" class="editor-btn crop-ratio-btn" onclick="setCropRatio(16/9, this)">16:9</button>
+                <button type="button" class="editor-btn crop-ratio-btn" onclick="setCropRatio(4/3, this)">4:3</button>
+                <button type="button" class="editor-btn crop-ratio-btn" onclick="setCropRatio(1, this)">1:1</button>
+            </div>
+
+            <div style="padding:1rem;background:#0F172A;display:flex;align-items:center;justify-content:center;overflow:auto;flex:1;min-height:280px;">
+                <canvas id="crop-canvas" style="max-width:100%;max-height:56vh;cursor:crosshair;border-radius:6px;"></canvas>
+            </div>
+
+            <div style="padding:1rem 1.35rem;border-top:1px solid #F1F5F9;display:flex;justify-content:flex-end;gap:0.65rem;">
+                <button type="button" onclick="closeCropModal()"
+                    style="padding:0.6rem 1.15rem;border:1px solid #E2E8F0;background:#fff;color:#475569;font-weight:600;border-radius:10px;cursor:pointer;font-size:0.84rem;">Batal</button>
+                <button type="button" id="apply-crop-btn" onclick="applyCropAndUpload()"
+                    style="padding:0.6rem 1.25rem;border:none;background:#0084FF;color:#fff;font-weight:700;border-radius:10px;cursor:pointer;font-size:0.84rem;box-shadow:0 4px 12px rgba(0,132,255,0.28);">Terapkan Crop</button>
+            </div>
+        </div>
+    </div>
+
     @push('scripts')
         <script>
             let htmlMode = false;
@@ -560,7 +820,10 @@
 
             function fmt(cmd) { document.execCommand(cmd, false, null); editor.focus(); }
             function fmtBlock(tag) { document.execCommand('formatBlock', false, tag); editor.focus(); }
-            function syncContent() { htmlEd.value = editor.innerHTML; }
+            function syncContent() {
+                htmlEd.value = editor.innerHTML;
+                updateHotlinkBadge();
+            }
 
             function insertLink() {
                 const url = prompt('URL (https://...):');
@@ -569,39 +832,544 @@
                 document.execCommand('insertHTML', false, `<a href="${url}" target="_blank" rel="noopener" style="color:#3B82F6;text-decoration:underline;">${text}</a>`);
                 editor.focus();
             }
+
+            function uploadEditorFile(file, insertAtCursor = true) {
+                const loadingId = 'img-loading-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+                const loadingMarkup = `<span id="${loadingId}" style="color:#0084FF;font-style:italic;">[Mengupload gambar...]</span>`;
+                if (insertAtCursor) {
+                    editor.focus();
+                    document.execCommand('insertHTML', false, loadingMarkup);
+                } else {
+                    editor.insertAdjacentHTML('beforeend', `<p>${loadingMarkup}</p>`);
+                }
+
+                const fd = new FormData();
+                fd.append('image', file);
+                fd.append('_token', '{{ csrf_token() }}');
+
+                return fetch('{{ route("admin.upload.image") }}', { method: 'POST', body: fd })
+                    .then(res => res.json())
+                    .then(data => {
+                        const loadingEl = document.getElementById(loadingId);
+                        if (data.url) {
+                            const imgHtml = `<img src="${data.url}" alt="" style="width:100%;max-width:100%;border-radius:10px;margin:1.25rem 0;display:block;">`;
+                            if (loadingEl) loadingEl.outerHTML = imgHtml;
+                            else editor.insertAdjacentHTML('beforeend', imgHtml);
+                            syncContent();
+                        } else if (loadingEl) {
+                            loadingEl.outerHTML = `<span style="color:#EF4444;">[Gagal upload gambar]</span>`;
+                        }
+                    })
+                    .catch(() => {
+                        const loadingEl = document.getElementById(loadingId);
+                        if (loadingEl) loadingEl.outerHTML = `<span style="color:#EF4444;">[Error upload]</span>`;
+                    });
+            }
+
             function insertImage() {
                 const input = document.createElement('input');
                 input.type = 'file';
                 input.accept = 'image/*';
+                input.multiple = true;
                 input.onchange = function (e) {
-                    const file = e.target.files[0];
-                    if (!file) return;
-
-                    const loadingId = 'img-loading-' + Date.now();
-                    document.execCommand('insertHTML', false, `<span id="${loadingId}" style="color:#3B82F6;font-style:italic;">[Mengupload gambar...]</span>`);
-
-                    const fd = new FormData();
-                    fd.append('image', file);
-                    fd.append('_token', '{{ csrf_token() }}');
-
-                    fetch('{{ route("admin.upload.image") }}', { method: 'POST', body: fd })
-                        .then(res => res.json())
-                        .then(data => {
-                            const loadingEl = document.getElementById(loadingId);
-                            if (data.url) {
-                                const imgHtml = `<img src="${data.url}" style="max-width:100%; border-radius:10px; margin:1.5rem 0; box-shadow:0 4px 20px rgba(0,0,0,0.05);">`;
-                                if (loadingEl) loadingEl.outerHTML = imgHtml;
-                                else document.execCommand('insertHTML', false, imgHtml);
-                            } else {
-                                if (loadingEl) loadingEl.outerHTML = `<span style="color:#334155;">[Gagal upload gambar]</span>`;
-                            }
-                        })
-                        .catch(err => {
-                            const loadingEl = document.getElementById(loadingId);
-                            if (loadingEl) loadingEl.outerHTML = `<span style="color:#334155;">[Error upload]</span>`;
-                        });
+                    Array.from(e.target.files || []).forEach(file => uploadEditorFile(file, true));
                 };
                 input.click();
+            }
+
+            // ─── FEATURED IMAGE DRAG & DROP ───
+            function handleFeaturedFileSelect(files) {
+                if (!files || !files.length) return;
+                const file = files[0];
+                if (!file.type.startsWith('image/')) return;
+                const input = document.getElementById('featured-image-input');
+                try {
+                    const dt = new DataTransfer();
+                    dt.items.add(file);
+                    input.files = dt.files;
+                } catch (e) {}
+                const lbl = document.getElementById('featured-file-label');
+                if (lbl) lbl.textContent = `${file.name} (${Math.round(file.size / 1024)} KB)`;
+                const prev = document.getElementById('img-prev');
+                const reader = new FileReader();
+                reader.onload = ev => { prev.src = ev.target.result; prev.style.display = 'block'; };
+                reader.readAsDataURL(file);
+            }
+
+            (function initFeaturedDropzone() {
+                const dz = document.getElementById('featured-dropzone');
+                if (!dz) return;
+                ['dragenter', 'dragover'].forEach(evt => {
+                    dz.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); dz.classList.add('is-dragover'); });
+                });
+                ['dragleave', 'drop'].forEach(evt => {
+                    dz.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); dz.classList.remove('is-dragover'); });
+                });
+                dz.addEventListener('drop', e => {
+                    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+                        handleFeaturedFileSelect(e.dataTransfer.files);
+                    }
+                });
+            })();
+
+            // ─── BODY EDITOR DRAG & DROP + PASTE + HOTLINK CLEANER ───
+            function isHotlinkSrc(src) {
+                if (!src) return false;
+                const lower = src.trim().toLowerCase();
+                if (lower.startsWith('data:image/')) return true;
+                if (!lower.startsWith('http://') && !lower.startsWith('https://')) return false;
+                try {
+                    const u = new URL(src, window.location.origin);
+                    return u.host !== window.location.host;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            function updateHotlinkBadge() {
+                const btn = document.getElementById('hotlink-clean-btn');
+                const lbl = document.getElementById('hotlink-btn-label');
+                if (!btn || !lbl || !editor) return;
+                const imgs = Array.from(editor.querySelectorAll('img'));
+                const hotCount = imgs.filter(img => isHotlinkSrc(img.getAttribute('src'))).length;
+                if (hotCount > 0) {
+                    btn.classList.remove('is-clean');
+                    btn.classList.add('has-hotlinks');
+                    lbl.textContent = `Bersihkan Hotlink (${hotCount})`;
+                } else {
+                    btn.classList.remove('has-hotlinks');
+                    btn.classList.add('is-clean');
+                    lbl.textContent = 'Hotlink Bersih';
+                }
+            }
+
+            async function cleanEditorHotlinks(silent = false) {
+                const lbl = document.getElementById('hotlink-btn-label');
+                const prevText = lbl ? lbl.textContent : '';
+                if (lbl && !silent) lbl.textContent = 'Membersihkan...';
+                try {
+                    const res = await fetch('{{ route("admin.clean.hotlinks") }}', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
+                        body: JSON.stringify({ html: editor.innerHTML })
+                    });
+                    const data = await res.json();
+                    if (typeof data.html === 'string' && data.html !== '') {
+                        editor.innerHTML = data.html;
+                        syncContent();
+                    }
+                    if (!silent && typeof Swal !== 'undefined') {
+                        Swal.fire({
+                            icon: data.failed > 0 ? 'warning' : 'success',
+                            title: 'Pembersih Hotlink',
+                            text: data.cleaned > 0
+                                ? `${data.cleaned} gambar eksternal/base64 berhasil disimpan ke server lokal (WebP).`
+                                : 'Semua gambar di body artikel sudah aman (lokal).',
+                            confirmButtonColor: '#0084FF'
+                        });
+                    }
+                } catch (e) {
+                    if (lbl) lbl.textContent = prevText;
+                }
+            }
+
+            (function initEditorDragDropAndPaste() {
+                const stage = document.getElementById('editor-stage');
+                if (!stage || !editor) return;
+
+                ['dragenter', 'dragover'].forEach(evt => {
+                    stage.addEventListener(evt, e => {
+                        if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+                            e.preventDefault();
+                            stage.classList.add('is-dragover');
+                        }
+                    });
+                });
+                ['dragleave', 'drop'].forEach(evt => {
+                    stage.addEventListener(evt, e => {
+                        stage.classList.remove('is-dragover');
+                    });
+                });
+                stage.addEventListener('drop', e => {
+                    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+                        const imgFiles = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+                        if (imgFiles.length) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            imgFiles.forEach(file => uploadEditorFile(file, false));
+                        }
+                    }
+                });
+
+                editor.addEventListener('paste', e => {
+                    const items = e.clipboardData ? Array.from(e.clipboardData.items || []) : [];
+                    const imageItem = items.find(i => i.type && i.type.startsWith('image/'));
+                    if (imageItem) {
+                        const file = imageItem.getAsFile();
+                        if (file) {
+                            e.preventDefault();
+                            uploadEditorFile(file, true);
+                            return;
+                        }
+                    }
+                    setTimeout(() => {
+                        updateHotlinkBadge();
+                        const imgs = Array.from(editor.querySelectorAll('img'));
+                        if (imgs.some(img => isHotlinkSrc(img.getAttribute('src')))) {
+                            cleanEditorHotlinks(true);
+                        }
+                    }, 80);
+                });
+
+                updateHotlinkBadge();
+            })();
+
+            // ─── INTERACTIVE BODY IMAGE RESIZE, ALIGN, ALT & CROP ───
+            let selectedBodyImg = null;
+            const resizerBox = document.getElementById('img-resizer-box');
+            const floatToolbar = document.getElementById('img-float-toolbar');
+            const sizeBadge = document.getElementById('img-size-badge');
+            const altInput = document.getElementById('img-tb-alt-input');
+
+            function positionImgOverlay() {
+                if (!selectedBodyImg || !editor.contains(selectedBodyImg)) {
+                    deselectBodyImg();
+                    return;
+                }
+                const stageRect = document.getElementById('editor-stage').getBoundingClientRect();
+                const imgRect = selectedBodyImg.getBoundingClientRect();
+                const edWidth = editor.clientWidth - 48 || 1;
+                const pct = Math.min(100, Math.max(10, Math.round((imgRect.width / edWidth) * 100)));
+
+                resizerBox.style.display = 'block';
+                resizerBox.style.top = (imgRect.top - stageRect.top) + 'px';
+                resizerBox.style.left = (imgRect.left - stageRect.left) + 'px';
+                resizerBox.style.width = imgRect.width + 'px';
+                resizerBox.style.height = imgRect.height + 'px';
+                sizeBadge.textContent = pct + '%';
+
+                floatToolbar.style.display = 'flex';
+                const tbTop = Math.max(6, (imgRect.top - stageRect.top) - floatToolbar.offsetHeight - 8);
+                const tbLeft = Math.max(8, Math.min(stageRect.width - floatToolbar.offsetWidth - 8, imgRect.left - stageRect.left));
+                floatToolbar.style.top = tbTop + 'px';
+                floatToolbar.style.left = tbLeft + 'px';
+            }
+
+            function selectBodyImg(img) {
+                selectedBodyImg = img;
+                if (altInput) altInput.value = img.getAttribute('alt') || '';
+                positionImgOverlay();
+            }
+
+            function deselectBodyImg() {
+                selectedBodyImg = null;
+                if (resizerBox) resizerBox.style.display = 'none';
+                if (floatToolbar) floatToolbar.style.display = 'none';
+            }
+
+            editor.addEventListener('click', e => {
+                if (e.target && e.target.tagName === 'IMG') {
+                    e.stopPropagation();
+                    selectBodyImg(e.target);
+                } else {
+                    deselectBodyImg();
+                }
+            });
+
+            document.addEventListener('click', e => {
+                const stage = document.getElementById('editor-stage');
+                if (stage && !stage.contains(e.target)) {
+                    deselectBodyImg();
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                if (selectedBodyImg) positionImgOverlay();
+            });
+
+            function setSelectedImgWidth(pct) {
+                if (!selectedBodyImg) return;
+                selectedBodyImg.style.width = pct + '%';
+                selectedBodyImg.style.maxWidth = '100%';
+                selectedBodyImg.style.height = 'auto';
+                syncContent();
+                requestAnimationFrame(positionImgOverlay);
+            }
+
+            function setSelectedImgAlign(align) {
+                if (!selectedBodyImg) return;
+                selectedBodyImg.style.display = 'block';
+                if (align === 'left') {
+                    selectedBodyImg.style.marginLeft = '0';
+                    selectedBodyImg.style.marginRight = 'auto';
+                } else if (align === 'right') {
+                    selectedBodyImg.style.marginLeft = 'auto';
+                    selectedBodyImg.style.marginRight = '0';
+                } else {
+                    selectedBodyImg.style.marginLeft = 'auto';
+                    selectedBodyImg.style.marginRight = 'auto';
+                }
+                syncContent();
+                requestAnimationFrame(positionImgOverlay);
+            }
+
+            function updateSelectedImgAlt(val) {
+                if (!selectedBodyImg) return;
+                selectedBodyImg.setAttribute('alt', val);
+                syncContent();
+            }
+
+            function removeSelectedImg() {
+                if (!selectedBodyImg) return;
+                selectedBodyImg.remove();
+                deselectBodyImg();
+                syncContent();
+            }
+
+            // Drag corners to resize interactively
+            (function initCornerResize() {
+                let resizing = false;
+                let startX = 0;
+                let startW = 0;
+                let dir = 'se';
+
+                document.querySelectorAll('.img-resize-handle').forEach(handle => {
+                    handle.addEventListener('mousedown', e => {
+                        if (!selectedBodyImg) return;
+                        e.preventDefault();
+                        e.stopPropagation();
+                        resizing = true;
+                        startX = e.clientX;
+                        startW = selectedBodyImg.getBoundingClientRect().width;
+                        dir = handle.getAttribute('data-dir') || 'se';
+                    });
+                });
+
+                document.addEventListener('mousemove', e => {
+                    if (!resizing || !selectedBodyImg) return;
+                    const dx = (dir === 'nw' || dir === 'sw') ? (startX - e.clientX) : (e.clientX - startX);
+                    const edWidth = editor.clientWidth - 48 || 600;
+                    const newPx = Math.max(80, Math.min(edWidth, startW + dx));
+                    const pct = Math.round((newPx / edWidth) * 100);
+                    selectedBodyImg.style.width = pct + '%';
+                    selectedBodyImg.style.maxWidth = '100%';
+                    selectedBodyImg.style.height = 'auto';
+                    positionImgOverlay();
+                });
+
+                document.addEventListener('mouseup', () => {
+                    if (resizing) {
+                        resizing = false;
+                        syncContent();
+                    }
+                });
+            })();
+
+            // ─── INTERACTIVE CANVAS CROPPER ───
+            let cropImgObj = null;
+            let cropBox = { x: 0, y: 0, w: 0, h: 0 };
+            let cropRatio = 0;
+            let cropDragMode = null;
+            let cropStart = { x: 0, y: 0, box: null };
+
+            async function openCropModal() {
+                if (!selectedBodyImg) return;
+                let src = selectedBodyImg.getAttribute('src');
+                if (isHotlinkSrc(src)) {
+                    await cleanEditorHotlinks(true);
+                    if (!selectedBodyImg) return;
+                    src = selectedBodyImg.getAttribute('src');
+                }
+
+                const modal = document.getElementById('img-crop-modal');
+                const canvas = document.getElementById('crop-canvas');
+                const ctx = canvas.getContext('2d');
+
+                cropImgObj = new Image();
+                cropImgObj.crossOrigin = 'anonymous';
+                cropImgObj.onload = () => {
+                    const maxW = 680;
+                    const scale = Math.min(1, maxW / cropImgObj.naturalWidth);
+                    canvas.width = Math.round(cropImgObj.naturalWidth * scale);
+                    canvas.height = Math.round(cropImgObj.naturalHeight * scale);
+                    cropBox = {
+                        x: Math.round(canvas.width * 0.1),
+                        y: Math.round(canvas.height * 0.1),
+                        w: Math.round(canvas.width * 0.8),
+                        h: Math.round(canvas.height * 0.8),
+                    };
+                    cropRatio = 0;
+                    document.querySelectorAll('.crop-ratio-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+                    drawCropCanvas();
+                    modal.style.display = 'flex';
+                };
+                cropImgObj.onerror = () => {
+                    alert('Gambar gagal dimuat untuk crop.');
+                };
+                cropImgObj.src = src + (src.includes('?') ? '&' : '?') + 't=' + Date.now();
+            }
+
+            function closeCropModal() {
+                document.getElementById('img-crop-modal').style.display = 'none';
+            }
+
+            function setCropRatio(ratio, btn) {
+                cropRatio = ratio;
+                document.querySelectorAll('.crop-ratio-btn').forEach(b => b.classList.remove('active'));
+                if (btn) btn.classList.add('active');
+                const canvas = document.getElementById('crop-canvas');
+                if (ratio > 0 && canvas.width > 0) {
+                    let newW = cropBox.w;
+                    let newH = Math.round(newW / ratio);
+                    if (cropBox.y + newH > canvas.height) {
+                        newH = canvas.height - cropBox.y;
+                        newW = Math.round(newH * ratio);
+                    }
+                    cropBox.w = Math.max(30, newW);
+                    cropBox.h = Math.max(30, newH);
+                }
+                drawCropCanvas();
+            }
+
+            function drawCropCanvas() {
+                const canvas = document.getElementById('crop-canvas');
+                const ctx = canvas.getContext('2d');
+                if (!cropImgObj) return;
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(cropImgObj, 0, 0, canvas.width, canvas.height);
+
+                // Darken outside crop box
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.58)';
+                ctx.fillRect(0, 0, canvas.width, cropBox.y);
+                ctx.fillRect(0, cropBox.y + cropBox.h, canvas.width, canvas.height - (cropBox.y + cropBox.h));
+                ctx.fillRect(0, cropBox.y, cropBox.x, cropBox.h);
+                ctx.fillRect(cropBox.x + cropBox.w, cropBox.y, canvas.width - (cropBox.x + cropBox.w), cropBox.h);
+
+                // Crop border + corner handles
+                ctx.strokeStyle = '#38BDF8';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(cropBox.x, cropBox.y, cropBox.w, cropBox.h);
+
+                ctx.fillStyle = '#FFFFFF';
+                const corners = [
+                    [cropBox.x, cropBox.y],
+                    [cropBox.x + cropBox.w, cropBox.y],
+                    [cropBox.x, cropBox.y + cropBox.h],
+                    [cropBox.x + cropBox.w, cropBox.y + cropBox.h],
+                ];
+                corners.forEach(([cx, cy]) => {
+                    ctx.fillRect(cx - 5, cy - 5, 10, 10);
+                    ctx.strokeRect(cx - 5, cy - 5, 10, 10);
+                });
+            }
+
+            (function initCropCanvasEvents() {
+                const canvas = document.getElementById('crop-canvas');
+                if (!canvas) return;
+                const getPos = e => {
+                    const rect = canvas.getBoundingClientRect();
+                    return {
+                        x: (e.clientX - rect.left) * (canvas.width / rect.width),
+                        y: (e.clientY - rect.top) * (canvas.height / rect.height),
+                    };
+                };
+
+                canvas.addEventListener('mousedown', e => {
+                    const p = getPos(e);
+                    const near = (ax, ay) => Math.abs(p.x - ax) < 12 && Math.abs(p.y - ay) < 12;
+                    if (near(cropBox.x + cropBox.w, cropBox.y + cropBox.h)) cropDragMode = 'se';
+                    else if (near(cropBox.x, cropBox.y)) cropDragMode = 'nw';
+                    else if (near(cropBox.x + cropBox.w, cropBox.y)) cropDragMode = 'ne';
+                    else if (near(cropBox.x, cropBox.y + cropBox.h)) cropDragMode = 'sw';
+                    else if (p.x >= cropBox.x && p.x <= cropBox.x + cropBox.w && p.y >= cropBox.y && p.y <= cropBox.y + cropBox.h) cropDragMode = 'move';
+                    else cropDragMode = null;
+
+                    cropStart = { x: p.x, y: p.y, box: { ...cropBox } };
+                });
+
+                window.addEventListener('mousemove', e => {
+                    if (!cropDragMode) return;
+                    const p = getPos(e);
+                    const dx = p.x - cropStart.x;
+                    const dy = p.y - cropStart.y;
+                    const b = cropStart.box;
+
+                    if (cropDragMode === 'move') {
+                        cropBox.x = Math.max(0, Math.min(canvas.width - b.w, b.x + dx));
+                        cropBox.y = Math.max(0, Math.min(canvas.height - b.h, b.y + dy));
+                    } else if (cropDragMode === 'se') {
+                        let w = Math.max(30, Math.min(canvas.width - b.x, b.w + dx));
+                        let h = cropRatio > 0 ? w / cropRatio : Math.max(30, Math.min(canvas.height - b.y, b.h + dy));
+                        if (b.y + h > canvas.height) { h = canvas.height - b.y; if (cropRatio > 0) w = h * cropRatio; }
+                        cropBox.w = Math.round(w); cropBox.h = Math.round(h);
+                    } else if (cropDragMode === 'nw') {
+                        const nx = Math.max(0, Math.min(b.x + b.w - 30, b.x + dx));
+                        const ny = Math.max(0, Math.min(b.y + b.h - 30, b.y + dy));
+                        cropBox.w = Math.round(b.w + (b.x - nx));
+                        cropBox.h = cropRatio > 0 ? Math.round(cropBox.w / cropRatio) : Math.round(b.h + (b.y - ny));
+                        cropBox.x = Math.round(nx);
+                        cropBox.y = Math.round(b.y + b.h - cropBox.h);
+                    } else if (cropDragMode === 'ne') {
+                        const ny = Math.max(0, Math.min(b.y + b.h - 30, b.y + dy));
+                        let w = Math.max(30, Math.min(canvas.width - b.x, b.w + dx));
+                        let h = cropRatio > 0 ? w / cropRatio : Math.round(b.h + (b.y - ny));
+                        cropBox.w = Math.round(w); cropBox.h = Math.round(h);
+                        cropBox.y = Math.round(b.y + b.h - cropBox.h);
+                    } else if (cropDragMode === 'sw') {
+                        const nx = Math.max(0, Math.min(b.x + b.w - 30, b.x + dx));
+                        let w = Math.round(b.w + (b.x - nx));
+                        let h = cropRatio > 0 ? w / cropRatio : Math.max(30, Math.min(canvas.height - b.y, b.h + dy));
+                        cropBox.x = Math.round(nx); cropBox.w = Math.round(w); cropBox.h = Math.round(h);
+                    }
+                    drawCropCanvas();
+                });
+
+                window.addEventListener('mouseup', () => { cropDragMode = null; });
+            })();
+
+            function applyCropAndUpload() {
+                if (!cropImgObj || !selectedBodyImg) return;
+                const canvas = document.getElementById('crop-canvas');
+                const scaleX = cropImgObj.naturalWidth / canvas.width;
+                const scaleY = cropImgObj.naturalHeight / canvas.height;
+
+                const sx = Math.round(cropBox.x * scaleX);
+                const sy = Math.round(cropBox.y * scaleY);
+                const sw = Math.max(10, Math.round(cropBox.w * scaleX));
+                const sh = Math.max(10, Math.round(cropBox.h * scaleY));
+
+                const outCanvas = document.createElement('canvas');
+                outCanvas.width = sw;
+                outCanvas.height = sh;
+                outCanvas.getContext('2d').drawImage(cropImgObj, sx, sy, sw, sh, 0, 0, sw, sh);
+
+                const btn = document.getElementById('apply-crop-btn');
+                btn.disabled = true;
+                btn.textContent = 'Menyimpan...';
+
+                outCanvas.toBlob(blob => {
+                    const fd = new FormData();
+                    fd.append('image', blob, 'cropped.webp');
+                    fd.append('_token', '{{ csrf_token() }}');
+                    fetch('{{ route("admin.upload.image") }}', { method: 'POST', body: fd })
+                        .then(r => r.json())
+                        .then(data => {
+                            if (data.url && selectedBodyImg) {
+                                selectedBodyImg.src = data.url;
+                                syncContent();
+                                requestAnimationFrame(positionImgOverlay);
+                                closeCropModal();
+                            } else {
+                                alert('Gagal menyimpan hasil crop.');
+                            }
+                        })
+                        .catch(() => alert('Error upload hasil crop.'))
+                        .finally(() => {
+                            btn.disabled = false;
+                            btn.textContent = 'Terapkan Crop';
+                        });
+                }, 'image/webp', 0.9);
             }
             function insertQuote() {
                 const sel = window.getSelection().toString() || 'Kutipan di sini...';

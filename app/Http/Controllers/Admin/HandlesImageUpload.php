@@ -209,6 +209,127 @@ trait HandlesImageUpload
     }
 
     /**
+     * Store raw binary image data as WebP (for hotlink cleaning / base64 paste)
+     */
+    protected function storeRawImageAsWebP(string $binary, string $folder = 'uploads/editor', int $maxW = 1200, int $maxH = 800, int $quality = 85): ?string
+    {
+        if ($binary === '') {
+            return null;
+        }
+
+        $this->prepareGdEnvironment();
+        $img = @imagecreatefromstring($binary);
+        if (!$img) {
+            return null;
+        }
+
+        $img  = $this->gdScaleDown($img, $maxW, $maxH);
+        $webp = $this->gdEncodeWebP($img, $quality);
+        if (!$webp) {
+            return null;
+        }
+
+        $filename = $folder . '/' . Str::random(16) . '.webp';
+        Storage::disk('public')->put($filename, $webp);
+        return $filename;
+    }
+
+    /**
+     * Download external image URL or decode data:image base64 and store locally as WebP.
+     */
+    protected function downloadOrDecodeImageToWebP(string $src, string $folder = 'uploads/editor'): ?string
+    {
+        $src = trim($src);
+        if ($src === '') {
+            return null;
+        }
+
+        if (preg_match('/^data:image\/[a-zA-Z0-9.+-]+;base64,(.+)$/s', $src, $m)) {
+            $binary = base64_decode($m[1], true);
+            if ($binary === false || strlen($binary) > 8 * 1024 * 1024) {
+                return null;
+            }
+            return $this->storeRawImageAsWebP($binary, $folder);
+        }
+
+        if (!preg_match('/^https?:\/\//i', $src)) {
+            return null;
+        }
+
+        try {
+            $res = \Illuminate\Support\Facades\Http::timeout(10)
+                ->withHeaders(['User-Agent' => 'Mozilla/5.0 (compatible; PJE-MediaBot/1.0)'])
+                ->get($src);
+
+            if (!$res->successful()) {
+                return null;
+            }
+
+            $body = $res->body();
+            if ($body === '' || strlen($body) > 8 * 1024 * 1024) {
+                return null;
+            }
+
+            return $this->storeRawImageAsWebP($body, $folder);
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+
+    /**
+     * Clean hotlinked external & base64 images in HTML body by mirroring them to local WebP storage.
+     */
+    protected function cleanHotlinkImages(string $html, ?string $localHost = null): array
+    {
+        $localHost = strtolower($localHost ?: (parse_url(config('app.url'), PHP_URL_HOST) ?? ''));
+        $cleaned = 0;
+        $failed = 0;
+        $cache = [];
+
+        $updatedHtml = preg_replace_callback('/(<img\b[^>]*?\bsrc\s*=\s*)(["\'])([^"\']+)\2/i', function ($matches) use ($localHost, &$cleaned, &$failed, &$cache) {
+            $prefix = $matches[1];
+            $quote  = $matches[2];
+            $src    = html_entity_decode($matches[3], ENT_QUOTES, 'UTF-8');
+
+            $isData = str_starts_with(strtolower($src), 'data:image/');
+            $isHttp = (bool) preg_match('/^https?:\/\//i', $src);
+
+            if (!$isData && !$isHttp) {
+                return $matches[0];
+            }
+
+            if ($isHttp) {
+                $host = strtolower(parse_url($src, PHP_URL_HOST) ?? '');
+                if ($host === '' || ($localHost !== '' && $host === $localHost)) {
+                    return $matches[0];
+                }
+            }
+
+            if (array_key_exists($src, $cache)) {
+                $localUrl = $cache[$src];
+            } else {
+                $storedPath = $this->downloadOrDecodeImageToWebP($src, 'uploads/editor');
+                $localUrl = $storedPath ? asset('storage/' . $storedPath) : null;
+                $cache[$src] = $localUrl;
+            }
+
+            if ($localUrl) {
+                $cleaned++;
+                return $prefix . $quote . e($localUrl) . $quote;
+            }
+
+            $failed++;
+            return $matches[0];
+        }, $html);
+
+        return [
+            'html'    => $updatedHtml ?? $html,
+            'cleaned' => $cleaned,
+            'failed'  => $failed,
+        ];
+    }
+
+    /**
      * Delete file from public storage safely
      */
     protected function deleteStorageFile(?string $path): void

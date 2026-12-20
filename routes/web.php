@@ -323,6 +323,8 @@ Route::prefix('admin')->group(function () {
         Route::match(['post', 'put'], '/page-management', [AdminPageManagementController::class, 'update'])->name('admin.page_management.update');
         Route::match(['post', 'put'], '/page-management/update', [AdminPageManagementController::class, 'update'])->name('admin.page-management.update');
         Route::post('upload-image', [\App\Http\Controllers\Admin\AdminUploadController::class, 'uploadImage'])->name('admin.upload.image');
+        Route::post('upload-image-url', [\App\Http\Controllers\Admin\AdminUploadController::class, 'fetchExternalImage'])->name('admin.upload.image_url');
+        Route::post('clean-hotlinks', [\App\Http\Controllers\Admin\AdminUploadController::class, 'cleanHotlinks'])->name('admin.clean.hotlinks');
 
         // Leads / Inquiries
         Route::get('/leads/export', [AdminLeadController::class, 'export'])->name('admin.leads.export');

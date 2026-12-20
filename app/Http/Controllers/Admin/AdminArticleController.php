@@ -77,6 +77,10 @@ class AdminArticleController extends Controller
             'cta_type'       => 'nullable|in:wa,url',
         ]);
 
+        // Auto-clean hotlinked / base64 images in body content
+        $hotlinkRes = $this->cleanHotlinkImages($validated['content'], $request->getHost());
+        $validated['content'] = $hotlinkRes['html'];
+
         // Slug
         $slug = !empty($validated['slug']) ? Str::slug($validated['slug']) : Str::slug($validated['title']);
         $base = $slug; $i = 1;
@@ -153,6 +157,10 @@ class AdminArticleController extends Controller
             'cta_url'        => 'nullable|max:500',
             'cta_type'       => 'nullable|in:wa,url',
         ]);
+
+        // Auto-clean hotlinked / base64 images in body content
+        $hotlinkRes = $this->cleanHotlinkImages($validated['content'], $request->getHost());
+        $validated['content'] = $hotlinkRes['html'];
 
         // Slug
         if (!empty($validated['slug'])) {
