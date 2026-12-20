@@ -12,6 +12,8 @@ use App\Http\Controllers\LegalController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\LeadController;
+use App\Http\Controllers\McpController;
+use App\Http\Controllers\Admin\AdminMcpController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminAnalyticsController;
@@ -432,8 +434,20 @@ Route::prefix('admin')->group(function () {
             'update'  => 'admin.equipment.update',
             'destroy' => 'admin.equipment.destroy',
         ])->except(['show']);
+
+        // MCP Integration (Super Admin Only — enforced in AdminMcpController)
+        Route::get('/mcp', [AdminMcpController::class, 'index'])->name('admin.mcp.index');
+        Route::post('/mcp/settings', [AdminMcpController::class, 'updateSettings'])->name('admin.mcp.settings');
+        Route::post('/mcp/tokens', [AdminMcpController::class, 'storeToken'])->name('admin.mcp.tokens.store');
+        Route::post('/mcp/tokens/{token}/toggle', [AdminMcpController::class, 'toggleToken'])->name('admin.mcp.tokens.toggle');
+        Route::delete('/mcp/tokens/{token}', [AdminMcpController::class, 'destroyToken'])->name('admin.mcp.tokens.destroy');
+        Route::delete('/mcp/sessions/{session}', [AdminMcpController::class, 'revokeSession'])->name('admin.mcp.sessions.revoke');
     });
 });
+
+// MCP Streamable HTTP / JSON-RPC 2.0 Endpoint (Claude & Gemini)
+Route::get('/mcp', [McpController::class, 'info'])->name('mcp.info');
+Route::post('/mcp', [McpController::class, 'handle'])->name('mcp.handle');
 
 // Category root-level slug (must stay at the very end so it never shadows static/admin routes)
 Route::middleware(['track.pageview'])->group(function () {

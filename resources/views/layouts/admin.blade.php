@@ -539,6 +539,12 @@ body { font-family: 'Montserrat', sans-serif; background: var(--bg); color: var(
       <span class="sb-link-text">Peran & User</span>
     </a>
     @endif
+    @if(isset($currentAdminUser) && $currentAdminUser->role === 'superadmin')
+    <a href="{{ route('admin.mcp.index') }}" class="sb-link {{ request()->routeIs('admin.mcp*') ? 'active' : '' }}" title="MCP Server (Claude & Gemini)">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      <span class="sb-link-text">MCP Integrasi</span>
+    </a>
+    @endif
 
     <div class="sb-sec">Aksi</div>
     <a href="{{ route('home') }}" target="_blank" class="sb-link" title="Lihat Website">
