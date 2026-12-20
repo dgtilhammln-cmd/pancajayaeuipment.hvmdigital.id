@@ -90,7 +90,7 @@
     $priceRange       = $cleanText(\App\Models\Setting::get('seo_price_range', ''));
     $seoSlogan        = $cleanText(\App\Models\Setting::get('seo_slogan', 'Solusi Lengkap Peralatan Bengkel Modern untuk Bisnis Otomotif Anda'));
     $foundingDate     = $cleanText(\App\Models\Setting::get('seo_founding_date', '2004'));
-    $founderName      = $cleanText(\App\Models\Setting::get('seo_founder_name', 'Panca Jaya Equipment'));
+    $founderName      = $cleanText(\App\Models\Setting::get('seo_founder_name', ''));
 
     $knowsAboutRaw    = \App\Models\Setting::get('seo_knows_about', 'Car Lift, Two Post Lift, Four Post Lift, Scissor Lift, Tyre Changer, Wheel Balancer, Wheel Alignment Spooring, Nitrogen Generator, Engine Scanner, Car Wash Equipment, Workshop Tools');
     $knowsAboutArr    = array_values(array_filter(array_map($cleanText, explode(',', $knowsAboutRaw))));
@@ -116,13 +116,19 @@
         }
     }
 
-    // SameAs Array Fix (Canonical official socials — single Instagram handle, deduplicated)
-    $canonicalIg      = \App\Models\Setting::get('footer_social_ig') ?: (\App\Models\Setting::get('social_instagram') ?: (\App\Models\Setting::get('instagram') ?: 'https://instagram.com/ptmardikasaranaengineering'));
-    $officialSocials  = [
+    // SameAs Array Fix (Only configured Panca Jaya Equipment socials, never legacy brand handles)
+    $canonicalIg      = \App\Models\Setting::get('footer_social_ig') ?: (\App\Models\Setting::get('social_instagram') ?: \App\Models\Setting::get('instagram'));
+    $canonicalTt      = \App\Models\Setting::get('footer_social_tiktok') ?: (\App\Models\Setting::get('social_tiktok') ?: \App\Models\Setting::get('tiktok'));
+    $canonicalFb      = \App\Models\Setting::get('footer_social_fb') ?: (\App\Models\Setting::get('social_facebook') ?: \App\Models\Setting::get('facebook'));
+    $canonicalYt      = \App\Models\Setting::get('footer_social_yt') ?: (\App\Models\Setting::get('social_youtube') ?: \App\Models\Setting::get('youtube'));
+    $canonicalLi      = \App\Models\Setting::get('footer_social_linkedin') ?: (\App\Models\Setting::get('social_linkedin') ?: \App\Models\Setting::get('linkedin'));
+    $officialSocials  = array_values(array_filter([
         $canonicalIg,
-        'https://tiktok.com/@mardikasaranaengineering',
-        'https://www.facebook.com/profile.php?id=100065040881949',
-    ];
+        $canonicalTt,
+        $canonicalFb,
+        $canonicalYt,
+        $canonicalLi,
+    ], fn($u) => !empty($u) && filter_var($u, FILTER_VALIDATE_URL) && !str_contains($u, 'mardika')));
     $sameAsRaw        = \App\Models\Setting::get('seo_same_as_urls', '');
     $sameAsArr        = $officialSocials;
     if (!empty($sameAsRaw)) {
@@ -171,8 +177,8 @@
                 : $service->image_url);
     }
     if (empty($rawOg)) {
-        // High quality 1200x630 transformer hero banner fallback, NOT logo
-        $rawOg = $appUrl . '/images/about-featured-default.jpg';
+        // High quality 1200x630 workshop equipment hero banner fallback
+        $rawOg = $appUrl . '/images/og-default.jpg';
     }
 
     $ogImage          = preg_match('#^https?://#', $rawOg)
@@ -278,6 +284,15 @@
 <meta name="application-name"  content="{{ $companyName }}">
 <meta property="og:site_name"        content="{{ $companyName }}">
 <meta property="og:locale"           content="id_ID">
+@if(!empty($seoData['article_published']))
+<meta property="article:published_time" content="{{ $seoData['article_published'] }}">
+@endif
+@if(!empty($seoData['article_modified']))
+<meta property="article:modified_time"  content="{{ $seoData['article_modified'] }}">
+@endif
+@if(!empty($seoData['article_section']))
+<meta property="article:section"        content="{{ $seoData['article_section'] }}">
+@endif
 
 {{-- Twitter Card --}}
 <meta name="twitter:card"            content="summary_large_image">
@@ -310,9 +325,10 @@ $graph[] = [
 ];
 
 // 2. WebPage Entity
+$webPageId = $canonical . '#webpage';
 $webPageEntity = [
     '@type'       => 'WebPage',
-    '@id'         => $canonical . '/#webpage',
+    '@id'         => $webPageId,
     'url'         => $canonical,
     'name'        => $siteTitle,
     'isPartOf'    => ['@id' => $appUrl . '/#website'],
@@ -321,8 +337,16 @@ $webPageEntity = [
     'inLanguage'  => 'id-ID'
 ];
 
+if (!empty($breadcrumbData)) {
+    $webPageEntity['breadcrumb'] = ['@id' => $canonical . '#breadcrumb'];
+}
+
 if ($isArticleDetail && isset($article)) {
-    $webPageEntity['mainEntity'] = ['@id' => $canonical . '/#article'];
+    $webPageEntity['mainEntity'] = ['@id' => $canonical . '#article'];
+    $articleFaqsCheck = array_filter($article->faqs ?? [], fn($f) => !empty($f['q']) && !empty($f['a']));
+    if (!empty($articleFaqsCheck)) {
+        $webPageEntity['hasPart'] = [['@id' => $canonical . '#faq']];
+    }
 }
 
 $graph[] = $webPageEntity;
@@ -401,6 +425,12 @@ $localBusinessEntity['openingHoursSpecification'] = [
         'opens'     => \App\Models\Setting::get('seo_opening_time', '08:00') ?: '08:00',
         'closes'    => \App\Models\Setting::get('seo_closing_time', '17:00') ?: '17:00',
     ],
+    [
+        '@type'     => 'OpeningHoursSpecification',
+        'dayOfWeek' => ['Saturday'],
+        'opens'     => '08:00',
+        'closes'    => '15:00',
+    ],
 ];
 
 $localBusinessEntity['contactPoint'] = [
@@ -412,7 +442,7 @@ $localBusinessEntity['contactPoint'] = [
     ]
 ];
 
-if (!empty($founderName)) {
+if (!empty($founderName) && strtolower($founderName) !== strtolower($companyName)) {
     $localBusinessEntity['founder'] = [
         '@type' => 'Person',
         'name'  => $founderName
@@ -444,8 +474,8 @@ if ($isArticleDetail && isset($article)) {
     $articleEntity = [
         '@type'            => 'Article',
         '@id'              => $canonical . '#article',
-        'isPartOf'         => ['@id' => $appUrl . '/#website'],
-        'mainEntityOfPage' => ['@id' => $canonical . '#webpage'],
+        'isPartOf'         => ['@id' => $webPageId],
+        'mainEntityOfPage' => ['@id' => $webPageId],
         'headline'         => $cleanText($article->title),
         'description'      => $cleanText($article->excerpt ?? \Illuminate\Support\Str::limit(strip_tags($article->content ?? ''), 160)),
         'articleBody'      => $cleanText(strip_tags($article->content ?? '')),
@@ -462,7 +492,8 @@ if ($isArticleDetail && isset($article)) {
         'author'           => [
             '@type'    => 'Person',
             'name'     => $authorName,
-            'jobTitle' => 'Electrical & Transformer Maintenance Specialist',
+            'jobTitle' => 'Spesialis Peralatan Bengkel Otomotif & Hidrolik',
+            'url'      => route('about'),
             'worksFor' => ['@id' => $appUrl . '/#organization']
         ],
         'publisher'        => [

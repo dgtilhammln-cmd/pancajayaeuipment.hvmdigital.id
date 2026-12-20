@@ -252,7 +252,7 @@
             var ref = (document.referrer || '').toLowerCase();
             var aiPatterns = ['chatgpt', 'openai', 'perplexity', 'claude', 'anthropic', 'gemini', 'bard', 'aistudio', 'copilot', 'grok', 'x.ai', 'deepseek', 'meta.ai', 'you.com', 'phind', 'poe', 'mistral'];
             var isAi = aiPatterns.some(function(p) { return utm.indexOf(p) !== -1 || ref.indexOf(p) !== -1; });
-            var storageKey = 'mse_ai_tracked_' + window.location.pathname + window.location.search;
+            var storageKey = 'pje_ai_tracked_' + window.location.pathname + window.location.search;
             if (isAi && !sessionStorage.getItem(storageKey)) {
                 sessionStorage.setItem(storageKey, '1');
                 var token = document.querySelector('meta[name="csrf-token"]')?.content;

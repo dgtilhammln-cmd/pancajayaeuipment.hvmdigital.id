@@ -3,10 +3,12 @@
     <link rel="stylesheet" href="{{ asset('vendor/swiper/swiper-bundle.min.css') }}">
 
     <style>
-        html, body {
+        html,
+        body {
             overflow-x: clip;
             max-width: 100%;
         }
+
         .sh-page {
             background: #f8fafc;
             padding: 2.25rem 0 4.5rem;
@@ -398,12 +400,22 @@
         }
 
         .sh-tab-panel {
-            display: none;
+            display: block;
             padding: 1.5rem 1.75rem;
+            border-bottom: 1px solid #f1f5f9;
+            scroll-margin-top: 90px;
         }
 
-        .sh-tab-panel.is-active {
-            display: block;
+        .sh-tab-panel:last-child {
+            border-bottom: none;
+        }
+
+        .sh-panel-h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin: 0 0 1rem;
+            letter-spacing: -0.015em;
         }
 
         .sh-footnote {
@@ -717,6 +729,7 @@
 
         @media (max-width: 991px) {
             .sh-top-grid {
+                grid-template-columns: 1fr;
                 grid-template-columns: minmax(0, 1fr);
                 gap: 1.5rem;
             }
@@ -727,6 +740,7 @@
             }
 
             .sh-articles-grid {
+                grid-template-columns: 1fr;
                 grid-template-columns: minmax(0, 1fr);
             }
         }
@@ -854,18 +868,19 @@
                         <h1 class="sh-h1">{{ $service->name }}</h1>
 
                         <div class="sh-rating-row">
-                            <span class="sh-stars" aria-label="Rating {{ number_format($service->rating ?: 4.8, 1) }}">
-                                @for($st = 0; $st < 5; $st++)
-                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#f59e0b">
-                                        <path
-                                            d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                                    </svg>
-                                @endfor
-                            </span>
-                            <span>{{ number_format($service->rating ?: 4.8, 1) }}
-                                ({{ number_format($reviewCount, 0, ',', '.') }} Reviews)</span>
-                            <span>|</span>
-                            <span>Panca Jaya Equipment</span>
+                            @if($service->rating && $service->rating > 0 && $service->sold_count && $service->sold_count > 0)
+                                <span class="sh-stars" aria-label="Rating {{ number_format($service->rating, 1) }}">
+                                    @for($st = 0; $st < 5; $st++)
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="#f59e0b">
+                                            <path
+                                                d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                                        </svg>
+                                    @endfor
+                                </span>
+                                <span>{{ number_format($service->rating, 1) }}</span>
+                                <span>|</span>
+                            @endif
+                            <span>Produk Resmi &bull; {{ \App\Models\Setting::get('company_name', 'Panca Jaya Equipment') }}</span>
                         </div>
 
                         <div class="sh-summary-lead">
@@ -929,25 +944,26 @@
                 </div>
             </div>
 
-            {{-- Tabbed Card: Deskripsi | Spesifikasi | FAQ --}}
+            {{-- Tabbed Card: Deskripsi | Spesifikasi | FAQ (all visible for SEO/AEO, tabs act as quick nav) --}}
             <div class="sh-tabs-card">
                 <div class="sh-tabs-bar" role="tablist">
-                    <button type="button" class="sh-tab-btn is-active" data-tab="desc" role="tab" aria-selected="true">
+                    <button type="button" id="sh-tab-desc" class="sh-tab-btn is-active" data-tab="desc" role="tab" aria-controls="sh-panel-desc" aria-selected="true">
                         Deskripsi
                     </button>
-                    <button type="button" class="sh-tab-btn" data-tab="spec" role="tab" aria-selected="false">
+                    <button type="button" id="sh-tab-spec" class="sh-tab-btn" data-tab="spec" role="tab" aria-controls="sh-panel-spec" aria-selected="false">
                         Spesifikasi
                         @if(is_array($service->specifications) && count($service->specifications) > 0)
                             <span class="sh-tab-badge">{{ count($service->specifications) }}</span>
                         @endif
                     </button>
-                    <button type="button" class="sh-tab-btn" data-tab="faq" role="tab" aria-selected="false">
+                    <button type="button" id="sh-tab-faq" class="sh-tab-btn" data-tab="faq" role="tab" aria-controls="sh-panel-faq" aria-selected="false">
                         FAQ
                         <span class="sh-tab-badge">{{ count($faqs) }}</span>
                     </button>
                 </div>
 
-                <div class="sh-tab-panel is-active" id="sh-panel-desc" role="tabpanel">
+                <div class="sh-tab-panel is-active" id="sh-panel-desc" role="tabpanel" aria-labelledby="sh-tab-desc">
+                    <h2 class="sh-panel-h2">Deskripsi Produk</h2>
                     <div class="sh-content">
                         {!! $service->description ?? '<p>Belum ada deskripsi untuk produk ini.</p>' !!}
                     </div>
@@ -957,12 +973,13 @@
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                         </svg>
-                        <span>Pembelian resmi melalui <strong>pancajayaequipment.com</strong> dilengkapi garansi unit,
+                        <span>Pembelian resmi melalui <strong>{{ parse_url(config('app.url'), PHP_URL_HOST) ?: request()->getHost() }}</strong> dilengkapi garansi unit,
                             instalasi teknisi, dan suku cadang resmi.</span>
                     </div>
                 </div>
 
-                <div class="sh-tab-panel" id="sh-panel-spec" role="tabpanel">
+                <div class="sh-tab-panel" id="sh-panel-spec" role="tabpanel" aria-labelledby="sh-tab-spec">
+                    <h2 class="sh-panel-h2">Spesifikasi Teknis</h2>
                     @php
                         $specRows = [];
                         if (is_array($service->specifications) && count($service->specifications) > 0) {
@@ -1006,6 +1023,9 @@
 
                                 if (str_contains($cleanNoBullet, ':') && strlen($cleanNoBullet) <= 130) {
                                     [$k, $v] = array_map('trim', explode(':', $cleanNoBullet, 2));
+                                    if (strtolower($k) === 'marketplace') {
+                                        continue;
+                                    }
                                     if (strlen($k) >= 2 && strlen($k) <= 40 && strlen($v) >= 1 && strlen($v) <= 100) {
                                         $kvSpecs[] = ['key' => $k, 'value' => $v];
                                         continue;
@@ -1022,7 +1042,7 @@
                             $specRows = array_slice($kvSpecs, 0, 10);
                             if (count($featList) > 0) {
                                 foreach (array_slice($featList, 0, 6) as $fIdx => $fVal) {
-                                    $specRows[] = ['key' => 'Fitur ' . ($fIdx + 1), 'value' => $fVal];
+                                    $specRows[] = ['key' => 'Keunggulan Unit', 'value' => $fVal];
                                 }
                             }
                         }
@@ -1054,7 +1074,8 @@
                     </div>
                 </div>
 
-                <div class="sh-tab-panel" id="sh-panel-faq" role="tabpanel">
+                <div class="sh-tab-panel" id="sh-panel-faq" role="tabpanel" aria-labelledby="sh-tab-faq">
+                    <h2 class="sh-panel-h2">Pertanyaan Umum (FAQ)</h2>
                     <div class="sh-faq-list">
                         @foreach($faqs as $f)
                             <details class="sh-faq-item">
@@ -1088,27 +1109,11 @@
                     </div>
                     <div class="sh-related-grid">
                         @foreach($similarProducts as $sp)
-                            @php
-                                $spReviews = $sp->sold_count && $sp->sold_count >= 1000
-                                    ? (int) $sp->sold_count
-                                    : (1050 + (($sp->id * 137) % 1950));
-                            @endphp
                             <a href="{{ route('products.show', $sp->slug) }}" class="sv-card">
                                 <div class="sv-card-thumb">
                                     <img src="{{ $sp->image_url }}" alt="{{ $sp->alt_text }}" loading="lazy">
                                 </div>
-                                <div class="sv-card-title">{{ $sp->name }}</div>
-                                <div class="sv-card-rating">
-                                    <span style="display:inline-flex;gap:1px;">
-                                        @for($st = 0; $st < 5; $st++)
-                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b">
-                                                <path
-                                                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                                            </svg>
-                                        @endfor
-                                    </span>
-                                    <span class="sv-card-reviews">{{ number_format($spReviews, 0, ',', '.') }} Reviews</span>
-                                </div>
+                                <h3 class="sv-card-title">{{ $sp->name }}</h3>
                                 <div class="sv-card-meta">Panca Jaya Equipment · Surabaya</div>
                                 <div class="sv-card-action">
                                     <span class="sv-card-detail-btn">Lihat Detail &rarr;</span>
@@ -1125,27 +1130,11 @@
                     <h2 class="sh-sub-heading">Produk Lainnya</h2>
                     <div class="sh-related-grid">
                         @foreach($related as $r)
-                            @php
-                                $rReviews = $r->sold_count && $r->sold_count >= 1000
-                                    ? (int) $r->sold_count
-                                    : (1050 + (($r->id * 137) % 1950));
-                            @endphp
                             <a href="{{ route('products.show', $r->slug) }}" class="sv-card">
                                 <div class="sv-card-thumb">
                                     <img src="{{ $r->image_url }}" alt="{{ $r->alt_text }}" loading="lazy">
                                 </div>
-                                <div class="sv-card-title">{{ $r->name }}</div>
-                                <div class="sv-card-rating">
-                                    <span style="display:inline-flex;gap:1px;">
-                                        @for($st = 0; $st < 5; $st++)
-                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b">
-                                                <path
-                                                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                                            </svg>
-                                        @endfor
-                                    </span>
-                                    <span class="sv-card-reviews">{{ number_format($rReviews, 0, ',', '.') }} Reviews</span>
-                                </div>
+                                <h3 class="sv-card-title">{{ $r->name }}</h3>
                                 <div class="sv-card-meta">Panca Jaya Equipment · Surabaya</div>
                                 <div class="sv-card-action">
                                     <span class="sv-card-detail-btn">Lihat Detail &rarr;</span>
@@ -1165,9 +1154,21 @@
                             <a href="{{ route('articles.show', $art->slug) }}" class="sh-art-card">
                                 @if($art->image)
                                     <img src="{{ asset('storage/' . $art->image) }}" alt="{{ $art->title }}" loading="lazy">
+                                @else
+                                    <div style="width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#eaf4ff,#dbeafe);display:flex;align-items:center;justify-content:center;color:#0084ff;">
+                                        <svg width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                                            <polyline points="14 2 14 8 20 8"/>
+                                            <line x1="16" y1="13" x2="8" y2="13"/>
+                                            <line x1="16" y1="17" x2="8" y2="17"/>
+                                        </svg>
+                                    </div>
                                 @endif
                                 <div class="sh-art-body">
                                     <h3 class="sh-art-title">{{ $art->title }}</h3>
+                                    @if(!empty($art->excerpt))
+                                        <p style="font-size:0.8rem;color:#64748b;line-height:1.5;margin:0 0 0.65rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">{{ $art->excerpt }}</p>
+                                    @endif
                                     <span class="sh-art-more">Baca Selengkapnya &rarr;</span>
                                 </div>
                             </a>
@@ -1203,9 +1204,8 @@
     <script defer src="{{ asset('vendor/swiper/swiper-bundle.min.js') }}"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            // Tabs switching
+            // Tabs quick-navigation (keeps all panels visible for SEO/AEO crawlers)
             var tabBtns = document.querySelectorAll('.sh-tab-btn');
-            var tabPanels = document.querySelectorAll('.sh-tab-panel');
             tabBtns.forEach(function (btn) {
                 btn.addEventListener('click', function () {
                     var target = btn.getAttribute('data-tab');
@@ -1214,9 +1214,10 @@
                         b.classList.toggle('is-active', active);
                         b.setAttribute('aria-selected', active ? 'true' : 'false');
                     });
-                    tabPanels.forEach(function (p) {
-                        p.classList.toggle('is-active', p.id === 'sh-panel-' + target);
-                    });
+                    var targetPanel = document.getElementById('sh-panel-' + target);
+                    if (targetPanel) {
+                        targetPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
                 });
             });
 

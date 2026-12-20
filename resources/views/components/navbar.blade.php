@@ -35,7 +35,7 @@
         [
             'key' => 'tiktok',
             'show' => (\App\Models\Setting::get('social_show_tiktok', '1')) === '1',
-            'url' => \App\Models\Setting::get('social_tiktok') ?: (\App\Models\Setting::get('tiktok') ?: \App\Models\Setting::get('footer_social_tiktok', 'https://tiktok.com/@mardikasaranaengineering')),
+            'url' => \App\Models\Setting::get('social_tiktok') ?: (\App\Models\Setting::get('tiktok') ?: \App\Models\Setting::get('footer_social_tiktok', '')),
             'type' => 'tiktok',
             'title' => 'TikTok',
         ],
@@ -1652,7 +1652,7 @@
                 <div class="nav-pill-box nav-pill-actions">
                     @if($headerCtaType === 'wa')
                         @php
-                            $waVal = $waNav ? $waNav->nomor_wa : (\App\Models\Setting::get('company_whatsapp') ?? '082134000565');
+                            $waVal = $waNav ? $waNav->nomor_wa : (\App\Models\Setting::get('company_whatsapp') ?? '6282241162788');
                             $waNumber = preg_replace('/[^0-9]/', '', $waVal);
                             if (str_starts_with($waNumber, '0')) {
                                 $waNumber = '62' . substr($waNumber, 1);

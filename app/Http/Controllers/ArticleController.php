@@ -128,8 +128,51 @@ class ArticleController extends Controller
             ['name' => $article->title, 'url' => route('articles.show', $slug)],
         ];
 
-        // Related Services for Hub-and-Spoke internal linking
-        $relatedServices = \App\Models\Service::active()->ordered()->limit(4)->get();
+        // Related Products matched by article title, category, and tags (Hub-and-Spoke)
+        $rawTerms = collect([
+            $article->title ?? '',
+            $article->category ?? '',
+            is_array($article->tags) ? implode(' ', $article->tags) : ($article->tags ?? ''),
+        ])->implode(' ');
+
+        $stopWords = [
+            'untuk', 'dengan', 'yang', 'atau', 'dari', 'pada', 'dalam', 'cara', 'tips',
+            'panduan', 'memilih', 'keunggulan', 'daftar', 'wajib', 'buka', 'agar',
+            'bengkel', 'mobil', 'otomotif', 'modern', 'alat', 'peralatan', 'mesin',
+            'panca', 'jaya', 'equipment', 'surabaya', 'indonesia',
+        ];
+
+        $keywords = collect(preg_split('/[^a-z0-9]+/i', strtolower($rawTerms)))
+            ->filter(fn($w) => strlen($w) >= 3 && !in_array($w, $stopWords, true))
+            ->unique()
+            ->values();
+
+        $allActiveServices = \App\Models\Service::active()->with('category')->ordered()->get();
+
+        if ($keywords->isNotEmpty()) {
+            $scored = $allActiveServices->map(function ($srv) use ($keywords) {
+                $haystack = strtolower(
+                    ($srv->name ?? '') . ' ' .
+                    ($srv->category->name ?? '') . ' ' .
+                    strip_tags($srv->description ?? '')
+                );
+                $score = 0;
+                foreach ($keywords as $kw) {
+                    if (str_contains($srv->name ? strtolower($srv->name) : '', $kw)) {
+                        $score += 3;
+                    } elseif (str_contains($srv->category->name ? strtolower($srv->category->name) : '', $kw)) {
+                        $score += 2;
+                    } elseif (str_contains($haystack, $kw)) {
+                        $score += 1;
+                    }
+                }
+                return ['service' => $srv, 'score' => $score];
+            })->sortByDesc('score');
+
+            $relatedServices = $scored->pluck('service')->take(4)->values();
+        } else {
+            $relatedServices = $allActiveServices->take(4)->values();
+        }
 
         // Schema is handled uniformly by components/seo.blade.php linked @graph
         $schema = null;

@@ -244,12 +244,13 @@
             border-top: 1px solid var(--ars-border-soft);
         }
 
-        .ars-toc-body ol {
+        .ars-toc-body ul {
             margin: 0.85rem 0 0;
-            padding-left: 1.2rem;
+            padding-left: 0;
+            list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 0.45rem;
+            gap: 0.5rem;
         }
 
         .ars-toc-body li a {
@@ -257,7 +258,16 @@
             color: var(--ars-body);
             text-decoration: none !important;
             line-height: 1.5;
+            display: inline-flex;
+            align-items: baseline;
+            gap: 0.4rem;
             transition: color 0.2s;
+        }
+
+        .ars-toc-num {
+            font-weight: 600;
+            color: var(--ars-text);
+            flex-shrink: 0;
         }
 
         .ars-toc-body li a:hover {
@@ -822,7 +832,11 @@
                         </span>
                     @endif
                     <div class="ars-meta-info">
-                        <span>{{ $article->formatted_date }}</span>
+                        <span>Diterbitkan {{ $article->formatted_date }}</span>
+                        @if($article->updated_at)
+                            <span>&bull;</span>
+                            <span>Diperbarui {{ $article->updated_at->translatedFormat('d F Y') }}</span>
+                        @endif
                         <span>&bull;</span>
                         <span>{{ $readTime ?? $article->read_time }} min baca</span>
                         <span>&bull;</span>
@@ -884,13 +898,49 @@
                         </svg>
                     </summary>
                     <div class="ars-toc-body">
-                        <ol>
+                        @php
+                            $tocH2 = 0;
+                            $tocH3 = 0;
+                        @endphp
+                        <ul>
                             @foreach($article->toc as $item)
-                                <li style="padding-left:{{ max(0, ($item['level'] - 2)) * 0.85 }}rem;">
-                                    <a href="#{{ $item['id'] }}">{{ $item['text'] }}</a>
+                                @php
+                                    $rawText = trim((string) ($item['text'] ?? ''));
+                                    $hasNumber = preg_match('/^(\d+(?:\.\d+)*)\s*[\.\)\-\:]?\s+(.+)$/u', $rawText, $numMatch);
+                                    $hasLetter = !$hasNumber && (int)$item['level'] === 3 && preg_match('/^([a-zA-Z])\s*[\.\)]\s+(.+)$/u', $rawText, $letMatch);
+                                    if ($hasNumber) {
+                                        $displayNum = str_contains($numMatch[1], '.') ? $numMatch[1] : ($numMatch[1] . '.');
+                                        $displayText = trim($numMatch[2]);
+                                        if ((int)$item['level'] === 2) {
+                                            $tocH2 = (int) explode('.', $numMatch[1])[0];
+                                            $tocH3 = 0;
+                                        } else {
+                                            $tocH3++;
+                                        }
+                                    } elseif ($hasLetter) {
+                                        $tocH3++;
+                                        $displayNum = strtolower($letMatch[1]) . '.';
+                                        $displayText = trim($letMatch[2]);
+                                    } else {
+                                        if ((int)$item['level'] === 2) {
+                                            $tocH2++;
+                                            $tocH3 = 0;
+                                            $displayNum = $tocH2 . '.';
+                                        } else {
+                                            $tocH3++;
+                                            $displayNum = chr(96 + (($tocH3 - 1) % 26) + 1) . '.';
+                                        }
+                                        $displayText = $rawText;
+                                    }
+                                @endphp
+                                <li style="padding-left:{{ max(0, ($item['level'] - 2)) * 1 }}rem;">
+                                    <a href="#{{ $item['id'] }}">
+                                        <span class="ars-toc-num">{{ $displayNum }}</span>
+                                        <span>{{ $displayText }}</span>
+                                    </a>
                                 </li>
                             @endforeach
-                        </ol>
+                        </ul>
                     </div>
                 </details>
             @endif
@@ -934,6 +984,11 @@
                     <div>
                         <div style="font-size:0.72rem;font-weight:700;color:var(--ars-blue);text-transform:uppercase;letter-spacing:0.08em;">Ditulis &amp; Ditinjau Tim Teknis</div>
                         <div style="font-size:0.95rem;font-weight:600;color:var(--ars-text);">{{ $article->author ?? 'Tim Teknis ' . $companyName }}</div>
+                        @if($article->updated_at)
+                            <div style="font-size:0.75rem;color:var(--ars-muted);margin-top:0.15rem;">
+                                Ditinjau oleh Tim Teknis {{ $companyName }} &bull; Diperbarui {{ $article->updated_at->translatedFormat('d F Y') }}
+                            </div>
+                        @endif
                     </div>
                 </div>
                 <p class="ars-eeat-desc">

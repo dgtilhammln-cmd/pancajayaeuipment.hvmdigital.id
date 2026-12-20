@@ -18,7 +18,7 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 
     // WA Setting
     $wa = \App\Models\WaSetting::primary() ?? \App\Models\WaSetting::where('is_active', true)->first();
-    $waNumber = $wa?->nomor_wa ?? ($s['company_whatsapp'] ?? ($s['phone'] ?? '082134000565'));
+    $waNumber = $wa?->nomor_wa ?? ($s['company_whatsapp'] ?? ($s['phone'] ?? '6282241162788'));
     $cleanWa = preg_replace('/[^0-9]/', '', $waNumber);
     if (str_starts_with($cleanWa, '0')) {
         $cleanWa = '62' . substr($cleanWa, 1);

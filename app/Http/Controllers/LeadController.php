@@ -33,7 +33,7 @@ class LeadController extends Controller
         $wa = WaSetting::primary();
 
         // Build WA message
-        $comp   = \App\Models\Setting::get('company_name', 'PT. Mardika Sarana Engineering') ?: 'PT. Mardika Sarana Engineering';
+        $comp   = \App\Models\Setting::get('company_name', 'Panca Jaya Equipment') ?: 'Panca Jaya Equipment';
         $domain = $request->getHost();
         $msg = "Halo {$comp} | {$domain}\n\n";
         $msg .= "Nama: {$validated['name']}\n";
@@ -112,7 +112,7 @@ class LeadController extends Controller
         }
 
         // 4. Build WA Template Message
-        $comp = \App\Models\Setting::get('company_name', config('app.name', 'PT. Mardika Sarana Engineering')) ?: 'PT. Mardika Sarana Engineering';
+        $comp = \App\Models\Setting::get('company_name', config('app.name', 'Panca Jaya Equipment')) ?: 'Panca Jaya Equipment';
         $domain = $request->getHost();
         $defaultTpl = "Halo {$comp} | {$domain}, saya tertarik dengan layanan pemeliharaan transformator dan kelistrikan. (Kode Referensi: {code}, Halaman: {page})";
         $rawTpl = \App\Models\Setting::get('wa_template_text', $defaultTpl);

@@ -205,54 +205,92 @@ class ServiceController extends Controller
             $appUrl = request()->getSchemeAndHttpHost();
         }
 
-        $serviceTitle = !empty(trim($service->meta_title ?? '')) ? trim($service->meta_title) : ($service->name . ' | ' . $comp);
-        $serviceDesc  = !empty(trim($service->meta_desc ?? ''))  ? trim($service->meta_desc)  : strip_tags($service->short_desc ?: ($service->name . ' - Layanan spesialis pemeliharaan transformator dan rekayasa kelistrikan oleh ' . $comp));
+        $cleanMeta = fn($t) => trim(preg_replace('/\s+/u', ' ', str_replace(['✔️', '✅', '⚡', '🔥'], '', html_entity_decode(strip_tags((string)$t), ENT_QUOTES | ENT_HTML5, 'UTF-8'))));
+
+        $rawMetaTitle = $cleanMeta($service->meta_title ?? '');
+        $serviceTitle = $rawMetaTitle !== ''
+            ? $rawMetaTitle
+            : (\Illuminate\Support\Str::limit($cleanMeta($service->name), 44, '') . ' | ' . $comp);
+
+        $rawMetaDesc = $cleanMeta($service->meta_desc ?? '');
+        if ($rawMetaDesc === '') {
+            $baseDesc = $cleanMeta($service->short_desc ?? '');
+            if ($baseDesc === '') {
+                $baseDesc = $cleanMeta($service->name) . ' resmi bergaransi dari ' . $comp . '. Siap kirim, instalasi, & training ke seluruh Indonesia.';
+            }
+            $rawMetaDesc = \Illuminate\Support\Str::limit($baseDesc, 155, '...');
+        } else {
+            $rawMetaDesc = \Illuminate\Support\Str::limit($rawMetaDesc, 155, '...');
+        }
+        $serviceDesc = $rawMetaDesc;
 
         $seo = [
             'title'       => $serviceTitle,
             'description' => $serviceDesc,
-            'keywords'    => $service->meta_keywords ?? ($service->name . ', maintenance trafo, rekayasa kelistrikan'),
+            'keywords'    => $service->meta_keywords ?? ($cleanMeta($service->name) . ', ' . ($service->category->name ?? 'peralatan bengkel') . ', ' . $comp),
             'og_image'    => $productOgImage,
+            'og_type'     => 'product',
             'canonical'   => route('products.show', $slug),
         ];
 
         // Clean text helper to decode &amp; -> & and trim
         $decodeText = fn($t) => trim(html_entity_decode(strip_tags((string)$t), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
 
-        // 1. Service Schema (B2B Transformer Engineering Service, NOT fake retail Product)
-        $serviceSchema = [
-            '@context'        => 'https://schema.org',
-            '@type'           => 'Service',
-            '@id'             => route('products.show', $slug) . '/#service',
-            'name'            => $decodeText($service->name),
-            'url'             => route('products.show', $slug),
-            'description'     => $decodeText($serviceDesc),
-            'serviceType'     => $decodeText($service->name),
-            'provider'        => [
-                '@type' => ['LocalBusiness', 'ProfessionalService'],
-                '@id'   => $appUrl . '/#organization',
-                'name'  => $decodeText($comp),
-                'url'   => $appUrl,
+        // 1. Product Schema (Automotive Workshop Equipment)
+        $offerSchema = [
+            '@type'         => 'Offer',
+            'url'           => route('products.show', $slug),
+            'priceCurrency' => 'IDR',
+            'availability'  => 'https://schema.org/InStock',
+            'seller'        => ['@id' => $appUrl . '/#organization'],
+        ];
+        if (!empty($service->price) && is_numeric($service->price) && (float)$service->price > 0) {
+            $offerSchema['price'] = (float) $service->price;
+        }
+
+        $productSchema = [
+            '@context'    => 'https://schema.org',
+            '@type'       => 'Product',
+            '@id'         => route('products.show', $slug) . '#product',
+            'name'        => $decodeText($service->name),
+            'url'         => route('products.show', $slug),
+            'description' => $decodeText($serviceDesc),
+            'sku'         => !empty($service->sku) ? $decodeText($service->sku) : ('PJE-' . $service->id),
+            'category'    => $decodeText($service->category->name ?? 'Peralatan Bengkel Otomotif'),
+            'brand'       => [
+                '@type' => 'Brand',
+                'name'  => $decodeText($service->brand ?? $comp),
             ],
-            'areaServed'      => [
-                '@type' => 'Country',
-                'name'  => 'Indonesia'
-            ],
-            'hasOfferCatalog' => [
-                '@type' => 'OfferCatalog',
-                'name'  => 'Peralatan Bengkel Otomotif'
-            ]
+            'offers'      => $offerSchema,
         ];
 
         if (!empty($productOgImage)) {
-            $serviceSchema['image'] = [$productOgImage];
+            $productSchema['image'] = [$productOgImage];
+        }
+
+        if (is_array($service->specifications) && !empty($service->specifications)) {
+            $addProps = [];
+            foreach ($service->specifications as $specKey => $specVal) {
+                $pName = is_array($specVal) ? $decodeText($specVal['label'] ?? $specVal['name'] ?? $specKey) : $decodeText((string)$specKey);
+                $pVal  = is_array($specVal) ? $decodeText($specVal['value'] ?? '') : $decodeText((string)$specVal);
+                if ($pName !== '' && $pVal !== '') {
+                    $addProps[] = [
+                        '@type' => 'PropertyValue',
+                        'name'  => $pName,
+                        'value' => $pVal,
+                    ];
+                }
+            }
+            if (!empty($addProps)) {
+                $productSchema['additionalProperty'] = $addProps;
+            }
         }
 
         // 2. FAQ Schema (only if non-empty, with decoded HTML entities)
         $faqsRaw = is_array($service->faqs) && !empty($service->faqs) ? $service->faqs : [
-            ['q' => 'Apakah melayani pengerjaan ke seluruh Indonesia?', 'a' => 'Ya, kami melayani jasa perawatan, pengujian, dan maintenance trafo ke seluruh wilayah Indonesia.'],
-            ['q' => 'Apakah seluruh layanan bersertifikasi resmi?', 'a' => 'Tentu saja. Semua pekerjaan dilakukan oleh tenaga ahli tersertifikasi dan mengacu pada standar PLN, SNI, dan IEC 60422.'],
-            ['q' => 'Bagaimana cara berkonsultasi dan mendapatkan penawaran harga?', 'a' => 'Anda dapat langsung menghubungi tim teknisi kami melalui WhatsApp atau kontak resmi untuk konsultasi teknis dan penawaran resmi.']
+            ['q' => 'Apakah melayani pengiriman dan instalasi ke seluruh Indonesia?', 'a' => 'Ya, Panca Jaya Equipment melayani pengiriman, instalasi, serta pelatihan penggunaan alat bengkel ke seluruh wilayah Indonesia dari basis kami di Surabaya.'],
+            ['q' => 'Apakah produk bergaransi resmi dan tersedia suku cadang?', 'a' => 'Tentu saja. Seluruh unit peralatan bengkel bergaransi resmi serta didukung teknisi berpengalaman dan ketersediaan suku cadang purna jual.'],
+            ['q' => 'Bagaimana cara berkonsultasi dan mendapatkan penawaran harga?', 'a' => 'Anda dapat menghubungi tim sales & teknis kami melalui tombol WhatsApp atau halaman kontak untuk konsultasi spesifikasi dan penawaran harga resmi.']
         ];
 
         $faqEntities = [];
@@ -271,12 +309,12 @@ class ServiceController extends Controller
             }
         }
 
-        $schemas = [$serviceSchema];
+        $schemas = [$productSchema];
         if (count($faqEntities) > 0) {
             $schemas[] = [
                 '@context'   => 'https://schema.org',
                 '@type'      => 'FAQPage',
-                '@id'        => route('products.show', $slug) . '/#faq',
+                '@id'        => route('products.show', $slug) . '#faq',
                 'mainEntity' => $faqEntities
             ];
         }
@@ -286,13 +324,30 @@ class ServiceController extends Controller
         $breadcrumbs = [
             ['name' => 'Beranda', 'url' => route('home')],
             ['name' => 'Produk', 'url' => route('products')],
-            ['name' => $service->name, 'url' => route('products.show', $slug)],
         ];
+        if ($service->category) {
+            $breadcrumbs[] = [
+                'name' => $service->category->name,
+                'url'  => route('products.category', $service->category->slug),
+            ];
+        }
+        $breadcrumbs[] = ['name' => $service->name, 'url' => route('products.show', $slug)];
 
         $faq = $faqsRaw; // alias for view compatibility
 
-        // Hub-and-Spoke: Load supporting technical articles for this service
-        $supportingArticles = \App\Models\Article::published()->latest()->limit(3)->get();
+        // Hub-and-Spoke: Load supporting technical articles matched to this product
+        $prodTerms = collect(preg_split('/[^a-z0-9]+/i', strtolower(($service->name ?? '') . ' ' . ($service->category->name ?? ''))))
+            ->filter(fn($w) => strlen($w) >= 3)
+            ->unique();
+        $supportingArticles = \App\Models\Article::published()->latest('published_at')->get()
+            ->sortByDesc(function ($art) use ($prodTerms) {
+                $hay = strtolower(($art->title ?? '') . ' ' . ($art->category ?? ''));
+                $score = 0;
+                foreach ($prodTerms as $t) {
+                    if (str_contains($hay, $t)) $score++;
+                }
+                return $score;
+            })->take(3)->values();
 
         return view('services.show', compact('service', 'settings', 'similarProducts', 'related', 'wa', 'seo', 'schema', 'faq', 'breadcrumbs', 'testimonials', 'supportingArticles'));
     }
