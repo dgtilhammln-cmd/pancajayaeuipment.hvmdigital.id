@@ -108,31 +108,38 @@
         .editor-toolbar {
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
-            border-radius: 16px;
+            border-radius: 14px;
             box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
-            padding: 0.4rem 0.55rem;
-            margin: 0 1rem 0.5rem;
+            padding: 0.32rem 0.45rem;
+            margin: 0 0.85rem 0.5rem;
             display: flex;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             align-items: center;
-            gap: 0.15rem;
+            gap: 0.08rem;
+            overflow-x: auto;
+            scrollbar-width: none;
             position: sticky;
             top: 76px;
             z-index: 28;
         }
 
+        .editor-toolbar::-webkit-scrollbar {
+            display: none;
+        }
+
         .editor-heading-select {
             appearance: none;
             -webkit-appearance: none;
-            background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%2364748B' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M7 15l5 5 5-5M7 9l5-5 5 5'/%3E%3C/svg%3E") no-repeat right 0.45rem center;
+            background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' fill='none' stroke='%2364748B' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M7 15l5 5 5-5M7 9l5-5 5 5'/%3E%3C/svg%3E") no-repeat right 0.35rem center;
             border: none;
             border-radius: 8px;
-            padding: 0.38rem 1.45rem 0.38rem 0.6rem;
-            font-size: 0.8rem;
+            padding: 0.32rem 1.2rem 0.32rem 0.45rem;
+            font-size: 0.76rem;
             font-weight: 700;
             color: #1E293B;
             cursor: pointer;
             outline: none;
+            flex-shrink: 0;
             transition: background 0.15s ease;
         }
 
@@ -142,21 +149,22 @@
         }
 
         .editor-btn {
-            height: 32px;
-            min-width: 32px;
-            padding: 0 0.45rem;
+            height: 28px;
+            min-width: 26px;
+            padding: 0 0.32rem;
             background: transparent;
             border: none;
             color: #334155;
-            border-radius: 8px;
+            border-radius: 7px;
             cursor: pointer;
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             font-weight: 600;
+            flex-shrink: 0;
             transition: all 0.15s ease;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.3rem;
+            gap: 0.25rem;
             position: relative;
         }
 
@@ -172,29 +180,31 @@
 
         .editor-divider {
             width: 1px;
-            height: 18px;
+            height: 16px;
             background: #E2E8F0;
-            margin: 0 0.25rem;
+            margin: 0 0.14rem;
+            flex-shrink: 0;
         }
 
         .editor-dark-capsule {
             display: inline-flex;
             align-items: center;
-            gap: 0.15rem;
+            gap: 0.1rem;
             background: #18181B;
-            border-radius: 12px;
-            padding: 3px 4px;
+            border-radius: 10px;
+            padding: 2px 3px;
             margin-left: auto;
+            flex-shrink: 0;
             position: relative;
         }
 
         .editor-dark-btn {
-            height: 30px;
-            width: 32px;
+            height: 26px;
+            width: 28px;
             border: none;
             background: transparent;
             color: #FFFFFF;
-            border-radius: 8px;
+            border-radius: 7px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -614,9 +624,9 @@
                             {{-- Dropdown Format Heading (H2, H3, H4, P) --}}
                             <select id="heading-select" class="editor-heading-select" onchange="fmtBlock(this.value)" title="Format Teks / Heading">
                                 <option value="p">Paragraf</option>
-                                <option value="h2">H2 — Subjudul</option>
-                                <option value="h3">H3 — Bagian</option>
-                                <option value="h4">H4 — Sub-bagian</option>
+                                <option value="h2">H2</option>
+                                <option value="h3">H3</option>
+                                <option value="h4">H4</option>
                                 <option value="blockquote">Kutipan</option>
                             </select>
 
