@@ -523,6 +523,30 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
         word-break: break-word;
     }
 
+    .mse-footer-mini-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        margin-top: 0.45rem;
+        padding: 0.32rem 0.72rem;
+        border-radius: 8px;
+        border: 1px solid #E2E8F0;
+        background: #F8FAFC;
+        color: #334155;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    .mse-footer-mini-btn:hover {
+        border-color: #0084FF;
+        background: #EFF6FF;
+        color: #0084FF;
+        transform: translateY(-1px);
+    }
+
     /* ── 4. FOOTER BOTTOM RED BAR ───────────────────── */
     .mse-footer-bottom-bar {
         background: {{ $bottomBgColor }};
@@ -886,12 +910,32 @@ HTML MARKUP — INDUSTRIAL FOOTER
                     <div class="mse-footer-contact-lbl">Telepon / WhatsApp</div>
                     <div class="mse-footer-contact-val">
                         <a href="tel:+{{ $cleanWa }}" style="color:#0F172A; text-decoration:none; font-weight:700; white-space:nowrap;" data-track="phone">{{ $displayPhone }}</a>
+                        <div>
+                            <a href="{{ route('contact') }}" class="mse-footer-mini-btn">
+                                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+                                </svg>
+                                Halaman Kontak &rarr;
+                            </a>
+                        </div>
                     </div>
                 </div>
 
                 <div class="mse-footer-contact-row">
                     <div class="mse-footer-contact-lbl">Alamat</div>
-                    <div class="mse-footer-contact-val">{{ $contactAddress }}</div>
+                    <div class="mse-footer-contact-val">
+                        {{ $contactAddress }}
+                        <div>
+                            <a href="https://maps.google.com/maps?ll=-7.255963,112.749588&z=17&t=m&hl=id&gl=US&mapclient=embed&q=7%C2%B015%2721.5%22S%20112%C2%B044%2758.5%22E%20-7.255963%2C%20112.749588@-7.255962599999999,112.7495876"
+                               target="_blank" rel="noopener noreferrer" class="mse-footer-mini-btn">
+                                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <circle cx="12" cy="11" r="3" />
+                                </svg>
+                                Buka via Maps &rarr;
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
 
