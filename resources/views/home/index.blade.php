@@ -2011,7 +2011,7 @@
 
                     <div class="pje-hero-right">
                         <div class="pje-hero-visual">
-                            <img src="{{ asset('images/hero-workshop-pje.jpg') }}"
+                            <img src="{{ asset('images/hero-workshop-pje.jpg') }}?v={{ file_exists(public_path('images/hero-workshop-pje.jpg')) ? filemtime(public_path('images/hero-workshop-pje.jpg')) : '1' }}"
                                  alt="Bengkel Modern Panca Jaya Equipment dengan Two Post Lift dan Wheel Alignment"
                                  class="pje-hero-visual-img"
                                  width="1200" height="750"
