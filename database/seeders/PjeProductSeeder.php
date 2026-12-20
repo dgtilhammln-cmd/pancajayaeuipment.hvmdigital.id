@@ -255,6 +255,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 1391,
+                'specifications' => [['key' => 'Kategori Peralatan', 'value' => 'Peralatan Tune Up'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik'], ['key' => 'Pengiriman', 'value' => 'Melayani Pengiriman Aman ke Seluruh Wilayah Indonesia']],
             ],
             [
                 'name' => 'WHEEL ALIGNMENT 8 SENSOR (WIRELESS) HESHBON HA-710 (MESIN SPOORING 3D)',
@@ -270,6 +271,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 1413,
+                'specifications' => [['key' => '◉ Marketplace', 'value' => 'Tokopedia | BliBli | Shopee.'], ['key' => 'Kategori Peralatan', 'value' => 'Mesin Spooring / Wheel Alignment'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'SPOORING / WHEEL ALIGNMENT 3D HESHBON HA-8000 (MESIN SPOORING 3D)',
@@ -285,6 +287,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 2608,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Heshbon HA-8000M (3D Wheel Alignment)'], ['key' => 'Sistem Operasi', 'value' => 'Windows 10'], ['key' => 'Layar Monitor', 'value' => '32" & 22" Monitors'], ['key' => 'Kapasitas Clamp', 'value' => '12" – 24"'], ['key' => 'Daya & Berat', 'value' => '1PH 220V · 300 kg']],
             ],
             [
                 'name' => 'OIL PUMP MANUAL',
@@ -300,6 +303,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 2227,
+                'specifications' => [['key' => 'POMPA MINYAK JENIS YAMADA', 'value' => 'SK-77, STB-60EX, SGR-55, STB-70EXS'], ['key' => 'Marketplace', 'value' => 'Tokopedia | BliBli | Shopee .'], ['key' => 'Kategori Peralatan', 'value' => 'Peralatan Oil & Grease Pumps'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang']],
             ],
             [
                 'name' => 'AIR DRYER KERNEL (PERALATAN CAT MOBIL)',
@@ -315,6 +319,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 3332,
+                'specifications' => [['key' => 'Tipe', 'value' => 'JD-01N'], ['key' => 'Pengiriman udara', 'value' => '1,2 Nm3/ mnt'], ['key' => 'Pendingin', 'value' => 'R22'], ['key' => 'Suhu', 'value' => '2-40 Derajat'], ['key' => 'Kompresor udara yang cocok', 'value' => '5-7.5hp'], ['key' => 'Daya', 'value' => '220V/ 50HZ']],
             ],
             [
                 'name' => 'BUBUT DISC BRAKE / ON CAR BRAKE DISC LATHE (TOOLS SET)',
@@ -330,6 +335,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 3504,
+                'specifications' => [['key' => 'Fungsi', 'value' => 'Ganda (On-board/dalam mobil & Off-board/bongkar pasang)'], ['key' => 'Daya Motor', 'value' => '750 Watt'], ['key' => 'Kecepatan Putar', 'value' => '150 rpm'], ['key' => 'Diameter Maksimal Piringan', 'value' => '500 mm'], ['key' => 'Ketebalan Piringan Rem', 'value' => '6 ~ 40 mm'], ['key' => 'Tinggi Kerja', 'value' => 'Dapat disesuaikan antara 0,78 hingga 1,2 meter']],
             ],
             [
                 'name' => 'BRAKE LATHE DISC & DRUM (553 GD) - DISC BRAKES',
@@ -345,6 +351,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.7,
                 'sold_count' => 3493,
+                'specifications' => [['key' => 'Fleksibilitas Pemotongan', 'value' => 'Mesin serbaguna yang mampu menangani cakram dan tromol rem.'], ['key' => 'Dimensi Maksimum', 'value' => 'Memproses cakram rem dengan diameter maksimum 500mm dan ketebalan 6mm hingga 40mm'], ['key' => 'Presisi', 'value' => 'Menghasilkan akurasi pemotongan ≤0.003mm dan hasil akhir permukaan yang sangat halus.']],
             ],
             [
                 'name' => 'CHASSIS ROAD SIMULATOR - LIFT KIT KAKI KAKI MOBIL',
@@ -360,6 +367,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 3244,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Greens Chassis Road Simulator'], ['key' => 'Tinggi Angkat & Kapasitas', 'value' => '30 mm · 3 ton'], ['key' => 'Dimensi', 'value' => '86 × 70 × 103 cm'], ['key' => 'Daya Listrik', 'value' => '3PH / 380V'], ['key' => 'Rentang Kecepatan', 'value' => '0 – 50 Hz']],
             ],
             [
                 'name' => 'ENERGY BOX - TOUMORI TOOLS SET',
@@ -375,6 +383,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.7,
                 'sold_count' => 2287,
+                'specifications' => [['key' => 'Kategori Peralatan', 'value' => 'Air Compressor'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik'], ['key' => 'Pengiriman', 'value' => 'Melayani Pengiriman Aman ke Seluruh Wilayah Indonesia']],
             ],
             [
                 'name' => 'AIR HOSE REEL - TOOLS SET',
@@ -390,6 +399,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 1759,
+                'specifications' => [['key' => 'Tipe Selang', 'value' => 'Polyurethane (PU) yang fleksibel dan tahan lama.'], ['key' => 'Panjang', 'value' => 'Tersedia dalam ukuran 10 hingga 15 meter.'], ['key' => 'Ukuran Diameter', 'value' => 'Umumnya berdiameter dalam 6.5 mm dan diameter luar 10 mm'], ['key' => 'Pemasangan', 'value' => 'Dilengkapi braket agar mudah digantung (gantung) di dinding atau langit-langit']],
             ],
             [
                 'name' => 'HYDRAULIC STRUT SPRING COMPRESSOR (SPRING KOMPRESOR)',
@@ -405,6 +415,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 5.0,
                 'sold_count' => 2964,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Kernel 286581 (Hydraulic Spring Compressor)'], ['key' => 'Kapasitas Tekan', 'value' => '2.200 lbs'], ['key' => 'Panjang Kerja & Ram Travel', 'value' => '480 mm · 325 mm'], ['key' => 'Ukuran Per', 'value' => '4" – 10"'], ['key' => 'Berat Unit', 'value' => '39 kg']],
             ],
             [
                 'name' => 'HYDRAULIC PRESS (MESIN PRESS HIDROLIK)',
@@ -420,6 +431,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.9,
                 'sold_count' => 2067,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Kernel 30T (Hydraulic Press)'], ['key' => 'Kapasitas Tekan', 'value' => '30 ton'], ['key' => 'Stroke & Rentang Kerja', 'value' => '160 mm · 0–950 mm'], ['key' => 'Lebar Meja (Bed Width)', 'value' => '610 mm'], ['key' => 'Berat Unit', 'value' => '125 kg']],
             ],
             [
                 'name' => 'Oil Suction & Drainer 72 Liter 3197-W',
@@ -435,6 +447,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 1717,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Greens 3197W (Oil Drainer)'], ['key' => 'Derajat Vakum & Tekanan', 'value' => '0–0.08 MPa · 8–10 kg/cm²'], ['key' => 'Kapasitas Tangki', 'value' => '72 liter (Basin 15L · Cup 10L)'], ['key' => 'Media', 'value' => 'Lubricating Oil'], ['key' => 'Berat Unit', 'value' => '34 kg']],
             ],
             [
                 'name' => 'TIRE CHANGER CAR AND MOTOR - MESIN PEMBUKA BAN',
@@ -450,6 +463,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.9,
                 'sold_count' => 1323,
+                'specifications' => [['key' => '◉ External clamping', 'value' => '10" -24"'], ['key' => '◉ Internal clamping', 'value' => '12" -22"'], ['key' => '◉ Max.wheel diameter', 'value' => '1120mm'], ['key' => '◉ Bread-breaking force', 'value' => '2.500kg'], ['key' => '◉ Motor power', 'value' => '1.1/ 075'], ['key' => '◉ Operating pressure', 'value' => '8-10bar Power supply : 220V/ 380V']],
             ],
             [
                 'name' => 'TWO POST LIFT CLEAR BASE FRAME SBE-40 (LIFT SERVICE KENDARAAN)',
@@ -465,6 +479,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 1532,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Eagle Lift SBE-40 (Two Post Lift Clear Base)'], ['key' => 'Kapasitas Angkat', 'value' => '4.000 kg'], ['key' => 'Tinggi Angkat', 'value' => '1.900 mm'], ['key' => 'Daya Listrik', 'value' => '1PH / 220V atau 3PH / 380V'], ['key' => 'Berat Unit', 'value' => '690 kg']],
             ],
             [
                 'name' => 'LEAK DETECTOR - HANATECH (TOOLS SET)',
@@ -480,6 +495,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 5.0,
                 'sold_count' => 3268,
+                'specifications' => [['key' => '◉ Dimensi', 'value' => '460-300-200'], ['key' => '◉ Berat Bersih', 'value' => '12,5 kg'], ['key' => '◉ Berat Pengiriman', 'value' => '15 kg'], ['key' => '◉ Selang Pengiriman Asap', 'value' => '4 meter'], ['key' => '◉ Kabel Kendali Jarak Jauh', 'value' => '3 meter'], ['key' => '◉ Kabel Catu Daya', 'value' => '4 meter']],
             ],
             [
                 'name' => 'SPOORING / WHEEL ALIGNMENT 3D LAWRENCE X-58 (MESIN SPOORING 3D)',
@@ -495,6 +511,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 1955,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Lawrence V3D X-58 (3D Wheel Alignment)'], ['key' => 'Sistem Operasi', 'value' => 'Windows 10'], ['key' => 'Layar Monitor', 'value' => '32" & 19"'], ['key' => 'Kapasitas Clamp', 'value' => '11" – 24"'], ['key' => 'Daya & Berat', 'value' => '1PH 220V · 300 kg']],
             ],
             [
                 'name' => 'ENGINE STAND (STAND DUDUKAN MESIN UNTUK OVERHAUL/TOOLS SET)',
@@ -510,6 +527,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 1132,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Kernel KL-121650 (Engine Stand)'], ['key' => 'Kapasitas Beban', 'value' => '1.250 lbs'], ['key' => 'Tinggi Pusat', 'value' => '820 mm'], ['key' => 'Dimensi', 'value' => '790 × 270 × 210 mm'], ['key' => 'Berat Unit', 'value' => '28 kg']],
             ],
             [
                 'name' => 'INFRARED LAMP + STAND FOR BODY REPAIR',
@@ -525,6 +543,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.7,
                 'sold_count' => 2054,
+                'specifications' => [['key' => '◉ Marketplace', 'value' => 'Tokopedia | BliBli .'], ['key' => 'Kategori Peralatan', 'value' => 'Peralatan Bengkel Otomotif'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'NITROGEN GENERATOR FS-8000 (POMPA GAS NITROGEN TRUK/BUS)',
@@ -540,6 +559,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.9,
                 'sold_count' => 1309,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Fly Eagle FS-8000 (Nitrogen Generator Truk/Bus)'], ['key' => 'Tekanan Udara Masuk', 'value' => '12 bar (174 psi)'], ['key' => 'Output N2 & Kemurnian', 'value' => '6 – 16 bar (87–232 psi) · 95–99.5%'], ['key' => 'Tangki Penyimpanan N2', 'value' => '300 liter'], ['key' => 'Daya & Berat', 'value' => '1PH / 220V · 265 kg']],
             ],
             [
                 'name' => 'TOOLS TROLLEY CABINET',
@@ -555,6 +575,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 1246,
+                'specifications' => [['key' => 'Ukuran', 'value' => '77cm x 46cm x 77,7cm'], ['key' => '◉ 3 Laci dengan Ukuran Dimensi', 'value' => '7,5cm x 57,6cm x 38cm'], ['key' => '◉ Kapasitas Penyimpanan', 'value' => '25kg'], ['key' => '◉ 2 Laci dengan Ukuran Dimensi', 'value' => '15,4cm x 57,6cm x 38cm'], ['key' => '◉ Ketebalan Baja', 'value' => '1mm (dilapisi dengan anti karat)'], ['key' => '◉ Marketplace', 'value' => 'Tokopedia | BliBli .']],
             ],
             [
                 'name' => 'STEMPEL BAN /TIRE BRANDING (STEMPEL BAN TRUK/MOBIL)',
@@ -570,6 +591,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 5.0,
                 'sold_count' => 3856,
+                'specifications' => [['key' => '◉ Marketplace', 'value' => 'Tokopedia | BliBli .'], ['key' => 'Kategori Peralatan', 'value' => 'Peralatan Perbaikan Ban'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'ALAT UJI EMISI GAS BUANG KNDARAAN BERMOTOR 4GAS ANALYZER HESHBON HG520',
@@ -585,6 +607,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 2076,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Heshbon HG-520 (4 Gas Analyzer)'], ['key' => 'Parameter Ukur', 'value' => 'CO, HC, CO2, O2, Lambda'], ['key' => 'Waktu Respon & Pemanasan', 'value' => '10 detik · ±3–8 menit'], ['key' => 'Daya Listrik', 'value' => '1PH / 220V'], ['key' => 'Berat Unit', 'value' => '10 kg']],
             ],
             [
                 'name' => 'NITROGEN GENERATOR FS-4000 (POMPA NITROGEN)',
@@ -600,6 +623,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.7,
                 'sold_count' => 2529,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Fly Eagle FS-4000L (Nitrogen Generator)'], ['key' => 'Tekanan Udara Masuk', 'value' => '10 bar (145 psi)'], ['key' => 'Output N2 & Kemurnian', 'value' => '4 – 6 bar (58–87 psi) · 95–99.5%'], ['key' => 'Tangki Penyimpanan N2', 'value' => '70 liter'], ['key' => 'Daya & Berat', 'value' => '1PH / 220V · 147 kg']],
             ],
             [
                 'name' => 'ATF EXCHANGER (OLI TRANSMISI MATIC)-KERNEL (PERKAKAS BENGKEL)',
@@ -615,6 +639,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 1851,
+                'specifications' => [['key' => 'Merk', 'value' => 'Greens Transmission Fluid Exchanger'], ['key' => 'Model', 'value' => 'DT-800R'], ['key' => 'Kapasitas', 'value' => '20 Liter'], ['key' => 'Dimensi', 'value' => '56cm X 47,8cm X 109,5cm'], ['key' => 'Power source', 'value' => 'AC 220 volt'], ['key' => 'Pressure gauge', 'value' => '0~ 150psi']],
             ],
             [
                 'name' => 'TWO POST LIFT BASE FRAME EAGLE LIFT SAE-40 (LIFT MOBIL)',
@@ -630,6 +655,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 1653,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Eagle Lift SAE-40 (Two Post Lift Base Plate)'], ['key' => 'Kapasitas Angkat', 'value' => '4.000 kg'], ['key' => 'Tinggi Angkat', 'value' => '1.900 mm'], ['key' => 'Daya Listrik', 'value' => '1PH / 220V atau 3PH / 380V'], ['key' => 'Berat Unit', 'value' => '600 kg']],
             ],
             [
                 'name' => 'ENGINE CRANE CAP. 2 TON (TOOLS SET)',
@@ -645,6 +671,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.9,
                 'sold_count' => 1072,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Kernel 121321 (Engine Crane)'], ['key' => 'Kapasitas Angkat', 'value' => '2 ton'], ['key' => 'Tinggi Angkat Maks.', 'value' => '2.340 mm'], ['key' => 'Dimensi', 'value' => '1.700 × 1.486 × 1.486 mm'], ['key' => 'Berat Unit', 'value' => '65 kg']],
             ],
             [
                 'name' => 'DIGITAL TIRE INFLATOR HESHBON HT-110 (POMPA BAN & VELG MOBIL)',
@@ -660,6 +687,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.9,
                 'sold_count' => 3280,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Heshbon HT-110 (Digital Tire Inflator)'], ['key' => 'Setting Tekanan & Suplai', 'value' => '10"–120" · 8–10 kg'], ['key' => 'Akurasi', 'value' => '±1'], ['key' => 'Daya Listrik', 'value' => '1PH / 220V'], ['key' => 'Berat Unit', 'value' => '8 kg']],
             ],
             [
                 'name' => 'TIRE CHANGER-ALAT BONGKAR PASANG BAN (PERKAKAS BENGKEL)',
@@ -675,6 +703,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 2003,
+                'specifications' => [['key' => '◉ Nomor model', 'value' => 'CR-112'], ['key' => '◉ Maksimal diameter roda', 'value' => '39"'], ['key' => '◉ Maksimal lebar roda', 'value' => '14"'], ['key' => '◉ Penjepit roda', 'value' => '7" - 20"'], ['key' => '◉ Kekuatan mesin', 'value' => '0.75kw'], ['key' => '◉ Kekuatan daya', 'value' => '220V']],
             ],
             [
                 'name' => 'Engine Cooling System Cleaning DC-600XD - Pembersih sistem pendingin',
@@ -690,6 +719,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.9,
                 'sold_count' => 1418,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Greens DC-600XD (Cooling System Cleaning)'], ['key' => 'Dimensi', 'value' => '63.5 × 59 × 103.5 cm'], ['key' => 'Tegangan Listrik', 'value' => '1PH / 220V'], ['key' => 'Berat Unit', 'value' => '35 kg']],
             ],
             [
                 'name' => 'ATF Exchanger DT-800XA - Oli Transmisi Matic',
@@ -705,6 +735,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.7,
                 'sold_count' => 2263,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Greens DT-800XA (ATF Exchanger)'], ['key' => 'Tekanan Suplai', 'value' => '5 bar (72.5 psi)'], ['key' => 'Tegangan Listrik', 'value' => '1PH / 220V'], ['key' => 'Dimensi', 'value' => '58 × 50 × 114 cm'], ['key' => 'Berat Unit', 'value' => '62 kg']],
             ],
             [
                 'name' => 'FINISH BALANCE CEMB L-88 (MESIN BALANCING RODA MOBIL)',
@@ -720,6 +751,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.7,
                 'sold_count' => 1748,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'CEMB L-88 (Finish Balance)'], ['key' => 'Akurasi Sudut', 'value' => '±2.5°'], ['key' => 'Akurasi Pembacaan', 'value' => '±1 gr'], ['key' => 'Berat Maks.', 'value' => '700 kg'], ['key' => 'Daya & Berat Unit', 'value' => '3PH / 380V · 93 kg']],
             ],
             [
                 'name' => 'PART WASHER 40 GALLON (TEMPAT PEMBERSIH PERALATAN & SPAREPART)',
@@ -735,6 +767,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 2157,
+                'specifications' => [['key' => 'Model', 'value' => '192040'], ['key' => 'Kapasitas', 'value' => '40 Gallon'], ['key' => 'Weight', 'value' => '45kg'], ['key' => 'Dimension', 'value' => '114 x 550 x 330mm']],
             ],
             [
                 'name' => 'CAR WHEEL BALANCING CEMB C-71 EVO (MESIN BALANCING RODA MOBIL)',
@@ -750,6 +783,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 2937,
+                'specifications' => [['key' => '◉ Marketplace', 'value' => 'Tokopedia | BliBli .'], ['key' => 'Kategori Peralatan', 'value' => 'Mesin Balancing / Wheel Balancer'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'CAMBER CASTER & KINGPIN GAUGE (CCKG) BAN & VELG MOBIL',
@@ -765,6 +799,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.7,
                 'sold_count' => 1960,
+                'specifications' => [['key' => 'Model', 'value' => 'CCKG-0709-01'], ['key' => 'KAKI DALAM GAUGE Model', 'value' => 'TIG-0811-05'], ['key' => '◉ Marketplace', 'value' => 'Tokopedia | BliBli .']],
             ],
             [
                 'name' => 'MID RISE LIFT (LIFT MOBIL)',
@@ -780,6 +815,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 1592,
+                'specifications' => [['key' => 'CAPACITY', 'value' => '3000KG'], ['key' => 'Kategori Peralatan', 'value' => 'Two Post Lift'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'PNEUMATIC TIRE SPREADER (REPAIR BAN & VELG MOBIL)',
@@ -795,6 +831,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 2479,
+                'specifications' => [['key' => 'Model', 'value' => 'Kernel Tire Spreader 103848'], ['key' => 'Input voltage', 'value' => '220 V'], ['key' => 'Input power', 'value' => '500 W'], ['key' => 'Temperature Scope', 'value' => '145° -165° C'], ['key' => 'Repair area', 'value' => '60 x 60 mm²'], ['key' => 'Single GW/ NW', 'value' => '8.3 kg/ 7.9 kg']],
             ],
             [
                 'name' => 'AIR COMPRESSOR KOHANDS (KOMPRESOR UDARA BENGKEL)',
@@ -810,6 +847,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.9,
                 'sold_count' => 3216,
+                'specifications' => [['key' => '◉ Marketplace', 'value' => 'Tokopedia | BliBli | Shopee .'], ['key' => 'Kategori Peralatan', 'value' => 'Air Compressor'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'ALAT UJI EMISI GAS BUANG KNDARAAN BERMOTOR 2GAS ANALYZER HESHBON HG510',
@@ -825,6 +863,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 2490,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Heshbon HG-510 (2 Gas Analyzer)'], ['key' => 'Rentang CO & HC', 'value' => 'CO: 0–9.99% · HC: 0–9.999 ppm'], ['key' => 'Waktu Respon & Pemanasan', 'value' => '10 detik · ±3–8 menit'], ['key' => 'Daya Listrik', 'value' => '1PH / 220V'], ['key' => 'Berat Unit', 'value' => '10 kg']],
             ],
             [
                 'name' => 'DIESEL SMOKE OPACITY HESHBON HD-410 (DETEKTOR GAS BUANG DIESEL)',
@@ -840,6 +879,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.7,
                 'sold_count' => 3216,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Heshbon HD-410 (Diesel Smoke Opacity Meter)'], ['key' => 'Pengukuran', 'value' => 'Smoke Opacity & Smoke Density (60x/detik)'], ['key' => 'Layar & Daya Listrik', 'value' => '4-digit 7-segment LED · 1PH / 220V'], ['key' => 'Dimensi', 'value' => '400(W) × 170(D) × 200(H) mm'], ['key' => 'Berat Unit', 'value' => '15 kg']],
             ],
             [
                 'name' => 'MINI SCISSOR LIFT HESHBON HL-32X INGROUND (LIFT PERBAIKAN MOBIL)',
@@ -855,6 +895,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 2476,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Heshbon HL-32X Inground (Mini Scissor Lift)'], ['key' => 'Kapasitas Angkat', 'value' => '3.300 kg'], ['key' => 'Tinggi Angkat', 'value' => '1.953 mm'], ['key' => 'Daya Listrik', 'value' => '1PH / 220V atau 3PH / 380V'], ['key' => 'Berat Unit', 'value' => '1.050 kg']],
             ],
             [
                 'name' => 'Air conditioner inside cleaning of car Greens DK-900XD',
@@ -870,6 +911,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.9,
                 'sold_count' => 1630,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Greens DK-900XD (AC Inside Cleaning)'], ['key' => 'Tekanan Udara', 'value' => '2 – 8 kg/cm²'], ['key' => 'Dimensi', 'value' => '63 × 59 × 103.5 cm'], ['key' => 'Tegangan & Berat', 'value' => '1PH / 220V · 31 kg']],
             ],
             [
                 'name' => 'Engine Fuel System Cleaning Machine(five-in-one Greens DF-888XD',
@@ -885,6 +927,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.7,
                 'sold_count' => 1727,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Greens GF-888XD / DF-888XD (Fuel System Cleaning)'], ['key' => 'Tekanan Kerja', 'value' => '2 – 6.5 kg/cm²'], ['key' => 'Dimensi', 'value' => '56 × 61 × 103.5 cm'], ['key' => 'Tegangan & Berat', 'value' => '1PH / 220V · 30 kg']],
             ],
             [
                 'name' => 'TIMING LIGHT - OKUDA / JOHSAI (JEPANG) (LAMPU & PERLENGKAPANNYA)',
@@ -900,6 +943,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 1846,
+                'specifications' => [['key' => 'TIMING LIGHT OKUDA / JOHSAI TYPE', 'value' => 'FL-500 BRAND: JEPANG'], ['key' => 'Power Source Dry Battery', 'value' => '3V, SUM-1 x 2 Pcs'], ['key' => 'Sensor Clip on the no. 1', 'value' => 'Cylinder plug cable'], ['key' => 'Sensor Lead', 'value' => '1m'], ['key' => 'Dimensions', 'value' => '48mm (W) x 46mm (D) x 245mm (H)'], ['key' => 'Weight Approx', 'value' => '0.52 kgs']],
             ],
             [
                 'name' => 'CAR WHEEL BALANCING HESHBON HW-113 (BALANCING MOBIL)',
@@ -915,6 +959,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 5.0,
                 'sold_count' => 1116,
+                'specifications' => [['key' => '◉ Cara Pengukuran', 'value' => 'Kedua Sisi Secara Bersamaan'], ['key' => '◉ Waktu Pengukuran', 'value' => '5-15 detik'], ['key' => '◉ RPM', 'value' => '200rpm'], ['key' => '◉ Satuan Ukur', 'value' => '1g'], ['key' => '◉ Maks. Berat Roda', 'value' => '65KG'], ['key' => '◉ Ukuran Roda', 'value' => 'L: 1,5" ~ 20” / D: 10" -24"']],
             ],
             [
                 'name' => 'High Pressure Cleaner CNP | Steam Cleaner',
@@ -930,6 +975,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 1103,
+                'specifications' => [['key' => '◉ Merk', 'value' => 'CNP'], ['key' => '◉ Series', 'value' => 'CDLF 2-220 CDLF 3-290 CDLF 5-220'], ['key' => '◉ Type', 'value' => 'CDLF.10 - 80'], ['key' => '◉ Model', 'value' => 'Vertical Multistage'], ['key' => '◉ Power', 'value' => '3Kw 4HP 380V 3Ph 50Hz.'], ['key' => '◉ Head', 'value' => '72 Mtr']],
             ],
             [
                 'name' => 'Snow Wash Tank Stainless Steel 40L',
@@ -945,6 +991,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 2927,
+                'specifications' => [['key' => 'Working Pressure', 'value' => '1-10 Bar Max.'], ['key' => 'Pressure', 'value' => '4 Bar'], ['key' => 'Air Consuption', 'value' => '2-3 L/ min'], ['key' => 'Dimension', 'value' => '12kg'], ['key' => 'Capacity', 'value' => '40 Liter']],
             ],
             [
                 'name' => 'NITROGEN GENERATOR FS-6000 (POMPA NITROGEN)',
@@ -960,6 +1007,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.7,
                 'sold_count' => 3284,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Fly Eagle FS-6000B (Nitrogen Generator)'], ['key' => 'Tekanan Udara Masuk', 'value' => '10 bar (145 psi)'], ['key' => 'Output N2 & Kemurnian', 'value' => '4 – 6 bar (58–87 psi) · 95–99.5%'], ['key' => 'Tangki Penyimpanan N2', 'value' => '100 liter'], ['key' => 'Daya & Berat', 'value' => '1PH / 220V · 178 kg']],
             ],
             [
                 'name' => 'IMPACT BEAD BREAKERS (PERALATAN PERBAIKAN BAN & VELG MOBIL)',
@@ -975,6 +1023,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 3651,
+                'specifications' => [['key' => 'MERK', 'value' => 'KERNEL'], ['key' => 'JENIS', 'value' => '104511'], ['key' => '◉ Panjang keseluruhan', 'value' => '1190mm'], ['key' => '◉ Lebar keseluruhan', 'value' => '64mm'], ['key' => '◉ Berat bersih', 'value' => '13kg'], ['key' => '◉ Berat kotor', 'value' => '14kg']],
             ],
             [
                 'name' => 'SPECIAL TOOLS YAMAHA (SPAREPART MOTOR)',
@@ -990,6 +1039,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 2278,
+                'specifications' => [['key' => 'Merek', 'value' => 'Kernel'], ['key' => 'Keterangan', 'value' => 'For Yamaha Motorcycl'], ['key' => 'Marketplace', 'value' => 'Tokopedia | BliBli | Shopee .']],
             ],
             [
                 'name' => 'SPOT WELDING AUTO REPAIR MACHINE PORTABLE KERNEL KL-155014A(TOOLS SET)',
@@ -1005,6 +1055,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.7,
                 'sold_count' => 2298,
+                'specifications' => [['key' => 'Marketplace', 'value' => 'Tokopedia | BliBli | Shopee .'], ['key' => 'Kategori Peralatan', 'value' => 'Peralatan Body Repair'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'ENGINE SUPPORT (TOOLS SET)',
@@ -1020,6 +1071,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 2004,
+                'specifications' => [['key' => '◉ Model', 'value' => '122230'], ['key' => '◉ Kapasitas Angkut', 'value' => '300Kg'], ['key' => '◉ Marketplace', 'value' => 'Tokopedia | BliBli | Shopee .']],
             ],
             [
                 'name' => 'Alat alat Bengkel',
@@ -1035,6 +1087,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 2233,
+                'specifications' => [['key' => 'Marketplace', 'value' => 'Tokopedia | BliBli | Shopee .'], ['key' => 'Tags', 'value' => 'Jual Alat Bengkel Sepeda Motor, Jual Perkakas Bengkel .'], ['key' => 'Kategori Peralatan', 'value' => 'Peralatan Bengkel Otomotif'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang']],
             ],
             [
                 'name' => 'Alat Bengkel Sepeda Motor',
@@ -1050,6 +1103,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 5.0,
                 'sold_count' => 2945,
+                'specifications' => [['key' => 'Marketplace', 'value' => 'Tokopedia | BliBli | Shopee .'], ['key' => 'Tags', 'value' => 'Jual Alat Bengkel Sepeda Motor, Jual Perkakas Bengkel .'], ['key' => 'Kategori Peralatan', 'value' => 'Peralatan Bengkel Otomotif'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang']],
             ],
             [
                 'name' => 'Alat Perbengkelan Surabaya',
@@ -1065,6 +1119,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 5.0,
                 'sold_count' => 2812,
+                'specifications' => [['key' => 'Marketplace', 'value' => 'Tokopedia | BliBli | Shopee .'], ['key' => 'Kategori Peralatan', 'value' => 'Peralatan Bengkel Otomotif'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'ALAT TAMBAL BAN DALAM LISTRIK',
@@ -1080,6 +1135,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 5.0,
                 'sold_count' => 3326,
+                'specifications' => [['key' => 'Type', 'value' => 'M103510'], ['key' => 'Input Voltage', 'value' => '220 Volt'], ['key' => 'Input Power', 'value' => '500 Watt'], ['key' => 'Temperature Scope', 'value' => '45 -165° C'], ['key' => 'Repair Area', 'value' => '60 x 60 mm²'], ['key' => 'Single GW/ NW', 'value' => '8.3 kg/ 7.9 kg']],
             ],
             [
                 'name' => 'Peralatan Tangan Bengkel Otomotif',
@@ -1095,6 +1151,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 5.0,
                 'sold_count' => 1155,
+                'specifications' => [['key' => 'Kategori Peralatan', 'value' => 'Peralatan Bengkel Otomotif'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik'], ['key' => 'Pengiriman', 'value' => 'Melayani Pengiriman Aman ke Seluruh Wilayah Indonesia']],
             ],
             [
                 'name' => 'TRAINER OTOMOTIF UNTUK SMK / BLK',
@@ -1110,6 +1167,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 5.0,
                 'sold_count' => 3254,
+                'specifications' => [['key' => 'Kategori Peralatan', 'value' => 'Peralatan Tune Up'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik'], ['key' => 'Pengiriman', 'value' => 'Melayani Pengiriman Aman ke Seluruh Wilayah Indonesia']],
             ],
             [
                 'name' => 'TWO POST LIFT CLEAR BASE HESHBON HL-26K (LIFT PERBAIKAN MOBIL)',
@@ -1125,6 +1183,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 5.0,
                 'sold_count' => 3544,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Heshbon HL-26K (Two Post Lift Clear Base)'], ['key' => 'Kapasitas Angkat', 'value' => '4.000 kg'], ['key' => 'Tinggi Angkat', 'value' => '1.890 – 1.930 mm'], ['key' => 'Daya Listrik', 'value' => '1PH / 220V atau 3PH / 380V'], ['key' => 'Berat Unit', 'value' => '760 kg']],
             ],
             [
                 'name' => 'TUBELESS TRUCK DEMOUNTING TOOLS SET',
@@ -1140,6 +1199,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.9,
                 'sold_count' => 2559,
+                'specifications' => [['key' => '◉ Height overall', 'value' => '986MM/ 986MM/97mm'], ['key' => '◉ Length overall', 'value' => '204mm/ 335mm/ 136mm'], ['key' => '◉ Width overall', 'value' => '90mm/ 97mm/ 136mm'], ['key' => '◉ Net.weight', 'value' => '150kg'], ['key' => '◉ Gross weight', 'value' => '16.5kg'], ['key' => 'Packing Size', 'value' => '1005x365x110mm']],
             ],
             [
                 'name' => 'Peralatan Bengkel Otomotif',
@@ -1155,6 +1215,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.7,
                 'sold_count' => 2288,
+                'specifications' => [['key' => 'Marketplace', 'value' => 'Tokopedia | BliBli | Shopee .'], ['key' => 'Tags', 'value' => 'Jual Peralatan Bengkel Otomotif, Jual Perkakas Bengkel .'], ['key' => 'Kategori Peralatan', 'value' => 'Peralatan Bengkel Otomotif'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang']],
             ],
             [
                 'name' => 'Peralatan Praktek SMK Otomotif',
@@ -1170,6 +1231,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 3263,
+                'specifications' => [['key' => 'Marketplace', 'value' => 'Tokopedia | BliBli | Shopee .'], ['key' => 'Tags', 'value' => 'Jual Peralatan Praktek SMK Otomotif, Jual Alat Perkakas Bengkel .'], ['key' => 'Kategori Peralatan', 'value' => 'Peralatan Bengkel Otomotif'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang']],
             ],
             [
                 'name' => 'Peralatan Bengkel',
@@ -1185,6 +1247,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 1369,
+                'specifications' => [['key' => 'Marketplace', 'value' => 'Tokopedia | BliBli | Shopee .'], ['key' => 'Tags', 'value' => 'Distributor Peralatan Bengkel & Karoseri .'], ['key' => 'Kategori Peralatan', 'value' => 'Peralatan Bengkel Otomotif'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang']],
             ],
             [
                 'name' => 'SCISSOR LIFT-MIRAGE LIFT MS-35 (LIFT PERBAIKAN/SPOORING MOBIL)',
@@ -1200,6 +1263,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.7,
                 'sold_count' => 2983,
+                'specifications' => [['key' => 'Model No.', 'value' => 'MS-35'], ['key' => 'Lifting Capacity (kg)', 'value' => 'Body : 3,500 / Jack : 2,000 kg'], ['key' => 'Max.Lifting Height (mm)', 'value' => 'Main : 1,780 mm / Jack : 455 mm'], ['key' => 'Dimension (mm)', 'value' => '5,660(L) X 2,040(W) X 265(H)'], ['key' => 'Power Supply & Motor - 1ph', 'value' => '2.5HP, 4P, 220V, 50/60 Hz'], ['key' => '3ph', 'value' => '2HP, 4P, 220/380V, 50/60 Hz']],
             ],
             [
                 'name' => 'INJECTOR CLEANER & ANALYZER (TOOLS SET)',
@@ -1215,6 +1279,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.9,
                 'sold_count' => 1707,
+                'specifications' => [['key' => '◉ Rentang kecepatan putaran', 'value' => '0-9, 950rpm (panjang langkah: 100rpm)'], ['key' => '◉ Lebar pulsa', 'value' => '1-20 ms (panjang langkah: 0,1 ms)'], ['key' => '◉ Kali', 'value' => '0-9, 950 kali (panjang langkah: 100 kali)'], ['key' => '◉ Tekanan sistem', 'value' => '0-6,5 bar'], ['key' => 'Cairan uji', 'value' => '2 botol (1L/botol)'], ['key' => 'Cairan pembersih', 'value' => '1 botol (1L/botol)']],
             ],
             [
                 'name' => 'RAASM Air Operated Oil Drain & Suction - Alat Sedot Oli',
@@ -1230,6 +1295,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.7,
                 'sold_count' => 3862,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Raasm 44065 (Air-Operated Oil Extractor)'], ['key' => 'Kapasitas Tangki & Basin', 'value' => '65 liter · Basin 15 liter'], ['key' => 'Kapasitas Sedot Maks.', 'value' => '52 liter (Tekanan 6.5–7 bar)'], ['key' => 'Selang Hisap', 'value' => '2 m'], ['key' => 'Berat Unit', 'value' => '38.2 kg']],
             ],
             [
                 'name' => 'RAASM Oil Dispenser Pneumatic Wheel Mounted 33024 - Pompa Oli',
@@ -1245,6 +1311,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.9,
                 'sold_count' => 2918,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Raasm 33024 (Oil Dispenser)'], ['key' => 'Tekanan Kerja & Safety Valve', 'value' => '6–8 bar · Safety Valve 8 bar'], ['key' => 'Kapasitas Tangki', 'value' => '24 liter'], ['key' => 'Selang & Densitas Oli Maks.', 'value' => '2 meter · 130 SAE'], ['key' => 'Berat Unit', 'value' => '13.1 kg']],
             ],
             [
                 'name' => 'Oil Suction & Oil Drain 72 Liter 3194 - Pompa Oli',
@@ -1260,6 +1327,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.7,
                 'sold_count' => 1933,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Greens 3194Y (Oil Drain Tank)'], ['key' => 'Derajat Vakum & Tekanan', 'value' => '0–0.08 MPa · 8–10 kg/cm²'], ['key' => 'Kapasitas Tangki', 'value' => '72 liter (Graduate Cup 10 liter)'], ['key' => 'Media', 'value' => 'Lubricating Oil'], ['key' => 'Berat Unit', 'value' => '25.5 kg']],
             ],
             [
                 'name' => 'REFRIGERANT RECYCLER HESHBON HR-375 (RECYCLE AC TOOLS SET)',
@@ -1275,6 +1343,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 1476,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Heshbon HR-375 (Refrigerant Recycler AC)'], ['key' => 'Pompa Vakum', 'value' => '100 L/min'], ['key' => 'Kapasitas Tangki', 'value' => '21.7 kg'], ['key' => 'Rentang Timbangan & Suhu', 'value' => '5g – 75 kg · 10–40°C'], ['key' => 'Daya & Berat', 'value' => '1PH / 220V · 105 kg']],
             ],
             [
                 'name' => 'Car Wheel Balancing Cemb ER-60PRO (Mesin Balancing)',
@@ -1290,6 +1359,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 1812,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'CEMB ER-60 Pro (Wheel Balancer)'], ['key' => 'Rentang Diameter Velg', 'value' => '10" – 30"'], ['key' => 'Rentang Lebar Velg', 'value' => '1.5" – 20"'], ['key' => 'Berat Roda Maks.', 'value' => '< 75 kg'], ['key' => 'Daya & Berat Unit', 'value' => '1PH / 220V · 120 kg']],
             ],
             [
                 'name' => 'CAR WHEEL BALANCING HESHBON HW-102B (MESIN BALANCING RODA MOBIL)',
@@ -1305,6 +1375,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.9,
                 'sold_count' => 1183,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Heshbon HW-102B (Wheel Balancer)'], ['key' => 'Diameter Roda', 'value' => '1.188 mm'], ['key' => 'Berat Roda Maks.', 'value' => '70 kg'], ['key' => 'Lebar Velg', 'value' => '1.5" – 20"'], ['key' => 'Daya & Berat Unit', 'value' => '1PH / 220V · 168 kg']],
             ],
             [
                 'name' => 'WHEEL ALIGNMENT WIRE HESHBON HA-700 (MESIN SPOORING 3D)',
@@ -1320,6 +1391,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 5.0,
                 'sold_count' => 1291,
+                'specifications' => [['key' => '◉ Marketplace', 'value' => 'Tokopedia | BliBli.'], ['key' => 'Kategori Peralatan', 'value' => 'Mesin Spooring / Wheel Alignment'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'DIGITAL TIRE INFLATOR HESHBON HT-115 (POMPA BAN & VELG MOBIL)',
@@ -1335,6 +1407,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 1904,
+                'specifications' => [['key' => '◉ Model no.', 'value' => 'HT-115'], ['key' => '◉ Setting pressure', 'value' => '10~120 psi'], ['key' => '◉ Supplied air pressure', 'value' => '7~9 kg/cm2'], ['key' => '◉ Initial setting pressure', 'value' => '32 psi'], ['key' => '◉ Accuracy', 'value' => '+/- 1 psi'], ['key' => '◉ Alarm system', 'value' => 'Voice']],
             ],
             [
                 'name' => 'Heshbon Wheel Balancer HW-130B',
@@ -1350,6 +1423,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.9,
                 'sold_count' => 2051,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Heshbon HW-130B (Wheel Balancer)'], ['key' => 'Diameter Roda', 'value' => '1.200 mm'], ['key' => 'Berat Roda Maks.', 'value' => '200 kg (Passenger & Truck/Bus mode)'], ['key' => 'Lebar Velg', 'value' => '1.5" – 20"'], ['key' => 'Daya & Berat Unit', 'value' => '1PH / 230V · 270 kg']],
             ],
             [
                 'name' => 'Wheel Balancer B-608 Lawrence',
@@ -1365,6 +1439,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 3839,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Lawrence B-608 (Wheel Balancer)'], ['key' => 'Diameter Roda', 'value' => '1.180 mm'], ['key' => 'Lebar Roda', 'value' => '1.5" – 20"'], ['key' => 'Berat Roda Maks.', 'value' => '70 kg'], ['key' => 'Daya & Berat Unit', 'value' => '1PH 240V · 120 kg']],
             ],
             [
                 'name' => 'Medium Rise Mini ScissorLift SCR-6010C',
@@ -1380,6 +1455,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 2992,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Mirage SCR-6010C (Medium Rise Mini Scissor Lift)'], ['key' => 'Kapasitas Angkat', 'value' => '4.000 kg'], ['key' => 'Tinggi Angkat Maks.', 'value' => '1.200 mm'], ['key' => 'Daya Listrik', 'value' => '1PH / 220V atau 3PH / 380V'], ['key' => 'Berat Unit', 'value' => '600 kg']],
             ],
             [
                 'name' => 'MINI SCISSOR LIFT',
@@ -1395,6 +1471,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 3881,
+                'specifications' => [['key' => '◉ Capacity', 'value' => '3500kg'], ['key' => '◉ Lifting height', 'value' => '1850mm'], ['key' => '◉ Power supply', 'value' => '1PH/220V or 3PH/380V'], ['key' => '◉ Weight', 'value' => '800kg'], ['key' => '◉ Marketplace', 'value' => 'Tokopedia | BliBli | Shopee .']],
             ],
             [
                 'name' => 'Scissor Lift SCR-6109',
@@ -1410,6 +1487,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.7,
                 'sold_count' => 3353,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Mirage SCR-6109 (Scissor Lift)'], ['key' => 'Kapasitas Angkat', 'value' => 'Body: 4.000 kg / Jack: 2.000 kg'], ['key' => 'Tinggi Angkat', 'value' => 'Body: 1.800 mm / Jack: 450 mm'], ['key' => 'Daya Listrik', 'value' => '1PH / 220V atau 3PH / 380V'], ['key' => 'Berat Unit', 'value' => '2.000 kg']],
             ],
             [
                 'name' => 'Scissor Lift Mirage SCR-6108',
@@ -1425,6 +1503,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.9,
                 'sold_count' => 1028,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Mirage SCR-6108 (Scissor Lift)'], ['key' => 'Kapasitas Angkat', 'value' => 'Body: 4.000 kg / Jack: 3.000 kg'], ['key' => 'Tinggi Angkat', 'value' => 'Body: 1.850 mm / Jack: 500 mm'], ['key' => 'Daya Listrik', 'value' => '1PH / 220V atau 3PH / 380V'], ['key' => 'Berat Unit', 'value' => '2.000 kg']],
             ],
             [
                 'name' => 'FOUR POST LIFT (LIFT MOBIL)',
@@ -1440,6 +1519,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 2421,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Eagle Lift SDW-50 (Four Post Lift)'], ['key' => 'Kapasitas Angkat', 'value' => 'Body: 5.000 kg / Jack: 2.000 kg'], ['key' => 'Tinggi Angkat', 'value' => '1.850 mm'], ['key' => 'Daya Listrik', 'value' => '1PH / 220V atau 3PH / 380V'], ['key' => 'Berat Unit', 'value' => '1.500 kg']],
             ],
             [
                 'name' => 'FOUR POST LIFT HESHBON HL-3300W (LIFT MOBIL)',
@@ -1455,6 +1535,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 2094,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Heshbon HL-3300W (Four Post Lift)'], ['key' => 'Kapasitas Angkat', 'value' => 'Body: 4.000 kg / Jack: 2.000 kg'], ['key' => 'Tinggi Angkat', 'value' => 'Body: 1.750 mm / Jack: 455 mm'], ['key' => 'Daya Listrik', 'value' => '1PH / 220V atau 3PH / 380V'], ['key' => 'Berat Unit', 'value' => '1.450 kg']],
             ],
             [
                 'name' => 'FOUR POST LIFT HESHBON HL-46H (LIFT MOBIL)',
@@ -1470,6 +1551,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 1576,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Heshbon HL-46H (Four Post Lift)'], ['key' => 'Kapasitas Angkat', 'value' => 'Body: 6.000 kg / Jack: 3.000 kg'], ['key' => 'Tinggi Angkat', 'value' => 'Body: 1.750 mm / Jack: 595 mm'], ['key' => 'Daya Listrik', 'value' => '3PH / 380V'], ['key' => 'Berat Unit', 'value' => '1.690 kg']],
             ],
             [
                 'name' => 'Tire Changer Truck - Heshbon HT-56HB',
@@ -1485,6 +1567,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.9,
                 'sold_count' => 1416,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Heshbon HT-56HB (Truck Tire Changer)'], ['key' => 'Diameter & Lebar Ban', 'value' => '2.500 mm · 1.200 mm'], ['key' => 'Rim Clamping', 'value' => '14" – 46"'], ['key' => 'Berat Roda Maks.', 'value' => '2.000 kg'], ['key' => 'Daya & Berat', 'value' => '3PH / 380V · 987 kg']],
             ],
             [
                 'name' => 'Tire Changer - Alat Pengganti Ban X-102',
@@ -1500,6 +1583,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 3620,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Lawrence X-102 (Tire Changer)'], ['key' => 'Diameter & Lebar Ban', 'value' => '37" · 10" 255 mm'], ['key' => 'Inner / Outer Clamp', 'value' => '12"–22" / 11"–21"'], ['key' => 'Suplai Angin', 'value' => '8 – 10 bar'], ['key' => 'Daya & Berat', 'value' => '1PH/3PH 220V/380V · 206 kg']],
             ],
             [
                 'name' => 'TIRE CHANGER + 2 ASSISTANT - HESHBON HT-230 (ALAT GANTI BAN MOBIL)',
@@ -1515,6 +1599,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 5.0,
                 'sold_count' => 1417,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Heshbon HT-230 (Tire Changer + 2 Assist Arms)'], ['key' => 'Diameter & Lebar Ban', 'value' => '39" · 15"'], ['key' => 'Inner / Outer Clamp', 'value' => '12"–27" / 10"–22"'], ['key' => 'Suplai Angin', 'value' => '10 bar'], ['key' => 'Daya & Berat', 'value' => '1PH/3PH 110V/220V · 405 kg']],
             ],
             [
                 'name' => 'TIRE CHANGER+ASSISTANT-HESHBON HT-220 (ALAT GANTI BAN MOBIL TOOLS SET)',
@@ -1530,6 +1615,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.9,
                 'sold_count' => 3007,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Heshbon HT-220 (Tire Changer + Assist Arm)'], ['key' => 'Diameter & Lebar Ban', 'value' => '39" · 15"'], ['key' => 'Inner / Outer Clamp', 'value' => '12"–27" / 10"–22"'], ['key' => 'Suplai Angin', 'value' => '10 bar'], ['key' => 'Daya & Berat', 'value' => '1PH/3PH 110V/220V · 273 kg']],
             ],
             [
                 'name' => 'TIRE CHANGER HESHBON HT-210 (Mesin Pembuka Ban)',
@@ -1545,6 +1631,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.7,
                 'sold_count' => 3537,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Heshbon HT-210 (Tire Changer Deluxe)'], ['key' => 'Diameter & Lebar Ban', 'value' => '39" · 13"'], ['key' => 'Inner / Outer Clamp', 'value' => '12"–27" / 10"–22"'], ['key' => 'Suplai Angin', 'value' => '10 bar'], ['key' => 'Daya & Berat', 'value' => '1PH/3PH 110V/220V · 233 kg']],
             ],
             [
                 'name' => 'TIRE CHANGER HESHBON HT-200',
@@ -1560,6 +1647,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.9,
                 'sold_count' => 3274,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Heshbon HT-200 (Tire Changer Standard)'], ['key' => 'Diameter & Lebar Ban', 'value' => '39" · 13"'], ['key' => 'Inner / Outer Clamp', 'value' => '12"–27" / 10"–22"'], ['key' => 'Suplai Angin', 'value' => '10 bar'], ['key' => 'Daya & Berat', 'value' => '1PH/3PH 110V/220V · 213 kg']],
             ],
             [
                 'name' => 'Digital Tire Inflator Kernel 103880W',
@@ -1575,6 +1663,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 3536,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Kernel 103880W (Digital Tire Inflator)'], ['key' => 'Rentang Pengisian & Tekanan', 'value' => '0.5–12 bar · Air Pressure 12.5 bar'], ['key' => 'Dimensi', 'value' => '190 × 50 × 700 mm'], ['key' => 'Daya Listrik', 'value' => '1PH / 220V'], ['key' => 'Berat Unit', 'value' => '4 kg']],
             ],
             [
                 'name' => 'HIDROLIS PRESS (MESIN PRESS HIDROLIK)',
@@ -1590,6 +1679,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.7,
                 'sold_count' => 1542,
+                'specifications' => [['key' => 'Marketplace', 'value' => 'Tokopedia | BliBli .'], ['key' => 'Kategori Peralatan', 'value' => 'Peralatan Hidrolik'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'TRUCK TIRE CHANGER - HESHBON HT-300 (ALAT GANTI BAN TRUK KARGO / BUS)',
@@ -1605,6 +1695,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.9,
                 'sold_count' => 3572,
+                'specifications' => [['key' => '◉ Ukuran Roda', 'value' => '14"~ 26,5"'], ['key' => '◉ Maks. Diameter Ban', 'value' => '1.500mm'], ['key' => '◉ Maks. Lebar Ban', 'value' => '630mm'], ['key' => '◉ Kekuatan penguncian rahang', 'value' => '800kgf'], ['key' => '◉ Motor Hyd/Motor Chuck', 'value' => '3ph 2HP 220/380/415V 50/60Hz'], ['key' => '◉ Berat Bersih', 'value' => '650kg']],
             ],
             [
                 'name' => 'ATF HESHBON HO-211/ ALAT GANTI OLI TRANSMISI MATIC TOOLS SET',
@@ -1620,6 +1711,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 1410,
+                'specifications' => [['key' => '◉ Marketplace', 'value' => 'Tokopedia | BliBli .'], ['key' => 'Kategori Peralatan', 'value' => 'Peralatan Oil & Grease Pumps'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'AIR COMPRESSOR SUPER POWER (KOMPRESOR UDARA BENGKEL)',
@@ -1635,6 +1727,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.9,
                 'sold_count' => 3451,
+                'specifications' => [['key' => 'Marketplace', 'value' => 'Tokopedia | BliBli .'], ['key' => 'Kategori Peralatan', 'value' => 'Air Compressor'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'TOUCH SCREEN DIESEL PUMP TEST BENCH (ALAT TEST BOSCH PUMP) TOOLS SET',
@@ -1650,6 +1743,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 3096,
+                'specifications' => [['key' => 'TYPE', 'value' => 'NT 2001 PLC'], ['key' => 'Kategori Peralatan', 'value' => 'Peralatan Tune Up'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'Lift Cuci Mobil',
@@ -1665,6 +1759,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.7,
                 'sold_count' => 3566,
+                'specifications' => [['key' => 'JACK ROTARI JR-622E Capacity', 'value' => '8.600LBS ( 3901) kg'], ['key' => 'Diameter Pipa Seamless', 'value' => '10-5/ 8” ( 270mm) Max.'], ['key' => 'Height', 'value' => '1.730 Arm'], ['key' => '3.Max Front', 'value' => '37-7/ 8” ( 996mm)'], ['key' => '4.Max.Back', 'value' => '37-7/ 8” ( 996mm)'], ['key' => 'Full Hard Chrome', 'value' => 'Ful Non Corrosive']],
             ],
             [
                 'name' => 'DONGKRAK BUAYA BODY PANJANG (TOOLS SET)',
@@ -1680,6 +1775,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 1399,
+                'specifications' => [['key' => '◉ Capacity', 'value' => '3 Ton'], ['key' => '◉ Total Dimension', 'value' => '1.340 (L) x 335 (W) x460 (H)'], ['key' => '◉ Weight', 'value' => '70kg'], ['key' => '◉ Lowest position', 'value' => '98 kg'], ['key' => '◉ Highest position', 'value' => '610'], ['key' => '◉ Lifting height', 'value' => '512 mm']],
             ],
             [
                 'name' => 'Wheel Alignment LS8',
@@ -1695,6 +1791,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.7,
                 'sold_count' => 2076,
+                'specifications' => [['key' => '◉ Tire Diameter', 'value' => '457.2mm - 1104.9mm'], ['key' => '◉ Rim Diameter', 'value' => '11-24"'], ['key' => '◉ Track Width', 'value' => '1220mm - 2450mm'], ['key' => '◉ Wheelbase', 'value' => '1600mm - 4700mm'], ['key' => '◉ Size Of Target', 'value' => '139mm* 139mm'], ['key' => '◉ Camera', 'value' => '6.4px']],
             ],
             [
                 'name' => 'TIRE BEAD SEATER - TIRE BAZOKA (ALAT REPAIR BAN)',
@@ -1710,6 +1807,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 1361,
+                'specifications' => [['key' => 'Marketplace', 'value' => 'Tokopedia | BliBli | Shopee .'], ['key' => 'Kategori Peralatan', 'value' => 'Peralatan Perbaikan Ban'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'CAR WHEEL BALANCING CEMB K-10 (BALANCING MOBIL 4WD/TOOLS SET)',
@@ -1725,6 +1823,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 3055,
+                'specifications' => [['key' => 'Single phase power supply', 'value' => '115/230V 50/60Hz'], ['key' => 'Max. power consumption', 'value' => '0.8kW'], ['key' => 'Balancing speed', 'value' => 'Max. resolution of measurement : 6-8 sec'], ['key' => 'Cycle time for average wheel', 'value' => '10”-30” (265-765mm)'], ['key' => 'Rim width setting range', 'value' => '1,5” – 20” (40-510mm)'], ['key' => 'Max. Wheel Weight', 'value' => '85 k']],
             ],
             [
                 'name' => 'TRUCK TIRE CHANGER - KERNEL (ALAT GANTI BAN TRUK KARGO/ BUS)',
@@ -1740,6 +1839,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 1101,
+                'specifications' => [['key' => 'Height overall', 'value' => '1100 mm'], ['key' => 'Length overall', 'value' => '2200 mm'], ['key' => 'Width overall', 'value' => '1500 mm'], ['key' => 'Net weight', 'value' => '585 kg'], ['key' => 'Gross weight', 'value' => '800 kg'], ['key' => 'Quantity in 20” Container', 'value' => '6 units']],
             ],
             [
                 'name' => 'DOUBLE BLOWER EXHAUST HESHBON HPB-700 (PERALATAN CAT MOBIL)',
@@ -1755,6 +1855,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 3843,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Heshbon HPB-700 (Double Blower Exhaust / Spray Booth)'], ['key' => 'Pintu Masuk & Panel', 'value' => 'Three-fold 3000×3550 mm · Panel 50 mm'], ['key' => 'Dimensi Luar', 'value' => '7000(L) × 4120/5420(W) × 3350(H) mm'], ['key' => 'Inlet Fan', 'value' => '2 × 4 kW (20.000 m³/h)'], ['key' => 'Outlet Fan', 'value' => '1 × 5.5 kW (20.000 m³/h)']],
             ],
             [
                 'name' => 'CAR WHEEL BALANCING CEMB C-73 EVO (MESIN BALANCING RODA MOBIL)',
@@ -1770,6 +1871,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.7,
                 'sold_count' => 1356,
+                'specifications' => [['key' => 'Marketplace', 'value' => 'Tokopedia | BliBli .'], ['key' => 'Kategori Peralatan', 'value' => 'Mesin Balancing / Wheel Balancer'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'SPOORING / WHEEL ALIGNMENT 3D CEMB DWA-3400 (MESIN SPOORING 3D)',
@@ -1785,6 +1887,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 2062,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'CEMB DWA-3500 / DWA-3400 (3D Wheel Alignment)'], ['key' => 'Sistem Operasi', 'value' => 'Windows 10'], ['key' => 'Layar Monitor', 'value' => '32"'], ['key' => 'Kapasitas Clamp', 'value' => '12" – 24"'], ['key' => 'Daya & Berat', 'value' => '1PH 220V · 310 kg']],
             ],
             [
                 'name' => 'Automatic Lubricating Oil System Cleaning Machine DL-700XD',
@@ -1800,6 +1903,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 1119,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Greens DL-700XD (Oil System Cleaning)'], ['key' => 'Dimensi', 'value' => '63 × 59 × 103.5 cm'], ['key' => 'Tegangan Listrik', 'value' => '1PH / 220V'], ['key' => 'Berat Unit', 'value' => '31 kg']],
             ],
             [
                 'name' => 'Kompresor',
@@ -1815,6 +1919,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 3792,
+                'specifications' => [['key' => '◉ Model KC-652S', 'value' => 'Power 2HP; Speed 848Rpm; Dimension 995(L)x360(W)x700(H); Weight 86kg'], ['key' => '◉ Model KC-752SN', 'value' => 'Power 3HP; Speed 721Rpm; Dimension 1100(L)x465(W)x865(H); Weight 106kg'], ['key' => '◉ Model KC-802N', 'value' => 'Power 5HP; Speed 634Rpm; Dimension 1420 (L)x480(W)x870(H); Weight 128kg'], ['key' => '◉ Model KC-902N', 'value' => 'Power 7.5HP; Speed 685Rpm; Dimension 1575(L)x565(W)x1045(H); Weight 230kg'], ['key' => '◉ Model KC-903N', 'value' => 'Power 10HP; Speed 683Rpm; Dimension 1575(L)x565(W)x1135(H); Weight 230kg'], ['key' => 'Marketplace', 'value' => 'Tokopedia | BliBli .']],
             ],
             [
                 'name' => 'SPOORING / WHEEL ALIGNMENT 3D LAWRENCE RS-6 (Mesin Spooring 3D)',
@@ -1830,6 +1935,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.7,
                 'sold_count' => 1393,
+                'specifications' => [['key' => 'Kode', 'value' => 'MSP / LAW - V3DRS8'], ['key' => 'Kategori Peralatan', 'value' => 'Mesin Spooring / Wheel Alignment'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'High Pressure Cleaner Densin C-170 (Steam Cleaner)',
@@ -1845,6 +1951,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 2908,
+                'specifications' => [['key' => 'tags', 'value' => 'peralatan cuci mobil'], ['key' => 'Kategori Peralatan', 'value' => 'Peralatan Cuci Mobil Motor'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'CAR WHEEL BALANCING HESHBON HW-125 (MESIN BALANCING RODA MOBIL)',
@@ -1860,6 +1967,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 5.0,
                 'sold_count' => 3509,
+                'specifications' => [['key' => '◉ Model', 'value' => 'HW-125'], ['key' => '◉ Cara Pengukuran', 'value' => 'Kedua Sisi Secara Bersamaan'], ['key' => '◉ Waktu Pengukuran', 'value' => '7 detik'], ['key' => '◉ RPM', 'value' => '200rpm'], ['key' => '◉ Satuan Ukur', 'value' => '1g'], ['key' => '◉ Maks. Berat Roda', 'value' => '65kg']],
             ],
             [
                 'name' => 'SCISSOR LIFT HESHBON HL 52X (LIFT PERBAIKAN / SPOORING MOBIL)',
@@ -1875,6 +1983,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.9,
                 'sold_count' => 2269,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Heshbon HL-52X (Scissor Lift)'], ['key' => 'Kapasitas Angkat', 'value' => 'Body: 4.000 kg / Jack: 2.000 kg'], ['key' => 'Tinggi Angkat', 'value' => 'Body: 1.900 mm / Jack: 530 mm'], ['key' => 'Daya Listrik', 'value' => '1PH / 220V atau 3PH / 380V'], ['key' => 'Berat Unit', 'value' => '2.100 kg']],
             ],
             [
                 'name' => 'SCISSOR LIFT HESHBON HL 51G (LIFT PERBAIKAN / SPOORING MOBIL)',
@@ -1890,6 +1999,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.7,
                 'sold_count' => 3795,
+                'specifications' => [['key' => '◉ Nomor Model', 'value' => 'HL-51G'], ['key' => '◉ Kapasitas Angkat (kg) - Bak', 'value' => '3.500 / Dongkrak : 2.000 kg'], ['key' => '◉ Dimensi (mm)', 'value' => '5.660(P) X 2.040(L) X 265(T)'], ['key' => '◉ Catu Daya & Motor - 1 jam', 'value' => '2,5HP, 4P, 220V, 50/60 Hz; 3ph : 2HP, 4P, 220/380V, 50/60Hz'], ['key' => '◉ Marketplace', 'value' => 'Tokopedia | BliBli .']],
             ],
             [
                 'name' => 'SCISSOR LIFT HESHBON HL-53X (LIFT PERBAIKAN / SPOORING MOBIL)',
@@ -1905,6 +2015,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.7,
                 'sold_count' => 3829,
+                'specifications' => [['key' => '◉ Nomor Model', 'value' => 'HL-53X'], ['key' => '◉ Min/Maks.Tinggi Pengangkatan (mm)', 'value' => 'Badan 1.900/Jack 530mm'], ['key' => '◉ Dimensi (mm)', 'value' => '5,945(L) X 2,150(W) X 260(H)'], ['key' => '◉ Catu Daya & Motor', 'value' => '1ph, 2,5HP, 4P, 220V, 60 Hz'], ['key' => '◉ Berat Bersih', 'value' => '2.150 kg'], ['key' => '◉ Marketplace', 'value' => 'Tokopedia | BliBli .']],
             ],
             [
                 'name' => 'BODY FRAME STRAIGHTNER 10 TON (PERALATAN BENGKEL & KAROSERI)',
@@ -1920,6 +2031,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 3638,
+                'specifications' => [['key' => 'Kategori Peralatan', 'value' => 'Peralatan Body Repair'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik'], ['key' => 'Pengiriman', 'value' => 'Melayani Pengiriman Aman ke Seluruh Wilayah Indonesia']],
             ],
             [
                 'name' => 'Alat Ganti Ban Mobil',
@@ -1935,6 +2047,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.7,
                 'sold_count' => 3393,
+                'specifications' => [['key' => '◉ Model', 'value' => 'HT-230'], ['key' => '◉ Bead-Breaker Force', 'value' => '3,200kgf'], ['key' => '◉ Max. Turntable Torque', 'value' => '1,200Nm'], ['key' => '◉ Max. Wheel Width', 'value' => '350mm (15")'], ['key' => '◉ Operating Pressure', 'value' => '10bar (140psi)'], ['key' => '◉ Motor Power', 'value' => '0.75kw']],
             ],
             [
                 'name' => 'LEAK DETECTOR AC (AIR CONDITIONER)',
@@ -1950,6 +2063,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 3486,
+                'specifications' => [['key' => 'Type', 'value' => 'HLD-100'], ['key' => 'Battery life', 'value' => '30 hours under normal condition'], ['key' => 'Working temperature', 'value' => '0 to 52degree'], ['key' => 'Working Mode', 'value' => 'Continuous and no limit'], ['key' => 'Reaction time', 'value' => 'Instant'], ['key' => 'Resetting time', 'value' => '2 seconds']],
             ],
             [
                 'name' => 'Mesin Balancing',
@@ -1965,6 +2079,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.7,
                 'sold_count' => 3742,
+                'specifications' => [['key' => '◉ MEREK', 'value' => 'CEMB'], ['key' => '◉ JENIS', 'value' => 'UGD-10'], ['key' => '◉ KATEGORI', 'value' => 'Penyeimbang Roda'], ['key' => '◉ CATU DAYA FASE TUNGGAL', 'value' => '115/230V 50/60Hz'], ['key' => '◉ KEKUATAN PENYERAPAN MAKSIMUM', 'value' => '0,15kW'], ['key' => '◉ KECEPATAN MENYEIMBANGKAN', 'value' => '100 rpm']],
             ],
             [
                 'name' => 'TRUCK TIRE CHANGER - HESHBON HT-56 (ALAT GANTI BAN TRUK KARGO / BUS)',
@@ -1980,6 +2095,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.7,
                 'sold_count' => 1968,
+                'specifications' => [['key' => '◉ Model', 'value' => 'HT-56H'], ['key' => '◉ Ukuran Roda', 'value' => '14" ~ 56"'], ['key' => '◉ Diameter Ban Maks', 'value' => '2.500mm'], ['key' => '◉ Lebar Ban Maks', 'value' => '1.000mm'], ['key' => '◉ Kekuatan Penguncian Rahang', 'value' => '800kg'], ['key' => '◉ Motor Hyd/Motor Chuck', 'value' => '3ph, 2hp, 380/ 415/ 220V, 50/ 60Hz']],
             ],
             [
                 'name' => 'RADIATOR CUP TESTER SET (TOOLS SET)',
@@ -1995,6 +2111,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 1857,
+                'specifications' => [['key' => 'Kategori Peralatan', 'value' => 'Peralatan Tune Up'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik'], ['key' => 'Pengiriman', 'value' => 'Melayani Pengiriman Aman ke Seluruh Wilayah Indonesia']],
             ],
             [
                 'name' => 'SCISSOR LIFT HESHBON HL 52F (LIFT PERBAIKAN / SPOORING MOBIL)',
@@ -2010,6 +2127,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 1301,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Heshbon HL-52F (Scissor Lift)'], ['key' => 'Kapasitas Angkat', 'value' => 'Body: 4.000 kg / Jack: 3.600 kg'], ['key' => 'Tinggi Angkat', 'value' => 'Body: 2.020 mm / Jack: 480 mm'], ['key' => 'Daya Listrik', 'value' => '3PH / 380V'], ['key' => 'Berat Unit', 'value' => '2.990 kg']],
             ],
             [
                 'name' => 'TRANSMISION JACK STAND TYPE (DONGKRAK TRANSMISI)',
@@ -2025,6 +2143,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 3540,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Kernel 121230 (Standing Transmission Jack)'], ['key' => 'Kapasitas Angkat', 'value' => '500 kg'], ['key' => 'Tinggi Min. / Maks.', 'value' => '850 mm / 1.760 mm'], ['key' => 'Berat Unit', 'value' => '65 kg']],
             ],
             [
                 'name' => 'CAR WHEEL BALANCING CEMB ER-80 (BALANCING MOBIL/TOOLS SET)',
@@ -2040,6 +2159,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 1488,
+                'specifications' => [['key' => 'Type', 'value' => 'ER-80'], ['key' => 'Marketplace', 'value' => 'Tokopedia | BliBli .'], ['key' => 'Kategori Peralatan', 'value' => 'Mesin Balancing / Wheel Balancer'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang']],
             ],
             [
                 'name' => 'BRAKE FLUID EXCHANGER (TOOLS SET)',
@@ -2055,6 +2175,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 3409,
+                'specifications' => [['key' => '◉ Air Pressure', 'value' => '0-4kg/cm²'], ['key' => '◉ Weight', 'value' => '5kg'], ['key' => '◉ Length', 'value' => '23cm'], ['key' => '◉ Width', 'value' => '23 cm'], ['key' => '◉ Height', 'value' => '33 cm'], ['key' => '◉ Marketplace', 'value' => 'Tokopedia | BliBli | Shopee .']],
             ],
             [
                 'name' => 'Mesin Pembuka Ban',
@@ -2070,6 +2191,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 1743,
+                'specifications' => [['key' => '◉ Bahan pelek', 'value' => 'baja, al, paduan'], ['key' => '◉ Maks. diameter roda', 'value' => '38'], ['key' => '◉ Maks. lebar roda', 'value' => '12'], ['key' => '◉ Penjepit antar', 'value' => '12-22'], ['key' => '◉ Penjepit luar', 'value' => '10-20'], ['key' => '◉ Penjepit sepeda motor', 'value' => '9-22']],
             ],
             [
                 'name' => 'HIGH PRESSURE CLEANER GRUNDFOS (ALAT SEMPROT UNTUK CUCI MOBIL)',
@@ -2085,6 +2207,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 3128,
+                'specifications' => [['key' => '◉ Marketplace', 'value' => 'Tokopedia | BliBli | Shopee .'], ['key' => 'Kategori Peralatan', 'value' => 'Peralatan Cuci Mobil Motor'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'Lift Cuci Mobil (Jack Rotary Model H-Beam)',
@@ -2100,6 +2223,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.9,
                 'sold_count' => 3238,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Jack Rotari JR-622 H-BEAM (Single Post Lift)'], ['key' => 'Kapasitas Angkat', 'value' => '4.000 kg (8.818 lbs)'], ['key' => 'Tinggi Angkat', 'value' => '1.730 mm'], ['key' => 'Diameter Piston', 'value' => '270 mm (Full Hard Chrome)'], ['key' => 'Lebar Keseluruhan', 'value' => '2.100 mm']],
             ],
             [
                 'name' => 'TRANSMISSION JACK FLOOR TYPE (DONGKRAK TRANSMISI)',
@@ -2115,6 +2239,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.7,
                 'sold_count' => 2268,
+                'specifications' => [['key' => 'Capacity', 'value' => '1 Ton'], ['key' => 'Height', 'value' => '230 ~ 760 mm'], ['key' => 'Weight', 'value' => '62 kg'], ['key' => 'Marketplace', 'value' => 'Tokopedia | BliBli .']],
             ],
             [
                 'name' => 'TWO POST LIFT BASE FRAME HESHBON HL-25H (LIFT MOBIL)',
@@ -2130,6 +2255,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 3017,
+                'specifications' => [['key' => '◉ Nomor Model', 'value' => 'HL-25H'], ['key' => '◉ Kapasitas Angkat', 'value' => '4.000kg'], ['key' => '◉ Maks. Tinggi Angkat', 'value' => '1.785mm-1.858mm'], ['key' => '◉ Catu Daya & Motor', 'value' => '1ph : 2,5hp, 220V, 50/60Hz'], ['key' => '3ph', 'value' => '2HP,4P, 220/380V, 50/60Hz'], ['key' => '◉ Dimensi (mm)', 'value' => '2.850(L) x 3.490(W) x 2.780(H)']],
             ],
             [
                 'name' => 'Engine Tune Up (Sparepart Mobil)',
@@ -2145,6 +2271,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 1742,
+                'specifications' => [['key' => 'Applicable Engine', 'value' => '2,3,4,5,6 and 8 cylinder four cycle gasoline engine with a DC 12V Battery.'], ['key' => 'Indicator', 'value' => '200 X 150 mm'], ['key' => 'Measurement scale', 'value' => 'DC voltage, Cam-Aangle , 1600 rpm , 8000rpm , Point Resistance.'], ['key' => 'DC Voltage', 'value' => '0~20V (min. scale – 0.5V )'], ['key' => 'Cam – Angle', 'value' => 'Two – cyl. 0 ~ 1800'], ['key' => 'Engine Revolution', 'value' => 'Low range 0 ~ 1600 rpm']],
             ],
             [
                 'name' => 'SPOT WELDING AUTO REPAIR MACHINE KERNEL KL-155016A PERALATAN CAT MOBIL',
@@ -2160,6 +2287,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.8,
                 'sold_count' => 2098,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Kernel KL-155016A (Spot Welding Machine)'], ['key' => 'Tegangan Input', 'value' => '2PH / 380V'], ['key' => 'Daya Maks.', 'value' => '13'], ['key' => 'Arus Las Maks.', 'value' => '4.600'], ['key' => 'Timing & Duty Cycle', 'value' => '0–1.2 · 15–75']],
             ],
             [
                 'name' => 'TWO POST LIFT CLEAR BASE FRAME HESHBON HL-27M (LIFT MOBIL)',
@@ -2175,6 +2303,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 5.0,
                 'sold_count' => 2230,
+                'specifications' => [['key' => '◉ Nomor Model', 'value' => 'HL-27M'], ['key' => '◉ Kapasitas Angkat (kg)', 'value' => '6.000 kg'], ['key' => '◉ Tinggi Pengangkatan Maks (mm)', 'value' => '1.900 ~ 1.945mm'], ['key' => '◉ Dimensi (mm)', 'value' => '3,020(L) X 3,498(W) X 4,445(H)'], ['key' => '◉ Catu Daya & Motor', 'value' => '3ph : 3HP, 4P, 220/380V, 50/60 Hz'], ['key' => '◉ Marketplace', 'value' => 'Tokopedia | BliBli .']],
             ],
             [
                 'name' => 'BATTERY CHARGER & STARTING (SPAREPART MOBIL)',
@@ -2190,6 +2319,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 1381,
+                'specifications' => [['key' => 'AC Input', 'value' => '50/60Hz single phase 1.2KVA'], ['key' => 'DC output', 'value' => '6-12V 55A max (40A rating) or 18-24V 27.5A max (20A rating)'], ['key' => 'Protective device', 'value' => 'Relay to prevent connecting errors. Over current circuit breaker'], ['key' => 'Quick charge', 'value' => 'scooters-regular autos'], ['key' => 'Normal charge', 'value' => 'scooters-diesel car'], ['key' => 'Dimension/weight', 'value' => '670(H)x430(W)x310(D) / 30kg']],
             ],
             [
                 'name' => 'MINI SCISSOR LIFT HESHBON HL-32X ABOVE GROUND (LIFT PERBAIKAN MOBIL)',
@@ -2205,6 +2335,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.9,
                 'sold_count' => 1038,
+                'specifications' => [['key' => 'Merek & Tipe', 'value' => 'Heshbon HL-32X (Mini Scissor Lift)'], ['key' => 'Kapasitas Angkat', 'value' => '3.300 kg'], ['key' => 'Tinggi Angkat', 'value' => '1.953 mm'], ['key' => 'Daya Listrik', 'value' => '1PH / 220V atau 3PH / 380V'], ['key' => 'Berat Unit', 'value' => '1.050 kg']],
             ],
             [
                 'name' => 'CAR WHEEL BALANCING HESHBON HW-105 (MESIN BALANCING RODA MOBIL)',
@@ -2220,6 +2351,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.7,
                 'sold_count' => 3014,
+                'specifications' => [['key' => 'Alat Balancing Type', 'value' => 'HW-105'], ['key' => 'Mesurement method', 'value' => 'Both sides simultaneously'], ['key' => 'Measuring Time', 'value' => '5 ~ 15 sec'], ['key' => 'RPM', 'value' => '200rpm'], ['key' => 'Measuring Unit', 'value' => '1g'], ['key' => 'Max. Wheel Weight', 'value' => '65kg']],
             ],
             [
                 'name' => 'REFRIGERANT RECYCLER HESHBON HR-371 (RECYCLE AC TOOLS SET)',
@@ -2235,6 +2367,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.7,
                 'sold_count' => 3885,
+                'specifications' => [['key' => '◉ Marketplace', 'value' => 'Tokopedia | BliBli .'], ['key' => 'Kategori Peralatan', 'value' => 'Air Conditioning System'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'Peralatan Cuci Mobil dan Motor',
@@ -2250,6 +2383,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 3462,
+                'specifications' => [['key' => 'Marketplace', 'value' => 'Tokopedia | BliBli .'], ['key' => 'Tags', 'value' => 'Jual Peralatan Cuci Mobil dan Motor, Jual Mesin Cuci Mobil .'], ['key' => 'Kategori Peralatan', 'value' => 'Peralatan Cuci Mobil Motor'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang']],
             ],
             [
                 'name' => 'Automatic Car Wash | Steam Cleaner',
@@ -2265,6 +2399,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.7,
                 'sold_count' => 3495,
+                'specifications' => [['key' => '◉ Tekanan air/ spray', 'value' => '18 Bar'], ['key' => '◉ Tekanan udara', 'value' => '4-6 Bar'], ['key' => '◉ Panjang', 'value' => '6000'], ['key' => '◉ Lebar', 'value' => '5000'], ['key' => '◉ Tinggi', 'value' => '3000'], ['key' => '◉ Marketplace', 'value' => 'Tokopedia | BliBli .']],
             ],
             [
                 'name' => 'SPESIAL TOOLS HONDA',
@@ -2280,6 +2415,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 3570,
+                'specifications' => [['key' => 'Merek', 'value' => 'Kernel'], ['key' => 'Keterangan', 'value' => 'For Honda Motorcycle'], ['key' => '◉ Marketplace', 'value' => 'Tokopedia | BliBli .']],
             ],
             [
                 'name' => 'SPOORING / WHEEL ALIGNMENT 3D LAWRENCE RS-8 (MESIN SPOORING 3D)',
@@ -2295,6 +2431,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 3844,
+                'specifications' => [['key' => 'Nomor Model', 'value' => 'RS-8'], ['key' => 'Merk', 'value' => 'Lawrence'], ['key' => 'Daya', 'value' => '50/60Hz'], ['key' => 'Catu Daya', 'value' => '220V'], ['key' => '◉ Marketplace', 'value' => 'Tokopedia | BliBli .']],
             ],
             [
                 'name' => 'LIFTING GARAGE EQUIPMENT',
@@ -2310,6 +2447,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 1378,
+                'specifications' => [['key' => '◉ Engine Crane', 'value' => '2 ton'], ['key' => '◉ Engine Stand', 'value' => '1250 lb'], ['key' => '◉ Transmission Jack', 'value' => '500 kg, 1 ton'], ['key' => '◉ Jack Stand', 'value' => '3 ton, 6 ton'], ['key' => '◉ Marketplace', 'value' => 'Tokopedia | BliBli .']],
             ],
             [
                 'name' => 'ALL PRODUCT TIRE REPAIR',
@@ -2325,6 +2463,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 5.0,
                 'sold_count' => 2781,
+                'specifications' => [['key' => '◉ Marketplace', 'value' => 'Tokopedia | BliBli .'], ['key' => 'Kategori Peralatan', 'value' => 'Peralatan Perbaikan Ban'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'Lift Motor - Motocycle Wash Lift',
@@ -2340,6 +2479,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 3344,
+                'specifications' => [['key' => '◉ Tipe', 'value' => 'BW - 250'], ['key' => '◉ Kapasitas', 'value' => '300kg'], ['key' => '◉ Stroke', 'value' => '1000mm'], ['key' => '◉ Tinggi max', 'value' => '100mm'], ['key' => '◉ Marketplace', 'value' => 'Tokopedia | BliBli .']],
             ],
             [
                 'name' => 'AIR COMPRESSOR PUMA (KOMPRESOR UDARA BENGKEL)',
@@ -2355,6 +2495,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.9,
                 'sold_count' => 2292,
+                'specifications' => [['key' => 'Merk', 'value' => 'PUMA'], ['key' => 'Tipe', 'value' => 'Sakelar Tekanan & Pembongkar'], ['key' => 'Tenaga', 'value' => '2 HP, 3 HP, 5 HP, 7,5 HP, 10 HP'], ['key' => '◉ Pasar', 'value' => 'Tokopedia | BliBli.']],
             ],
             [
                 'name' => 'LIFT PERBAIKAN SEPEDA MOTOR (MOTORCYCLE LIFT/LIFT MOTOR)',
@@ -2370,6 +2511,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => true,
                 'rating' => 4.7,
                 'sold_count' => 1999,
+                'specifications' => [['key' => '◉ Lifting Capacity', 'value' => '600kg'], ['key' => '◉ Max. Height', 'value' => '690mm'], ['key' => '◉ Stroke', 'value' => '535mm'], ['key' => '◉ Lifting Time', 'value' => '6~ 22 sec'], ['key' => '◉ Lowring Time', 'value' => '20~ 25 sec'], ['key' => '◉ Power', 'value' => '7-9 bar']],
             ],
             [
                 'name' => 'OIL PUMP & GREASE PUMPS MANUAL',
@@ -2385,6 +2527,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 5.0,
                 'sold_count' => 2947,
+                'specifications' => [['key' => '◉ Type', 'value' => 'TK-22'], ['key' => '◉ Capacity', 'value' => '25 kgs'], ['key' => '◉ Hose length', 'value' => '1500 mm'], ['key' => '◉ G.W', 'value' => '9 kgs'], ['key' => '◉ N.W', 'value' => '7kgs'], ['key' => '◉ Measurement', 'value' => '33 x 32 x 59 cm']],
             ],
             [
                 'name' => 'BODY REPAIR KIT 10 TON  (TOOLS SET)',
@@ -2400,6 +2543,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 3665,
+                'specifications' => [['key' => '◉ Capacity', 'value' => '10 TON'], ['key' => '◉ Max. Lifting Height', 'value' => '5 1/8"'], ['key' => '◉ Cylinder Minimal Height', 'value' => '14 7/16"'], ['key' => '◉ Working Pressure', 'value' => '62 Mpa'], ['key' => '◉ Oil Be Filled', 'value' => '18 Oz'], ['key' => 'Marketplace', 'value' => 'Tokopedia | BliBli .']],
             ],
             [
                 'name' => 'ULTRASCOPE (DIGITAL COUNTER)',
@@ -2415,6 +2559,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 5.0,
                 'sold_count' => 3331,
+                'specifications' => [['key' => '◉ Tegangan input maksimum', 'value' => 'Puncak DC atau AC 600v.'], ['key' => '◉ Suhu pengoperasian', 'value' => '0~ 50C ( 32-122f) dengung. 75% atau kurang'], ['key' => '◉ Catu daya', 'value' => 'NI - MH 4.8V'], ['key' => '◉ Masa pakai baterai', 'value' => '3 jam tanpa lampu latar/ 2 jam lampu latar AKTIF'], ['key' => '◉ Dimensi', 'value' => '164mm( L) x 58mm( D) x 256mm( H)'], ['key' => '◉ Berat', 'value' => '1kg']],
             ],
             [
                 'name' => 'SPECIAL TOOLS SUZUKI (SPAREPART MOTOR)',
@@ -2430,6 +2575,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 1526,
+                'specifications' => [['key' => 'Merek', 'value' => 'Kernel'], ['key' => 'Keterangan', 'value' => 'For Suzuki Motorcycle'], ['key' => 'Special Tools', 'value' => '25 pcs include/packed into steel case'], ['key' => 'Packing Size', 'value' => '480 x 270 x 170 mm (steel case), 970 x 490 x 65 mm (display boards)'], ['key' => 'Gross Weight', 'value' => '27 Kgs'], ['key' => 'Marketplace', 'value' => 'Tokopedia | BliBli .']],
             ],
             [
                 'name' => 'SCANNER MOTORCYCLE UNIVERSAL',
@@ -2445,6 +2591,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 2388,
+                'specifications' => [['key' => '◉ Fungsi khusus, seperti', 'value' => 'Reset akselerator, reset ISC, penyesuaian volume CO, dll.'], ['key' => 'Kategori Peralatan', 'value' => 'Peralatan Bengkel Otomotif'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'SCANNER MOTORCYCLE HONDA',
@@ -2460,6 +2607,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 2452,
+                'specifications' => [['key' => 'Marketplace', 'value' => 'Tokopedia | BliBli .'], ['key' => 'Kategori Peralatan', 'value' => 'Peralatan Bengkel Otomotif'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'CAR WHEEL BALANCING CHANGYOONG (MESIN BALANCING RODA MOBIL)',
@@ -2475,6 +2623,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 5.0,
                 'sold_count' => 1543,
+                'specifications' => [['key' => 'Wheel max. weight', 'value' => '65kg'], ['key' => 'Rim diameter', 'value' => '10”-24”'], ['key' => 'Max. wheel diameter', 'value' => '900mm'], ['key' => 'Wheel width', 'value' => '1.5”-20”'], ['key' => 'Balancing time', 'value' => '10s'], ['key' => 'Read-out accuracy', 'value' => '1 g']],
             ],
             [
                 'name' => 'HIGH PRESSURE CLEANER DENSIN C-200 (STEAM CLEANER)',
@@ -2490,6 +2639,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 2329,
+                'specifications' => [['key' => 'Kategori Peralatan', 'value' => 'Peralatan Cuci Mobil Motor'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik'], ['key' => 'Pengiriman', 'value' => 'Melayani Pengiriman Aman ke Seluruh Wilayah Indonesia']],
             ],
             [
                 'name' => 'High Pressure Cleaner - Densin C-110 (Steam Cleaner)',
@@ -2505,6 +2655,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 2839,
+                'specifications' => [['key' => 'tags', 'value' => 'peralatan cuci mobil'], ['key' => 'Kategori Peralatan', 'value' => 'Peralatan Cuci Mobil Motor'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'Two Post Lift',
@@ -2520,6 +2671,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 2302,
+                'specifications' => [['key' => '◉ Kapasitas', 'value' => '4.000kg'], ['key' => '◉ Maks. Tinggi', 'value' => '1.924-2.034mm'], ['key' => '◉ Waktu Pengangkatan', 'value' => '40-60 detik'], ['key' => '◉ Tinggi Keseluruhan', 'value' => '3.750mm'], ['key' => '◉ Lebar Keseluruhan', 'value' => '3.446mm'], ['key' => '◉ Motor standar', 'value' => '1ph: 2,5hp, 220V/ 50Hz( 60Hz) 3ph: 2hp, 220V/ 380V/ 50Hz( 60Hz)']],
             ],
             [
                 'name' => 'AIR OPERATED OIL DRAIN & SUCTION YAMATAKA (ALAT SEDOT OLI MOBIL)',
@@ -2535,6 +2687,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 3448,
+                'specifications' => [['key' => 'Tank Capacity', 'value' => '90 Liter With Measuring Cup'], ['key' => 'Recommended Air Pressure', 'value' => '0.5 – 0.7 Mpa ( 72.5psi– 102psi/ 5 bar– 7 bar)'], ['key' => 'Max.Oil Temperature', 'value' => '70 deg. C ( 158 deg.F)'], ['key' => 'Adjustable Safety Pressure', 'value' => '0.8 – 0.9 Mpa'], ['key' => 'Shipping Weight', 'value' => '50kg ( 110 lb)']],
             ],
             [
                 'name' => 'GREASE PUMPS YAMADA SKR-55',
@@ -2550,6 +2703,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 3583,
+                'specifications' => [['key' => 'Max. Output Capacity', 'value' => '350 g/ min'], ['key' => 'Max. Output pressure', 'value' => '28 Mpa'], ['key' => 'Max. Air Consumption', 'value' => '130 ltr/ min'], ['key' => 'Shank Length Pump', 'value' => '430 mm']],
             ],
             [
                 'name' => 'REFRIGERANT IDENTIFIER PLUS (SPAREPART MOBIL)',
@@ -2565,6 +2719,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.8,
                 'sold_count' => 3677,
+                'specifications' => [['key' => 'Kode', 'value' => 'MRC/ RIRA-16910'], ['key' => 'Kategori Peralatan', 'value' => 'Air Conditioning System'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik']],
             ],
             [
                 'name' => 'LIFT CUCI MOBIL (SINGLE POST LIFT)',
@@ -2580,6 +2735,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 1824,
+                'specifications' => [['key' => 'Capacity', 'value' => '4.000kg'], ['key' => 'Diameter Pluger', 'value' => '270-272mm'], ['key' => 'Tinggi Maximum', 'value' => '1.780mm'], ['key' => 'Jangkauan Arm Minimum', 'value' => '400mm'], ['key' => 'Luas Area', 'value' => '885 mm'], ['key' => 'Full Hard Chrome', 'value' => '3000mmx7000mm']],
             ],
             [
                 'name' => 'CARBON ENGINE CLEANING FOR DIESEL - KERNEL (PERALATAN PEMBERSIH MESIN)',
@@ -2595,6 +2751,7 @@ Panca Jaya Equipment merupakan Distributor Peralatan Bengkel Otomotif Terbaik di
                 'show_in_catalog' => false,
                 'rating' => 4.9,
                 'sold_count' => 1859,
+                'specifications' => [['key' => 'Kategori Peralatan', 'value' => 'Peralatan Tune Up'], ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'], ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'], ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik'], ['key' => 'Pengiriman', 'value' => 'Melayani Pengiriman Aman ke Seluruh Wilayah Indonesia']],
             ],
         ];
 
