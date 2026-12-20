@@ -77,12 +77,13 @@ class SeoSeeder extends Seeder
 
         // 3. AEO (AI Engine Optimization) & E-E-A-T Entity Graph
         $sameAsUrls = implode("\n", [
-            'https://pancajayaequipment.hvmdigital.id',
-            'https://www.instagram.com/pje_sby/',
-            'https://www.linkedin.com/in/panca-jaya-equipment-cv-ba4804169/',
+            'https://instagram.com/pje_sby',
+            'https://tiktok.com/@pancajayaequipment',
+            'https://youtube.com/@pancajayaequipment1345',
+            'https://www.facebook.com/PancaJayaEquipment',
+            'https://www.threads.net/@pje_sby',
             'https://www.tokopedia.com/pje-sby',
             'https://www.blibli.com/merchant/panca-jaya-equipment/PAJ-60041',
-            'https://wa.me/6282134000565',
         ]);
 
         $knowsAbout = 'Car Lift, Two Post Lift, Four Post Lift, Scissor Lift, Tyre Changer, Wheel Balancer, Wheel Alignment Spooring, Nitrogen Generator, Engine Scanner, Car Wash Equipment, Workshop Tools, Peralatan Bengkel Otomotif';
@@ -94,14 +95,22 @@ class SeoSeeder extends Seeder
             'seo_area_served'     => 'Surabaya, Jawa Timur, Jakarta, Jawa Barat, Jawa Tengah, Seluruh Indonesia',
             'seo_slogan'          => 'Solusi Lengkap Peralatan Bengkel Modern untuk Bisnis Otomotif Anda',
             'seo_founding_date'   => '2004',
-            'seo_founder_name'    => 'Panca Jaya Equipment',
+            'seo_founder_name'    => '',
             'company_legal_name'  => 'Panca Jaya Equipment (PJE Group)',
             'seo_knows_about'     => $knowsAbout,
             'seo_rating_value'    => '4.9',
             'seo_rating_count'    => '150',
-            'seo_opening_days'    => 'Monday,Tuesday,Wednesday,Thursday,Friday,Saturday',
+            'seo_opening_days'    => 'Monday,Tuesday,Wednesday,Thursday,Friday',
             'seo_opening_time'    => '08:00',
             'seo_closing_time'    => '17:00',
+            'footer_social_ig'    => 'https://instagram.com/pje_sby',
+            'social_instagram'    => 'https://instagram.com/pje_sby',
+            'footer_social_tiktok'=> 'https://tiktok.com/@pancajayaequipment',
+            'social_tiktok'       => 'https://tiktok.com/@pancajayaequipment',
+            'footer_social_fb'    => 'https://www.facebook.com/PancaJayaEquipment',
+            'social_facebook'     => 'https://www.facebook.com/PancaJayaEquipment',
+            'footer_social_yt'    => 'https://youtube.com/@pancajayaequipment1345',
+            'social_youtube'      => 'https://youtube.com/@pancajayaequipment1345',
         ];
 
         foreach ($aeoSettings as $key => $val) {

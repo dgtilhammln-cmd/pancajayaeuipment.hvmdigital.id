@@ -28,14 +28,14 @@
         [
             'key' => 'instagram',
             'show' => (\App\Models\Setting::get('social_show_instagram', '1')) === '1',
-            'url' => \App\Models\Setting::get('social_instagram') ?: (\App\Models\Setting::get('instagram') ?: \App\Models\Setting::get('footer_social_ig', 'https://www.instagram.com/pje_sby/')),
+            'url' => \App\Models\Setting::get('social_instagram') ?: (\App\Models\Setting::get('instagram') ?: \App\Models\Setting::get('footer_social_ig', 'https://instagram.com/pje_sby')),
             'type' => 'instagram',
             'title' => 'Instagram',
         ],
         [
             'key' => 'tiktok',
             'show' => (\App\Models\Setting::get('social_show_tiktok', '1')) === '1',
-            'url' => \App\Models\Setting::get('social_tiktok') ?: (\App\Models\Setting::get('tiktok') ?: \App\Models\Setting::get('footer_social_tiktok', '')),
+            'url' => \App\Models\Setting::get('social_tiktok') ?: (\App\Models\Setting::get('tiktok') ?: \App\Models\Setting::get('footer_social_tiktok', 'https://tiktok.com/@pancajayaequipment')),
             'type' => 'tiktok',
             'title' => 'TikTok',
         ],

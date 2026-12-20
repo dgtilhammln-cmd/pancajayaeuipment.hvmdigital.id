@@ -48,13 +48,13 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
             'type'  => 'instagram',
             'title' => 'Instagram',
             'show'  => ($s['show_social_ig'] ?? '1') === '1',
-            'url'   => $s['footer_social_ig'] ?? ($s['instagram'] ?? 'https://instagram.com'),
+            'url'   => $s['footer_social_ig'] ?? ($s['instagram'] ?? 'https://instagram.com/pje_sby'),
         ],
         [
             'type'  => 'tiktok',
             'title' => 'TikTok',
             'show'  => ($s['show_social_tiktok'] ?? '1') === '1',
-            'url'   => $s['footer_social_tiktok'] ?? ($s['tiktok'] ?? 'https://tiktok.com'),
+            'url'   => $s['footer_social_tiktok'] ?? ($s['tiktok'] ?? 'https://tiktok.com/@pancajayaequipment'),
         ],
         [
             'type'  => 'facebook',

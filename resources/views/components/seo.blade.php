@@ -116,17 +116,30 @@
         }
     }
 
-    // SameAs Array Fix (Only configured Panca Jaya Equipment socials, never legacy brand handles)
+    // SameAs Array Fix (Official Panca Jaya Equipment socials from buyle.id/pancajayaequipment)
     $canonicalIg      = \App\Models\Setting::get('footer_social_ig') ?: (\App\Models\Setting::get('social_instagram') ?: \App\Models\Setting::get('instagram'));
+    if (empty($canonicalIg) || str_contains($canonicalIg, 'mardika')) {
+        $canonicalIg = 'https://instagram.com/pje_sby';
+    }
     $canonicalTt      = \App\Models\Setting::get('footer_social_tiktok') ?: (\App\Models\Setting::get('social_tiktok') ?: \App\Models\Setting::get('tiktok'));
+    if (empty($canonicalTt) || str_contains($canonicalTt, 'mardika')) {
+        $canonicalTt = 'https://tiktok.com/@pancajayaequipment';
+    }
     $canonicalFb      = \App\Models\Setting::get('footer_social_fb') ?: (\App\Models\Setting::get('social_facebook') ?: \App\Models\Setting::get('facebook'));
+    if (empty($canonicalFb) || str_contains($canonicalFb, 'mardika')) {
+        $canonicalFb = 'https://www.facebook.com/PancaJayaEquipment';
+    }
     $canonicalYt      = \App\Models\Setting::get('footer_social_yt') ?: (\App\Models\Setting::get('social_youtube') ?: \App\Models\Setting::get('youtube'));
+    if (empty($canonicalYt) || str_contains($canonicalYt, 'mardika')) {
+        $canonicalYt = 'https://youtube.com/@pancajayaequipment1345';
+    }
     $canonicalLi      = \App\Models\Setting::get('footer_social_linkedin') ?: (\App\Models\Setting::get('social_linkedin') ?: \App\Models\Setting::get('linkedin'));
     $officialSocials  = array_values(array_filter([
         $canonicalIg,
         $canonicalTt,
         $canonicalFb,
         $canonicalYt,
+        'https://www.threads.net/@pje_sby',
         $canonicalLi,
     ], fn($u) => !empty($u) && filter_var($u, FILTER_VALIDATE_URL) && !str_contains($u, 'mardika')));
     $sameAsRaw        = \App\Models\Setting::get('seo_same_as_urls', '');
@@ -136,6 +149,7 @@
         foreach ($lines as $line) {
             $line = trim($line);
             if (!empty($line) && filter_var($line, FILTER_VALIDATE_URL)) {
+                if (str_contains($line, 'mardika') || str_contains($line, '100065040881949')) continue;
                 if (str_contains($line, 'wa.me') || str_contains($line, 'whatsapp.com')) continue;
                 if (str_contains($line, 'instagram.com')) continue; // Keep single canonical Instagram account
                 if ($line !== $appUrl && $line !== $appUrl . '/' && !str_contains($line, 'maps.app.goo.gl') && !in_array($line, $sameAsArr)) {
