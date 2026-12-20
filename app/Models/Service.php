@@ -68,16 +68,33 @@ class Service extends Model
     public function scopeOrdered(Builder $query): Builder { return $query->orderBy('order')->orderBy('id'); }
 
     /**
-     * Resolve custom HD transparent studio PNG path by product slug first, then category/name.
+     * Resolve clean generated HD transparent studio PNG path by product category/name.
      */
     public function getHdStudioPngPath(): string
     {
-        if (!empty($this->slug)) {
-            $perProduct = 'images/catalog/' . $this->slug . '.png';
-            if (file_exists(public_path($perProduct))) {
-                return $perProduct;
-            }
+        $catMap = [
+            'air-compressor-135739'                  => 'images/prod-compressor.png',
+            'air-conditioning-system-135899'         => 'images/prod-ac-recycler.png',
+            'peralatan-bengkel-553749'               => 'images/cat-peralatan-bengkel.png',
+            'peralatan-body-repair-135865'           => 'images/cat-body-repair.png',
+            'peralatan-cuci-mobil-motor-135757'      => 'images/cat-car-wash.png',
+            'peralatan-hidrolik-556607'              => 'images/cat-hidrolik.png',
+            'peralatan-oil-grease-pumps-556618'      => 'images/cat-oil-grease.png',
+            'peralatan-perbaikan-ban-556628'         => 'images/cat-perbaikan-ban.png',
+            'peralatan-tune-up-556637'               => 'images/cat-tune-up.png',
+            'two-post-lift-556588'                   => 'images/cat-two-post-lift.png',
+            'four-post-lift-556594'                  => 'images/cat-four-post-lift.png',
+            'scissor-lift-556598'                    => 'images/pje-about-lift.png',
+            'mesin-balancing-wheel-balancer-556657'  => 'images/prod-wheel-balancer.png',
+            'mesin-pembuka-ban-tyre-changer-556669'  => 'images/prod-tyre-changer.png',
+            'mesin-spooring-wheel-alignment-556680'  => 'images/prod-spooring.png',
+            'pompa-nitrogen-nitrogen-generator-556693' => 'images/prod-nitrogen.png',
+        ];
+        $catSlug = $this->category?->slug ?? '';
+        if ($catSlug && isset($catMap[$catSlug]) && file_exists(public_path($catMap[$catSlug]))) {
+            return $catMap[$catSlug];
         }
+
         $haystack = strtolower(($this->category?->name ?? '') . ' ' . ($this->name ?? ''));
         if (str_contains($haystack, 'spooring') || str_contains($haystack, 'alignment')) {
             return 'images/prod-spooring.png';
@@ -85,7 +102,7 @@ class Service extends Model
         if (str_contains($haystack, 'balanc')) {
             return 'images/prod-wheel-balancer.png';
         }
-        if (str_contains($haystack, 'pembuka ban') || str_contains($haystack, 'tyre') || str_contains($haystack, 'tire') || str_contains($haystack, 'perbaikan ban')) {
+        if (str_contains($haystack, 'pembuka ban') || str_contains($haystack, 'tyre') || str_contains($haystack, 'tire')) {
             return 'images/prod-tyre-changer.png';
         }
         if (str_contains($haystack, 'nitrogen')) {
@@ -96,6 +113,15 @@ class Service extends Model
         }
         if (str_contains($haystack, 'air conditioning') || str_contains($haystack, 'refrigerant') || str_contains($haystack, 'freon')) {
             return 'images/prod-ac-recycler.png';
+        }
+        if (str_contains($haystack, 'two post')) {
+            return 'images/cat-two-post-lift.png';
+        }
+        if (str_contains($haystack, 'four post')) {
+            return 'images/cat-four-post-lift.png';
+        }
+        if (str_contains($haystack, 'hidrolik') || str_contains($haystack, 'press') || str_contains($haystack, 'crane') || str_contains($haystack, 'jack')) {
+            return 'images/cat-hidrolik.png';
         }
         return 'images/pje-about-lift.png';
     }

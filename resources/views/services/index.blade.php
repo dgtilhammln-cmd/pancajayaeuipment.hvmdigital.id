@@ -49,10 +49,27 @@
         .sv-sidebar-list {
             list-style: none;
             margin: 0;
-            padding: 0;
+            padding: 0 4px 0 0;
             display: flex;
             flex-direction: column;
             gap: 0.25rem;
+            max-height: calc(100vh - 190px);
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 transparent;
+        }
+        .sv-sidebar-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sv-sidebar-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sv-sidebar-list::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        .sv-sidebar-list::-webkit-scrollbar-thumb:hover {
+            background: #0084ff;
         }
         .sv-sidebar-link {
             display: flex;

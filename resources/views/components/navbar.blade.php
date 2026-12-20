@@ -94,7 +94,7 @@
     $defaultNavs = [
         ['label' => 'Beranda', 'url' => route('home'), 'show' => '1'],
         ['label' => 'Tentang', 'url' => route('about'), 'show' => '1'],
-        ['label' => 'Layanan', 'url' => route('products'), 'show' => '1'],
+        ['label' => 'Produk', 'url' => route('products'), 'show' => '1'],
         ['label' => 'Galeri', 'url' => route('gallery'), 'show' => '1'],
         ['label' => 'Equipment', 'url' => route('equipment'), 'show' => '1'],
         ['label' => 'Artikel', 'url' => route('articles'), 'show' => '1'],
@@ -110,11 +110,11 @@
         $headerMenus = $defaultNavs;
     }
 
-    // Normalize any "Produk" or "Katalog" label from DB to "Layanan"
+    // Normalize any "Layanan" or "Katalog" label from DB to "Produk"
     foreach ($headerMenus as &$navItem) {
         $lblLower = strtolower($navItem['label'] ?? '');
-        if ($lblLower === 'produk' || $lblLower === 'katalog' || str_contains($lblLower, 'produk') || str_contains($lblLower, 'katalog')) {
-            $navItem['label'] = 'Layanan';
+        if ($lblLower === 'layanan' || $lblLower === 'katalog' || str_contains($lblLower, 'layanan')) {
+            $navItem['label'] = 'Produk';
         }
     }
     unset($navItem);
