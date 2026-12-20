@@ -68,70 +68,41 @@ class Service extends Model
     public function scopeOrdered(Builder $query): Builder { return $query->orderBy('order')->orderBy('id'); }
 
     /**
-     * Resolve clean generated HD transparent studio PNG path by product category/name.
+     * Resolve custom generated HD transparent studio PNG 1-to-1 by exact matching product slug only.
+     * Other products use their own unique product image from storage.
      */
-    public function getHdStudioPngPath(): string
+    public function getHdStudioPngPath(): ?string
     {
-        $catMap = [
-            'air-compressor-135739'                  => 'images/prod-compressor.png',
-            'air-conditioning-system-135899'         => 'images/prod-ac-recycler.png',
-            'peralatan-bengkel-553749'               => 'images/cat-peralatan-bengkel.png',
-            'peralatan-body-repair-135865'           => 'images/cat-body-repair.png',
-            'peralatan-cuci-mobil-motor-135757'      => 'images/cat-car-wash.png',
-            'peralatan-hidrolik-556607'              => 'images/cat-hidrolik.png',
-            'peralatan-oil-grease-pumps-556618'      => 'images/cat-oil-grease.png',
-            'peralatan-perbaikan-ban-556628'         => 'images/cat-perbaikan-ban.png',
-            'peralatan-tune-up-556637'               => 'images/cat-tune-up.png',
-            'two-post-lift-556588'                   => 'images/cat-two-post-lift.png',
-            'four-post-lift-556594'                  => 'images/cat-four-post-lift.png',
-            'scissor-lift-556598'                    => 'images/pje-about-lift.png',
-            'mesin-balancing-wheel-balancer-556657'  => 'images/prod-wheel-balancer.png',
-            'mesin-pembuka-ban-tyre-changer-556669'  => 'images/prod-tyre-changer.png',
-            'mesin-spooring-wheel-alignment-556680'  => 'images/prod-spooring.png',
-            'pompa-nitrogen-nitrogen-generator-556693' => 'images/prod-nitrogen.png',
+        $exactMap = [
+            'two-post-lift-clear-base-frame-heshbon-hl26k-lift-perbaikan-mobil-1351456' => 'images/cat-two-post-lift.png',
+            'four-post-lift-heshbon-hl46h-lift-perbaikan-mobil-6227922'                => 'images/cat-four-post-lift.png',
+            'scissors-liftmirage-lift-ms35-lift-perbaikanspooring-mobil-6231668'        => 'images/pje-about-lift.png',
+            'spooring-wheel-alignment-8-sensor-wire-heshbon-ha700-6227836'              => 'images/prod-spooring.png',
+            'heshbon-wheel-balancer-hw130b-7409636'                                     => 'images/prod-wheel-balancer.png',
+            'tire-changer-2-assistant-heshbon-ht230-alat-ganti-ban-mobil-6227736'       => 'images/prod-tyre-changer.png',
+            'nitrogen-generator-fs6000-pompa-nitrogen-3618761'                          => 'images/prod-nitrogen.png',
+            'air-compressor-super-power-3629263'                                        => 'images/prod-compressor.png',
+            'refrigerant-recycler-heshbon-hr375-recycle-ac-tools-set-7411618'           => 'images/prod-ac-recycler.png',
+            'chassis-road-simulator-lift-kit-kaki-kaki-mobil-7608640'                   => 'images/cat-peralatan-bengkel.png',
+            'spot-welding-auto-repair-machine-kernel-kl155016a-3618337'                 => 'images/cat-body-repair.png',
+            'lift-cuci-mobil-single-post-lift-jack-rotary-model-hbeam-3629266'          => 'images/cat-car-wash.png',
+            'hidrolis-press-kernel-6230168'                                             => 'images/cat-hidrolik.png',
+            '-atf-exchanger-dt800xa-alat-kuras-oli-7411953'                             => 'images/cat-oil-grease.png',
+            'tire-bead-seater-tire-bazoka-kernel-6230202'                               => 'images/cat-perbaikan-ban.png',
+            'uji-emisi-gas-buang-kendaraan-bermotor-4-gas-analyzer-heshbon-hg520-1353440' => 'images/cat-tune-up.png',
         ];
-        $catSlug = $this->category?->slug ?? '';
-        if ($catSlug && isset($catMap[$catSlug]) && file_exists(public_path($catMap[$catSlug]))) {
-            return $catMap[$catSlug];
-        }
 
-        $haystack = strtolower(($this->category?->name ?? '') . ' ' . ($this->name ?? ''));
-        if (str_contains($haystack, 'spooring') || str_contains($haystack, 'alignment')) {
-            return 'images/prod-spooring.png';
-        }
-        if (str_contains($haystack, 'balanc')) {
-            return 'images/prod-wheel-balancer.png';
-        }
-        if (str_contains($haystack, 'pembuka ban') || str_contains($haystack, 'tyre') || str_contains($haystack, 'tire')) {
-            return 'images/prod-tyre-changer.png';
-        }
-        if (str_contains($haystack, 'nitrogen')) {
-            return 'images/prod-nitrogen.png';
-        }
-        if (str_contains($haystack, 'compressor') || str_contains($haystack, 'kompresor')) {
-            return 'images/prod-compressor.png';
-        }
-        if (str_contains($haystack, 'air conditioning') || str_contains($haystack, 'refrigerant') || str_contains($haystack, 'freon')) {
-            return 'images/prod-ac-recycler.png';
-        }
-        if (str_contains($haystack, 'two post')) {
-            return 'images/cat-two-post-lift.png';
-        }
-        if (str_contains($haystack, 'four post')) {
-            return 'images/cat-four-post-lift.png';
-        }
-        if (str_contains($haystack, 'hidrolik') || str_contains($haystack, 'press') || str_contains($haystack, 'crane') || str_contains($haystack, 'jack')) {
-            return 'images/cat-hidrolik.png';
-        }
-        return 'images/pje-about-lift.png';
+        return $exactMap[$this->slug] ?? null;
     }
 
     public function getImageUrlAttribute(): string
     {
         $pngPath = $this->getHdStudioPngPath();
-        $fullPath = public_path($pngPath);
-        if (file_exists($fullPath)) {
-            return asset($pngPath) . '?v=' . filemtime($fullPath);
+        if ($pngPath) {
+            $fullPath = public_path($pngPath);
+            if (file_exists($fullPath)) {
+                return asset($pngPath) . '?v=' . filemtime($fullPath);
+            }
         }
         if ($this->image) {
             return asset('storage/' . $this->image);

@@ -218,6 +218,9 @@
     $isSubdomain = str_contains($currentHost, 'hvmdigital.id') || str_contains($currentHost, 'ngrok') || str_contains($currentHost, 'local');
     $defaultRobots = $isSubdomain ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
     $robotsDirective = $seoData['robots'] ?? $defaultRobots;
+    if (request()->has('q')) {
+        $robotsDirective = 'noindex, follow';
+    }
 
     $computedOgAlt = $companyName . ' - ' . $companyTagline;
     if ($isArticleDetail && isset($article) && !empty($article->title)) {

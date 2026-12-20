@@ -3,6 +3,8 @@ Allow: /
 Disallow: /admin/
 Disallow: /deploy-hostinger
 Disallow: /seed-products
+Disallow: /*?q=
+Disallow: /*&q=
 
 # AI & Search Engine Crawlers (AEO / GEO Optimization)
 User-agent: GPTBot
