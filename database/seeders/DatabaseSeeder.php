@@ -34,6 +34,7 @@ class DatabaseSeeder extends Seeder
             SeoSeeder::class,
             ClientSeeder::class,
             PjeProductSeeder::class,
+            PjeArticleSeeder::class,
         ]);
 
         // ── Admin users are seeded via AdminUserSeeder (called above) ─

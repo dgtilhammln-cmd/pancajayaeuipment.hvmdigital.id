@@ -11,12 +11,16 @@
             --c-blue: #0084ff;
         }
 
-        body {
+        html, body {
             background-color: #ffffff;
+            overflow-x: clip;
+            max-width: 100%;
         }
 
         .sv-catalog-wrap {
             max-width: 1340px;
+            width: 100%;
+            box-sizing: border-box;
             margin: 0 auto;
             padding: 2.25rem 1.5rem 4.5rem;
             display: grid;
@@ -29,6 +33,9 @@
         .sv-sidebar {
             position: sticky;
             top: 90px;
+            min-width: 0;
+            max-width: 100%;
+            box-sizing: border-box;
             background: #ffffff;
             border: 1px solid #f1f5f9;
             border-radius: 16px;
@@ -369,24 +376,30 @@
         }
         @media (max-width: 991px) {
             .sv-catalog-wrap {
-                grid-template-columns: 1fr;
-                gap: 1.25rem;
-                padding: 1.5rem 1rem 3.5rem;
+                grid-template-columns: minmax(0, 1fr);
+                gap: 1.15rem;
+                padding: 1.25rem 0.9rem 3.5rem;
             }
             .sv-sidebar {
                 position: static;
-                padding: 0.85rem;
+                width: 100%;
+                max-width: 100%;
+                overflow: hidden;
+                padding: 0.75rem;
             }
             .sv-sidebar-title {
-                padding: 0 0.25rem 0.5rem;
-                margin-bottom: 0.55rem;
+                padding: 0 0.25rem 0.45rem;
+                margin-bottom: 0.5rem;
             }
             .sv-sidebar-list {
                 flex-direction: row;
+                max-height: none;
+                overflow-y: hidden;
                 overflow-x: auto;
+                width: 100%;
                 gap: 0.5rem;
-                padding-bottom: 0.25rem;
-                scrollbar-width: none;
+                padding: 0 0 0.35rem;
+                scrollbar-width: thin;
             }
             .sv-sidebar-list::-webkit-scrollbar { display: none; }
             .sv-sidebar-link {

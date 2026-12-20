@@ -9,8 +9,40 @@ class ArticleController extends Controller
 {
     public function index()
     {
-        $articles   = Article::published()->latest()->paginate(9);
-        $categories = Article::published()->select('category')->whereNotNull('category')->distinct()->pluck('category');
+        $activeCategory = request('category');
+
+        $featured = Article::published()
+            ->byCategory($activeCategory)
+            ->latest('published_at')
+            ->latest('id')
+            ->first();
+
+        $latestPosts = Article::published()
+            ->when($featured, fn($q) => $q->where('id', '!=', $featured->id))
+            ->latest('published_at')
+            ->latest('id')
+            ->limit(4)
+            ->get();
+
+        // Fallback so Latest Post tetap terisi jika total artikel <= 4
+        if ($latestPosts->isEmpty() && $featured) {
+            $latestPosts = collect([$featured]);
+        }
+
+        $articles = Article::published()
+            ->byCategory($activeCategory)
+            ->latest('published_at')
+            ->latest('id')
+            ->paginate(9)
+            ->withQueryString();
+
+        $categories = Article::published()
+            ->select('category')
+            ->whereNotNull('category')
+            ->where('category', '!=', '')
+            ->distinct()
+            ->pluck('category');
+
         $popular    = Article::published()->orderByDesc('views')->limit(5)->get();
         $settings   = Setting::getAllAsArray();
         $appUrl     = rtrim(config('app.url'), '/');
@@ -31,7 +63,17 @@ class ArticleController extends Controller
             ['name' => 'Artikel', 'url' => route('articles')],
         ];
 
-        return view('articles.index', compact('articles','categories','popular','settings','seo','breadcrumbs'));
+        return view('articles.index', compact(
+            'articles',
+            'featured',
+            'latestPosts',
+            'categories',
+            'activeCategory',
+            'popular',
+            'settings',
+            'seo',
+            'breadcrumbs'
+        ));
     }
 
     public function show(string $slug)
