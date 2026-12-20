@@ -87,61 +87,196 @@
             text-align: right;
         }
 
-        /* Editor Styles */
-        .editor-toolbar {
-            background: #F8FAFC;
+        /* 2027 Floating Pill Editor Toolbar */
+        .editor-shell {
+            background: #FFFFFF;
             border: 1.5px solid #E2E8F0;
-            border-radius: 12px 12px 0 0;
-            border-bottom: none;
-            padding: 0.75rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            margin-bottom: 1.5rem;
+        }
+
+        .editor-shell-header {
+            padding: 1rem 1.35rem 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .editor-toolbar {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+            padding: 0.4rem 0.55rem;
+            margin: 0 1rem 0.5rem;
             display: flex;
             flex-wrap: wrap;
-            gap: 0.35rem;
+            align-items: center;
+            gap: 0.15rem;
+            position: sticky;
+            top: 76px;
+            z-index: 28;
+        }
+
+        .editor-heading-select {
+            appearance: none;
+            -webkit-appearance: none;
+            background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%2364748B' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M7 15l5 5 5-5M7 9l5-5 5 5'/%3E%3C/svg%3E") no-repeat right 0.45rem center;
+            border: none;
+            border-radius: 8px;
+            padding: 0.38rem 1.45rem 0.38rem 0.6rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #1E293B;
+            cursor: pointer;
+            outline: none;
+            transition: background 0.15s ease;
+        }
+
+        .editor-heading-select:hover,
+        .editor-heading-select:focus {
+            background-color: #F1F5F9;
         }
 
         .editor-btn {
-            padding: 0.35rem 0.6rem;
-            background: #fff;
-            border: 1px solid #E2E8F0;
-            color: #475569;
-            border-radius: 6px;
+            height: 32px;
+            min-width: 32px;
+            padding: 0 0.45rem;
+            background: transparent;
+            border: none;
+            color: #334155;
+            border-radius: 8px;
             cursor: pointer;
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             font-weight: 600;
-            transition: all 0.2s;
+            transition: all 0.15s ease;
             display: inline-flex;
             align-items: center;
-            gap: 0.35rem;
+            justify-content: center;
+            gap: 0.3rem;
+            position: relative;
         }
 
         .editor-btn:hover {
             background: #F1F5F9;
-            color: #1E293B;
-            border-color: #CBD5E1;
+            color: #0F172A;
         }
 
         .editor-btn.active {
-            background: #3B82F6;
-            color: #fff;
-            border-color: #3B82F6;
+            background: #EFF6FF;
+            color: #0084FF;
         }
 
         .editor-divider {
             width: 1px;
+            height: 18px;
             background: #E2E8F0;
             margin: 0 0.25rem;
         }
 
+        .editor-dark-capsule {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.15rem;
+            background: #18181B;
+            border-radius: 12px;
+            padding: 3px 4px;
+            margin-left: auto;
+            position: relative;
+        }
+
+        .editor-dark-btn {
+            height: 30px;
+            width: 32px;
+            border: none;
+            background: transparent;
+            color: #FFFFFF;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s ease;
+        }
+
+        .editor-dark-btn:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .editor-sparkles-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            width: 245px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            box-shadow: 0 16px 36px rgba(15, 23, 42, 0.14);
+            padding: 0.45rem;
+            z-index: 60;
+        }
+
+        .editor-sparkles-menu.is-open {
+            display: block;
+        }
+
+        .editor-sparkles-item {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            border-radius: 9px;
+            padding: 0.5rem 0.65rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #1E293B;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .editor-sparkles-item:hover {
+            background: #EFF6FF;
+            color: #0084FF;
+        }
+
+        .editor-sparkles-item small {
+            font-size: 0.68rem;
+            font-weight: 500;
+            color: #64748B;
+        }
+
         .editor-area {
-            border: 1.5px solid #E2E8F0;
-            border-radius: 0 0 12px 12px;
-            min-height: 450px;
-            padding: 1.5rem;
+            border: none;
+            border-top: 1px solid #F1F5F9;
+            border-radius: 0 0 16px 16px;
+            min-height: 460px;
+            padding: 1.5rem 1.75rem;
             font-size: 1rem;
             line-height: 1.8;
             color: #1E293B;
             background: #fff;
             outline: none;
+        }
+
+        .editor-seo-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            padding: 0.6rem 1.35rem;
+            background: #F8FAFC;
+            border-top: 1px solid #F1F5F9;
+            border-radius: 0 0 16px 16px;
+            font-size: 0.73rem;
+            color: #64748B;
+            font-weight: 600;
         }
 
         .editor-area:focus {
@@ -455,61 +590,137 @@
                         </div>
                     </div>
 
-                    {{-- Editor Konten --}}
-                    <div class="premium-card" style="padding:0;overflow:hidden;border:none;">
-                        <h3 class="premium-card-header"
-                            style="padding:1.25rem 1.5rem;margin:0;border:1px solid #E2E8F0;border-bottom:none;border-radius:12px 12px 0 0;">
-                            Isi Artikel <span class="req" style="margin-left:4px;">*</span></h3>
+                    {{-- Editor Konten (2027 Floating Pill Style + SEO/AEO/GEO) --}}
+                    <div class="editor-shell">
+                        <div class="editor-shell-header">
+                            <h3 style="margin:0;font-size:0.85rem;font-weight:700;color:#1E293B;text-transform:uppercase;letter-spacing:0.05em;">
+                                Isi Artikel <span class="req" style="margin-left:3px;">*</span>
+                            </h3>
+                            <div style="display:flex;align-items:center;gap:0.45rem;">
+                                <button type="button" class="editor-btn hotlink-btn is-clean" id="hotlink-clean-btn"
+                                    onclick="cleanEditorHotlinks()" style="height:28px;padding:0 0.65rem;border:1px solid #A7F3D0;border-radius:999px;"
+                                    title="Unduh & konversi gambar eksternal/base64 menjadi WebP lokal">
+                                    <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                    </svg>
+                                    <span id="hotlink-btn-label">Hotlink Bersih</span>
+                                </button>
+                                <button type="button" class="editor-btn" id="html-btn" onclick="toggleHtml()"
+                                    style="height:28px;padding:0 0.65rem;border:1px solid #E2E8F0;border-radius:999px;font-size:0.72rem;color:#64748B;">HTML</button>
+                            </div>
+                        </div>
 
                         <div class="editor-toolbar" id="toolbar">
-                            <button type="button" class="editor-btn" onclick="fmt('bold')"
-                                style="font-weight:800;">B</button>
-                            <button type="button" class="editor-btn" onclick="fmt('italic')"
-                                style="font-style:italic;">I</button>
-                            <button type="button" class="editor-btn" onclick="fmt('underline')"
-                                style="text-decoration:underline;">U</button>
+                            {{-- Dropdown Format Heading (H2, H3, H4, P) --}}
+                            <select id="heading-select" class="editor-heading-select" onchange="fmtBlock(this.value)" title="Format Teks / Heading">
+                                <option value="p">Paragraf</option>
+                                <option value="h2">H2 — Subjudul</option>
+                                <option value="h3">H3 — Bagian</option>
+                                <option value="h4">H4 — Sub-bagian</option>
+                                <option value="blockquote">Kutipan</option>
+                            </select>
+
                             <div class="editor-divider"></div>
-                            <button type="button" class="editor-btn" onclick="fmtBlock('h2')">H2</button>
-                            <button type="button" class="editor-btn" onclick="fmtBlock('h3')">H3</button>
-                            <button type="button" class="editor-btn" onclick="fmtBlock('p')">P</button>
-                            <div class="editor-divider"></div>
-                            <button type="button" class="editor-btn" onclick="fmt('insertUnorderedList')">UL</button>
-                            <button type="button" class="editor-btn" onclick="fmt('insertOrderedList')">OL</button>
-                            <div class="editor-divider"></div>
-                            <button type="button" class="editor-btn" onclick="insertLink()">
-                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
-                                    viewBox="0 0 24 24">
-                                    <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" />
-                                    <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" />
+
+                            {{-- Warna Teks & Stabilo --}}
+                            <label class="editor-btn" title="Warna Teks" style="position:relative;overflow:hidden;">
+                                <span style="font-weight:700;font-size:0.85rem;border-bottom:2.5px solid #0084FF;line-height:1.05;">A</span>
+                                <input type="color" value="#1E293B" onchange="fmtVal('foreColor', this.value)"
+                                    style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;">
+                            </label>
+                            <button type="button" class="editor-btn" onclick="toggleHighlight()" title="Stabilo / Highlight">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path d="M9 11l-6 6v3h9l3-3"/><path d="M22 12l-4.6 4.6a2 2 0 01-2.8 0l-5.2-5.2a2 2 0 010-2.8L14 4"/>
                                 </svg>
                             </button>
-                            <button type="button" class="editor-btn" onclick="insertImage()">
-                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
-                                    viewBox="0 0 24 24">
-                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                                    <circle cx="8.5" cy="8.5" r="1.5" />
-                                    <polyline points="21 15 16 10 5 21" />
-                                </svg>
-                            </button>
-                            <button type="button" class="editor-btn" onclick="insertQuote()">
-                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
-                                    viewBox="0 0 24 24">
-                                    <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z" />
-                                </svg>
-                            </button>
-                            <button type="button" class="editor-btn" onclick="insertCode()"
-                                style="font-family:monospace;">&lt;/&gt;</button>
+
+                            <button type="button" class="editor-btn" onclick="fmt('bold')" title="Tebal (Ctrl+B)" style="font-weight:800;">B</button>
+                            <button type="button" class="editor-btn" onclick="fmt('italic')" title="Miring (Ctrl+I)" style="font-style:italic;font-family:Georgia,serif;">I</button>
+                            <button type="button" class="editor-btn" onclick="fmt('underline')" title="Garis Bawah (Ctrl+U)" style="text-decoration:underline;">U</button>
+                            <button type="button" class="editor-btn" onclick="fmt('strikeThrough')" title="Coret" style="text-decoration:line-through;">S</button>
+
                             <div class="editor-divider"></div>
-                            <button type="button" class="editor-btn hotlink-btn is-clean" id="hotlink-clean-btn"
-                                onclick="cleanEditorHotlinks()" title="Unduh & konversi gambar eksternal/base64 menjadi WebP lokal">
-                                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+
+                            {{-- Perataan --}}
+                            <button type="button" class="editor-btn" onclick="fmt('justifyLeft')" title="Rata Kiri">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/>
                                 </svg>
-                                <span id="hotlink-btn-label">Hotlink Bersih</span>
                             </button>
-                            <div style="flex-grow:1;"></div>
-                            <button type="button" class="editor-btn" id="html-btn" onclick="toggleHtml()"
-                                style="color:#64748B;">HTML</button>
+                            <button type="button" class="editor-btn" onclick="fmt('justifyCenter')" title="Rata Tengah">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="editor-btn" onclick="fmt('justifyRight')" title="Rata Kanan">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="6" y1="18" x2="21" y2="18"/>
+                                </svg>
+                            </button>
+
+                            <div class="editor-divider"></div>
+
+                            {{-- List & Link & Clear --}}
+                            <button type="button" class="editor-btn" onclick="fmt('insertOrderedList')" title="Daftar Bernomor">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/>
+                                    <path d="M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="editor-btn" onclick="fmt('insertUnorderedList')" title="Daftar Poin">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/>
+                                    <circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="editor-btn" onclick="insertLink()" title="Sisipkan Tautan">
+                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/>
+                                    <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="editor-btn" onclick="insertCode()" title="Inline Code" style="font-family:monospace;font-size:0.75rem;">&lt;/&gt;</button>
+                            <button type="button" class="editor-btn" onclick="fmt('removeFormat')" title="Bersihkan Format Teks">
+                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M17 10L7 20M7 10l10 10"/><path d="M4 4h16"/>
+                                </svg>
+                            </button>
+
+                            {{-- Dark Pill Capsule (Image + SEO/AEO/GEO Sparkles) --}}
+                            <div class="editor-dark-capsule">
+                                <button type="button" class="editor-dark-btn" onclick="insertImage()" title="Sisipkan / Upload Gambar">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                                        <polyline points="21 15 16 10 5 21"/>
+                                    </svg>
+                                </button>
+                                <button type="button" class="editor-dark-btn" id="sparkles-btn" onclick="toggleSparklesMenu(event)" title="Blok SEO / AEO / GEO 2027">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+                                        <path d="M5 3v4M3 5h4M19 17v4M17 19h4"/>
+                                    </svg>
+                                </button>
+
+                                <div id="sparkles-menu" class="editor-sparkles-menu">
+                                    <button type="button" class="editor-sparkles-item" onclick="insertAeoSummaryBox()">
+                                        <span>Ringkasan Utama (AEO Box)</span>
+                                        <small>Kotak jawaban cepat ramah AI Overviews</small>
+                                    </button>
+                                    <button type="button" class="editor-sparkles-item" onclick="insertSeoTable()">
+                                        <span>Tabel Perbandingan (GEO)</span>
+                                        <small>Struktur tabel spesifikasi / komparasi</small>
+                                    </button>
+                                    <button type="button" class="editor-sparkles-item" onclick="insertQuote()">
+                                        <span>Kutipan / Catatan Teknis</span>
+                                        <small>Blockquote sorotan ahli bengkel</small>
+                                    </button>
+                                    <button type="button" class="editor-sparkles-item" onclick="cleanEditorHotlinks()">
+                                        <span>Bersihkan Gambar Hotlink</span>
+                                        <small>Konversi semua URL luar ke WebP lokal</small>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
 
                         <div id="editor-stage" class="editor-stage">
@@ -555,7 +766,11 @@
                             </div>
                         </div>
                         <textarea id="html-editor" name="content"
-                            style="display:none;width:100%;min-height:450px;padding:1.5rem;color:#1E293B;font-size:.85rem;line-height:1.6;font-family:'Fira Code',monospace;background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:0 0 12px 12px;outline:none;resize:vertical;">{{ old('content', $a?->content) }}</textarea>
+                            style="display:none;width:100%;min-height:460px;padding:1.5rem;color:#1E293B;font-size:.85rem;line-height:1.6;font-family:'Fira Code',monospace;background:#F8FAFC;border:none;border-top:1px solid #F1F5F9;border-radius:0;outline:none;resize:vertical;">{{ old('content', $a?->content) }}</textarea>
+                        <div class="editor-seo-bar" id="editor-seo-bar">
+                            <span>Kata: <strong id="seo-word-count">0</strong> · Estimasi Baca: <strong id="seo-read-time">0 mnt</strong></span>
+                            <span>Struktur: <strong id="seo-heading-count">H2: 0 · H3: 0</strong> · Alt Gambar: <strong id="seo-alt-count">0/0</strong></span>
+                        </div>
                     </div>
 
                     {{-- FAQ Section --}}
@@ -818,11 +1033,73 @@
             const editor = document.getElementById('editor');
             const htmlEd = document.getElementById('html-editor');
 
-            function fmt(cmd) { document.execCommand(cmd, false, null); editor.focus(); }
-            function fmtBlock(tag) { document.execCommand('formatBlock', false, tag); editor.focus(); }
+            function fmt(cmd) { document.execCommand(cmd, false, null); editor.focus(); syncContent(); }
+            function fmtVal(cmd, val) { document.execCommand(cmd, false, val); editor.focus(); syncContent(); }
+            function fmtBlock(tag) { document.execCommand('formatBlock', false, tag); editor.focus(); syncContent(); }
+            function toggleHighlight() {
+                const cur = document.queryCommandValue('hiliteColor');
+                const next = (cur && cur !== 'transparent' && cur !== 'rgba(0, 0, 0, 0)') ? 'transparent' : '#FEF08A';
+                document.execCommand('hiliteColor', false, next);
+                editor.focus();
+                syncContent();
+            }
+            function toggleSparklesMenu(e) {
+                if (e) e.stopPropagation();
+                const menu = document.getElementById('sparkles-menu');
+                if (menu) menu.classList.toggle('is-open');
+            }
+            function insertAeoSummaryBox() {
+                document.getElementById('sparkles-menu')?.classList.remove('is-open');
+                editor.focus();
+                document.execCommand('insertHTML', false, `<div style="background:#EFF6FF;border-left:4px solid #0084FF;padding:1rem 1.25rem;border-radius:10px;margin:1.25rem 0;"><strong>Ringkasan Utama:</strong> Tuliskan jawaban singkat, padat, dan langsung menjawab pertanyaan pembaca di sini.</div><p><br></p>`);
+                syncContent();
+            }
+            function insertSeoTable() {
+                document.getElementById('sparkles-menu')?.classList.remove('is-open');
+                editor.focus();
+                document.execCommand('insertHTML', false, `<table style="width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:0.9rem;"><thead><tr style="background:#F8FAFC;"><th style="border:1px solid #E2E8F0;padding:0.6rem 0.85rem;text-align:left;">Parameter</th><th style="border:1px solid #E2E8F0;padding:0.6rem 0.85rem;text-align:left;">Spesifikasi</th></tr></thead><tbody><tr><td style="border:1px solid #E2E8F0;padding:0.6rem 0.85rem;">Kapasitas</td><td style="border:1px solid #E2E8F0;padding:0.6rem 0.85rem;">Sesuaikan data produk</td></tr><tr><td style="border:1px solid #E2E8F0;padding:0.6rem 0.85rem;">Garansi</td><td style="border:1px solid #E2E8F0;padding:0.6rem 0.85rem;">Resmi Panca Jaya Equipment</td></tr></tbody></table><p><br></p>`);
+                syncContent();
+            }
+            function updateSeoStats() {
+                if (!editor) return;
+                const text = (editor.innerText || '').trim();
+                const words = text ? text.split(/\s+/).length : 0;
+                const readMin = Math.max(1, Math.ceil(words / 200));
+                const h2 = editor.querySelectorAll('h2').length;
+                const h3 = editor.querySelectorAll('h3').length;
+                const imgs = Array.from(editor.querySelectorAll('img'));
+                const withAlt = imgs.filter(i => (i.getAttribute('alt') || '').trim().length > 0).length;
+
+                const wc = document.getElementById('seo-word-count');
+                const rt = document.getElementById('seo-read-time');
+                const hc = document.getElementById('seo-heading-count');
+                const ac = document.getElementById('seo-alt-count');
+                if (wc) wc.textContent = words.toLocaleString();
+                if (rt) rt.textContent = (words === 0 ? 0 : readMin) + ' mnt';
+                if (hc) hc.textContent = `H2: ${h2} · H3: ${h3}`;
+                if (ac) ac.textContent = `${withAlt}/${imgs.length}`;
+            }
+            function syncHeadingSelect() {
+                const sel = document.getElementById('heading-select');
+                if (!sel) return;
+                const block = (document.queryCommandValue('formatBlock') || 'p').toLowerCase().replace(/[<>]/g, '');
+                if (['p', 'h2', 'h3', 'h4', 'blockquote'].includes(block)) {
+                    sel.value = block;
+                } else {
+                    sel.value = 'p';
+                }
+            }
             function syncContent() {
                 htmlEd.value = editor.innerHTML;
                 updateHotlinkBadge();
+                updateSeoStats();
+            }
+            document.addEventListener('click', () => {
+                document.getElementById('sparkles-menu')?.classList.remove('is-open');
+            });
+            if (editor) {
+                ['keyup', 'mouseup'].forEach(ev => editor.addEventListener(ev, syncHeadingSelect));
+                updateSeoStats();
             }
 
             function insertLink() {
