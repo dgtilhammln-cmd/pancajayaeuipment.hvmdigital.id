@@ -68,7 +68,7 @@ class ArticleController extends Controller
         }
 
         $breadcrumbs = [
-            ['name' => 'Home',    'url' => route('home')],
+            ['name' => 'Beranda', 'url' => route('home')],
             ['name' => 'Artikel', 'url' => route('articles')],
         ];
 
@@ -115,15 +115,16 @@ class ArticleController extends Controller
             'og_image'     => $ogImg,
             'canonical'    => route('articles.show', $slug),
             'og_type'      => 'article',
-            // Article-specific OG
-            'article_published' => $article->published_at?->toIso8601String(),
-            'article_modified'  => $article->updated_at->toIso8601String(),
+            // Article-specific OG (+07:00 Asia/Jakarta)
+            'article_published' => $article->published_at?->copy()->timezone('Asia/Jakarta')->toIso8601String(),
+            'article_modified'  => $article->updated_at?->copy()->timezone('Asia/Jakarta')->toIso8601String(),
             'article_author'    => $article->author ?? ('Tim ' . Setting::get('company_name', config('app.name'))),
             'article_section'   => $article->category ?? 'Artikel',
+            'article_tags'      => is_array($article->tags) ? $article->tags : [],
         ];
 
         $breadcrumbs = [
-            ['name' => 'Home',    'url' => route('home')],
+            ['name' => 'Beranda', 'url' => route('home')],
             ['name' => 'Artikel', 'url' => route('articles')],
             ['name' => $article->title, 'url' => route('articles.show', $slug)],
         ];

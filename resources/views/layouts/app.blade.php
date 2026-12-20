@@ -41,7 +41,6 @@
     {{-- Resource Hints: Preconnect & DNS Prefetch for fast CDN lookups --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="dns-prefetch" href="https://unpkg.com">
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
     <link rel="dns-prefetch" href="https://api.whatsapp.com">
 
@@ -108,6 +107,29 @@
         .cv-op2-telemetry strong { color: #F8FAFC; }
         .cv-op2-track { width: 100%; height: 4px; background: rgba(255, 255, 255, 0.08); position: relative; overflow: hidden; }
         .cv-op2-fill { position: absolute; left: 0; top: 0; height: 100%; width: 40%; background: linear-gradient(90deg, transparent, #0084ff, #0084ff); }
+        /* Global Smooth Blur-to-Clear Image Reveal */
+        img.pje-blur-reveal {
+            opacity: 0;
+            filter: blur(14px);
+            transform: scale(1.015);
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, filter, transform;
+        }
+        img.pje-blur-reveal.is-revealed {
+            opacity: 1;
+            filter: blur(0);
+            transform: scale(1);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            img.pje-blur-reveal {
+                opacity: 1;
+                filter: none;
+                transform: none;
+                transition: none;
+            }
+        }
         @if($breadcrumbBg)
         .page-hero {
             background-image: url('{{ asset('storage/'.$breadcrumbBg) }}') !important;
@@ -266,6 +288,90 @@
                 }
             }
         } catch (e) {}
+    })();
+    </script>
+
+    {{-- Global Smooth Blur-to-Clear Image Reveal --}}
+    <script>
+    (function() {
+        var skipSelector = '#cv-preloader img, .corp-logo-img, .nav-logo-img-wrap img, .ars-author-avatar img, .ars-eeat-icon img, [data-no-blur]';
+        var io = ('IntersectionObserver' in window)
+            ? new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (!entry.isIntersecting) return;
+                    var img = entry.target;
+                    img.dataset.pjeVisible = '1';
+                    tryReveal(img);
+                    io.unobserve(img);
+                });
+            }, { rootMargin: '80px 0px', threshold: 0.01 })
+            : null;
+
+        function tryReveal(img) {
+            if (img.classList.contains('is-revealed')) return;
+            if (img.dataset.pjeVisible !== '1') return;
+            if (img.complete) {
+                requestAnimationFrame(function() {
+                    requestAnimationFrame(function() {
+                        img.classList.add('is-revealed');
+                    });
+                });
+            }
+        }
+
+        function attachImg(img) {
+            if (!img || img.nodeName !== 'IMG' || img.dataset.pjeBlurInit) return;
+            if (img.matches && img.matches(skipSelector)) return;
+            img.dataset.pjeBlurInit = '1';
+            img.classList.add('pje-blur-reveal');
+
+            var onDone = function() { tryReveal(img); };
+            img.addEventListener('load', onDone, { once: true });
+            img.addEventListener('error', function() {
+                img.dataset.pjeVisible = '1';
+                img.classList.add('is-revealed');
+            }, { once: true });
+
+            if (io) {
+                io.observe(img);
+            } else {
+                img.dataset.pjeVisible = '1';
+                tryReveal(img);
+            }
+
+            // Safety fallback so no visible image ever remains unrevealed
+            setTimeout(function() {
+                if (img.complete && !img.classList.contains('is-revealed')) {
+                    img.dataset.pjeVisible = '1';
+                    img.classList.add('is-revealed');
+                }
+            }, 1400);
+        }
+
+        function scanAll(root) {
+            var scope = root || document.querySelector('main') || document.body;
+            if (!scope || !scope.querySelectorAll) return;
+            scope.querySelectorAll('img').forEach(attachImg);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function() { scanAll(document); });
+        } else {
+            scanAll(document);
+        }
+
+        if ('MutationObserver' in window) {
+            var mo = new MutationObserver(function(mutations) {
+                mutations.forEach(function(m) {
+                    m.addedNodes.forEach(function(node) {
+                        if (node.nodeType !== 1) return;
+                        if (node.nodeName === 'IMG') attachImg(node);
+                        else scanAll(node);
+                    });
+                });
+            });
+            mo.observe(document.documentElement, { childList: true, subtree: true });
+        }
     })();
     </script>
 

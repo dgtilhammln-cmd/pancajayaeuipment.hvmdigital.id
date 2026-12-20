@@ -840,7 +840,7 @@
                         <span>&bull;</span>
                         <span>{{ $readTime ?? $article->read_time }} min baca</span>
                         <span>&bull;</span>
-                        <span>{{ number_format($article->views) }} dibaca</span>
+                        <span>{{ number_format($article->views, 0, ',', '.') }} dibaca</span>
                     </div>
                 </div>
 
@@ -870,6 +870,7 @@
                 <div class="ars-cover" data-aos="fade-up">
                     <img src="{{ asset('storage/' . $article->image) }}"
                          alt="{{ $article->alt_text ?? $article->title }}"
+                         width="1200" height="630"
                          loading="eager" fetchpriority="high">
                 </div>
             @endif
@@ -897,7 +898,7 @@
                             <polyline points="6 9 12 15 18 9"/>
                         </svg>
                     </summary>
-                    <div class="ars-toc-body">
+                    <nav class="ars-toc-body" aria-label="Daftar isi">
                         @php
                             $tocH2 = 0;
                             $tocH3 = 0;
@@ -941,7 +942,7 @@
                                 </li>
                             @endforeach
                         </ul>
-                    </div>
+                    </nav>
                 </details>
             @endif
 
@@ -998,8 +999,8 @@
 
             {{-- FAQ --}}
             @if($article->faqs && count($article->faqs) > 0)
-                <div class="ars-faq" data-aos="fade-up">
-                    <h2 class="ars-faq-heading">
+                <section class="ars-faq" aria-labelledby="ars-faq-heading" data-aos="fade-up">
+                    <h2 id="ars-faq-heading" class="ars-faq-heading">
                         <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="color:var(--ars-blue);">
                             <circle cx="12" cy="12" r="10"/>
                             <path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/>
@@ -1021,7 +1022,7 @@
                             @endif
                         @endforeach
                     </div>
-                </div>
+                </section>
             @endif
 
             {{-- Tags --}}
@@ -1088,7 +1089,7 @@
                                 </span>
                             @endif
                             <h3 class="ars-card-title">{{ $srv->name }}</h3>
-                            <p class="ars-card-excerpt">{{ Str::limit($srv->excerpt ?? strip_tags($srv->description), 90) }}</p>
+                            <p class="ars-card-excerpt">{{ Str::words(strip_tags($srv->excerpt ?? $srv->description), 14, '...') }}</p>
                             <div class="ars-card-meta" style="color:var(--ars-blue);font-weight:600;">Lihat Detail &rarr;</div>
                         </a>
                     @endforeach
@@ -1132,7 +1133,7 @@
                             @endif
 
                             <h3 class="ars-card-title">{{ $r->title }}</h3>
-                            <p class="ars-card-excerpt">{{ Str::limit($r->excerpt ?? strip_tags($r->content), 95) }}</p>
+                            <p class="ars-card-excerpt">{{ Str::words(strip_tags($r->excerpt ?? $r->content), 14, '...') }}</p>
                             <div class="ars-card-meta">
                                 {{ $r->formatted_date }} &bull; {{ $r->read_time }} min baca
                             </div>

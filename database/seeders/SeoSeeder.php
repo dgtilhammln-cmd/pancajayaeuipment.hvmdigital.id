@@ -90,13 +90,13 @@ class SeoSeeder extends Seeder
 
         $aeoSettings = [
             'seo_same_as_urls'    => $sameAsUrls,
-            'seo_business_type'   => '["LocalBusiness", "Store", "AutoPartsStore"]',
+            'seo_business_type'   => '["LocalBusiness", "WholesaleStore"]',
             'seo_price_range'     => 'Rp500.000 - Rp250.000.000',
             'seo_area_served'     => 'Surabaya, Jawa Timur, Jakarta, Jawa Barat, Jawa Tengah, Seluruh Indonesia',
             'seo_slogan'          => 'Solusi Lengkap Peralatan Bengkel Modern untuk Bisnis Otomotif Anda',
             'seo_founding_date'   => '2004',
             'seo_founder_name'    => '',
-            'company_legal_name'  => 'Panca Jaya Equipment (PJE Group)',
+            'company_legal_name'  => 'CV. Panca Jaya Equipment',
             'seo_knows_about'     => $knowsAbout,
             'seo_rating_value'    => '4.9',
             'seo_rating_count'    => '150',

@@ -307,6 +307,11 @@
 @if(!empty($seoData['article_section']))
 <meta property="article:section"        content="{{ $seoData['article_section'] }}">
 @endif
+@if(!empty($seoData['article_tags']) && is_array($seoData['article_tags']))
+@foreach($seoData['article_tags'] as $aTag)
+<meta property="article:tag"            content="{{ $cleanText($aTag) }}">
+@endforeach
+@endif
 
 {{-- Twitter Card --}}
 <meta name="twitter:card"            content="summary_large_image">
@@ -314,12 +319,6 @@
 <meta name="twitter:description"     content="{{ $siteDescription }}">
 <meta name="twitter:image"           content="{{ $ogImage }}">
 <meta name="twitter:image:alt"       content="{{ $computedOgAlt }}">
-
-{{-- Geo Meta Tags (Local SEO - Surabaya, Jawa Timur) --}}
-<meta name="geo.region"    content="ID-JI">
-<meta name="geo.placename" content="{{ $addressCity }}, {{ $addressProvince }}, Indonesia">
-<meta name="geo.position"  content="{{ $geoLat }};{{ $geoLng }}">
-<meta name="ICBM"          content="{{ $geoLat }}, {{ $geoLng }}">
 
 {{-- ═════════════════════════════════════════════════════════════════════════════
      CONNECTED @GRAPH SCHEMA.ORG (SEO, AEO & GEO ENTITY GRAPH)
@@ -356,7 +355,9 @@ if (!empty($breadcrumbData)) {
 }
 
 if ($isArticleDetail && isset($article)) {
-    $webPageEntity['mainEntity'] = ['@id' => $canonical . '#article'];
+    $webPageEntity['mainEntity']   = ['@id' => $canonical . '#article'];
+    $webPageEntity['reviewedBy']   = ['@id' => $appUrl . '/#organization'];
+    $webPageEntity['lastReviewed'] = \Carbon\Carbon::parse($article->updated_at ?? $article->published_at)->copy()->timezone('Asia/Jakarta')->toIso8601String();
     $articleFaqsCheck = array_filter($article->faqs ?? [], fn($f) => !empty($f['q']) && !empty($f['a']));
     if (!empty($articleFaqsCheck)) {
         $webPageEntity['hasPart'] = [['@id' => $canonical . '#faq']];
@@ -400,8 +401,8 @@ $localBusinessEntity = [
     ],
     'image'         => [
         '@type' => 'ImageObject',
-        '@id'   => $appUrl . '/#logo',
-        'url'   => $logoUrl
+        '@id'   => $appUrl . '/#org-image',
+        'url'   => $ogImage
     ],
     'telephone'     => $phoneIntl,
     'email'         => $companyEmail,
@@ -484,12 +485,31 @@ if ($isHomePage) {
 
 $graph[] = $localBusinessEntity;
 
-// 4. Article Entity (Uniformly in Graph with E-E-A-T Person Author)
+// 4. Article Entity (Uniformly in Graph with E-E-A-T Author)
 if ($isArticleDetail && isset($article)) {
     $artImgUrl = !empty($article->image) ? $appUrl . '/storage/' . ltrim($article->image, '/') : $ogImage;
-    $pubDate   = $article->published_at ? \Carbon\Carbon::parse($article->published_at)->toIso8601String() : \Carbon\Carbon::parse($article->created_at)->toIso8601String();
-    $modDate   = \Carbon\Carbon::parse($article->updated_at)->toIso8601String();
-    $authorName = $cleanText($article->author ?? 'Tim Engineer ' . $companyName);
+    $pubDate   = ($article->published_at ? \Carbon\Carbon::parse($article->published_at) : \Carbon\Carbon::parse($article->created_at))
+        ->copy()->timezone('Asia/Jakarta')->toIso8601String();
+    $modDate   = \Carbon\Carbon::parse($article->updated_at)
+        ->copy()->timezone('Asia/Jakarta')->toIso8601String();
+    $authorName = $cleanText($article->author ?? 'Tim Teknis ' . $companyName);
+    $isTeamAuthor = str_starts_with(strtolower($authorName), 'tim ');
+
+    $articleAuthor = $isTeamAuthor
+        ? [
+            '@type' => 'Organization',
+            '@id'   => $appUrl . '/#organization',
+            'name'  => $authorName,
+            'url'   => route('about') . '#tim-teknis',
+        ]
+        : [
+            '@type'    => 'Person',
+            '@id'      => route('about') . '#' . \Illuminate\Support\Str::slug($authorName),
+            'name'     => $authorName,
+            'jobTitle' => 'Spesialis Peralatan Bengkel Otomotif & Hidrolik',
+            'url'      => route('about') . '#' . \Illuminate\Support\Str::slug($authorName),
+            'worksFor' => ['@id' => $appUrl . '/#organization'],
+        ];
 
     $articleEntity = [
         '@type'            => 'Article',
@@ -498,7 +518,6 @@ if ($isArticleDetail && isset($article)) {
         'mainEntityOfPage' => ['@id' => $webPageId],
         'headline'         => $cleanText($article->title),
         'description'      => $cleanText($article->excerpt ?? \Illuminate\Support\Str::limit(strip_tags($article->content ?? ''), 160)),
-        'articleBody'      => $cleanText(strip_tags($article->content ?? '')),
         'inLanguage'       => 'id-ID',
         'datePublished'    => $pubDate,
         'dateModified'     => $modDate,
@@ -507,15 +526,9 @@ if ($isArticleDetail && isset($article)) {
             '@type'  => 'ImageObject',
             'url'    => $artImgUrl,
             'width'  => 1200,
-            'height' => 675
+            'height' => 630,
         ],
-        'author'           => [
-            '@type'    => 'Person',
-            'name'     => $authorName,
-            'jobTitle' => 'Spesialis Peralatan Bengkel Otomotif & Hidrolik',
-            'url'      => route('about'),
-            'worksFor' => ['@id' => $appUrl . '/#organization']
-        ],
+        'author'           => $articleAuthor,
         'publisher'        => [
             '@id' => $appUrl . '/#organization'
         ]
@@ -523,6 +536,20 @@ if ($isArticleDetail && isset($article)) {
 
     if (!empty($article->category)) {
         $articleEntity['articleSection'] = $cleanText($article->category);
+        $articleEntity['about'] = ['@type' => 'Thing', 'name' => $cleanText($article->category)];
+    }
+
+    if (!empty($article->tags) && is_array($article->tags)) {
+        $articleEntity['keywords'] = implode(', ', array_map($cleanText, $article->tags));
+    }
+
+    if (isset($relatedServices) && $relatedServices->count() > 0) {
+        $articleEntity['mentions'] = $relatedServices->map(fn($rs) => [
+            '@type' => 'Product',
+            '@id'   => route('products.show', $rs->slug) . '#product',
+            'name'  => $cleanText($rs->name),
+            'url'   => route('products.show', $rs->slug),
+        ])->values()->all();
     }
 
     $graph[] = $articleEntity;

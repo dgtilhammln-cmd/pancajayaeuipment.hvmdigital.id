@@ -5194,75 +5194,330 @@
         }
     </style>
 
-    {{-- ════ ARTICLES (PREMIUM) ════ --}}
+    {{-- ════ ARTICLES (100% IDENTICAL STYLE TO PRODUK SECTION) ════ --}}
     @if($articles->count())
-        <section class="cv-articles-premium" id="artikel">
-            <div class="cv-articles-inner">
-                <div class="cv-articles-header">
-                    <div>
-                        <div class="mse-badge">
-                            <span class="mse-badge-dot"></span>
-                            ARTIKEL &amp; TIPS
-                        </div>
-                        <h2 class="mse-about-heading" style="color:#0f172a !important; margin:0;">
-                            Artikel &amp; <strong>Insight</strong>
-                        </h2>
+        <section class="pje-art-section" id="artikel">
+            <style>
+                .pje-art-section {
+                    background: linear-gradient(135deg, #0084ff 0%, #0066cc 58%, #004ea8 100%) !important;
+                    padding: 4.5rem 0 4rem;
+                    position: relative;
+                    overflow: hidden;
+                    font-family: 'Montserrat', sans-serif;
+                }
+                .pje-art-split {
+                    max-width: 1360px;
+                    margin: 0 auto;
+                    padding: 0 0 0 1.5rem;
+                    display: grid;
+                    grid-template-columns: 400px minmax(0, 1fr);
+                    gap: 2.25rem;
+                    align-items: center;
+                }
+                .pje-art-left {
+                    position: relative;
+                    display: flex;
+                    align-items: center;
+                    justify-content: flex-start;
+                }
+                .pje-art-left-copy {
+                    position: relative;
+                    z-index: 2;
+                    text-align: left;
+                    padding: 0.5rem 1rem 0.5rem 0;
+                    max-width: 390px;
+                }
+                .pje-art-watermark {
+                    font-size: clamp(3rem, 5.2vw, 4.75rem);
+                    font-weight: 700;
+                    letter-spacing: -0.04em;
+                    line-height: 0.94;
+                    margin: 0 0 0.65rem;
+                    color: #FFFFFF !important;
+                    text-shadow: 0 8px 26px rgba(0, 35, 90, 0.35);
+                    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0.55) 100%);
+                    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0.55) 100%);
+                }
+                .pje-art-subhead {
+                    font-size: 1.05rem;
+                    font-weight: 700;
+                    color: #FFFFFF;
+                    margin: 0 0 0.75rem;
+                    text-shadow: 0 2px 10px rgba(0, 25, 70, 0.45);
+                }
+                .pje-art-subdesc {
+                    font-size: 0.85rem;
+                    line-height: 1.65;
+                    color: rgba(255, 255, 255, 0.92);
+                    margin: 0;
+                }
+                .pje-art-right {
+                    min-width: 0;
+                    display: flex;
+                    flex-direction: column;
+                }
+                .pje-art-top-bar {
+                    display: flex;
+                    justify-content: flex-end;
+                    padding-right: 2rem;
+                    margin-bottom: 1rem;
+                }
+                .pje-art-all-link {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.45rem;
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                    color: #FFFFFF;
+                    text-decoration: none;
+                    opacity: 0.92;
+                    transition: opacity 0.2s ease, transform 0.2s ease;
+                }
+                .pje-art-all-link:hover {
+                    opacity: 1;
+                    transform: translateX(3px);
+                    color: #FFFFFF;
+                }
+                .pje-art-track {
+                    display: flex;
+                    gap: 1.25rem;
+                    overflow-x: auto;
+                    scroll-snap-type: x mandatory;
+                    scroll-behavior: smooth;
+                    -webkit-overflow-scrolling: touch;
+                    scrollbar-width: none;
+                    padding: 0.25rem 2rem 1.25rem 0.25rem;
+                }
+                .pje-art-track::-webkit-scrollbar {
+                    display: none;
+                }
+                .pje-art-card {
+                    flex: 0 0 285px;
+                    min-width: 285px;
+                    min-height: 390px;
+                    scroll-snap-align: start;
+                    position: relative;
+                    background: #FFFFFF;
+                    border-radius: 16px;
+                    padding: 1.5rem 1.35rem 1.25rem;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                    text-decoration: none !important;
+                    overflow: hidden;
+                    box-shadow: 0 16px 38px rgba(0, 20, 60, 0.2);
+                    transition: transform 0.3s ease, box-shadow 0.3s ease;
+                }
+                .pje-art-card:hover {
+                    transform: translateY(-5px);
+                    box-shadow: 0 22px 46px rgba(0, 20, 60, 0.32);
+                }
+                .pje-art-card-top {
+                    position: relative;
+                    z-index: 3;
+                }
+                .pje-art-card-arrow {
+                    position: absolute;
+                    top: 0;
+                    right: 0;
+                    color: #CBD5E1;
+                    transition: color 0.25s ease, transform 0.25s ease;
+                }
+                .pje-art-card:hover .pje-art-card-arrow {
+                    color: #0084ff;
+                    transform: translate(2px, -2px);
+                }
+                .pje-art-title {
+                    font-size: 1rem;
+                    font-weight: 700;
+                    color: #0F172A;
+                    line-height: 1.38;
+                    margin: 0 1.4rem 0.55rem 0;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 2;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                }
+                .pje-art-desc {
+                    font-size: 0.8rem;
+                    line-height: 1.55;
+                    color: #475569;
+                    margin: 0;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 3;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                }
+                .pje-art-visual {
+                    position: relative;
+                    height: 165px;
+                    margin-top: 1rem;
+                    border-radius: 12px;
+                    overflow: hidden;
+                    background: linear-gradient(135deg, #EAF4FF 0%, #DBEAFE 100%);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: #0084ff;
+                }
+                .pje-art-visual img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+                    transition: transform 0.35s ease;
+                }
+                .pje-art-card:hover .pje-art-visual img {
+                    transform: scale(1.04);
+                }
+                .pje-art-meta {
+                    margin-top: 0.75rem;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 0.5rem;
+                    font-size: 0.72rem;
+                    font-weight: 600;
+                    color: #64748B;
+                }
+                .pje-art-progress-wrap {
+                    margin-right: 2rem;
+                    height: 2px;
+                    background: rgba(255, 255, 255, 0.25);
+                    margin-top: 0.5rem;
+                    position: relative;
+                    overflow: hidden;
+                    border-radius: 99px;
+                }
+                .pje-art-progress-bar {
+                    width: 28%;
+                    height: 100%;
+                    background: #FFFFFF;
+                    border-radius: 99px;
+                    transform: translateX(0%);
+                    transition: transform 0.15s ease-out;
+                }
+
+                @media (max-width: 1024px) {
+                    .pje-art-split {
+                        grid-template-columns: 1fr;
+                        padding: 0 1.25rem;
+                        gap: 1.75rem;
+                    }
+                    .pje-art-left {
+                        justify-content: flex-start;
+                    }
+                    .pje-art-top-bar {
+                        padding-right: 0;
+                    }
+                    .pje-art-track {
+                        padding-right: 0.25rem;
+                    }
+                    .pje-art-progress-wrap {
+                        margin-right: 0;
+                    }
+                }
+                @media (max-width: 640px) {
+                    .pje-art-section {
+                        padding: 3.5rem 0 3.25rem;
+                    }
+                    .pje-art-left-copy {
+                        padding: 0;
+                    }
+                    .pje-art-watermark {
+                        font-size: 2.75rem;
+                    }
+                    .pje-art-card {
+                        flex: 0 0 78vw;
+                        min-width: 78vw;
+                        min-height: 360px;
+                    }
+                }
+            </style>
+
+            <div class="pje-art-split">
+                {{-- Left Column --}}
+                <div class="pje-art-left" data-aos="fade-right">
+                    <div class="pje-art-left-copy">
+                        <h2 class="pje-art-watermark" aria-label="Artikel">Artikel</h2>
+                        <p class="pje-art-subhead">Artikel &amp; Insight Bengkel</p>
+                        <p class="pje-art-subdesc">
+                            Panduan teknis pemilihan peralatan bengkel otomotif, tips perawatan unit, serta strategi efisiensi operasional bengkel modern di Indonesia.
+                        </p>
                     </div>
-                    <a href="{{ route('articles') }}" class="btn-ghost"
-                        style="color:#0F172A !important; border-color:#E2E8F0; background:#F8FAFC; text-decoration:none !important;">
-                        Semua Artikel
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <polyline points="9 18 15 12 9 6" />
-                        </svg>
-                    </a>
                 </div>
 
-                <div class="cv-articles-grid-v2">
-                    @foreach($articles as $i => $article)
-                        <a href="{{ route('articles.show', $article->slug) }}" class="cv-article-card-v2" data-aos="fade-up"
-                            data-aos-delay="{{ $i * 100 }}">
-                            <div class="cv-article-img-wrap">
-                                @if($article->image)
-                                    <img src="{{ asset('storage/' . $article->image) }}" alt="{{ $article->alt_text }}"
-                                        class="cv-article-img-v2" loading="lazy">
-                                @else
-                                    <div
-                                        style="width:100%;height:100%;background:#E2E8F0;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#94A3B8;">
-                                        <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5"
-                                            viewBox="0 0 24 24">
-                                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-                                            <polyline points="14 2 14 8 20 8" />
-                                            <line x1="16" y1="13" x2="8" y2="13" />
-                                            <line x1="16" y1="17" x2="8" y2="17" />
-                                            <polyline points="10 9 9 9 8 9" />
-                                        </svg>
-                                        <span style="font-size:0.75rem;margin-top:0.5rem;font-weight:600;">Artikel
-                                            {{ $companyName }}</span>
-                                    </div>
-                                @endif
-                                <div class="cv-article-cat-badge">{{ $article->category ?? 'Peralatan Bengkel' }}</div>
-                            </div>
-
-                            <div class="cv-article-content-v2">
-                                <h3 class="cv-article-title-v2">{{ $article->title }}</h3>
-                                <p class="cv-article-excerpt-v2">{{ $article->excerpt }}</p>
-
-                                <div class="cv-article-meta-v2">
-                                    <span
-                                        class="cv-article-date-v2">{{ \Carbon\Carbon::parse($article->published_at)->format('d M Y') }}</span>
-                                    <span class="cv-article-read-v2">
-                                        Baca
-                                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"
-                                            viewBox="0 0 24 24">
-                                            <polyline points="9 18 15 12 9 6" />
-                                        </svg>
-                                    </span>
-                                </div>
-                            </div>
+                {{-- Right Column --}}
+                <div class="pje-art-right" data-aos="fade-left">
+                    <div class="pje-art-top-bar">
+                        <a href="{{ route('articles') }}" class="pje-art-all-link">
+                            Semua Artikel
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                         </a>
-                    @endforeach
+                    </div>
+
+                    <div class="pje-art-track" id="pjeArtTrack">
+                        @foreach($articles as $article)
+                            <a href="{{ route('articles.show', $article->slug) }}" class="pje-art-card">
+                                <div class="pje-art-card-top">
+                                    <span class="pje-art-card-arrow" aria-hidden="true">
+                                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                                    </span>
+                                    <h3 class="pje-art-title">{{ $article->title }}</h3>
+                                    <p class="pje-art-desc">{{ Str::words(strip_tags($article->excerpt ?? $article->content), 16, '...') }}</p>
+                                </div>
+
+                                <div>
+                                    <div class="pje-art-visual">
+                                        @if($article->image)
+                                            <img src="{{ asset('storage/' . $article->image) }}" alt="{{ $article->alt_text }}" width="400" height="225" loading="lazy">
+                                        @else
+                                            <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                                                <polyline points="14 2 14 8 20 8"/>
+                                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                                <line x1="16" y1="17" x2="8" y2="17"/>
+                                            </svg>
+                                        @endif
+                                    </div>
+                                    <div class="pje-art-meta">
+                                        <span>{{ $article->formatted_date }}</span>
+                                        <span>{{ $article->read_time }} min baca</span>
+                                    </div>
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
+
+                    <div class="pje-art-progress-wrap" aria-hidden="true">
+                        <div class="pje-art-progress-bar" id="pjeArtProgress"></div>
+                    </div>
                 </div>
             </div>
+
+            <script>
+                (function() {
+                    var track = document.getElementById('pjeArtTrack');
+                    var bar   = document.getElementById('pjeArtProgress');
+                    if (!track || !bar) return;
+                    function updateArtProgress() {
+                        var wrap = bar.parentElement;
+                        var maxScroll = track.scrollWidth - track.clientWidth;
+                        if (maxScroll <= 2) {
+                            if (wrap) wrap.style.display = 'none';
+                            return;
+                        }
+                        if (wrap) wrap.style.display = '';
+                        var ratio = Math.min(1, Math.max(0, track.scrollLeft / maxScroll));
+                        bar.style.width = '28%';
+                        bar.style.transform = 'translateX(' + (ratio * 257) + '%)';
+                    }
+                    track.addEventListener('scroll', updateArtProgress, { passive: true });
+                    window.addEventListener('resize', updateArtProgress);
+                    window.addEventListener('load', updateArtProgress);
+                    updateArtProgress();
+                })();
+            </script>
         </section>
     @endif
 

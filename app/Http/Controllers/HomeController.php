@@ -44,7 +44,7 @@ class HomeController extends Controller
             $products = Service::active()->latest()->limit($limit)->get();
         }
         $gallery      = GalleryProject::active()->ordered()->limit(8)->get();
-        $articles     = Article::published()->latest()->limit(3)->get();
+        $articles     = Article::published()->latest('published_at')->latest('id')->limit(6)->get();
         $clients      = Client::active()->ordered()->get();
         $testimonials = Testimonial::active()->ordered()->get()->unique('name');
         $wa           = WaSetting::primary();

@@ -18,7 +18,7 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 
     // WA Setting
     $wa = \App\Models\WaSetting::primary() ?? \App\Models\WaSetting::where('is_active', true)->first();
-    $waNumber = $wa?->nomor_wa ?? ($s['company_whatsapp'] ?? ($s['phone'] ?? '6282241162788'));
+    $waNumber = $wa?->nomor_wa ?? ($s['company_whatsapp'] ?? ($s['phone'] ?? '6282134000565'));
     $cleanWa = preg_replace('/[^0-9]/', '', $waNumber);
     if (str_starts_with($cleanWa, '0')) {
         $cleanWa = '62' . substr($cleanWa, 1);
@@ -28,7 +28,7 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
     $ctaWaUrl = !empty($s['footer_cta_wa_url']) ? $s['footer_cta_wa_url'] : $defaultWaUrl;
     $ctaWaLabel = !empty($s['footer_cta_wa_label']) ? $s['footer_cta_wa_label'] : 'WHATSAPP';
 
-    $ctaEmailUrl = !empty($s['footer_cta_email_url']) ? $s['footer_cta_email_url'] : ('mailto:' . $ctaEmail);
+    $ctaEmailUrl = (!empty($s['footer_cta_email_url']) && !str_contains($s['footer_cta_email_url'], 'mse.co.id')) ? $s['footer_cta_email_url'] : ('mailto:' . $ctaEmail);
     $ctaEmailLabel = !empty($s['footer_cta_email_label']) ? $s['footer_cta_email_label'] : 'EMAIL';
     $ctaBg = !empty($s['footer_cta_bg']) ? $s['footer_cta_bg'] : '#0084ff';
 

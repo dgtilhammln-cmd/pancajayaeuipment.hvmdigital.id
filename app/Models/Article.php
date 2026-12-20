@@ -108,7 +108,9 @@ class Article extends Model
 
     public function incrementViews(): void
     {
-        $this->increment('views');
+        \Illuminate\Support\Facades\DB::table('articles')
+            ->where('id', $this->id)
+            ->increment('views');
     }
 
     public function getReadTimeAttribute(): int

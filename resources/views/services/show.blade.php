@@ -836,12 +836,9 @@
                             <div class="swiper-wrapper">
                                 @foreach($imgs as $img)
                                     <div class="swiper-slide">
-                                        <img src="{{ $img }}"
-                                             alt="{{ $service->alt_text }}"
-                                             width="600"
-                                             height="600"
-                                             loading="{{ $loop->first ? 'eager' : 'lazy' }}"
-                                             @if($loop->first) fetchpriority="high" @endif>
+                                        <img src="{{ $img }}" alt="{{ $service->alt_text }}" width="600" height="600"
+                                            loading="{{ $loop->first ? 'eager' : 'lazy' }}" @if($loop->first)
+                                            fetchpriority="high" @endif>
                                     </div>
                                 @endforeach
                             </div>
@@ -1164,7 +1161,7 @@
                         @foreach($supportingArticles as $art)
                             <a href="{{ route('articles.show', $art->slug) }}" class="sh-art-card">
                                 @if($art->image)
-                                    <img src="{{ asset('storage/' . $art->image) }}" alt="{{ $art->title }}" loading="lazy">
+                                    <img src="{{ asset('storage/' . $art->image) }}" alt="{{ $art->title }}" width="400" height="225" loading="lazy">
                                 @else
                                     <div
                                         style="width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#eaf4ff,#dbeafe);display:flex;align-items:center;justify-content:center;color:#0084ff;">
@@ -1261,8 +1258,8 @@
                 if(mainEl) mainSwiper = new Swiper('#sh-swiper-main', { spaceBetween: 0 });
             }
 
-                        // Lightbox
-                        var lb = document.getElementById('sh-lightbox');
+                                // Lightbox
+                                var lb = document.getElementById('sh-lightbox');
             var lbImg = document.getElementById('sh-lightbox-img');
             var lbCounter = document.getElementById('sh-lightbox-counter');
             var lbIdx = 0;
@@ -1274,23 +1271,23 @@
             lb.classList.add('open');
             document.body.style.overflow = 'hidden';
         }
-                        function lbClose() {
+                                function lbClose() {
                 lb.classList.remove('open');
                 lbImg.src = '';
                 document.body.style.overflow = '';
             }
-                        function lbNext() {
+                                function lbNext() {
                 lbIdx = (lbIdx + 1) % imgs.length;
                 lbImg.src = imgs[lbIdx];
                 lbCounter.textContent = (lbIdx + 1) + ' / ' + imgs.length;
             }
-                        function lbPrev() {
+                                function lbPrev() {
                 lbIdx = (lbIdx - 1 + imgs.length) % imgs.length;
                 lbImg.src = imgs[lbIdx];
                 lbCounter.textContent = (lbIdx + 1) + ' / ' + imgs.length;
             }
 
-                        document.getElementById('sh-lightbox-close').onclick = lbClose;
+                                document.getElementById('sh-lightbox-close').onclick = lbClose;
         document.getElementById('sh-lightbox-prev').onclick = function (e) { e.stopPropagation(); lbPrev(); };
         document.getElementById('sh-lightbox-next').onclick = function (e) { e.stopPropagation(); lbNext(); };
         lb.addEventListener('click', function (e) { if (e.target === lb) lbClose(); });
@@ -1320,6 +1317,6 @@
                 }
             });
         });
-                    });
+                            });
     </script>
 @endsection

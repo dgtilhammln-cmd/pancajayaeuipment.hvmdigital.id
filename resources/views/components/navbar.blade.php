@@ -21,7 +21,7 @@
         [
             'key' => 'wa',
             'show' => (\App\Models\Setting::get('social_show_wa', '1')) === '1',
-            'url' => \App\Models\Setting::get('social_wa') ?: ($waNav?->nomor_wa ?? \App\Models\Setting::get('company_whatsapp', '6282241162788')),
+            'url' => \App\Models\Setting::get('social_wa') ?: ($waNav?->nomor_wa ?? \App\Models\Setting::get('company_whatsapp', '6282134000565')),
             'type' => 'wa',
             'title' => 'WhatsApp',
         ],
@@ -1652,7 +1652,7 @@
                 <div class="nav-pill-box nav-pill-actions">
                     @if($headerCtaType === 'wa')
                         @php
-                            $waVal = $waNav ? $waNav->nomor_wa : (\App\Models\Setting::get('company_whatsapp') ?? '6282241162788');
+                            $waVal = $waNav ? $waNav->nomor_wa : (\App\Models\Setting::get('company_whatsapp') ?? '6282134000565');
                             $waNumber = preg_replace('/[^0-9]/', '', $waVal);
                             if (str_starts_with($waNumber, '0')) {
                                 $waNumber = '62' . substr($waNumber, 1);
