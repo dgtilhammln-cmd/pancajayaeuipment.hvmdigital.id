@@ -454,12 +454,20 @@
             width: 44px;
             height: 44px;
             border-radius: 12px;
-            background: var(--ars-blue-soft);
-            color: var(--ars-blue);
+            background: #ffffff;
+            border: 1px solid var(--ars-border);
             display: flex;
             align-items: center;
             justify-content: center;
+            overflow: hidden;
+            padding: 4px;
             flex-shrink: 0;
+        }
+
+        .ars-eeat-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
 
         .ars-eeat-desc {
@@ -632,6 +640,11 @@
             gap: 1.5rem;
         }
 
+        .ars-related-grid.is-four {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
         .ars-card {
             background: var(--ars-surface);
             border: 1px solid var(--ars-border-soft);
@@ -731,7 +744,8 @@
 
         /* ════ RESPONSIVE ════ */
         @media (max-width: 960px) {
-            .ars-related-grid {
+            .ars-related-grid,
+            .ars-related-grid.is-four {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 1.25rem;
             }
@@ -765,7 +779,8 @@
                 padding: 2.5rem 1rem;
             }
 
-            .ars-related-grid {
+            .ars-related-grid,
+            .ars-related-grid.is-four {
                 grid-template-columns: 1fr;
                 gap: 1rem;
             }
@@ -780,6 +795,7 @@
 
     @php
         $companyName = \App\Models\Setting::get('company_name', 'Panca Jaya Equipment');
+        $headerLogo = $settings['logo'] ?? \App\Models\Setting::get('logo');
         $shareUrl = urlencode(url()->current());
         $shareTitle = urlencode($article->title);
     @endphp
@@ -822,8 +838,8 @@
 
                 <div class="ars-author-bar">
                     <div class="ars-author-avatar">
-                        @if(!empty($settings['logo']))
-                            <img src="{{ asset('storage/' . $settings['logo']) }}" alt="{{ $companyName }}">
+                        @if(!empty($headerLogo))
+                            <img src="{{ asset('storage/' . $headerLogo) }}" alt="{{ $companyName }}">
                         @else
                             <span style="color:var(--ars-blue);font-weight:700;font-size:0.9rem;">PJE</span>
                         @endif
@@ -848,8 +864,9 @@
             @if(!empty($article->excerpt))
                 <div class="ars-tldr" data-aos="fade-up">
                     <div class="ars-tldr-head">
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/>
+                            <path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>
                         </svg>
                         Ringkasan Utama
                     </div>
@@ -857,9 +874,9 @@
                 </div>
             @endif
 
-            {{-- Table of Contents --}}
+            {{-- Table of Contents (collapsed by default) --}}
             @if($article->show_toc && count($article->toc) > 0)
-                <details class="ars-toc" open data-aos="fade-up">
+                <details class="ars-toc" data-aos="fade-up">
                     <summary class="ars-toc-summary">
                         <span>Daftar Isi</span>
                         <svg class="ars-toc-chevron" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
@@ -885,11 +902,7 @@
 
             {{-- Contextual Product CTA --}}
             <div class="ars-cta-card" data-aos="fade-up">
-                <span class="ars-pill">
-                    <span class="ars-pill-dot"></span>
-                    Konsultasi Peralatan Bengkel
-                </span>
-                <h2 class="ars-cta-title">Butuh Rekomendasi Alat Bengkel yang Tepat?</h2>
+                <h2 class="ars-cta-title" style="margin-top:0;">Butuh Rekomendasi Alat Bengkel yang Tepat?</h2>
                 <p class="ars-cta-desc">
                     Tim {{ $companyName }} siap membantu konsultasi pemilihan unit, spesifikasi daya, penawaran harga resmi, hingga pengiriman dan instalasi ke seluruh Indonesia.
                 </p>
@@ -912,10 +925,11 @@
             <div class="ars-eeat" data-aos="fade-up">
                 <div class="ars-eeat-top">
                     <div class="ars-eeat-icon">
-                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
-                            <circle cx="12" cy="7" r="4"/>
-                        </svg>
+                        @if(!empty($headerLogo))
+                            <img src="{{ asset('storage/' . $headerLogo) }}" alt="{{ $companyName }}">
+                        @else
+                            <span style="color:var(--ars-blue);font-weight:700;font-size:0.9rem;">PJE</span>
+                        @endif
                     </div>
                     <div>
                         <div style="font-size:0.72rem;font-weight:700;color:var(--ars-blue);text-transform:uppercase;letter-spacing:0.08em;">Ditulis &amp; Ditinjau Tim Teknis</div>
@@ -998,7 +1012,7 @@
                     </a>
                 </div>
 
-                <div class="ars-related-grid">
+                <div class="ars-related-grid is-four">
                     @foreach($relatedServices as $srv)
                         <a href="{{ route('products.show', $srv->slug) }}" class="ars-card" data-aos="fade-up">
                             <div class="ars-card-img is-square">
