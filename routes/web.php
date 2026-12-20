@@ -40,42 +40,24 @@ Route::middleware(['track.pageview'])->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
     Route::get('/about', [AboutController::class, 'index'])->name('about');
 
-    // 301 Redirects for consolidated duplicate/thin-content product slugs (Indonetwork migration)
-    $productSlugRedirects = [
-        'lift-perbaikan-sepeda-motor-motorcycle-lift-westco-6230152' => 'lift-perbaikan-sepeda-motor-motorcycle-lift-heshbon-hl10m-1356768',
-        'truck-tire-changer-kernel-alat-ganti-ban-truk-bus-4998195' => 'truck-tire-changer-kernel-alat-ganti-ban-truk-bus-4998175',
-        'air-operated-oil-suction-yamataka-alat-sedot-oli-mesin-3629130' => 'air-operated-oil-drain-suction-yamataka-alat-sedot-oli-mesin-3629185',
-        'daftar-peralatan-bengkel-otomotif-7153841' => 'jual-peralatan-bengkel-dan-otomotif-7118227',
-        'peralatan-bengkel-otomotif-komplit-7153844' => 'jual-peralatan-bengkel-dan-otomotif-7118227',
-        'harga-peralatan-bengkel-otomotif-7153848' => 'jual-peralatan-bengkel-dan-otomotif-7118227',
-        'peralatan-bengkel-otomotif-hand-tools-7153838' => 'peralatan-tangan-bengkel-otomotif-7153861',
-        'tire-changer-truck-heshon-ht300b-7409198' => 'truck-tire-changer-heshbon-ht300-alat-ganti-ban-truk-bus-1356821',
-    ];
-    foreach ($productSlugRedirects as $oldSlug => $targetSlug) {
-        Route::get('/product/' . $oldSlug, function () use ($targetSlug) {
-            return redirect()->route('products.show', $targetSlug, 301);
-        });
-        Route::get('/products/' . $oldSlug, function () use ($targetSlug) {
-            return redirect()->route('products.show', $targetSlug, 301);
-        });
-    }
-
-    // Products & Categories
-    Route::get('/product', [ServiceController::class, 'index'])->name('products');
+    // Products & Categories (Indonetwork-compatible canonical URLs)
+    Route::get('/products', [ServiceController::class, 'index'])->name('products');
+    Route::get('/product', [ServiceController::class, 'index'])->name('products.alt');
     Route::get('/api/products/search', [ServiceController::class, 'searchJson'])->name('api.products.search');
     Route::get('/k/{slug}', function ($slug) { return redirect()->route('products.category', $slug, 301); });
     Route::get('/product/{slug}', [ServiceController::class, 'show'])->name('products.show');
 
+    // Category page at /products/{slug} (200 OK, preserves Indonetwork ranking URLs)
+    Route::get('/products/{slug}', function ($slug) {
+        if (\App\Models\ServiceCategory::where('slug', $slug)->exists()) {
+            return app(ServiceController::class)->category($slug);
+        }
+        return redirect()->route('products.show', $slug, 301);
+    })->name('products.category');
+
     // Legacy redirects
     Route::get('/services', function () { return redirect()->route('products', [], 301); });
     Route::get('/services/{slug}', function ($slug) { return redirect()->route('products.show', $slug, 301); });
-    Route::get('/products', function () { return redirect()->route('products', [], 301); });
-    Route::get('/products/{slug}', function ($slug) {
-        if (\App\Models\ServiceCategory::where('slug', $slug)->exists()) {
-            return redirect()->route('products.category', $slug, 301);
-        }
-        return redirect()->route('products.show', $slug, 301);
-    });
 
     // Indonesian language route 301 redirects to eliminate 404s
     Route::get('/tentang-kami', function () { return redirect()->route('about', [], 301); });
@@ -450,9 +432,12 @@ Route::prefix('admin')->group(function () {
 Route::get('/mcp', [McpController::class, 'info'])->name('mcp.info');
 Route::post('/mcp', [McpController::class, 'handle'])->name('mcp.handle');
 
-// Category root-level slug (must stay at the very end so it never shadows static/admin routes)
+// Legacy root-level category slug redirect -> canonical /products/{slug}
 Route::middleware(['track.pageview'])->group(function () {
-    Route::get('/{slug}', [ServiceController::class, 'category'])
-        ->where('slug', '[a-z0-9\-]+')
-        ->name('products.category');
+    Route::get('/{slug}', function ($slug) {
+        if (\App\Models\ServiceCategory::where('slug', $slug)->exists()) {
+            return redirect()->route('products.category', $slug, 301);
+        }
+        abort(404);
+    })->where('slug', '[a-z0-9\-]+')->name('products.category.legacy');
 });

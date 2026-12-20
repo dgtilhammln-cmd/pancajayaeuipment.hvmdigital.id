@@ -244,6 +244,10 @@
               <div style="font-size:0.7rem;color:#94A3B8;margin-top:2px;font-weight:400;">{{ $lead->created_at->format('d/m/Y H:i:s') }}</div>
             </td>
             <td class="td-cell" style="font-size:.85rem;color:#334155;font-weight:600;white-space:nowrap;">
+              @php $mktName = \App\Models\WaSetting::findMarketingNameByNumber($lead->wa_number); @endphp
+              @if($mktName)
+                <div style="font-size:0.74rem;font-weight:700;color:#0084FF;margin-bottom:2px;">{{ $mktName }}</div>
+              @endif
               {{ $lead->wa_number ? ('+' . $lead->wa_number) : '-' }}
             </td>
           @elseif($currentType === 'popup')
@@ -256,6 +260,12 @@
             <td class="td-cell">
               <div style="font-size:.85rem;color:#334155;font-weight:600;white-space:nowrap;">{{ $lead->phone }}</div>
               @if($lead->email)<div style="font-size:.75rem;color:#3B82F6;margin-top:2px;">{{ $lead->email }}</div>@endif
+              @if($lead->wa_number)
+                @php $mktName = \App\Models\WaSetting::findMarketingNameByNumber($lead->wa_number); @endphp
+                <div style="font-size:.7rem;color:#0084FF;font-weight:600;margin-top:3px;">
+                  &rarr; {{ $mktName ? ($mktName . ' ') : '' }}(+{{ $lead->wa_number }})
+                </div>
+              @endif
             </td>
             <td class="td-cell" style="font-size:.85rem;color:#475569;max-width:160px;">
               <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;">{{ $lead->product ?: ($lead->message ?: '—') }}</span>

@@ -43,16 +43,16 @@
         height: 58px;
         border-radius: 50%;
         padding: 3px;
-        background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
+        background: linear-gradient(135deg, #0084FF 0%, #0066CC 100%);
         border: none;
         cursor: pointer;
-        box-shadow: 0 10px 26px rgba(22, 163, 74, 0.32);
+        box-shadow: 0 10px 26px rgba(0, 132, 255, 0.32);
         transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
         flex-shrink: 0;
     }
     .wa-float:hover .wa-float-avatar-btn {
         transform: scale(1.06);
-        box-shadow: 0 14px 34px rgba(22, 163, 74, 0.42);
+        box-shadow: 0 14px 34px rgba(0, 132, 255, 0.42);
     }
     .wa-float-avatar-inner {
         width: 100%;
@@ -76,7 +76,7 @@
         width: 14px;
         height: 14px;
         border-radius: 50%;
-        background: #16A34A;
+        background: #0084FF;
         border: 2.5px solid #FFFFFF;
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
     }

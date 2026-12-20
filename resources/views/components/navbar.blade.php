@@ -192,7 +192,7 @@
         .corp-header-wrapper {
             width: 100%;
             position: relative;
-            z-index: 998;
+            z-index: 9990;
             font-family: 'Montserrat', sans-serif;
             background: #ffffff;
         }
@@ -1442,14 +1442,21 @@
                     transform: translateY(-2px);
                 }
                 .pje-val-icon {
-                    width: 40px;
-                    height: 40px;
-                    border-radius: 12px;
-                    background: #EAF4FF;
+                    width: 44px;
+                    height: 44px;
+                    border-radius: 14px;
+                    background: linear-gradient(145deg, #EFF7FF 0%, #D6EAFF 100%);
                     color: #0084FF;
+                    border: 1px solid rgba(0, 132, 255, 0.16);
+                    box-shadow: 0 8px 18px rgba(0, 132, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
                     display: flex;
                     align-items: center;
                     justify-content: center;
+                    transition: transform 0.2s ease, box-shadow 0.2s ease;
+                }
+                .pje-val-item:hover .pje-val-icon {
+                    transform: translateY(-2px);
+                    box-shadow: 0 10px 22px rgba(0, 132, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95);
                 }
                 .pje-val-label {
                     font-size: 0.74rem;
@@ -1590,39 +1597,43 @@
                     </button>
                 </form>
 
-                {{-- Value Interaktif --}}
+                {{-- Value Interaktif (3D Single-Color Blue Icons) --}}
                 <div class="pje-search-values">
                     <a href="{{ route('contact') }}" class="pje-val-item">
                         <div class="pje-val-icon">
-                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
-                                <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                <rect x="1.5" y="4" width="14" height="12" rx="2.5" fill="rgba(0,132,255,0.22)" stroke="#0084FF" stroke-width="1.8"/>
+                                <path d="M15.5 8h4l3 3.5V16h-7V8z" fill="rgba(0,132,255,0.35)" stroke="#0084FF" stroke-width="1.8" stroke-linejoin="round"/>
+                                <circle cx="6" cy="18" r="2.2" fill="#0084FF"/>
+                                <circle cx="18" cy="18" r="2.2" fill="#0084FF"/>
                             </svg>
                         </div>
                         <span class="pje-val-label">Kirim Seluruh Indonesia</span>
                     </a>
                     <a href="{{ route('about') }}" class="pje-val-item">
-                        <div class="pje-val-icon" style="background:#ECFDF5;color:#10B981;">
-                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                                <polyline points="9 12 11 14 15 10"/>
+                        <div class="pje-val-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2.5l7.5 3.2v5.8c0 4.8-3.2 8.9-7.5 10.2C7.7 20.4 4.5 16.3 4.5 11.5V5.7L12 2.5z" fill="rgba(0,132,255,0.22)" stroke="#0084FF" stroke-width="1.8" stroke-linejoin="round"/>
+                                <path d="M9 12l2.1 2.1L15.5 9.8" stroke="#0084FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </div>
                         <span class="pje-val-label">Garansi &amp; Sparepart</span>
                     </a>
                     <button type="button" onclick="closePjeSearchModal(); if(typeof openOrderModal==='function'){openOrderModal('Konsultasi Instalasi & Training');} else {window.location='{{ route('contact') }}';}" class="pje-val-item" style="border:none;background:transparent;cursor:pointer;font-family:inherit;">
-                        <div class="pje-val-icon" style="background:#FFF7ED;color:#F97316;">
-                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+                        <div class="pje-val-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" fill="rgba(0,132,255,0.24)" stroke="#0084FF" stroke-width="1.8" stroke-linejoin="round"/>
                             </svg>
                         </div>
                         <span class="pje-val-label">Instalasi &amp; Training</span>
                     </button>
                     <a href="{{ route('products') }}" class="pje-val-item">
-                        <div class="pje-val-icon" style="background:#F5F3FF;color:#8B5CF6;">
-                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
-                                <rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+                        <div class="pje-val-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="3" width="7.5" height="7.5" rx="2" fill="rgba(0,132,255,0.28)" stroke="#0084FF" stroke-width="1.8"/>
+                                <rect x="13.5" y="3" width="7.5" height="7.5" rx="2" fill="rgba(0,132,255,0.14)" stroke="#0084FF" stroke-width="1.8"/>
+                                <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="rgba(0,132,255,0.28)" stroke="#0084FF" stroke-width="1.8"/>
+                                <rect x="3" y="13.5" width="7.5" height="7.5" rx="2" fill="rgba(0,132,255,0.14)" stroke="#0084FF" stroke-width="1.8"/>
                             </svg>
                         </div>
                         <span class="pje-val-label">Katalog Lengkap PJE</span>

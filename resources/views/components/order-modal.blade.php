@@ -26,16 +26,17 @@
     .modal-box-light {
         background: #ffffff;
         width: 100%;
-        max-width: 580px;
+        max-width: 600px;
         max-height: 90vh;
-        border-radius: 0;
-        box-shadow: 0 24px 50px rgba(15, 23, 42, 0.25);
+        border-radius: 22px;
+        border: 1px solid #EEF2F6;
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
         display: flex;
         flex-direction: column;
         position: relative;
         overflow: hidden;
-        transform: translateY(20px) scale(0.95);
-        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        transform: translateY(20px) scale(0.96);
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         font-family: 'Montserrat', sans-serif;
     }
 
@@ -44,9 +45,9 @@
     }
 
     .order-modal-header {
-        padding: 2rem 2.5rem 1.5rem;
-        background: #F8FAFC;
-        border-bottom: 1px solid #E2E8F0;
+        padding: 1.5rem 1.75rem 1.25rem;
+        background: #ffffff;
+        border-bottom: 1px solid #EEF2F6;
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
@@ -55,15 +56,36 @@
         flex-shrink: 0;
     }
 
+    .order-modal-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        background: #EAF4FF;
+        color: #0F172A;
+        border: 1px solid rgba(0, 132, 255, 0.18);
+        border-radius: 9999px;
+        padding: 0.25rem 0.75rem;
+        font-size: 0.72rem;
+        font-weight: 600;
+        margin-bottom: 0.55rem;
+    }
+
+    .order-modal-pill-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #0084FF;
+    }
+
     .order-modal-body {
-        padding: 1.75rem 2.5rem 2.5rem;
+        padding: 1.4rem 1.75rem 1.75rem;
         overflow-y: auto;
         flex: 1 1 auto;
         min-height: 0;
         -webkit-overflow-scrolling: touch;
         display: flex;
         flex-direction: column;
-        gap: 1.25rem;
+        gap: 1.05rem;
     }
 
     .order-modal-body::-webkit-scrollbar {
@@ -72,7 +94,7 @@
 
     .order-modal-body::-webkit-scrollbar-thumb {
         background: #CBD5E1;
-        border-radius: 0;
+        border-radius: 9999px;
     }
 
     .modal-close-btn {
@@ -81,11 +103,12 @@
         color: #64748B;
         width: 36px;
         height: 36px;
-        border-radius: 0;
+        border-radius: 50%;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
+        flex-shrink: 0;
         transition: all 0.2s;
     }
 
@@ -97,83 +120,111 @@
 
     .light-input {
         width: 100%;
-        background: #ffffff;
-        border: 1.5px solid #CBD5E1;
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
         color: #0F172A;
-        font-size: 0.9375rem;
-        border-radius: 0;
+        font-size: 0.875rem;
+        border-radius: 14px;
         outline: none;
-        padding: 0.875rem 1rem;
+        padding: 0.78rem 1rem;
         transition: all 0.2s;
         font-family: 'Montserrat', sans-serif;
     }
 
     .light-input:focus {
-        border-color: #0084ff;
-        box-shadow: 0 0 0 3px rgba(0, 132, 255, 0.12);
+        background: #ffffff;
+        border-color: #0084FF;
+        box-shadow: 0 0 0 3px rgba(0, 132, 255, 0.14);
     }
 
     .light-label {
-        font-size: 0.8125rem;
+        font-size: 0.78rem;
         font-weight: 600;
-        color: #1E293B;
-        margin-bottom: 0.5rem;
+        color: #0F172A;
+        margin-bottom: 0.4rem;
         display: block;
     }
 
+    .order-quick-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-bottom: 0.55rem;
+    }
+
+    .order-chip-btn {
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        border-radius: 9999px;
+        padding: 0.3rem 0.72rem;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #475569;
+        font-family: 'Montserrat', sans-serif;
+        cursor: pointer;
+        transition: all 0.18s;
+    }
+
+    .order-chip-btn:hover,
+    .order-chip-btn.is-selected {
+        background: #EAF4FF;
+        border-color: #0084FF;
+        color: #0084FF;
+    }
+
     .order-submit-btn-light {
-        background: #0F172A;
+        background: #0084FF;
         color: #fff;
         width: 100%;
-        padding: 1.125rem;
+        padding: 0.95rem 1.25rem;
         border: none;
-        font-size: 0.95rem;
-        font-weight: 700;
-        border-radius: 0;
+        font-size: 0.9rem;
+        font-weight: 600;
+        font-family: 'Montserrat', sans-serif;
+        border-radius: 9999px;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 0.75rem;
-        transition: all 0.3s;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+        gap: 0.6rem;
+        transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        box-shadow: 0 8px 22px rgba(0, 132, 255, 0.26);
     }
 
     .order-submit-btn-light:hover {
-        background: #1E293B;
+        background: #006CE0;
         transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.3);
+        box-shadow: 0 12px 28px rgba(0, 132, 255, 0.34);
     }
 
     @media(max-width: 600px) {
         #order-modal-overlay {
             align-items: center;
-            padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)) 12px;
+            padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)) 10px;
         }
 
         .modal-box-light {
-            border-radius: 0;
-            max-height: 86vh;
-            max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-            transform: translateY(20px);
+            border-radius: 20px;
+            max-height: 90vh;
+            max-height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
         }
 
         .order-modal-header {
-            padding: 1rem 1.25rem;
+            padding: 1.15rem 1.15rem 0.95rem;
         }
 
         .order-modal-body {
-            padding: 1rem 1.25rem 1.25rem;
-            gap: 0.9rem;
+            padding: 1rem 1.15rem 1.25rem;
+            gap: 0.85rem;
         }
 
         .light-input {
-            padding: 0.75rem 0.875rem;
+            padding: 0.72rem 0.9rem;
             font-size: 16px;
         }
 
         .order-submit-btn-light {
-            padding: 0.95rem 1rem;
+            padding: 0.9rem 1rem;
         }
     }
 </style>
@@ -184,14 +235,17 @@
         {{-- Header --}}
         <div class="order-modal-header">
             <div>
+                <span class="order-modal-pill">
+                    <span class="order-modal-pill-dot"></span>
+                    WhatsApp Marketing PJE
+                </span>
                 <h2 id="modal-title"
-                    style="font-size:1.5rem;font-weight:700;color:#0F172A;margin:0 0 0.25rem;letter-spacing:-0.02em;">
-                    Konsultasi & Order</h2>
-                <p style="font-size:0.875rem;font-weight:400;color:#64748B;margin:0;">Tim ahli kami akan segera membalas
-                    via WhatsApp.</p>
+                    style="font-size:1.35rem;font-weight:600;color:#0F172A;margin:0 0 0.2rem;letter-spacing:-0.02em;">
+                    Konsultasi &amp; Order</h2>
+                <p style="font-size:0.84rem;font-weight:400;color:#64748B;margin:0;">Terhubung otomatis ke tim marketing kami via WhatsApp.</p>
             </div>
-            <button class="modal-close-btn" onclick="closeOrderModal()" aria-label="Tutup">
-                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <button type="button" class="modal-close-btn" onclick="closeOrderModal()" aria-label="Tutup">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path d="M18 6L6 18M6 6l12 12" />
                 </svg>
             </button>
@@ -244,13 +298,20 @@
             <div>
                 <label class="light-label" for="order-message">Pesan / Kebutuhan <span
                         style="color:#0084ff;">*</span></label>
+                <div class="order-quick-chips">
+                    <button type="button" class="order-chip-btn" onclick="selectOrderTopic(this, 'Two Post Lift')">Two Post Lift</button>
+                    <button type="button" class="order-chip-btn" onclick="selectOrderTopic(this, 'Spooring 3D')">Spooring 3D</button>
+                    <button type="button" class="order-chip-btn" onclick="selectOrderTopic(this, 'Tyre Changer')">Tyre Changer</button>
+                    <button type="button" class="order-chip-btn" onclick="selectOrderTopic(this, 'Air Compressor')">Kompresor</button>
+                    <button type="button" class="order-chip-btn" onclick="selectOrderTopic(this, 'Paket Alat Bengkel Lengkap')">Paket Bengkel</button>
+                </div>
                 <textarea class="light-input" id="order-message" name="message" rows="3" required
-                    placeholder="Contoh: Saya membutuhkan penawaran Two Post Lift / Tyre Changer / Spooring 3D..." style="resize:vertical;min-height:90px;border-radius:0;"></textarea>
+                    placeholder="Contoh: Saya membutuhkan penawaran Two Post Lift / Tyre Changer / Spooring 3D..." style="resize:vertical;min-height:88px;"></textarea>
             </div>
 
             {{-- Error --}}
             <div id="order-error"
-                style="display:none;background:#FEF2F2;border:1px solid #93c5fd;color:#0084ff;font-size:0.875rem;padding:0.875rem 1rem;border-radius:0;">
+                style="display:none;background:#FEF2F2;border:1px solid #FECACA;color:#DC2626;font-size:0.84rem;padding:0.78rem 1rem;border-radius:14px;">
             </div>
 
             {{-- Submit --}}
@@ -438,6 +499,16 @@
             setTimeout(() => document.getElementById('order-name')?.focus(), 300);
         }
     }
+    function selectOrderTopic(btn, topic) {
+        const msgEl = document.getElementById('order-message');
+        document.querySelectorAll('.order-chip-btn').forEach(b => b.classList.remove('is-selected'));
+        btn.classList.add('is-selected');
+        if (msgEl) {
+            msgEl.value = 'Halo Panca Jaya Equipment, saya membutuhkan informasi harga & spesifikasi untuk ' + topic + '.';
+            msgEl.focus();
+        }
+    }
+
     function closeOrderModal() {
         document.getElementById('order-modal-overlay').classList.remove('active');
         document.body.style.overflow = '';

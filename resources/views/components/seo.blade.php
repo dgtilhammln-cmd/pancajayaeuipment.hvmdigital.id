@@ -190,9 +190,18 @@
                 ? asset('storage/' . ltrim($service->image, '/'))
                 : $service->image_url);
     }
-    if (empty($rawOg)) {
-        // High quality 1200x630 workshop equipment hero banner fallback
-        $rawOg = $appUrl . '/images/og-default.jpg';
+    // If controller fell back to square logo or empty, use landscape hero image for og:image
+    $normalizedRawOg = $rawOg ? preg_replace('#^https?://[^/]+#', $appUrl, $rawOg) : null;
+    if (empty($rawOg) || $normalizedRawOg === $logoUrl) {
+        $defaultOgPath = \App\Models\Setting::get('og_image_default');
+        if (!empty($defaultOgPath)) {
+            $rawOg = $appUrl . '/storage/' . ltrim($defaultOgPath, '/');
+        } else {
+            $heroSlideImg = \App\Models\HeroSlide::active()->ordered()->value('image');
+            $rawOg = !empty($heroSlideImg)
+                ? $appUrl . '/storage/' . ltrim($heroSlideImg, '/')
+                : $appUrl . '/images/hero-workshop-pje.jpg';
+        }
     }
 
     $ogImage          = preg_match('#^https?://#', $rawOg)

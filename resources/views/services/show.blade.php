@@ -400,14 +400,12 @@
         }
 
         .sh-tab-panel {
-            display: block;
+            display: none;
             padding: 1.5rem 1.75rem;
-            border-bottom: 1px solid #f1f5f9;
-            scroll-margin-top: 90px;
         }
 
-        .sh-tab-panel:last-child {
-            border-bottom: none;
+        .sh-tab-panel.is-active {
+            display: block;
         }
 
         .sh-panel-h2 {
@@ -1161,7 +1159,8 @@
                         @foreach($supportingArticles as $art)
                             <a href="{{ route('articles.show', $art->slug) }}" class="sh-art-card">
                                 @if($art->image)
-                                    <img src="{{ asset('storage/' . $art->image) }}" alt="{{ $art->title }}" width="400" height="225" loading="lazy">
+                                    <img src="{{ asset('storage/' . $art->image) }}" alt="{{ $art->title }}" width="400" height="225"
+                                        loading="lazy">
                                 @else
                                     <div
                                         style="width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#eaf4ff,#dbeafe);display:flex;align-items:center;justify-content:center;color:#0084ff;">
@@ -1217,8 +1216,9 @@
     <script defer src="{{ asset('vendor/swiper/swiper-bundle.min.js') }}"></script>
     <script>
         document.addEventListener('DOMContentLoaded', functio               n() {
-            // Tabs quick-navigation (keeps all panels visible for SEO/AEO crawlers)
+            // Tabs switching
             var tabBtns = document.querySelectorAll('.sh-tab-btn');
+            var tabPanels = document.querySelectorAll('.sh-tab-panel');
             tabBtns.forEach(function (btn) {
                 btn.addEventListener('click', function () {
                     var target = btn.getAttribute('data-tab');
@@ -1227,10 +1227,9 @@
                         b.classList.toggle('is-active', active);
                         b.setAttribute('aria-selected', active ? 'true' : 'false');
                     });
-                    var targetPanel = document.getElementById('sh-panel-' + target);
-                    if (targetPanel) {
-                        targetPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
+                    tabPanels.forEach(function (p) {
+                        p.classList.toggle('is-active', p.id === 'sh-panel-' + target);
+                    });
                 });
             });
 
@@ -1258,65 +1257,65 @@
                 if(mainEl) mainSwiper = new Swiper('#sh-swiper-main', { spaceBetween: 0 });
             }
 
-                                // Lightbox
-                                var lb = document.getElementById('sh-lightbox');
-            var lbImg = document.getElementById('sh-lightbox-img');
-            var lbCounter = document.getElementById('sh-lightbox-counter');
-            var lbIdx = 0;
+                                                                    // Lightbox
+                                                                    var lb = document.getElementById(                    'sh-ligh                tbox');
+                    var lbImg = document.getElementById('sh-lightbox-img');
+                    var lbCounter = document.getElementById('sh-lightbox-counter');
+                    var lbIdx = 0;
 
-            function lbOpen(idx) {
-            lbIdx = idx;
-            lbImg.src = imgs[lbIdx];
-            lbCounter.textContent = (lbIdx + 1) + ' / ' + imgs.length;
-            lb.classList.add('open');
-            document.body.style.overflow = 'hidden';
-        }
-                                function lbClose() {
-                lb.classList.remove('open');
-                lbImg.src = '';
-                document.body.style.overflow = '';
-            }
-                                function lbNext() {
-                lbIdx = (lbIdx + 1) % imgs.length;
-                lbImg.src = imgs[lbIdx];
-                lbCounter.textContent = (lbIdx + 1) + ' / ' + imgs.length;
-            }
-                                function lbPrev() {
-                lbIdx = (lbIdx - 1 + imgs.length) % imgs.length;
-                lbImg.src = imgs[lbIdx];
-                lbCounter.textContent = (lbIdx + 1) + ' / ' + imgs.length;
-            }
+                    function lbOpen(idx) {
+                    lbIdx = idx;
+                    lbImg.src = imgs[lbIdx];
+                    lbCounter.textContent = (lbIdx + 1) + ' / ' + imgs.length;
+                    lb.classList.add('open');
+                    document.body.style.overflow = 'hidden';
+                }
+                                                                    function lbClose() {
+                        lb.classList.remove('open');
+                        lbImg.src = '';
+                        document.body.style.overflow = '';
+                    }
+                                                                    function lbNext() {
+                        lbIdx = (lbIdx + 1) % imgs.length;
+                        lbImg.src = imgs[lbIdx];
+                        lbCounter.textContent = (lbIdx + 1) + ' / ' + imgs.length;
+                    }
+                                                                    function lbPrev() {
+                        lbIdx = (lbIdx - 1 + imgs.length) % imgs.length;
+                        lbImg.src = imgs[lbIdx];
+                        lbCounter.textContent = (lbIdx + 1) + ' / ' + imgs.length;
+                    }
 
-                                document.getElementById('sh-lightbox-close').onclick = lbClose;
-        document.getElementById('sh-lightbox-prev').onclick = function (e) { e.stopPropagation(); lbPrev(); };
-        document.getElementById('sh-lightbox-next').onclick = function (e) { e.stopPropagation(); lbNext(); };
-        lb.addEventListener('click', function (e) { if (e.target === lb) lbClose(); });
-        document.addEventListener('keydown', function (e) {
-            if (!lb.classList.contains('open')) return;
-            if (e.key === 'Escape') lbClose();
-            if (e.key === 'ArrowRight') lbNext();
-            if (e.key === 'ArrowLeft') lbPrev();
-        });
+                                                                    document.getElementById('sh-lightbox-close').onclick = lbClose;
+                document.getElementById('sh-lightbox-prev').onclick = function (e) { e.stopPropagation(); lbPrev(); };
+                document.getElementById('sh-lightbox-next').onclick = function (e) { e.stopPropagation(); lbNext(); };
+                lb.addEventListener('click', function (e) { if (e.target === lb) lbClose(); });
+                document.addEventListener('keydown', function (e) {
+                    if (!lb.classList.contains('open')) return;
+                    if (e.key === 'Escape') lbClose();
+                    if (e.key === 'ArrowRight') lbNext();
+                    if (e.key === 'ArrowLeft') lbPrev();
+                });
 
-        var mainEl2 = document.getElementById('sh-swiper-main');
-        if (mainEl2 && imgs.length > 0) {
-            mainEl2.addEventListener('click', function () {
-                var active = mainSwiper ? mainSwiper.activeIndex : 0;
-                lbOpen(active);
-            });
-        }
-
-        // Single-open FAQ accordion
-        var faqItems = document.querySelectorAll('.sh-faq-item');
-        faqItems.forEach(function (item) {
-            item.addEventListener('toggle', function () {
-                if (item.open) {
-                    faqItems.forEach(function (other) {
-                        if (other !== item && other.open) other.removeAttribute('open');
+                var mainEl2 = document.getElementById('sh-swiper-main');
+                if (mainEl2 && imgs.length > 0) {
+                    mainEl2.addEventListener('click', function () {
+                        var active = mainSwiper ? mainSwiper.activeIndex : 0;
+                        lbOpen(active);
                     });
                 }
-            });
-        });
+
+                // Single-open FAQ accordion
+                var faqItems = document.querySelectorAll('.sh-faq-item');
+                faqItems.forEach(function (item) {
+                    item.addEventListener('toggle', function () {
+                        if (item.open) {
+                            faqItems.forEach(function (other) {
+                                if (other !== item && other.open) other.removeAttribute('open');
                             });
-    </script>
+                        }
+                    });
+                });
+                                                                });
+            </script>
 @endsection

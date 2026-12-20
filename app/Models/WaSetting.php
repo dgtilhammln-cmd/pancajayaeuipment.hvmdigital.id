@@ -37,14 +37,74 @@ class WaSetting extends Model
             ?? static::firstOrCreate(
                 ['is_primary' => true],
                 [
-                    'label'          => 'CS Utama',
-                    'nomor_wa'       => '082241162788',
+                    'label'          => 'Pak Yulius (Marketing)',
+                    'nomor_wa'       => '082134000565',
                     'template_pesan' => 'Halo admin, saya ingin bertanya tentang [produk]',
                     'is_active'      => true,
                     'is_primary'     => true,
                     'order'          => 1
                 ]
             );
+    }
+
+    /**
+     * Atomic round-robin rotation across all active marketing WA numbers
+     * User 1 -> No 1, User 2 -> No 2, User 3 -> No 1, dst.
+     */
+    public static function nextInRotation(): ?static
+    {
+        $active = static::active()->ordered()->get();
+        if ($active->isEmpty()) {
+            return static::primary();
+        }
+        if ($active->count() === 1) {
+            return $active->first();
+        }
+
+        return \Illuminate\Support\Facades\DB::transaction(function () use ($active) {
+            $row = Setting::where('key', 'wa_rotation_index')->lockForUpdate()->first();
+            $currentIdx = $row ? (int) $row->value : 0;
+            $selected = $active[$currentIdx % $active->count()];
+            $nextIdx = ($currentIdx + 1) % $active->count();
+
+            if ($row) {
+                $row->update(['value' => (string) $nextIdx]);
+            } else {
+                Setting::create([
+                    'key'   => 'wa_rotation_index',
+                    'value' => (string) $nextIdx,
+                    'type'  => 'text',
+                    'group' => 'wa',
+                ]);
+            }
+
+            return $selected;
+        });
+    }
+
+    /**
+     * Resolve marketing label by normalized 628... WA number
+     */
+    public static function findMarketingNameByNumber(?string $waNumber): ?string
+    {
+        if (empty($waNumber)) {
+            return null;
+        }
+        $target = preg_replace('/[^0-9]/', '', $waNumber);
+        if (str_starts_with($target, '0')) {
+            $target = '62' . substr($target, 1);
+        }
+
+        foreach (static::ordered()->get() as $wa) {
+            $num = preg_replace('/[^0-9]/', '', (string) $wa->nomor_wa);
+            if (str_starts_with($num, '0')) {
+                $num = '62' . substr($num, 1);
+            }
+            if ($num === $target) {
+                return $wa->label;
+            }
+        }
+        return null;
     }
 
     /**

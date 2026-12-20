@@ -29,8 +29,8 @@ class LeadController extends Controller
             'message.required'  => 'Pesan / kebutuhan wajib diisi.',
         ]);
 
-        // Get primary WA
-        $wa = WaSetting::primary();
+        // Get next marketing WA in atomic round-robin rotation
+        $wa = WaSetting::nextInRotation();
 
         // Build WA message
         $comp   = \App\Models\Setting::get('company_name', 'Panca Jaya Equipment') ?: 'Panca Jaya Equipment';
@@ -54,6 +54,8 @@ class LeadController extends Controller
             $waUrl = 'https://wa.me/' . $nomor . '?text=' . urlencode($msg);
         }
 
+        $marketingName = $wa?->label ?: 'CS Utama';
+
         // Save lead
         $lead = Lead::create(array_merge($validated, [
             'source'       => $request->input('source', 'Website'),
@@ -61,6 +63,7 @@ class LeadController extends Controller
             'ip_address'   => $request->ip(),
             'device_type'  => \App\Models\AnalyticsEvent::detectDevice($request->userAgent() ?? ''),
             'wa_number'    => $nomor,
+            'notes'        => 'Marketing: ' . $marketingName . ($nomor ? ' (+' . $nomor . ')' : ''),
             'utm_source'   => $request->session()->get('utm_source'),
             'utm_medium'   => $request->session()->get('utm_medium'),
             'utm_campaign' => $request->session()->get('utm_campaign'),
@@ -70,18 +73,20 @@ class LeadController extends Controller
 
         // Track analytics
         AnalyticsEvent::record('lead', $request->header('Referer'), [
-            'page_title' => 'Request Order - ' . $validated['name'],
+            'page_title' => 'Request Order - ' . $validated['name'] . ' (' . $marketingName . ')',
         ]);
 
         if (!empty($validated['latitude']) && !empty($validated['longitude']) && !empty($validated['location'])) {
             AnalyticsEvent::updateGpsLocation($validated['location']);
         }
 
-        // Return WA redirect URL to frontend
+        // Return WA redirect URL + assigned marketing info to frontend
         return response()->json([
-            'success' => true,
-            'wa_url'  => $waUrl,
-            'lead_id' => $lead->id,
+            'success'        => true,
+            'wa_url'         => $waUrl,
+            'lead_id'        => $lead->id,
+            'marketing_name' => $marketingName,
+            'wa_number'      => $nomor,
         ]);
     }
 
@@ -90,8 +95,8 @@ class LeadController extends Controller
      */
     public function waRedirect(Request $request)
     {
-        // 1. Get primary WA setting
-        $wa = WaSetting::primary();
+        // 1. Get next marketing WA in atomic round-robin rotation
+        $wa = WaSetting::nextInRotation();
         $nomor = null;
         if ($wa && $wa->nomor_wa) {
             $nomor = preg_replace('/[^0-9]/', '', $wa->nomor_wa);
@@ -114,7 +119,7 @@ class LeadController extends Controller
         // 4. Build WA Template Message
         $comp = \App\Models\Setting::get('company_name', config('app.name', 'Panca Jaya Equipment')) ?: 'Panca Jaya Equipment';
         $domain = $request->getHost();
-        $defaultTpl = "Halo {$comp} | {$domain}, saya tertarik dengan layanan pemeliharaan transformator dan kelistrikan. (Kode Referensi: {code}, Halaman: {page})";
+        $defaultTpl = "Halo {$comp} | {$domain}, saya ingin berkonsultasi mengenai peralatan bengkel otomotif. (Kode Referensi: {code}, Halaman: {page})";
         $rawTpl = \App\Models\Setting::get('wa_template_text', $defaultTpl);
         if (empty(trim($rawTpl))) {
             $rawTpl = $defaultTpl;
@@ -140,6 +145,7 @@ class LeadController extends Controller
             'ip_address'  => $request->ip(),
             'device_type' => AnalyticsEvent::detectDevice($request->userAgent() ?? ''),
             'wa_number'   => $nomor,
+            'notes'       => 'Marketing: ' . ($wa?->label ?: 'CS Utama') . ($nomor ? ' (+' . $nomor . ')' : ''),
             'status'      => 'new',
             'utm_source'  => $request->session()->get('utm_source'),
             'utm_medium'  => $request->session()->get('utm_medium'),
