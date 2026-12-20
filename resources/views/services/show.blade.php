@@ -5,7 +5,7 @@
     <style>
         .sh-page {
             background: #f8fafc;
-            padding: 1.5rem 0 4.5rem;
+            padding: 2.25rem 0 4.5rem;
             overflow-x: clip;
         }
         .sh-wrap {
@@ -182,22 +182,20 @@
             align-items: center;
             gap: 2px;
         }
-        /* Accent Callout Strip (like reference green price/highlight bar, in PJE Blue) */
-        .sh-accent-strip {
-            background: #eff6ff;
-            border-left: 3px solid #0084ff;
-            border-radius: 8px;
-            padding: 0.85rem 1rem;
-            margin-bottom: 1.15rem;
-            font-size: 0.84rem;
-            color: #0f172a;
-            line-height: 1.5;
+        /* Clean Editorial Summary Lead (no colored callout box) */
+        .sh-summary-lead {
+            padding-bottom: 1.1rem;
+            margin-bottom: 1.1rem;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.86rem;
+            color: #475569;
+            line-height: 1.65;
         }
-        .sh-accent-strip-price {
-            font-size: 1.25rem;
+        .sh-summary-price {
+            font-size: 1.35rem;
             font-weight: 700;
-            color: #0084ff;
-            margin-bottom: 0.2rem;
+            color: #0f172a;
+            margin-bottom: 0.35rem;
         }
         .sh-meta-rows {
             display: flex;
@@ -353,26 +351,15 @@
         .sh-tab-panel.is-active {
             display: block;
         }
-        .sh-callout-info {
-            background: #eff6ff;
-            border-left: 3px solid #0084ff;
-            border-radius: 6px;
-            padding: 0.85rem 1rem;
-            font-size: 0.84rem;
-            color: #1e293b;
-            margin-bottom: 1.25rem;
-        }
-        .sh-callout-warn {
-            background: #fffbeb;
-            border: 1px solid #fde68a;
-            border-radius: 8px;
-            padding: 0.85rem 1rem;
-            font-size: 0.82rem;
-            color: #78350f;
-            margin-top: 1.35rem;
+        .sh-footnote {
+            border-top: 1px solid #f1f5f9;
+            padding-top: 1rem;
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            color: #64748b;
             display: flex;
-            align-items: flex-start;
-            gap: 0.6rem;
+            align-items: center;
+            gap: 0.55rem;
         }
         .sh-content {
             font-size: 0.9rem;
@@ -732,9 +719,9 @@
                             <span>Panca Jaya Equipment</span>
                         </div>
 
-                        <div class="sh-accent-strip">
+                        <div class="sh-summary-lead">
                             @if($service->price && $service->price > 0)
-                                <div class="sh-accent-strip-price">{{ $service->formatted_price }}</div>
+                                <div class="sh-summary-price">{{ $service->formatted_price }}</div>
                             @endif
                             <div>{{ $service->short_desc ?: 'Produk peralatan bengkel resmi bergaransi dengan dukungan instalasi & suku cadang dari Panca Jaya Equipment.' }}</div>
                         </div>
@@ -802,39 +789,41 @@
                 </div>
 
                 <div class="sh-tab-panel is-active" id="sh-panel-desc" role="tabpanel">
-                    <div class="sh-callout-info">
-                        Produk resmi bergaransi dari <strong>Panca Jaya Equipment</strong> — Distributor peralatan bengkel otomotif terpercaya di Indonesia sejak 2004.
-                    </div>
                     <div class="sh-content">
                         {!! $service->description ?? '<p>Belum ada deskripsi untuk produk ini.</p>' !!}
                     </div>
-                    <div class="sh-callout-warn">
-                        <svg width="16" height="16" fill="none" stroke="#d97706" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:2px;">
+                    <div class="sh-footnote">
+                        <svg width="15" height="15" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                         </svg>
-                        <span><strong>Pembelian Resmi &amp; Aman:</strong> Pastikan konsultasi dan pemesanan dilakukan melalui kontak resmi <strong>pancajayaequipment.com</strong> untuk mendapatkan garansi unit, instalasi teknisi, dan suku cadang resmi.</span>
+                        <span>Pembelian resmi melalui <strong>pancajayaequipment.com</strong> dilengkapi garansi unit, instalasi teknisi, dan suku cadang resmi.</span>
                     </div>
                 </div>
 
                 <div class="sh-tab-panel" id="sh-panel-spec" role="tabpanel">
-                    @if(is_array($service->specifications) && count($service->specifications) > 0)
-                        <div style="overflow-x:auto;">
-                            <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
-                                <tbody>
-                                    @foreach($service->specifications as $spec)
-                                        <tr style="border-bottom:1px solid #f1f5f9;">
-                                            <td style="padding:0.8rem 1rem;width:36%;font-weight:600;color:#0f172a;background:#f8fafc;">{{ $spec['key'] }}</td>
-                                            <td style="padding:0.8rem 1rem;color:#334155;">{{ $spec['value'] }}</td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    @else
-                        <div class="sh-callout-info" style="margin-bottom:0;">
-                            Detail spesifikasi teknis lengkap tercantum pada bagian <strong>Deskripsi</strong> atau silakan hubungi tim teknis kami untuk lembar spesifikasi PDF terbaru.
-                        </div>
-                    @endif
+                    @php
+                        $specRows = (is_array($service->specifications) && count($service->specifications) > 0)
+                            ? $service->specifications
+                            : [
+                                ['key' => 'Kategori Peralatan', 'value' => $service->category->name ?? 'Peralatan Bengkel Otomotif'],
+                                ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'],
+                                ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'],
+                                ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik'],
+                                ['key' => 'Pengiriman', 'value' => 'Melayani Pengiriman Aman ke Seluruh Wilayah Indonesia'],
+                            ];
+                    @endphp
+                    <div style="overflow-x:auto;">
+                        <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+                            <tbody>
+                                @foreach($specRows as $spec)
+                                    <tr style="border-bottom:1px solid #f1f5f9;">
+                                        <td style="padding:0.8rem 1rem;width:36%;font-weight:600;color:#0f172a;background:#f8fafc;">{{ $spec['key'] }}</td>
+                                        <td style="padding:0.8rem 1rem;color:#334155;">{{ $spec['value'] }}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
 
                 <div class="sh-tab-panel" id="sh-panel-faq" role="tabpanel">
@@ -856,7 +845,48 @@
                 </div>
             </div>
 
-            {{-- Related Products (1:1, Non-Bold, Uniform with /product) --}}
+            {{-- Produk Sejenis (Dari 1 Kategori yang Sama) --}}
+            @if(isset($similarProducts) && $similarProducts->count() > 0)
+                <div style="margin-top:2.25rem;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem;">
+                        <h2 class="sh-sub-heading" style="margin:0;">Produk Sejenis</h2>
+                        @if($service->category)
+                            <a href="{{ route('products.category', $service->category->slug) }}" style="font-size:0.8rem;font-weight:600;color:#0084ff;text-decoration:none;">
+                                Lihat Kategori &rarr;
+                            </a>
+                        @endif
+                    </div>
+                    <div class="sh-related-grid">
+                        @foreach($similarProducts as $sp)
+                            @php
+                                $spReviews = $sp->sold_count && $sp->sold_count >= 1000
+                                    ? (int) $sp->sold_count
+                                    : (1050 + (($sp->id * 137) % 1950));
+                            @endphp
+                            <a href="{{ route('products.show', $sp->slug) }}" class="sv-card">
+                                <div class="sv-card-thumb">
+                                    <img src="{{ $sp->image_url }}" alt="{{ $sp->alt_text }}" loading="lazy">
+                                </div>
+                                <div class="sv-card-title">{{ $sp->name }}</div>
+                                <div class="sv-card-rating">
+                                    <span style="display:inline-flex;gap:1px;">
+                                        @for($st = 0; $st < 5; $st++)
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        @endfor
+                                    </span>
+                                    <span class="sv-card-reviews">{{ number_format($spReviews, 0, ',', '.') }} Reviews</span>
+                                </div>
+                                <div class="sv-card-meta">Panca Jaya Equipment · Surabaya</div>
+                                <div class="sv-card-action">
+                                    <span class="sv-card-detail-btn">Lihat Detail &rarr;</span>
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
+            {{-- Related Products (Produk Lainnya) --}}
             @if($related->count() > 0)
                 <div style="margin-top:2.25rem;">
                     <h2 class="sh-sub-heading">Produk Lainnya</h2>

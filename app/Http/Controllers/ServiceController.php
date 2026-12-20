@@ -162,7 +162,32 @@ class ServiceController extends Controller
         $service      = Service::where('slug', $slug)->where('is_active', true)->firstOrFail();
         $settings     = Setting::getAllAsArray();
         $wa           = WaSetting::primary();
-        $related      = Service::active()->ordered()->where('id', '!=', $service->id)->limit(4)->get();
+
+        // Produk Sejenis: dari 1 kategori yang sama
+        $similarProducts = collect();
+        if ($service->service_category_id) {
+            $similarProducts = Service::active()->catalog()->ordered()
+                ->where('service_category_id', $service->service_category_id)
+                ->where('id', '!=', $service->id)
+                ->limit(4)
+                ->get();
+            if ($similarProducts->count() === 0) {
+                $similarProducts = Service::active()->ordered()
+                    ->where('service_category_id', $service->service_category_id)
+                    ->where('id', '!=', $service->id)
+                    ->limit(4)
+                    ->get();
+            }
+        }
+
+        $excludeIds = $similarProducts->pluck('id')->push($service->id)->all();
+        $related    = Service::active()->catalog()->ordered()
+            ->whereNotIn('id', $excludeIds)
+            ->limit(4)
+            ->get();
+        if ($related->count() === 0) {
+            $related = Service::active()->ordered()->whereNotIn('id', $excludeIds)->limit(4)->get();
+        }
         $testimonials = Testimonial::active()->ordered()->get()->unique('name');
 
         $rawServiceImg = !empty($service->og_image) ? $service->og_image : $service->image;
@@ -180,7 +205,7 @@ class ServiceController extends Controller
             $appUrl = request()->getSchemeAndHttpHost();
         }
 
-        $serviceTitle = !empty(trim($service->meta_title ?? '')) ? trim($service->meta_title) : ($service->name . ' | Jasa Maintenance Trafo ' . $comp);
+        $serviceTitle = !empty(trim($service->meta_title ?? '')) ? trim($service->meta_title) : ($service->name . ' | ' . $comp);
         $serviceDesc  = !empty(trim($service->meta_desc ?? ''))  ? trim($service->meta_desc)  : strip_tags($service->short_desc ?: ($service->name . ' - Layanan spesialis pemeliharaan transformator dan rekayasa kelistrikan oleh ' . $comp));
 
         $seo = [
@@ -269,6 +294,6 @@ class ServiceController extends Controller
         // Hub-and-Spoke: Load supporting technical articles for this service
         $supportingArticles = \App\Models\Article::published()->latest()->limit(3)->get();
 
-        return view('services.show', compact('service', 'settings', 'related', 'wa', 'seo', 'schema', 'faq', 'breadcrumbs', 'testimonials', 'supportingArticles'));
+        return view('services.show', compact('service', 'settings', 'similarProducts', 'related', 'wa', 'seo', 'schema', 'faq', 'breadcrumbs', 'testimonials', 'supportingArticles'));
     }
 }
