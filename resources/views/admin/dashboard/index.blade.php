@@ -328,7 +328,7 @@ function downloadReport(format) {
     <div style="font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:1.25rem;">Konten Website</div>
     <div style="display:flex; flex-direction:column; gap:0.5rem;">
     @foreach([
-      ['Layanan',route('admin.services.index'),$counts['services'],'#475569','M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z', '#F1F5F9'],
+      ['Produk',route('admin.services.index'),$counts['services'],'#475569','M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z', '#F1F5F9'],
       ['Galeri',route('admin.gallery.index'),$counts['gallery'],'#475569','M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z', '#F1F5F9'],
       ['Artikel',route('admin.articles.index'),$counts['articles'],'#475569','M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z', '#F1F5F9'],
       ['Klien',route('admin.clients.index'),$counts['clients'],'#475569','M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z', '#F1F5F9'],
@@ -405,7 +405,7 @@ function downloadReport(format) {
 {{-- Quick Actions --}}
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2rem;">
   @foreach([
-    ['Tambah Layanan',route('admin.services.create'),'#475569','#F1F5F9','M12 4v16m8-8H4'],
+    ['Tambah Produk',route('admin.services.create'),'#475569','#F1F5F9','M12 4v16m8-8H4'],
     ['Upload Foto',route('admin.gallery.create'),'#475569','#F1F5F9','M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01'],
     ['Tulis Artikel',route('admin.articles.create'),'#475569','#F1F5F9','M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z'],
     ['Pengaturan WA',route('admin.wa.index'),'#475569','#F1F5F9','M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15'],

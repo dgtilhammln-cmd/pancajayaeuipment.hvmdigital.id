@@ -221,17 +221,16 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
         z-index: 5;
     }
 
-    /* Red Floating CTA Box (100% SUDUT LANCIP SESUAI REFERENSI) */
+    /* Floating CTA Box - Curved */
     .mse-footer-cta-banner {
-        background: {{ $ctaBg }};
-        border-radius: 0;
-        /* 100% SUDUT LANCIP INDUSTRIAL */
+        background: linear-gradient(135deg, {{ $ctaBg }} 0%, #0066CC 100%);
+        border-radius: 22px;
         padding: 2.25rem 3.25rem;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 2rem;
-        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+        box-shadow: 0 18px 40px rgba(0, 132, 255, 0.25);
         position: relative;
         z-index: 10;
         min-height: 145px;
@@ -325,20 +324,20 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
         white-space: nowrap;
     }
 
-    /* WhatsApp Button - Black Pill */
+    /* WhatsApp Button - White Pill */
     .mse-footer-btn-wa {
-        background: #0A0A0C;
-        color: #ffffff;
-        border: 2px solid #0A0A0C;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        background: #FFFFFF;
+        color: #0F172A;
+        border: 2px solid #FFFFFF;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
     }
 
     .mse-footer-btn-wa:hover {
-        background: #18181B;
-        border-color: #18181B;
+        background: #F8FAFC;
+        border-color: #F8FAFC;
         transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-        color: #ffffff;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+        color: #0066CC;
     }
 
     /* Email Button - White Outline Pill */
@@ -499,8 +498,9 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
     /* Col 4: Contact Info Details */
     .mse-footer-contact-row {
         display: flex;
-        gap: 1.25rem;
-        margin-bottom: 1.35rem;
+        flex-direction: column;
+        gap: 0.3rem;
+        margin-bottom: 1.15rem;
         font-size: 0.875rem;
         align-items: flex-start;
     }
@@ -508,17 +508,18 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
     .mse-footer-contact-lbl {
         font-family: 'Montserrat', sans-serif;
         color: #64748B;
-        font-weight: 600;
-        min-width: 65px;
-        flex-shrink: 0;
-        padding-top: 1px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
     }
 
     .mse-footer-contact-val {
         font-family: 'Montserrat', sans-serif;
         color: #0F172A;
         font-weight: 500;
-        line-height: 1.6;
+        font-size: 0.875rem;
+        line-height: 1.65;
         word-break: break-word;
     }
 
@@ -884,18 +885,13 @@ HTML MARKUP — INDUSTRIAL FOOTER
                 <div class="mse-footer-contact-row">
                     <div class="mse-footer-contact-lbl">Telepon / WhatsApp</div>
                     <div class="mse-footer-contact-val">
-                        <a href="tel:+{{ $cleanWa }}" style="color:#E2E8F0; text-decoration:none; font-weight:600;" data-track="phone">{{ $displayPhone }}</a>
+                        <a href="tel:+{{ $cleanWa }}" style="color:#0F172A; text-decoration:none; font-weight:700; white-space:nowrap;" data-track="phone">{{ $displayPhone }}</a>
                     </div>
                 </div>
 
                 <div class="mse-footer-contact-row">
                     <div class="mse-footer-contact-lbl">Alamat</div>
                     <div class="mse-footer-contact-val">{{ $contactAddress }}</div>
-                </div>
-
-                <div class="mse-footer-contact-row">
-                    <div class="mse-footer-contact-lbl">Jam Operasional</div>
-                    <div class="mse-footer-contact-val">{!! nl2br(e($contactHours)) !!}</div>
                 </div>
             </div>
 

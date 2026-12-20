@@ -470,15 +470,15 @@ body { font-family: 'Montserrat', sans-serif; background: var(--bg); color: var(
 
     <div class="sb-sec">Konten</div>
     @if(!isset($currentAdminUser) || $currentAdminUser->hasPermission('services'))
-    <a href="{{ route('admin.services.index') }}" class="sb-link {{ request()->routeIs('admin.services*') ? 'active' : '' }}" title="Layanan">
+    <a href="{{ route('admin.services.index') }}" class="sb-link {{ request()->routeIs('admin.services*') ? 'active' : '' }}" title="Produk">
       <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
-      <span class="sb-link-text">Layanan</span>
+      <span class="sb-link-text">Produk</span>
     </a>
     @endif
     @if(!isset($currentAdminUser) || $currentAdminUser->hasPermission('service_categories'))
-    <a href="{{ route('admin.service-categories.index') }}" class="sb-link {{ request()->routeIs('admin.service-categories*') ? 'active' : '' }}" title="Kategori Layanan">
+    <a href="{{ route('admin.service-categories.index') }}" class="sb-link {{ request()->routeIs('admin.service-categories*') ? 'active' : '' }}" title="Kategori Produk">
       <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
-      <span class="sb-link-text">Kategori Layanan</span>
+      <span class="sb-link-text">Kategori Produk</span>
     </a>
     @endif
     @if(!isset($currentAdminUser) || $currentAdminUser->hasPermission('gallery'))
