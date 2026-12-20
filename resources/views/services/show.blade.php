@@ -4,14 +4,14 @@
 
     <style>
         .sh-page {
-            background: #ffffff;
-            padding: 1.75rem 0 4.5rem;
+            background: #f8fafc;
+            padding: 1.5rem 0 4.5rem;
             overflow-x: clip;
         }
         .sh-wrap {
-            max-width: 1240px;
+            max-width: 1180px;
             margin: 0 auto;
-            padding: 0 1.5rem;
+            padding: 0 1.25rem;
         }
         /* Breadcrumb */
         .sh-breadcrumb {
@@ -21,43 +21,46 @@
             flex-wrap: wrap;
             font-size: 0.78rem;
             color: #64748b;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.15rem;
         }
         .sh-breadcrumb a {
             color: #64748b;
             text-decoration: none;
-            transition: color 0.2s;
         }
         .sh-breadcrumb a:hover {
             color: #0084ff;
         }
         .sh-breadcrumb-current {
             color: #0f172a;
-            font-weight: 600;
+            font-weight: 500;
         }
 
-        /* Top 2-Column Showcase */
+        /* Main Top Showcase Card (Unified White Card like Reference) */
+        .sh-main-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+            margin-bottom: 1.5rem;
+        }
         .sh-top-grid {
             display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
-            gap: 2.25rem;
+            grid-template-columns: 420px minmax(0, 1fr);
+            gap: 2rem;
             align-items: start;
-            margin-bottom: 3rem;
         }
 
-        /* Gallery */
-        .sh-gallery-card {
-            background: #ffffff;
-            border: 1px solid #f1f5f9;
-            border-radius: 18px;
-            padding: 0.85rem;
-            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        /* Left 1:1 Gallery */
+        .sh-gallery-wrap {
+            position: relative;
         }
         .sh-swiper-main {
             position: relative;
             width: 100%;
-            height: 390px;
+            aspect-ratio: 1 / 1;
             background: #f8fafc;
+            border: 1px solid #f1f5f9;
             border-radius: 14px;
             overflow: hidden;
             cursor: zoom-in;
@@ -66,12 +69,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 1.25rem;
+            padding: 1rem;
             box-sizing: border-box;
         }
         .sh-swiper-main .swiper-slide img {
-            max-width: 100%;
-            max-height: 100%;
+            width: 100%;
+            height: 100%;
             object-fit: contain;
         }
         .sh-swiper-main .swiper-button-next,
@@ -79,7 +82,7 @@
             width: 34px;
             height: 34px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.92);
             color: #0f172a;
             box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
         }
@@ -88,38 +91,45 @@
             font-size: 13px;
             font-weight: 800;
         }
-        .sh-zoom-hint {
+        .sh-float-back {
             position: absolute;
-            bottom: 0.75rem;
-            right: 0.75rem;
-            z-index: 4;
-            background: rgba(15, 23, 42, 0.65);
-            color: #ffffff;
-            font-size: 0.7rem;
-            font-weight: 600;
-            padding: 0.3rem 0.65rem;
-            border-radius: 999px;
+            top: 0.75rem;
+            left: 0.75rem;
+            z-index: 5;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #ffffff;
+            color: #0f172a;
+            border: 1px solid #e2e8f0;
             display: inline-flex;
             align-items: center;
-            gap: 0.3rem;
-            pointer-events: none;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+        }
+        .sh-float-back:hover {
+            color: #0084ff;
+            border-color: #0084ff;
         }
         .sh-swiper-thumbs {
             margin-top: 0.65rem;
         }
         .sh-swiper-thumbs .swiper-slide {
-            width: 68px;
-            height: 68px;
+            width: 72px;
+            height: 72px;
+            aspect-ratio: 1 / 1;
             border-radius: 10px;
             background: #f8fafc;
-            border: 2px solid transparent;
+            border: 2px solid #e2e8f0;
             padding: 4px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            opacity: 0.65;
+            opacity: 0.7;
             transition: all 0.2s;
+            box-sizing: border-box;
         }
         .sh-swiper-thumbs .swiper-slide-thumb-active {
             opacity: 1;
@@ -127,186 +137,274 @@
             background: #ffffff;
         }
         .sh-swiper-thumbs .swiper-slide img {
-            max-width: 100%;
-            max-height: 100%;
+            width: 100%;
+            height: 100%;
             object-fit: contain;
         }
 
-        /* Right Summary & CTA Card */
-        .sh-info-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 18px;
-            padding: 1.75rem;
-            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.04);
+        /* Right Summary Column */
+        .sh-info-col {
+            display: flex;
+            flex-direction: column;
         }
         .sh-cat-pill {
+            align-self: flex-start;
             display: inline-flex;
             align-items: center;
-            padding: 0.3rem 0.75rem;
+            padding: 0.25rem 0.7rem;
             border-radius: 999px;
             background: #eff6ff;
             color: #0084ff;
-            font-size: 0.74rem;
-            font-weight: 700;
+            font-size: 0.73rem;
+            font-weight: 600;
             text-decoration: none;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.65rem;
         }
         .sh-h1 {
-            font-size: clamp(1.35rem, 2.3vw, 1.85rem);
-            font-weight: 700;
-            line-height: 1.28;
-            letter-spacing: -0.02em;
+            font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+            font-weight: 500;
+            line-height: 1.32;
+            letter-spacing: -0.015em;
             color: #0f172a;
-            margin: 0 0 0.75rem;
+            margin: 0 0 0.6rem;
         }
         .sh-rating-row {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.45rem;
             flex-wrap: wrap;
-            margin-bottom: 1rem;
             font-size: 0.8rem;
             color: #64748b;
+            margin-bottom: 1rem;
         }
         .sh-stars {
             display: inline-flex;
             align-items: center;
             gap: 2px;
         }
-        .sh-price {
-            font-size: 1.35rem;
-            font-weight: 800;
+        /* Accent Callout Strip (like reference green price/highlight bar, in PJE Blue) */
+        .sh-accent-strip {
+            background: #eff6ff;
+            border-left: 3px solid #0084ff;
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            margin-bottom: 1.15rem;
+            font-size: 0.84rem;
             color: #0f172a;
-            margin-bottom: 0.9rem;
+            line-height: 1.5;
         }
-        .sh-short-desc {
-            font-size: 0.88rem;
-            line-height: 1.65;
-            color: #475569;
-            margin: 0 0 1.25rem;
-        }
-        .sh-trust-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.55rem;
-            padding: 0.95rem 1rem;
-            background: #f8fafc;
-            border-radius: 12px;
-            margin-bottom: 1.35rem;
-        }
-        .sh-trust-item {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: #334155;
-        }
-        .sh-trust-item svg {
-            color: #0084ff;
-            flex-shrink: 0;
-        }
-        .sh-btn-primary {
-            width: 100%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.55rem;
-            background: #0084ff;
-            color: #ffffff;
-            border: none;
-            border-radius: 12px;
-            padding: 0.85rem 1.25rem;
-            font-size: 0.9rem;
+        .sh-accent-strip-price {
+            font-size: 1.25rem;
             font-weight: 700;
-            text-decoration: none;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: 0 8px 20px rgba(0, 132, 255, 0.22);
+            color: #0084ff;
+            margin-bottom: 0.2rem;
         }
-        .sh-btn-primary:hover {
-            background: #006ce0;
-            color: #ffffff;
-            transform: translateY(-1px);
-        }
-        .sh-btn-stack {
+        .sh-meta-rows {
             display: flex;
             flex-direction: column;
-            gap: 0.6rem;
-            margin-top: 0.65rem;
+            gap: 0.65rem;
+            margin-bottom: 1.35rem;
+            font-size: 0.82rem;
         }
-        .sh-btn-outline {
-            width: 100%;
+        .sh-meta-row {
+            display: grid;
+            grid-template-columns: 115px minmax(0, 1fr);
+            gap: 0.75rem;
+            align-items: start;
+        }
+        .sh-meta-label {
+            color: #64748b;
+            font-weight: 500;
+        }
+        .sh-meta-val {
+            color: #0f172a;
+            font-weight: 500;
+            line-height: 1.45;
+        }
+        .sh-cta-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .sh-btn-outline-blue {
+            flex: 1;
+            min-width: 170px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 0.5rem;
-            background: #ffffff;
-            color: #0f172a;
-            border: 1px solid #cbd5e1;
-            border-radius: 12px;
-            padding: 0.72rem 1rem;
-            font-size: 0.84rem;
+            background: #eff6ff;
+            color: #0084ff;
+            border: 1.5px solid #0084ff;
+            border-radius: 999px;
+            padding: 0.75rem 1.25rem;
+            font-size: 0.85rem;
             font-weight: 600;
             text-decoration: none;
-            transition: all 0.2s ease;
+            transition: all 0.2s;
         }
-        .sh-btn-outline:hover {
+        .sh-btn-outline-blue:hover {
+            background: #dbeafe;
+            color: #006ce0;
+        }
+        .sh-btn-solid-blue {
+            flex: 1;
+            min-width: 185px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #0084ff 0%, #0066cc 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 999px;
+            padding: 0.78rem 1.35rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 132, 255, 0.22);
+            transition: all 0.2s;
+        }
+        .sh-btn-solid-blue:hover {
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px rgba(0, 132, 255, 0.3);
+        }
+        .sh-market-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.85rem;
+        }
+        .sh-market-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.42rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            color: #334155;
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .sh-market-pill:hover {
             border-color: #0084ff;
             color: #0084ff;
-            background: #eff6ff;
         }
 
-        /* Content & Specs */
-        .sh-section-block {
+        /* Tabbed Detail Card (100% Reference Style) */
+        .sh-tabs-card {
             background: #ffffff;
-            border: 1px solid #f1f5f9;
-            border-radius: 18px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.03);
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+            margin-bottom: 2.5rem;
         }
-        .sh-section-heading {
-            font-size: 1.2rem;
-            font-weight: 700;
+        .sh-tabs-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .sh-tab-btn {
+            background: transparent;
+            border: none;
+            border-bottom: 2.5px solid transparent;
+            padding: 1rem 1.25rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #64748b;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            transition: all 0.2s;
+        }
+        .sh-tab-btn:hover {
             color: #0f172a;
-            margin: 0 0 1.15rem;
-            padding-bottom: 0.75rem;
-            border-bottom: 1px solid #f1f5f9;
+        }
+        .sh-tab-btn.is-active {
+            background: #ffffff;
+            color: #0f172a;
+            border-bottom-color: #0084ff;
+        }
+        .sh-tab-badge {
+            background: #e2e8f0;
+            color: #475569;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.1rem 0.45rem;
+            border-radius: 999px;
+        }
+        .sh-tab-btn.is-active .sh-tab-badge {
+            background: #eff6ff;
+            color: #0084ff;
+        }
+        .sh-tab-panel {
+            display: none;
+            padding: 1.5rem 1.75rem;
+        }
+        .sh-tab-panel.is-active {
+            display: block;
+        }
+        .sh-callout-info {
+            background: #eff6ff;
+            border-left: 3px solid #0084ff;
+            border-radius: 6px;
+            padding: 0.85rem 1rem;
+            font-size: 0.84rem;
+            color: #1e293b;
+            margin-bottom: 1.25rem;
+        }
+        .sh-callout-warn {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            font-size: 0.82rem;
+            color: #78350f;
+            margin-top: 1.35rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
         }
         .sh-content {
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             line-height: 1.75;
             color: #334155;
             overflow-wrap: break-word;
         }
-        .sh-content p { margin: 0 0 0.9rem; }
+        .sh-content p { margin: 0 0 0.85rem; }
         .sh-content ul, .sh-content ol { padding-left: 1.25rem; margin: 0 0 1rem; }
         .sh-content li { margin-bottom: 0.35rem; }
         .sh-content table {
             width: 100%;
             border-collapse: collapse;
             margin: 1rem 0;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
         }
         .sh-content table td, .sh-content table th {
             border: 1px solid #e2e8f0;
             padding: 0.65rem 0.85rem;
         }
 
-        /* FAQ Accordion (matches Home FAQ) */
+        /* FAQ inside tab */
         .sh-faq-list {
             display: flex;
             flex-direction: column;
-            gap: 0.7rem;
+            gap: 0.65rem;
         }
         .sh-faq-item {
             border: 1px solid #e2e8f0;
-            border-radius: 14px;
+            border-radius: 12px;
             background: #ffffff;
             overflow: hidden;
-            transition: border-color 0.2s;
         }
         .sh-faq-item[open] {
             border-color: #0084ff;
@@ -314,19 +412,19 @@
         .sh-faq-q {
             list-style: none;
             cursor: pointer;
-            padding: 1rem 1.2rem;
+            padding: 0.9rem 1.1rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 600;
             color: #0f172a;
         }
         .sh-faq-q::-webkit-details-marker { display: none; }
         .sh-faq-chevron {
-            width: 28px;
-            height: 28px;
+            width: 26px;
+            height: 26px;
             border-radius: 50%;
             background: #f1f5f9;
             color: #475569;
@@ -342,13 +440,19 @@
             color: #ffffff;
         }
         .sh-faq-a {
-            padding: 0 1.2rem 1.1rem;
-            font-size: 0.86rem;
+            padding: 0 1.1rem 1rem;
+            font-size: 0.85rem;
             line-height: 1.65;
             color: #475569;
         }
 
-        /* Related Products Grid (100% uniform with /product sv-card) */
+        /* Related Products Grid (1:1 & non-bold, matching /product) */
+        .sh-sub-heading {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin: 0 0 1rem;
+        }
         .sh-related-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -358,21 +462,20 @@
             display: flex;
             flex-direction: column;
             background: #ffffff;
-            border: 1px solid #f1f5f9;
+            border: 1px solid #e2e8f0;
             border-radius: 14px;
             padding: 0.75rem;
             text-decoration: none;
             transition: all 0.24s ease;
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
         }
         .sv-card:hover {
             transform: translateY(-3px);
-            border-color: #bfdbfe;
+            border-color: #93c5fd;
             box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
         }
         .sv-card-thumb {
             width: 100%;
-            height: 170px;
+            aspect-ratio: 1 / 1;
             background: #f8fafc;
             border-radius: 10px;
             display: flex;
@@ -389,7 +492,7 @@
         }
         .sv-card-title {
             font-size: 0.84rem;
-            font-weight: 600;
+            font-weight: 500;
             line-height: 1.4;
             color: #0f172a;
             margin: 0 0 0.45rem;
@@ -407,7 +510,7 @@
         }
         .sv-card-reviews {
             font-size: 0.72rem;
-            font-weight: 600;
+            font-weight: 500;
             color: #64748b;
         }
         .sv-card-meta {
@@ -422,7 +525,7 @@
         }
         .sv-card-detail-btn {
             font-size: 0.74rem;
-            font-weight: 700;
+            font-weight: 600;
             color: #0084ff;
         }
 
@@ -473,7 +576,6 @@
             font-weight: 600;
         }
 
-        /* Supporting Articles */
         .sh-articles-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -481,36 +583,29 @@
         }
         .sh-art-card {
             background: #ffffff;
-            border: 1px solid #f1f5f9;
+            border: 1px solid #e2e8f0;
             border-radius: 14px;
             overflow: hidden;
             text-decoration: none;
             color: #0f172a;
             display: flex;
             flex-direction: column;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .sh-art-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
         }
         .sh-art-card img {
             width: 100%;
             height: 150px;
             object-fit: cover;
         }
-        .sh-art-body {
-            padding: 1rem;
-        }
+        .sh-art-body { padding: 1rem; }
         .sh-art-title {
-            font-size: 0.88rem;
-            font-weight: 700;
+            font-size: 0.86rem;
+            font-weight: 600;
             line-height: 1.4;
             margin: 0 0 0.4rem;
         }
         .sh-art-more {
             font-size: 0.74rem;
-            font-weight: 700;
+            font-weight: 600;
             color: #0084ff;
         }
 
@@ -519,28 +614,33 @@
                 grid-template-columns: 1fr;
                 gap: 1.5rem;
             }
-            .sh-swiper-main {
-                height: 320px;
-            }
             .sh-related-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 0.85rem;
+                gap: 0.75rem;
             }
             .sh-articles-grid {
                 grid-template-columns: 1fr;
             }
         }
         @media (max-width: 640px) {
-            .sh-wrap { padding: 0 1rem; }
-            .sh-swiper-main { height: 260px; }
-            .sh-info-card { padding: 1.25rem; }
-            .sh-section-block { padding: 1.25rem; }
-            .sv-card-thumb { height: 132px; }
+            .sh-wrap { padding: 0 0.9rem; }
+            .sh-main-card { padding: 1rem; border-radius: 14px; }
+            .sh-tab-btn { padding: 0.85rem 0.5rem; font-size: 0.78rem; }
+            .sh-tab-panel { padding: 1.15rem 1rem; }
+            .sh-meta-row { grid-template-columns: 1fr; gap: 0.15rem; }
+            .sh-swiper-thumbs .swiper-slide { width: 58px; height: 58px; }
         }
     </style>
 
     @php
-        $imgs = [$service->image_url];
+        $imgs = [];
+        $imgs[] = $service->image_url;
+        if ($service->image) {
+            $origUrl = asset('storage/' . $service->image);
+            if (!in_array($origUrl, $imgs)) {
+                $imgs[] = $origUrl;
+            }
+        }
         if (is_array($service->gallery)) {
             foreach ($service->gallery as $g) {
                 $gUrl = asset('storage/' . $g);
@@ -552,6 +652,12 @@
         $reviewCount = $service->sold_count && $service->sold_count >= 1000
             ? (int) $service->sold_count
             : (1050 + (($service->id * 137) % 1950));
+
+        $faqs = is_array($service->faqs) && !empty($service->faqs) ? $service->faqs : [
+            ['q' => 'Apakah melayani pengiriman dan instalasi ke seluruh Indonesia?', 'a' => 'Ya, berbasis di Surabaya, kami melayani pengadaan, pengiriman, instalasi, serta pelatihan ke seluruh wilayah Indonesia.'],
+            ['q' => 'Apakah tersedia layanan purna jual dan suku cadang?', 'a' => 'Tentu saja. Panca Jaya Equipment menyediakan layanan perawatan berkala, perbaikan, serta suku cadang resmi.'],
+            ['q' => 'Bagaimana cara berkonsultasi dan mendapatkan penawaran harga?', 'a' => 'Anda dapat langsung menghubungi tim kami melalui tombol WhatsApp atau kontak yang tersedia untuk konsultasi gratis dan penawaran resmi.']
+        ];
     @endphp
 
     <div class="sh-page">
@@ -559,169 +665,179 @@
             {{-- Breadcrumb --}}
             <nav class="sh-breadcrumb" aria-label="Breadcrumb">
                 <a href="{{ route('home') }}">Beranda</a>
-                <span>/</span>
+                <span>&rsaquo;</span>
                 <a href="{{ route('products') }}">Produk</a>
                 @if($service->category)
-                    <span>/</span>
+                    <span>&rsaquo;</span>
                     <a href="{{ route('products.category', $service->category->slug) }}">{{ $service->category->name }}</a>
                 @endif
-                <span>/</span>
+                <span>&rsaquo;</span>
                 <span class="sh-breadcrumb-current">{{ Str::limit($service->name, 55) }}</span>
             </nav>
 
-            {{-- Top 2-Column Showcase --}}
-            <div class="sh-top-grid">
-                {{-- Left: Clean Gallery --}}
-                <div class="sh-gallery-card">
-                    <div class="sh-swiper-main swiper" id="sh-swiper-main">
-                        <div class="swiper-wrapper">
-                            @foreach($imgs as $img)
-                                <div class="swiper-slide">
-                                    <img src="{{ $img }}" alt="{{ $service->alt_text }}">
-                                </div>
-                            @endforeach
-                        </div>
-                        @if(count($imgs) > 1)
-                            <div class="swiper-button-next"></div>
-                            <div class="swiper-button-prev"></div>
-                        @endif
-                        <div class="sh-zoom-hint">
-                            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            {{-- Main Unified White Card (1:1 Gallery Left + Clean Info Right) --}}
+            <div class="sh-main-card">
+                <div class="sh-top-grid">
+                    {{-- Left: 1:1 Gallery + Thumbnails --}}
+                    <div class="sh-gallery-wrap">
+                        <a href="{{ route('products') }}" class="sh-float-back" title="Kembali ke Katalog Produk" aria-label="Kembali">
+                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <polyline points="15 18 9 12 15 6" />
                             </svg>
-                            <span>Perbesar</span>
-                        </div>
-                    </div>
+                        </a>
 
-                    @if(count($imgs) > 1)
-                        <div class="sh-swiper-thumbs swiper" id="sh-swiper-thumbs">
+                        <div class="sh-swiper-main swiper" id="sh-swiper-main">
                             <div class="swiper-wrapper">
                                 @foreach($imgs as $img)
-                                    <div class="swiper-slide"><img src="{{ $img }}" alt="{{ $service->name }}"></div>
+                                    <div class="swiper-slide">
+                                        <img src="{{ $img }}" alt="{{ $service->alt_text }}">
+                                    </div>
                                 @endforeach
                             </div>
+                            @if(count($imgs) > 1)
+                                <div class="swiper-button-next"></div>
+                                <div class="swiper-button-prev"></div>
+                            @endif
                         </div>
-                    @endif
-                </div>
 
-                {{-- Right: Product Info & Inquiry Card --}}
-                <div class="sh-info-card">
-                    @if($service->category)
-                        <a href="{{ route('products.category', $service->category->slug) }}" class="sh-cat-pill">
-                            {{ $service->category->name }}
-                        </a>
-                    @endif
-
-                    <h1 class="sh-h1">{{ $service->name }}</h1>
-
-                    <div class="sh-rating-row">
-                        <span class="sh-stars" aria-label="Rating {{ number_format($service->rating ?: 4.8, 1) }}">
-                            @for($st = 0; $st < 5; $st++)
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                            @endfor
-                        </span>
-                        <strong>{{ number_format($service->rating ?: 4.8, 1) }}</strong>
-                        <span>({{ number_format($reviewCount, 0, ',', '.') }} Reviews)</span>
-                        <span>·</span>
-                        <span>Panca Jaya Equipment</span>
+                        @if(count($imgs) > 1)
+                            <div class="sh-swiper-thumbs swiper" id="sh-swiper-thumbs">
+                                <div class="swiper-wrapper">
+                                    @foreach($imgs as $img)
+                                        <div class="swiper-slide"><img src="{{ $img }}" alt="{{ $service->name }}"></div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endif
                     </div>
 
-                    @if($service->price && $service->price > 0)
-                        <div class="sh-price">{{ $service->formatted_price }}</div>
-                    @endif
-
-                    @if($service->short_desc)
-                        <p class="sh-short-desc">{{ $service->short_desc }}</p>
-                    @endif
-
-                    <div class="sh-trust-list">
-                        <div class="sh-trust-item">
-                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                            </svg>
-                            <span>Produk Original Bergaransi &amp; Suku Cadang Resmi</span>
-                        </div>
-                        <div class="sh-trust-item">
-                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                            </svg>
-                            <span>Gratis Konsultasi Teknis &amp; Training Mekanik</span>
-                        </div>
-                        <div class="sh-trust-item">
-                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-                            </svg>
-                            <span>Pengiriman &amp; Instalasi ke Seluruh Indonesia</span>
-                        </div>
-                    </div>
-
-                    <a href="javascript:void(0)" onclick="openOrderModal('Produk: {{ addslashes($service->name) }}')" class="sh-btn-primary">
-                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                        </svg>
-                        <span>Minta Penawaran via WhatsApp</span>
-                    </a>
-
-                    <div class="sh-btn-stack">
-                        @if($service->shopee_link)
-                            <a href="{{ $service->shopee_link }}" target="_blank" rel="noopener noreferrer" class="sh-btn-outline">Beli di Shopee</a>
-                        @endif
-                        @if($service->tokopedia_link)
-                            <a href="{{ $service->tokopedia_link }}" target="_blank" rel="noopener noreferrer" class="sh-btn-outline">Beli di Tokopedia</a>
-                        @endif
-                        @if($service->tiktok_link)
-                            <a href="{{ $service->tiktok_link }}" target="_blank" rel="noopener noreferrer" class="sh-btn-outline">Beli di TikTok Shop</a>
-                        @endif
-                        @if($service->brochure)
-                            <a href="{{ asset('storage/' . $service->brochure) }}" target="_blank" class="sh-btn-outline">
-                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                                </svg>
-                                <span>Unduh Brosur / Datasheet</span>
+                    {{-- Right: Non-Bold Title, Rating, Accent Box, Metadata, Dual Pills --}}
+                    <div class="sh-info-col">
+                        @if($service->category)
+                            <a href="{{ route('products.category', $service->category->slug) }}" class="sh-cat-pill">
+                                {{ $service->category->name }}
                             </a>
                         @endif
+
+                        <h1 class="sh-h1">{{ $service->name }}</h1>
+
+                        <div class="sh-rating-row">
+                            <span class="sh-stars" aria-label="Rating {{ number_format($service->rating ?: 4.8, 1) }}">
+                                @for($st = 0; $st < 5; $st++)
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                @endfor
+                            </span>
+                            <span>{{ number_format($service->rating ?: 4.8, 1) }} ({{ number_format($reviewCount, 0, ',', '.') }} Reviews)</span>
+                            <span>|</span>
+                            <span>Panca Jaya Equipment</span>
+                        </div>
+
+                        <div class="sh-accent-strip">
+                            @if($service->price && $service->price > 0)
+                                <div class="sh-accent-strip-price">{{ $service->formatted_price }}</div>
+                            @endif
+                            <div>{{ $service->short_desc ?: 'Produk peralatan bengkel resmi bergaransi dengan dukungan instalasi & suku cadang dari Panca Jaya Equipment.' }}</div>
+                        </div>
+
+                        <div class="sh-meta-rows">
+                            <div class="sh-meta-row">
+                                <span class="sh-meta-label">Pengiriman</span>
+                                <span class="sh-meta-val">Siap kirim &amp; instalasi ke seluruh Indonesia (berbasis di Surabaya).</span>
+                            </div>
+                            <div class="sh-meta-row">
+                                <span class="sh-meta-label">Garansi</span>
+                                <span class="sh-meta-val">Produk original bergaransi resmi &amp; dukungan suku cadang.</span>
+                            </div>
+                            <div class="sh-meta-row">
+                                <span class="sh-meta-label">Layanan Teknis</span>
+                                <span class="sh-meta-val">Gratis konsultasi pemilihan unit &amp; training mekanik.</span>
+                            </div>
+                        </div>
+
+                        <div class="sh-cta-row">
+                            <a href="{{ route('contact') }}" class="sh-btn-outline-blue">
+                                Konsultasi Teknis
+                            </a>
+                            <a href="javascript:void(0)" onclick="openOrderModal('Produk: {{ addslashes($service->name) }}')" class="sh-btn-solid-blue">
+                                Minta Penawaran Harga
+                            </a>
+                        </div>
+
+                        @if($service->shopee_link || $service->tokopedia_link || $service->tiktok_link || $service->brochure)
+                            <div class="sh-market-links">
+                                @if($service->shopee_link)
+                                    <a href="{{ $service->shopee_link }}" target="_blank" rel="noopener noreferrer" class="sh-market-pill">Shopee</a>
+                                @endif
+                                @if($service->tokopedia_link)
+                                    <a href="{{ $service->tokopedia_link }}" target="_blank" rel="noopener noreferrer" class="sh-market-pill">Tokopedia</a>
+                                @endif
+                                @if($service->tiktok_link)
+                                    <a href="{{ $service->tiktok_link }}" target="_blank" rel="noopener noreferrer" class="sh-market-pill">TikTok Shop</a>
+                                @endif
+                                @if($service->brochure)
+                                    <a href="{{ asset('storage/' . $service->brochure) }}" target="_blank" class="sh-market-pill">Unduh Brosur</a>
+                                @endif
+                            </div>
+                        @endif
                     </div>
                 </div>
             </div>
 
-            {{-- Deskripsi Produk --}}
-            <div class="sh-section-block">
-                <h2 class="sh-section-heading">Deskripsi &amp; Informasi Produk</h2>
-                <div class="sh-content">
-                    {!! $service->description ?? '<p>Belum ada deskripsi untuk produk ini.</p>' !!}
+            {{-- Tabbed Card: Deskripsi | Spesifikasi | FAQ --}}
+            <div class="sh-tabs-card">
+                <div class="sh-tabs-bar" role="tablist">
+                    <button type="button" class="sh-tab-btn is-active" data-tab="desc" role="tab" aria-selected="true">
+                        Deskripsi
+                    </button>
+                    <button type="button" class="sh-tab-btn" data-tab="spec" role="tab" aria-selected="false">
+                        Spesifikasi
+                        @if(is_array($service->specifications) && count($service->specifications) > 0)
+                            <span class="sh-tab-badge">{{ count($service->specifications) }}</span>
+                        @endif
+                    </button>
+                    <button type="button" class="sh-tab-btn" data-tab="faq" role="tab" aria-selected="false">
+                        FAQ
+                        <span class="sh-tab-badge">{{ count($faqs) }}</span>
+                    </button>
                 </div>
-            </div>
 
-            {{-- Spesifikasi Teknis --}}
-            @if(is_array($service->specifications) && count($service->specifications) > 0)
-                <div class="sh-section-block">
-                    <h2 class="sh-section-heading">Spesifikasi Teknis</h2>
-                    <div style="overflow-x:auto;">
-                        <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
-                            <tbody>
-                                @foreach($service->specifications as $spec)
-                                    <tr style="border-bottom:1px solid #f1f5f9;">
-                                        <td style="padding:0.8rem 1rem;width:36%;font-weight:700;color:#0f172a;background:#f8fafc;">{{ $spec['key'] }}</td>
-                                        <td style="padding:0.8rem 1rem;color:#334155;">{{ $spec['value'] }}</td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
+                <div class="sh-tab-panel is-active" id="sh-panel-desc" role="tabpanel">
+                    <div class="sh-callout-info">
+                        Produk resmi bergaransi dari <strong>Panca Jaya Equipment</strong> — Distributor peralatan bengkel otomotif terpercaya di Indonesia sejak 2004.
+                    </div>
+                    <div class="sh-content">
+                        {!! $service->description ?? '<p>Belum ada deskripsi untuk produk ini.</p>' !!}
+                    </div>
+                    <div class="sh-callout-warn">
+                        <svg width="16" height="16" fill="none" stroke="#d97706" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:2px;">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        <span><strong>Pembelian Resmi &amp; Aman:</strong> Pastikan konsultasi dan pemesanan dilakukan melalui kontak resmi <strong>pancajayaequipment.com</strong> untuk mendapatkan garansi unit, instalasi teknisi, dan suku cadang resmi.</span>
                     </div>
                 </div>
-            @endif
 
-            {{-- FAQ Accordion --}}
-            @php
-                $faqs = is_array($service->faqs) && !empty($service->faqs) ? $service->faqs : [
-                    ['q' => 'Apakah melayani pengiriman dan instalasi ke seluruh Indonesia?', 'a' => 'Ya, berbasis di Surabaya, kami melayani pengadaan, pengiriman, instalasi, serta pelatihan ke seluruh wilayah Indonesia.'],
-                    ['q' => 'Apakah tersedia layanan purna jual dan suku cadang?', 'a' => 'Tentu saja. Panca Jaya Equipment menyediakan layanan perawatan berkala, perbaikan, serta suku cadang resmi.'],
-                    ['q' => 'Bagaimana cara berkonsultasi dan mendapatkan penawaran harga?', 'a' => 'Anda dapat langsung menghubungi tim kami melalui tombol WhatsApp atau kontak yang tersedia untuk konsultasi gratis dan penawaran resmi.']
-                ];
-            @endphp
-            @if(count($faqs) > 0)
-                <div class="sh-section-block" id="faq-section">
-                    <h2 class="sh-section-heading">Pertanyaan Umum (FAQ)</h2>
+                <div class="sh-tab-panel" id="sh-panel-spec" role="tabpanel">
+                    @if(is_array($service->specifications) && count($service->specifications) > 0)
+                        <div style="overflow-x:auto;">
+                            <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+                                <tbody>
+                                    @foreach($service->specifications as $spec)
+                                        <tr style="border-bottom:1px solid #f1f5f9;">
+                                            <td style="padding:0.8rem 1rem;width:36%;font-weight:600;color:#0f172a;background:#f8fafc;">{{ $spec['key'] }}</td>
+                                            <td style="padding:0.8rem 1rem;color:#334155;">{{ $spec['value'] }}</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    @else
+                        <div class="sh-callout-info" style="margin-bottom:0;">
+                            Detail spesifikasi teknis lengkap tercantum pada bagian <strong>Deskripsi</strong> atau silakan hubungi tim teknis kami untuk lembar spesifikasi PDF terbaru.
+                        </div>
+                    @endif
+                </div>
+
+                <div class="sh-tab-panel" id="sh-panel-faq" role="tabpanel">
                     <div class="sh-faq-list">
                         @foreach($faqs as $f)
                             <details class="sh-faq-item">
@@ -738,12 +854,12 @@
                         @endforeach
                     </div>
                 </div>
-            @endif
+            </div>
 
-            {{-- Related Products (seragam dengan /product) --}}
+            {{-- Related Products (1:1, Non-Bold, Uniform with /product) --}}
             @if($related->count() > 0)
-                <div style="margin-top:2.5rem;">
-                    <h2 class="sh-section-heading" style="border-bottom:none;padding-bottom:0;margin-bottom:1.15rem;">Produk Lainnya</h2>
+                <div style="margin-top:2.25rem;">
+                    <h2 class="sh-sub-heading">Produk Lainnya</h2>
                     <div class="sh-related-grid">
                         @foreach($related as $r)
                             @php
@@ -774,10 +890,10 @@
                 </div>
             @endif
 
-            {{-- Supporting Knowledge Articles --}}
+            {{-- Supporting Articles --}}
             @if(isset($supportingArticles) && $supportingArticles->count() > 0)
-                <div style="margin-top:2.75rem;">
-                    <h2 class="sh-section-heading" style="border-bottom:none;padding-bottom:0;margin-bottom:1.15rem;">Artikel &amp; Panduan Terkait</h2>
+                <div style="margin-top:2.5rem;">
+                    <h2 class="sh-sub-heading">Artikel &amp; Panduan Terkait</h2>
                     <div class="sh-articles-grid">
                         @foreach($supportingArticles as $art)
                             <a href="{{ route('articles.show', $art->slug) }}" class="sh-art-card">
@@ -820,6 +936,24 @@
     <script defer src="{{ asset('vendor/swiper/swiper-bundle.min.js') }}"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
+            // Tabs switching
+            var tabBtns = document.querySelectorAll('.sh-tab-btn');
+            var tabPanels = document.querySelectorAll('.sh-tab-panel');
+            tabBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var target = btn.getAttribute('data-tab');
+                    tabBtns.forEach(function (b) {
+                        var active = b === btn;
+                        b.classList.toggle('is-active', active);
+                        b.setAttribute('aria-selected', active ? 'true' : 'false');
+                    });
+                    tabPanels.forEach(function (p) {
+                        p.classList.toggle('is-active', p.id === 'sh-panel-' + target);
+                    });
+                });
+            });
+
+            // Gallery Swiper
             var imgs = @json($imgs ?? []);
             var thumbsEl = document.getElementById('sh-swiper-thumbs');
             var mainSwiper;
@@ -843,6 +977,7 @@
                 if (mainEl) mainSwiper = new Swiper('#sh-swiper-main', { spaceBetween: 0 });
             }
 
+            // Lightbox
             var lb = document.getElementById('sh-lightbox');
             var lbImg = document.getElementById('sh-lightbox-img');
             var lbCounter = document.getElementById('sh-lightbox-counter');

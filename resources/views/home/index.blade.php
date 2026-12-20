@@ -1610,27 +1610,39 @@
                 justify-content: center;
             }
 
-            /* Client Logo Strip Directly Below Hero (matches reference) */
+            /* Client Logo Strip Directly Below Hero (Single-Row Smooth Slow Marquee) */
             .pje-hero-clients-strip {
                 max-width: 1340px;
                 margin: 0 auto;
-                padding: 1.5rem 1.25rem 1.75rem;
+                padding: 1.35rem 1.25rem 1.65rem;
+                overflow: hidden;
+                -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+                mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
             }
-            .pje-hero-clients-row {
+            .pje-hero-clients-track {
                 display: flex;
                 align-items: center;
-                justify-content: space-between;
-                gap: 1.5rem;
-                flex-wrap: wrap;
+                gap: 2.75rem;
+                width: max-content;
+                animation: pjeClientMarquee 32s linear infinite;
+            }
+            .pje-hero-clients-strip:hover .pje-hero-clients-track {
+                animation-play-state: paused;
+            }
+            @keyframes pjeClientMarquee {
+                0% { transform: translateX(0); }
+                100% { transform: translateX(-50%); }
             }
             .pje-hero-client-item {
                 display: inline-flex;
                 align-items: center;
                 gap: 0.55rem;
                 color: #475569;
-                font-size: 0.92rem;
+                font-size: 0.9rem;
                 font-weight: 700;
                 opacity: 0.85;
+                white-space: nowrap;
+                flex-shrink: 0;
                 transition: opacity 0.2s ease;
             }
             .pje-hero-client-item:hover {
@@ -1662,15 +1674,16 @@
                 .pje-cars-hero-bottom {
                     flex-direction: column;
                     align-items: flex-start;
-                    gap: 1.25rem;
+                    gap: 1.1rem;
                     padding-top: 8rem;
                 }
                 .pje-cars-ctas {
-                    flex-wrap: wrap;
+                    flex-wrap: nowrap;
+                    width: 100%;
+                    gap: 0.55rem;
                 }
-                .pje-hero-clients-row {
-                    justify-content: center;
-                    gap: 1.25rem 1.75rem;
+                .pje-hero-clients-track {
+                    gap: 2rem;
                 }
             }
             @media (max-width: 520px) {
@@ -1681,15 +1694,30 @@
                 }
                 .pje-cars-hero-bottom {
                     padding-top: 5.5rem;
-                    gap: 1rem;
+                    gap: 0.9rem;
                 }
                 .pje-cars-headline {
                     font-size: clamp(1.18rem, 5.1vw, 1.5rem);
                 }
+                .pje-cars-ctas {
+                    flex-wrap: nowrap;
+                    gap: 0.45rem;
+                }
                 .pje-cars-btn-glass,
                 .pje-cars-btn-white {
-                    font-size: 0.78rem;
-                    padding: 0.35rem 0.4rem 0.35rem 0.9rem;
+                    font-size: clamp(0.7rem, 3.1vw, 0.8rem);
+                    padding: 0.3rem 0.35rem 0.3rem 0.75rem;
+                    gap: 0.45rem;
+                }
+                .pje-cars-btn-glass-circle,
+                .pje-cars-btn-white-circle {
+                    width: 26px;
+                    height: 26px;
+                }
+                .pje-cars-btn-glass-circle svg,
+                .pje-cars-btn-white-circle svg {
+                    width: 13px;
+                    height: 13px;
                 }
             }
         </style>
@@ -1734,22 +1762,24 @@
                 </div>
             </div>
 
-            {{-- Client Logo Strip Directly Below Hero --}}
+            {{-- Client Logo Strip Directly Below Hero (Single-Row Smooth Slow Marquee) --}}
             @if(isset($clients) && $clients->count() > 0)
                 <div class="pje-hero-clients-strip">
-                    <div class="pje-hero-clients-row">
-                        @foreach($clients->take(6) as $cli)
-                            <div class="pje-hero-client-item" title="{{ $cli->name }}">
-                                @if($cli->logo)
-                                    <img src="{{ asset('storage/' . $cli->logo) }}" alt="{{ $cli->auto_alt }}" loading="lazy">
-                                @else
-                                    <svg width="16" height="16" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                    </svg>
-                                    <span>{{ $cli->name }}</span>
-                                @endif
-                            </div>
-                        @endforeach
+                    <div class="pje-hero-clients-track">
+                        @for($rep = 0; $rep < 2; $rep++)
+                            @foreach($clients as $cli)
+                                <div class="pje-hero-client-item" title="{{ $cli->name }}" @if($rep === 1) aria-hidden="true" @endif>
+                                    @if($cli->logo)
+                                        <img src="{{ asset('storage/' . $cli->logo) }}" alt="{{ $rep === 0 ? $cli->auto_alt : '' }}" loading="lazy">
+                                    @else
+                                        <svg width="16" height="16" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                        <span>{{ $cli->name }}</span>
+                                    @endif
+                                </div>
+                            @endforeach
+                        @endfor
                     </div>
                 </div>
             @endif

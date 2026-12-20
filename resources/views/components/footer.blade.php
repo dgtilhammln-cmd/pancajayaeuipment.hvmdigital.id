@@ -906,7 +906,7 @@ HTML MARKUP — INDUSTRIAL FOOTER
             <div class="mse-footer-copyright">
                 {{ $footerCopyright }}
                 <span class="mse-footer-hvm-credit" style="display:inline-block; margin-left: 8px; opacity: 0.95;">
-                    | <a href="https://hvm-digital.id/jasa-pembuatan-website-surabaya-murah" target="_blank" rel="noopener" style="color: #ffffff; text-decoration: underline;" title="Jasa Pembuatan Website Surabaya">HVM Digital | Jasa Pembuatan Website Surabaya</a>
+                    | <a href="https://hvm-digital.id/layanan/jasa-website/jasa-pembuatan-website-surabaya" target="_blank" rel="noopener" style="color: #ffffff; text-decoration: underline;" title="Jasa Pembuatan Website Surabaya">HVM Digital | Jasa Pembuatan Website Surabaya</a>
                 </span>
             </div>
 

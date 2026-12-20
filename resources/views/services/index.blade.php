@@ -217,7 +217,7 @@
         }
         .sv-card-thumb {
             width: 100%;
-            height: 176px;
+            aspect-ratio: 1 / 1;
             background: #f8fafc;
             border-radius: 10px;
             display: flex;
@@ -244,7 +244,7 @@
         }
         .sv-card-title {
             font-size: 0.84rem;
-            font-weight: 600;
+            font-weight: 500;
             line-height: 1.4;
             color: #0f172a;
             margin: 0 0 0.45rem;
@@ -414,7 +414,7 @@
                 border-radius: 12px;
             }
             .sv-card-thumb {
-                height: 132px;
+                aspect-ratio: 1 / 1;
                 padding: 0.55rem;
             }
             .sv-card-title {
