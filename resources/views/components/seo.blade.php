@@ -272,6 +272,7 @@
 <meta property="og:image:height"     content="630">
 <meta property="og:image:alt"        content="{{ $computedOgAlt }}">
 <meta property="og:url"              content="{{ $canonical }}">
+<meta name="application-name"  content="{{ $companyName }}">
 <meta property="og:site_name"        content="{{ $companyName }}">
 <meta property="og:locale"           content="id_ID">
 
@@ -294,14 +295,15 @@
 @php
 $graph = [];
 
-// 1. WebSite Entity
+// 1. WebSite Entity (Google Site Name signal)
 $graph[] = [
-    '@type'       => 'WebSite',
-    '@id'         => $appUrl . '/#website',
-    'url'         => $appUrl,
-    'name'        => $companyName,
-    'description' => $companyTagline,
-    'publisher'   => ['@id' => $appUrl . '/#organization']
+    '@type'         => 'WebSite',
+    '@id'           => $appUrl . '/#website',
+    'url'           => rtrim($appUrl, '/') . '/',
+    'name'          => $companyName,
+    'alternateName' => ['PJE', parse_url($appUrl, PHP_URL_HOST) ?: 'pancajayaequipment.com'],
+    'description'   => $companyTagline,
+    'publisher'     => ['@id' => $appUrl . '/#organization']
 ];
 
 // 2. WebPage Entity

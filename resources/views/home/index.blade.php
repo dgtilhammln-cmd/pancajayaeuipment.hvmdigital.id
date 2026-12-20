@@ -1404,9 +1404,14 @@
     {{-- ════ HERO SECTION: CINEMATIC FULL-BLEED WORKSHOP + GLASS MENU (100% REFERENSI) ════ --}}
     @if(($settings['section_show_hero'] ?? '1') === '1')
         <style>
+            html, body {
+                overflow-x: clip;
+                max-width: 100%;
+            }
             .pje-cars-hero-outer {
                 background: #f8fafc;
                 padding: 1.25rem 0 0;
+                overflow-x: clip;
             }
             .pje-cars-hero-wrap {
                 max-width: 1340px;
@@ -1417,10 +1422,10 @@
                 position: relative;
                 border-radius: 26px;
                 overflow: hidden;
-                min-height: 580px;
+                min-height: 540px;
                 display: flex;
                 flex-direction: column;
-                justify-content: space-between;
+                justify-content: flex-end;
                 padding: 2.25rem 2.5rem;
                 background: #0f172a;
                 box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
@@ -1513,22 +1518,26 @@
                 display: flex;
                 align-items: flex-end;
                 justify-content: space-between;
-                gap: 2rem;
+                gap: 1.5rem;
                 margin-top: auto;
-                padding-top: 6rem;
+                padding-top: 10rem;
             }
             .pje-cars-headline {
-                font-size: clamp(2rem, 4.1vw, 3.35rem);
-                font-weight: 800;
-                line-height: 1.08;
-                letter-spacing: -0.03em;
+                font-size: clamp(1.35rem, 3.1vw, 2.75rem);
+                font-weight: 500;
+                line-height: 1.16;
+                letter-spacing: -0.02em;
                 color: #ffffff;
                 margin: 0;
-                max-width: 620px;
-                text-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+                text-shadow: 0 6px 24px rgba(0, 0, 0, 0.38);
+            }
+            .pje-cars-headline-line {
+                display: block;
+                white-space: nowrap;
             }
             .pje-cars-headline .pje-blue-txt {
                 color: #60a5fa;
+                font-weight: 600;
             }
             .pje-cars-ctas {
                 display: flex;
@@ -1666,16 +1675,21 @@
             }
             @media (max-width: 520px) {
                 .pje-cars-hero-card {
-                    min-height: 420px;
-                    padding: 1.25rem;
+                    min-height: 360px;
+                    padding: 1.15rem;
+                    border-radius: 18px;
                 }
                 .pje-cars-hero-bottom {
-                    padding-top: 6rem;
+                    padding-top: 5.5rem;
+                    gap: 1rem;
+                }
+                .pje-cars-headline {
+                    font-size: clamp(1.18rem, 5.1vw, 1.5rem);
                 }
                 .pje-cars-btn-glass,
                 .pje-cars-btn-white {
-                    font-size: 0.8rem;
-                    padding: 0.38rem 0.42rem 0.38rem 1rem;
+                    font-size: 0.78rem;
+                    padding: 0.35rem 0.4rem 0.35rem 0.9rem;
                 }
             }
         </style>
@@ -1690,40 +1704,11 @@
                          loading="eager" fetchpriority="high">
                     <div class="pje-cars-hero-scrim"></div>
 
-                    {{-- Top Row: Trust Pill + Floating Glass Menu --}}
-                    <div class="pje-cars-hero-top">
-                        <div class="pje-cars-badge">
-                            <span class="pje-cars-badge-dot"></span>
-                            <span>DISTRIBUTOR RESMI SEJAK 2004</span>
-                        </div>
-
-                        <nav class="pje-cars-glass-nav" aria-label="Menu Cepat">
-                            <a href="{{ route('products') }}" class="pje-cars-glass-link is-primary">
-                                <span>Katalog Produk</span>
-                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17"/>
-                                </svg>
-                            </a>
-                            <a href="{{ route('about') }}" class="pje-cars-glass-link">
-                                <span>Tentang Kami</span>
-                            </a>
-                            <a href="{{ route('equipment') }}" class="pje-cars-glass-link">
-                                <span>Peralatan Kerja</span>
-                            </a>
-                            <a href="{{ route('articles') }}" class="pje-cars-glass-link">
-                                <span>Artikel &amp; Tips</span>
-                            </a>
-                            <a href="{{ route('contact') }}" class="pje-cars-glass-link">
-                                <span>Hubungi Kami</span>
-                            </a>
-                        </nav>
-                    </div>
-
-                    {{-- Bottom Row: Bold Headline + Dual Pill CTAs --}}
+                    {{-- Bottom Row: Bold-Medium 2-Line Headline + Dual Pill CTAs --}}
                     <div class="pje-cars-hero-bottom">
                         <h1 class="pje-cars-headline">
-                            Lengkapi Bengkel Anda,<br>
-                            <span class="pje-blue-txt">Mulai</span> Dari Sini.
+                            <span class="pje-cars-headline-line">Lengkapi Bengkel Anda,</span>
+                            <span class="pje-cars-headline-line"><span class="pje-blue-txt">Mulai</span> Dari Sini.</span>
                         </h1>
 
                         <div class="pje-cars-ctas">
