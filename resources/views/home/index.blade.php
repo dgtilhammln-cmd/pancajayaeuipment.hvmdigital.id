@@ -1401,787 +1401,320 @@
         }
     </style>
 
-    {{-- ════ HERO SECTION: MODERN CLEAN WORKSHOP + CATEGORY DOCK ════ --}}
+    {{-- ════ HERO SECTION: BLUE BREAKOUT CARD (GLINT STYLE + CHERY OMODA 5 WORKSHOP) ════ --}}
     @if(($settings['section_show_hero'] ?? '1') === '1')
         <style>
-            .pje-hero {
-                background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
-                padding: 2.25rem 0 3.25rem;
+            .pje-glint-hero {
+                background: #f8fafc;
+                padding: 2.5rem 0 3.75rem;
                 position: relative;
                 overflow: hidden;
             }
-            .pje-hero-container {
-                max-width: 1320px;
+            .pje-glint-wrap {
+                max-width: 1280px;
                 margin: 0 auto;
                 padding: 0 1.5rem;
             }
-            .pje-hero-grid {
-                display: grid;
-                grid-template-columns: 0.88fr 1.12fr;
-                gap: 2.25rem;
-                align-items: stretch;
-                position: relative;
-            }
-            .pje-hero-left {
+            /* Top Editorial Row */
+            .pje-glint-top {
                 display: flex;
-                flex-direction: column;
+                align-items: flex-end;
                 justify-content: space-between;
-                padding: 0.5rem 0 0.75rem;
+                gap: 2rem;
+                margin-bottom: 5.5rem;
+                position: relative;
                 z-index: 2;
             }
-            .pje-hero-eyebrow {
-                display: inline-flex;
-                align-items: center;
-                gap: 0.5rem;
-                font-size: 0.82rem;
-                font-weight: 600;
-                color: #475569;
-                margin-bottom: 1.1rem;
-            }
-            .pje-hero-eyebrow svg {
-                color: #0084ff;
-                flex-shrink: 0;
-            }
-            .pje-hero-title {
-                font-size: clamp(2.15rem, 3.8vw, 3.35rem);
+            .pje-glint-title {
+                font-size: clamp(2.1rem, 4.1vw, 3.55rem);
                 font-weight: 800;
                 line-height: 1.08;
                 letter-spacing: -0.03em;
                 color: #0f172a;
-                margin: 0 0 1.25rem;
+                margin: 0;
+                max-width: 680px;
             }
-            .pje-hero-title .pje-hero-accent {
+            .pje-glint-title .pje-blue {
                 color: #0084ff;
             }
-            .pje-hero-trust {
-                display: flex;
-                align-items: center;
-                gap: 0.75rem;
-                margin-bottom: 1.5rem;
-                flex-wrap: wrap;
-            }
-            .pje-hero-avatars {
-                display: flex;
-                align-items: center;
-            }
-            .pje-hero-avatar {
-                width: 34px;
-                height: 34px;
-                border-radius: 50%;
-                border: 2px solid #ffffff;
-                background: #e2e8f0;
-                color: #0f172a;
-                font-size: 0.7rem;
-                font-weight: 700;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                margin-left: -8px;
-                box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
-            }
-            .pje-hero-avatar:first-child {
-                margin-left: 0;
-                background: #dbeafe;
-                color: #0084ff;
-            }
-            .pje-hero-avatar:nth-child(2) {
-                background: #eff6ff;
-                color: #0369a1;
-            }
-            .pje-hero-avatar:nth-child(3) {
-                background: #f1f5f9;
-                color: #334155;
-            }
-            .pje-hero-avatar-pill {
-                height: 34px;
-                padding: 0 0.7rem;
-                border-radius: 999px;
-                border: 2px solid #ffffff;
-                background: #0084ff;
-                color: #ffffff;
-                font-size: 0.72rem;
-                font-weight: 800;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                margin-left: -8px;
-                box-shadow: 0 4px 12px rgba(0, 132, 255, 0.28);
-            }
-            .pje-hero-trust-label {
-                font-size: 0.85rem;
-                font-weight: 600;
-                color: #334155;
-            }
-            .pje-hero-divider-cta {
-                display: flex;
-                align-items: center;
-                gap: 0.75rem;
-                margin: 0.5rem 0 2rem;
-            }
-            .pje-hero-dashed-line {
-                flex: 1;
-                height: 1px;
-                border-top: 1.5px dashed #cbd5e1;
-            }
-            .pje-hero-circle-btn {
-                width: 48px;
-                height: 48px;
-                border-radius: 50%;
-                border: 1.5px dashed #94a3b8;
-                background: #ffffff;
-                color: #0f172a;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                text-decoration: none;
-                transition: all 0.25s ease;
-                box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-                flex-shrink: 0;
-            }
-            .pje-hero-circle-btn:hover {
-                background: #0084ff;
-                border-color: #0084ff;
-                border-style: solid;
-                color: #ffffff;
-                transform: translateX(3px);
-                box-shadow: 0 8px 20px rgba(0, 132, 255, 0.25);
-            }
-            .pje-hero-why {
-                max-width: 255px;
-            }
-            .pje-hero-why-icon {
-                width: 26px;
-                height: 26px;
-                border-radius: 7px;
-                background: #eff6ff;
-                color: #0084ff;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                margin-bottom: 0.65rem;
-            }
-            .pje-hero-why-label {
-                font-size: 0.72rem;
-                font-weight: 800;
-                letter-spacing: 0.08em;
-                text-transform: uppercase;
-                color: #0f172a;
-                margin-bottom: 0.35rem;
-            }
-            .pje-hero-why-text {
-                font-size: 0.84rem;
+            .pje-glint-sub {
+                max-width: 340px;
+                font-size: 0.92rem;
                 line-height: 1.55;
-                color: #64748b;
-                margin: 0 0 1.4rem;
-            }
-            .pje-hero-dots {
-                display: inline-flex;
-                align-items: center;
-                gap: 0.45rem;
-            }
-            .pje-hero-dot {
-                width: 8px;
-                height: 8px;
-                border-radius: 999px;
-                background: #cbd5e1;
-                border: none;
-                padding: 0;
-                cursor: pointer;
-                transition: all 0.25s ease;
-            }
-            .pje-hero-dot.is-active {
-                width: 22px;
-                background: #0084ff;
+                color: #475569;
+                margin: 0;
+                font-weight: 500;
             }
 
-            .pje-hero-right {
-                position: relative;
-                display: flex;
-                flex-direction: column;
-            }
-            .pje-hero-visual {
+            /* Blue Rounded Card with Breakout Workshop Visual */
+            .pje-glint-card {
                 position: relative;
                 border-radius: 28px;
-                overflow: hidden;
-                height: 520px;
-                background: #0f172a;
-                box-shadow: 0 24px 48px rgba(15, 23, 42, 0.14);
+                background: linear-gradient(135deg, #0084ff 0%, #005ce6 52%, #003d99 100%);
+                padding: 2rem 2rem 2.25rem;
+                min-height: 450px;
+                display: flex;
+                align-items: flex-end;
+                justify-content: center;
+                box-shadow: 0 28px 60px rgba(0, 92, 230, 0.26);
+                overflow: visible;
             }
-            .pje-hero-visual-img {
+            /* Clipped inner glow & floor reflection */
+            .pje-glint-bg-clip {
+                position: absolute;
+                inset: 0;
+                border-radius: 28px;
+                overflow: hidden;
+                pointer-events: none;
+                z-index: 1;
+            }
+            .pje-glint-bg-clip::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background:
+                    radial-gradient(ellipse at 52% 28%, rgba(255, 255, 255, 0.28) 0%, rgba(0, 132, 255, 0) 60%),
+                    linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 61, 153, 0.35) 100%);
+            }
+
+            /* Breakout Image Container (Lift & Omoda 5 break above top edge) */
+            .pje-glint-visual-breakout {
+                position: relative;
+                z-index: 3;
+                width: 100%;
+                max-width: 820px;
+                margin: -110px auto 1.25rem;
+                border-radius: 24px;
+                overflow: hidden;
+                box-shadow: 0 26px 54px rgba(15, 23, 42, 0.32);
+                border: 3px solid rgba(255, 255, 255, 0.85);
+                background: #e2e8f0;
+                aspect-ratio: 16 / 9;
+            }
+            .pje-glint-visual-breakout img {
                 width: 100%;
                 height: 100%;
                 object-fit: cover;
-                object-position: center;
+                object-position: center 42%;
                 display: block;
             }
-            .pje-hero-visual-scrim {
+
+            /* Left & Right Translucent Glass Stat Cards */
+            .pje-glint-stat {
                 position: absolute;
-                inset: 0;
-                background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.12) 55%, rgba(15, 23, 42, 0.62) 100%);
-                pointer-events: none;
-            }
-            .pje-hero-featured-pill {
-                position: absolute;
-                top: 1.25rem;
-                left: 1.25rem;
-                background: rgba(255, 255, 255, 0.95);
-                backdrop-filter: blur(8px);
-                border-radius: 999px;
-                padding: 0.9rem 0.45rem 0.4rem;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: 0.6rem;
-                box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
-                z-index: 3;
-            }
-            .pje-hero-featured-text {
-                writing-mode: vertical-rl;
-                transform: rotate(180deg);
-                font-size: 0.68rem;
-                font-weight: 800;
-                letter-spacing: 0.08em;
-                color: #0f172a;
-                text-transform: uppercase;
-            }
-            .pje-hero-featured-star {
-                width: 28px;
-                height: 28px;
-                border-radius: 50%;
-                background: #0084ff;
+                z-index: 4;
+                width: 158px;
+                padding: 1rem 1.05rem;
+                border-radius: 16px;
+                background: rgba(255, 255, 255, 0.14);
+                backdrop-filter: blur(14px);
+                -webkit-backdrop-filter: blur(14px);
+                border: 1px solid rgba(255, 255, 255, 0.32);
                 color: #ffffff;
-                display: flex;
-                align-items: center;
-                justify-content: center;
+                box-shadow: 0 12px 28px rgba(0, 30, 80, 0.16);
             }
-            .pje-hero-spec-pill {
+            .pje-glint-stat-left {
+                top: 2.25rem;
+                left: 2rem;
+            }
+            .pje-glint-stat-right {
+                bottom: 2.25rem;
+                right: 2rem;
+            }
+            .pje-glint-stat-label {
+                font-size: 0.72rem;
+                font-weight: 600;
+                color: rgba(255, 255, 255, 0.85);
+                margin-bottom: 0.85rem;
+            }
+            .pje-glint-stat-val {
+                font-size: 2.1rem;
+                font-weight: 800;
+                line-height: 1;
+                letter-spacing: -0.03em;
+                margin-bottom: 0.45rem;
+            }
+            .pje-glint-stat-meta {
+                font-size: 0.62rem;
+                font-weight: 700;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                color: rgba(255, 255, 255, 0.82);
+                line-height: 1.35;
+            }
+
+            /* Bottom-Center White Floating CTA Pill */
+            .pje-glint-cta-wrap {
                 position: absolute;
-                top: 5.25rem;
-                right: 1.75rem;
-                background: rgba(255, 255, 255, 0.94);
-                backdrop-filter: blur(10px);
-                border-radius: 14px;
-                padding: 0.65rem 1.05rem;
+                bottom: 1.6rem;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 5;
+            }
+            .pje-glint-cta {
                 display: inline-flex;
                 align-items: center;
-                gap: 0.55rem;
-                font-size: 0.85rem;
-                font-weight: 700;
+                gap: 0.75rem;
+                background: #ffffff;
                 color: #0f172a;
-                box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
-                z-index: 3;
+                padding: 0.55rem 1.35rem 0.55rem 0.6rem;
+                border-radius: 14px;
+                text-decoration: none;
+                font-size: 0.88rem;
+                font-weight: 700;
+                box-shadow: 0 14px 32px rgba(0, 30, 80, 0.25);
+                transition: all 0.25s ease;
+                white-space: nowrap;
             }
-            .pje-hero-spec-pill svg {
+            .pje-glint-cta:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 18px 36px rgba(0, 30, 80, 0.32);
                 color: #0084ff;
             }
-            .pje-hero-highlight-card {
-                position: absolute;
-                bottom: 7.25rem;
-                right: 1.75rem;
-                background: rgba(255, 255, 255, 0.96);
-                backdrop-filter: blur(10px);
-                border-radius: 16px;
-                padding: 0.8rem 1.15rem;
-                display: flex;
-                align-items: center;
-                gap: 0.75rem;
-                box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
-                z-index: 3;
-                max-width: 260px;
-            }
-            .pje-hero-highlight-icon {
+            .pje-glint-cta-icon {
                 width: 34px;
                 height: 34px;
                 border-radius: 10px;
                 background: #eff6ff;
                 color: #0084ff;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                flex-shrink: 0;
-            }
-            .pje-hero-highlight-title {
-                font-size: 0.95rem;
-                font-weight: 800;
-                color: #0f172a;
-                line-height: 1.2;
-            }
-            .pje-hero-highlight-sub {
-                font-size: 0.74rem;
-                font-weight: 600;
-                color: #64748b;
-                margin-top: 2px;
-            }
-            .pje-hero-glass-grid {
-                position: absolute;
-                bottom: 1.25rem;
-                right: 1.5rem;
-                display: grid;
-                grid-template-columns: repeat(2, minmax(145px, 1fr));
-                gap: 0.55rem;
-                z-index: 3;
-            }
-            .pje-hero-glass-pill {
-                background: rgba(15, 23, 42, 0.52);
-                backdrop-filter: blur(10px);
-                border: 1px solid rgba(255, 255, 255, 0.24);
-                border-radius: 999px;
-                padding: 0.45rem 0.85rem;
                 display: inline-flex;
                 align-items: center;
-                gap: 0.45rem;
-                color: #ffffff;
-                font-size: 0.74rem;
-                font-weight: 600;
-                white-space: nowrap;
-            }
-            .pje-hero-glass-pill svg {
-                color: #60a5fa;
+                justify-content: center;
                 flex-shrink: 0;
             }
 
-            .pje-hero-dock-wrap {
-                position: relative;
-                margin-top: -115px;
-                margin-left: -175px;
-                z-index: 4;
-                width: fit-content;
-                max-width: calc(100% + 175px);
-            }
-            .pje-hero-dock {
-                background: #ffffff;
-                border-radius: 22px;
-                padding: 12px;
-                display: grid;
-                grid-template-columns: repeat(3, 152px);
-                gap: 10px;
-                box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
-                border: 1px solid #e2e8f0;
-            }
-            .pje-hero-cat-card {
-                position: relative;
-                background: #f8fafc;
-                border: 2px solid transparent;
-                border-radius: 16px;
-                padding: 0.65rem 0.6rem 0.55rem;
-                text-decoration: none;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                transition: all 0.25s ease;
-                overflow: hidden;
-            }
-            .pje-hero-cat-card:hover {
-                transform: translateY(-2px);
-                background: #ffffff;
-                border-color: #93c5fd;
-            }
-            .pje-hero-cat-card.is-active {
-                background: #ffffff;
-                border-color: #0084ff;
-                box-shadow: 0 8px 18px rgba(0, 132, 255, 0.14);
-            }
-            .pje-hero-cat-thumb {
-                position: relative;
-                width: 100%;
-                height: 76px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                margin-bottom: 0.45rem;
-            }
-            .pje-hero-cat-thumb::before {
-                content: '';
-                position: absolute;
-                width: 58px;
-                height: 58px;
-                border-radius: 50%;
-                background: rgba(0, 132, 255, 0.12);
-                z-index: 0;
-            }
-            .pje-hero-cat-thumb img {
-                position: relative;
-                z-index: 1;
-                max-width: 92%;
-                max-height: 74px;
-                object-fit: contain;
-            }
-            .pje-hero-cat-label {
-                display: inline-flex;
-                align-items: center;
-                gap: 0.35rem;
-                font-size: 0.78rem;
-                font-weight: 700;
-                color: #0f172a;
-                text-align: center;
-                line-height: 1.2;
-            }
-            .pje-hero-cat-label svg {
-                color: #0084ff;
-                flex-shrink: 0;
-            }
-            .pje-hero-dock-footer {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                padding: 0.85rem 0.25rem 0;
-                max-width: 310px;
-            }
-            .pje-hero-counter {
-                font-size: 1.35rem;
-                font-weight: 800;
-                color: #0f172a;
-                letter-spacing: -0.02em;
-            }
-            .pje-hero-counter span {
-                font-size: 0.9rem;
-                font-weight: 600;
-                color: #94a3b8;
-            }
-            .pje-hero-arrows {
-                display: inline-flex;
-                align-items: center;
-                gap: 0.5rem;
-            }
-            .pje-hero-arrow-btn {
-                width: 38px;
-                height: 38px;
-                border-radius: 10px;
-                border: 1px solid #e2e8f0;
-                background: #ffffff;
-                color: #0f172a;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                cursor: pointer;
-                transition: all 0.2s ease;
-            }
-            .pje-hero-arrow-btn:hover {
-                border-color: #0084ff;
-                background: #0084ff;
-                color: #ffffff;
-            }
-
-            @media (max-width: 1140px) {
-                .pje-hero-dock-wrap {
-                    margin-left: -95px;
+            /* Responsive Tablet & Mobile */
+            @media (max-width: 1120px) {
+                .pje-glint-stat-left {
+                    left: 1.25rem;
+                    top: 1.25rem;
                 }
-                .pje-hero-dock {
-                    grid-template-columns: repeat(3, 132px);
+                .pje-glint-stat-right {
+                    right: 1.25rem;
+                    bottom: 1.25rem;
+                }
+                .pje-glint-visual-breakout {
+                    max-width: 680px;
+                    margin-top: -85px;
                 }
             }
             @media (max-width: 991px) {
-                .pje-hero {
-                    padding: 1.5rem 0 2.5rem;
+                .pje-glint-hero {
+                    padding: 1.5rem 0 2.75rem;
                 }
-                .pje-hero-grid {
-                    grid-template-columns: 1fr;
-                    gap: 1.5rem;
+                .pje-glint-top {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 0.85rem;
+                    margin-bottom: 3.75rem;
                 }
-                .pje-hero-why {
+                .pje-glint-sub {
                     max-width: 100%;
                 }
-                .pje-hero-dots {
-                    display: none;
-                }
-                .pje-hero-visual {
-                    height: 360px;
+                .pje-glint-card {
+                    padding: 1.25rem 1rem 4.25rem;
+                    min-height: auto;
+                    flex-direction: column;
+                    align-items: center;
                     border-radius: 22px;
                 }
-                .pje-hero-spec-pill {
-                    top: 1.15rem;
-                    right: 1rem;
-                    font-size: 0.78rem;
-                    padding: 0.5rem 0.85rem;
+                .pje-glint-bg-clip {
+                    border-radius: 22px;
                 }
-                .pje-hero-highlight-card {
-                    bottom: 1rem;
-                    left: 1rem;
-                    right: auto;
-                    max-width: 240px;
-                    padding: 0.65rem 0.9rem;
+                .pje-glint-visual-breakout {
+                    margin: -65px auto 1rem;
+                    border-radius: 18px;
                 }
-                .pje-hero-glass-grid {
-                    display: none;
-                }
-                .pje-hero-dock-wrap {
-                    margin-top: 1rem;
-                    margin-left: 0;
+                .pje-glint-stat {
+                    position: static;
                     width: 100%;
-                    max-width: 100%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding: 0.75rem 1rem;
+                    margin-top: 0.6rem;
                 }
-                .pje-hero-dock {
-                    grid-template-columns: repeat(3, minmax(0, 1fr));
-                    padding: 10px;
-                    gap: 8px;
+                .pje-glint-stat-label {
+                    margin-bottom: 0;
                 }
-                .pje-hero-cat-thumb {
-                    height: 62px;
+                .pje-glint-stat-val {
+                    font-size: 1.45rem;
+                    margin-bottom: 0;
                 }
-                .pje-hero-cat-thumb img {
-                    max-height: 58px;
+                .pje-glint-stat-meta {
+                    text-align: right;
                 }
-                .pje-hero-cat-label {
-                    font-size: 0.72rem;
-                }
-                .pje-hero-dock-footer {
-                    max-width: 100%;
+                .pje-glint-cta-wrap {
+                    bottom: 1.15rem;
                 }
             }
             @media (max-width: 520px) {
-                .pje-hero-visual {
-                    height: 290px;
+                .pje-glint-top {
+                    margin-bottom: 3rem;
                 }
-                .pje-hero-featured-pill {
-                    display: none;
+                .pje-glint-visual-breakout {
+                    margin-top: -50px;
+                    border-width: 2px;
                 }
-                .pje-hero-dock {
-                    gap: 6px;
-                    padding: 8px;
-                }
-                .pje-hero-cat-card {
-                    padding: 0.5rem 0.35rem;
-                    border-radius: 12px;
-                }
-                .pje-hero-cat-label svg {
+                .pje-glint-stat-meta {
                     display: none;
                 }
             }
         </style>
 
-        <section class="pje-hero" id="home">
-            <div class="pje-hero-container">
-                <div class="pje-hero-grid">
-                    <div class="pje-hero-left">
-                        <div>
-                            <div class="pje-hero-eyebrow">
-                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                                </svg>
-                                <span>Distributor Resmi Sejak 2004 · Garansi Terjamin</span>
-                            </div>
+        <section class="pje-glint-hero" id="home">
+            <div class="pje-glint-wrap">
+                {{-- Top Editorial Row --}}
+                <div class="pje-glint-top">
+                    <h1 class="pje-glint-title">
+                        Peralatan Bengkel<br>
+                        Standar <span class="pje-blue">Modern</span>
+                    </h1>
+                    <p class="pje-glint-sub">
+                        Distributor resmi peralatan bengkel otomotif sejak 2004. Solusi lengkap pengadaan, instalasi, dan purna jual se-Indonesia.
+                    </p>
+                </div>
 
-                            <h1 class="pje-hero-title">
-                                Peralatan Bengkel,<br>
-                                Standar Industri.<br>
-                                <span class="pje-hero-accent">Solusi</span> Terbaik.
-                            </h1>
+                {{-- Blue Breakout Card --}}
+                <div class="pje-glint-card">
+                    <div class="pje-glint-bg-clip"></div>
 
-                            <div class="pje-hero-trust">
-                                <div class="pje-hero-avatars">
-                                    <span class="pje-hero-avatar">BU</span>
-                                    <span class="pje-hero-avatar">AT</span>
-                                    <span class="pje-hero-avatar">SM</span>
-                                    <span class="pje-hero-avatar-pill">22+ Thn</span>
-                                </div>
-                                <span class="pje-hero-trust-label">Dipercaya Bengkel, ATPM &amp; SMK</span>
-                            </div>
-
-                            <div class="pje-hero-divider-cta">
-                                <span class="pje-hero-dashed-line"></span>
-                                <a href="{{ route('products') }}" class="pje-hero-circle-btn" title="Lihat Semua Katalog Produk" aria-label="Lihat Semua Katalog Produk">
-                                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
-                                    </svg>
-                                </a>
-                                <span class="pje-hero-dashed-line"></span>
-                            </div>
-                        </div>
-
-                        <div>
-                            <div class="pje-hero-why">
-                                <div class="pje-hero-why-icon">
-                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
-                                    </svg>
-                                </div>
-                                <div class="pje-hero-why-label">KENAPA PILIH KAMI</div>
-                                <p class="pje-hero-why-text">
-                                    Peralatan bengkel resmi berstandar internasional, harga transparan, instalasi &amp; purna jual se-Indonesia.
-                                </p>
-                            </div>
-
-                            <div class="pje-hero-dots" id="pjeHeroDots">
-                                <button type="button" class="pje-hero-dot is-active" data-idx="0" aria-label="Kategori 1"></button>
-                                <button type="button" class="pje-hero-dot" data-idx="1" aria-label="Kategori 2"></button>
-                                <button type="button" class="pje-hero-dot" data-idx="2" aria-label="Kategori 3"></button>
-                            </div>
-                        </div>
+                    {{-- Left Glass Stat --}}
+                    <div class="pje-glint-stat pje-glint-stat-left">
+                        <div class="pje-glint-stat-label">Pengalaman</div>
+                        <div class="pje-glint-stat-val">22+</div>
+                        <div class="pje-glint-stat-meta">TAHUN MELAYANI<br>SEJAK 2004</div>
                     </div>
 
-                    <div class="pje-hero-right">
-                        <div class="pje-hero-visual">
-                            <img src="{{ asset('images/hero-workshop-pje.jpg') }}?v={{ file_exists(public_path('images/hero-workshop-pje.jpg')) ? filemtime(public_path('images/hero-workshop-pje.jpg')) : '1' }}"
-                                 alt="Bengkel Modern Panca Jaya Equipment dengan Two Post Lift dan Wheel Alignment"
-                                 class="pje-hero-visual-img"
-                                 width="1200" height="750"
-                                 loading="eager" fetchpriority="high">
-                            <div class="pje-hero-visual-scrim"></div>
+                    {{-- Center Breakout Workshop + Chery Omoda 5 + Two Post Lift --}}
+                    <div class="pje-glint-visual-breakout">
+                        <img src="{{ asset('images/hero-workshop-pje.jpg') }}?v={{ file_exists(public_path('images/hero-workshop-pje.jpg')) ? filemtime(public_path('images/hero-workshop-pje.jpg')) : '1' }}"
+                             alt="Bengkel Modern Panca Jaya Equipment dengan Two Post Lift dan Chery Omoda 5"
+                             width="1200" height="675"
+                             loading="eager" fetchpriority="high">
+                    </div>
 
-                            <div class="pje-hero-featured-pill">
-                                <span class="pje-hero-featured-text">PRODUK UNGGULAN</span>
-                                <span class="pje-hero-featured-star">
-                                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
-                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                                    </svg>
-                                </span>
-                            </div>
+                    {{-- Right Glass Stat --}}
+                    <div class="pje-glint-stat pje-glint-stat-right">
+                        <div class="pje-glint-stat-label">Jangkauan</div>
+                        <div class="pje-glint-stat-val">100%</div>
+                        <div class="pje-glint-stat-meta">GARANSI &amp; INSTALASI<br>SELURUH INDONESIA</div>
+                    </div>
 
-                            <div class="pje-hero-spec-pill" id="pjeHeroSpecPill">
-                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    {{-- Bottom-Center White Floating CTA --}}
+                    <div class="pje-glint-cta-wrap">
+                        <a href="{{ route('products') }}" class="pje-glint-cta">
+                            <span class="pje-glint-cta-icon">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
                                 </svg>
-                                <span id="pjeHeroSpecText">Kapasitas 4.000 kg</span>
-                            </div>
-
-                            <div class="pje-hero-highlight-card">
-                                <div class="pje-hero-highlight-icon">
-                                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <div class="pje-hero-highlight-title" id="pjeHeroHighlightTitle">Heshbon HL-26K</div>
-                                    <div class="pje-hero-highlight-sub" id="pjeHeroHighlightSub">Clear Base Two Post Lift</div>
-                                </div>
-                            </div>
-
-                            <div class="pje-hero-glass-grid">
-                                <div class="pje-hero-glass-pill">
-                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                    </svg>
-                                    <span>Konsultasi Gratis</span>
-                                </div>
-                                <div class="pje-hero-glass-pill">
-                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                    </svg>
-                                    <span>Layanan Teknisi</span>
-                                </div>
-                                <div class="pje-hero-glass-pill">
-                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/>
-                                    </svg>
-                                    <span>Suku Cadang Resmi</span>
-                                </div>
-                                <div class="pje-hero-glass-pill">
-                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-                                    </svg>
-                                    <span>Kirim Se-Indonesia</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="pje-hero-dock-wrap">
-                            <div class="pje-hero-dock" id="pjeHeroDock">
-                                <a href="{{ route('products.category', 'two-post-lift-545654') }}"
-                                   class="pje-hero-cat-card is-active"
-                                   data-idx="0"
-                                   data-spec="Kapasitas 4.000 kg"
-                                   data-title="Heshbon HL-26K"
-                                   data-sub="Clear Base Two Post Lift">
-                                    <div class="pje-hero-cat-thumb">
-                                        <img src="{{ asset('images/catalog/two-post-lift-clear-base-frame-heshbon-hl26k-lift-perbaikan-mobil-1351456.png') }}"
-                                             alt="Kategori Lift Equipment" width="140" height="74">
-                                    </div>
-                                    <div class="pje-hero-cat-label">
-                                        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
-                                        </svg>
-                                        <span>Lift Equipment</span>
-                                    </div>
-                                </a>
-
-                                <a href="{{ route('products.category', 'mesin-pembuka-ban-545646') }}"
-                                   class="pje-hero-cat-card"
-                                   data-idx="1"
-                                   data-spec="Assist Arm Otomatis"
-                                   data-title="Heshbon HT-230"
-                                   data-sub="Tyre Changer Profesional">
-                                    <div class="pje-hero-cat-thumb">
-                                        <img src="{{ asset('images/prod-tyre-changer.png') }}"
-                                             alt="Kategori Tyre Changer" width="140" height="74">
-                                    </div>
-                                    <div class="pje-hero-cat-label">
-                                        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>
-                                        </svg>
-                                        <span>Tyre Changer</span>
-                                    </div>
-                                </a>
-
-                                <a href="{{ route('products.category', 'mesin-spooring-545649') }}"
-                                   class="pje-hero-cat-card"
-                                   data-idx="2"
-                                   data-spec="3D Kamera Presisi"
-                                   data-title="Heshbon HA-8000M"
-                                   data-sub="3D Wheel Alignment">
-                                    <div class="pje-hero-cat-thumb">
-                                        <img src="{{ asset('images/prod-spooring.png') }}"
-                                             alt="Kategori Wheel Alignment" width="140" height="74">
-                                    </div>
-                                    <div class="pje-hero-cat-label">
-                                        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-                                        </svg>
-                                        <span>Wheel Alignment</span>
-                                    </div>
-                                </a>
-                            </div>
-
-                            <div class="pje-hero-dock-footer">
-                                <div class="pje-hero-counter" id="pjeHeroCounter">01 <span>/ 03</span></div>
-                                <div class="pje-hero-arrows">
-                                    <button type="button" class="pje-hero-arrow-btn" id="pjeHeroPrev" aria-label="Kategori Sebelumnya">
-                                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6l-6-6 6-6"/>
-                                        </svg>
-                                    </button>
-                                    <button type="button" class="pje-hero-arrow-btn" id="pjeHeroNext" aria-label="Kategori Berikutnya">
-                                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
-                                        </svg>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
+                            </span>
+                            <span>Lihat Katalog Produk</span>
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
-
-        <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                const cards = Array.from(document.querySelectorAll('#pjeHeroDock .pje-hero-cat-card'));
-                const dots = Array.from(document.querySelectorAll('#pjeHeroDots .pje-hero-dot'));
-                const counter = document.getElementById('pjeHeroCounter');
-                const specEl = document.getElementById('pjeHeroSpecText');
-                const titleEl = document.getElementById('pjeHeroHighlightTitle');
-                const subEl = document.getElementById('pjeHeroHighlightSub');
-                const prevBtn = document.getElementById('pjeHeroPrev');
-                const nextBtn = document.getElementById('pjeHeroNext');
-                if (!cards.length) return;
-
-                let current = 0;
-                function setActive(idx) {
-                    current = (idx + cards.length) % cards.length;
-                    cards.forEach((c, i) => c.classList.toggle('is-active', i === current));
-                    dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
-                    const activeCard = cards[current];
-                    if (counter) counter.innerHTML = `0${current + 1} <span>/ 0${cards.length}</span>`;
-                    if (specEl && activeCard.dataset.spec) specEl.textContent = activeCard.dataset.spec;
-                    if (titleEl && activeCard.dataset.title) titleEl.textContent = activeCard.dataset.title;
-                    if (subEl && activeCard.dataset.sub) subEl.textContent = activeCard.dataset.sub;
-                }
-
-                cards.forEach((c, i) => c.addEventListener('mouseenter', () => setActive(i)));
-                dots.forEach((d, i) => d.addEventListener('click', () => setActive(i)));
-                if (prevBtn) prevBtn.addEventListener('click', () => setActive(current - 1));
-                if (nextBtn) nextBtn.addEventListener('click', () => setActive(current + 1));
-            });
-        </script>
     @endif {{-- END section_show_hero --}}
 
     {{-- ════ PREMIUM CLIENTS BAR (MINIMALIST & ELEGANT SLOW MARQUEE) ════ --}}
