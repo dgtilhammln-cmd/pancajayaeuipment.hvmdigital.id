@@ -19,6 +19,30 @@
 .an-kpi-icon { width:40px; height:40px; border-radius:11px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
 .an-loc-row { padding:0.35rem 0.5rem; border-radius:9px; cursor:pointer; transition:background 0.18s; }
 .an-loc-row:hover { background:#F8FAFC; }
+.pje-map-pin {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
+    border: 2.5px solid var(--pin-color, #0084FF);
+}
+.pje-map-pin-inner {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--pin-color, #0084FF);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 800;
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 @media (max-width: 1024px) {
     .an-grid-4 { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .an-grid-2-1, .an-grid-2 { grid-template-columns:1fr; }
@@ -489,19 +513,22 @@ function renderData(data) {
     }
 }
 
-// Interactive Leaflet Intensity Map
+// Interactive Leaflet Boundary-Tracing Map (No watermark, Ctrl/Scroll zoom enabled)
 let pjeMap = null;
 let pjeMapLayer = null;
 let pjeMarkers = {};
+const pjeBoundaryCache = {};
 
-window.initPjeAnalyticsMap = function(items) {
+window.initPjeAnalyticsMap = async function(items) {
     const mapEl = document.getElementById('analytics-map');
     if (!mapEl || typeof L === 'undefined') return;
 
     if (!pjeMap) {
-        pjeMap = L.map('analytics-map', { scrollWheelZoom: false }).setView([-2.5, 114.5], 4);
+        pjeMap = L.map('analytics-map', {
+            scrollWheelZoom: true,
+            attributionControl: false
+        }).setView([-2.5, 114.5], 4);
         L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; OpenStreetMap contributors',
             maxZoom: 18
         }).addTo(pjeMap);
         pjeMapLayer = L.layerGroup().addTo(pjeMap);
@@ -516,36 +543,53 @@ window.initPjeAnalyticsMap = function(items) {
     const maxCount = Math.max(...valid.map(i => i.count || 1), 1);
     const bounds = [];
 
-    valid.forEach(item => {
+    for (const item of valid) {
         const ratio = (item.count || 1) / maxCount;
         const fillColor = ratio >= 0.75 ? '#EF4444' : (ratio >= 0.4 ? '#0084FF' : '#60A5FA');
-        const radius = 8 + Math.round(ratio * 14);
 
-        // Outer soft glow halo
-        L.circleMarker([item.lat, item.lng], {
-            radius: radius + 7,
-            color: 'transparent',
-            fillColor: fillColor,
-            fillOpacity: 0.18
-        }).addTo(pjeMapLayer);
+        // 1. Fetch & draw real administrative polygon boundary (Kabupaten / Kota tracing)
+        try {
+            if (!(item.label in pjeBoundaryCache)) {
+                const res = await fetch('/admin/analytics/boundary?q=' + encodeURIComponent(item.label));
+                const data = await res.json();
+                pjeBoundaryCache[item.label] = data.geojson || null;
+            }
+            const feature = pjeBoundaryCache[item.label];
+            if (feature && pjeMapLayer) {
+                const polyLayer = L.geoJSON(feature, {
+                    style: {
+                        color: fillColor,
+                        weight: 2,
+                        opacity: 0.85,
+                        fillColor: fillColor,
+                        fillOpacity: 0.16 + (ratio * 0.22)
+                    }
+                }).bindPopup(`<strong>${item.label}</strong><br>${item.count} Kontak / Leads`).addTo(pjeMapLayer);
+                if (polyLayer.getBounds && polyLayer.getBounds().isValid()) {
+                    bounds.push(polyLayer.getBounds().getNorthEast(), polyLayer.getBounds().getSouthWest());
+                }
+            }
+        } catch (e) {}
 
-        // Core intensity marker
-        const marker = L.circleMarker([item.lat, item.lng], {
-            radius: radius,
-            color: '#FFFFFF',
-            weight: 2,
-            fillColor: fillColor,
-            fillOpacity: 0.85
-        }).bindPopup(`<strong>${item.label}</strong><br>${item.count} Kontak / Leads`).addTo(pjeMapLayer);
+        // 2. Numbered double-ring pin marker (matching reference)
+        const icon = L.divIcon({
+            className: '',
+            html: `<div class="pje-map-pin" style="--pin-color:${fillColor}"><div class="pje-map-pin-inner">${item.count}</div></div>`,
+            iconSize: [34, 34],
+            iconAnchor: [17, 17]
+        });
+
+        const marker = L.marker([item.lat, item.lng], { icon })
+            .bindTooltip('Klik untuk detail: ' + item.label, { direction: 'top', offset: [0, -14] })
+            .bindPopup(`<strong>${item.label}</strong><br>${item.count} Kontak / Leads`)
+            .addTo(pjeMapLayer);
 
         pjeMarkers[item.label] = marker;
         bounds.push([item.lat, item.lng]);
-    });
+    }
 
-    if (bounds.length === 1) {
-        pjeMap.setView(bounds[0], 8);
-    } else if (bounds.length > 1) {
-        pjeMap.fitBounds(bounds, { padding: [24, 24], maxZoom: 8 });
+    if (bounds.length) {
+        pjeMap.fitBounds(bounds, { padding: [24, 24], maxZoom: 9 });
     }
 };
 

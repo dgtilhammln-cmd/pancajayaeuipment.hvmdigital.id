@@ -312,6 +312,7 @@ Route::prefix('admin')->group(function () {
 
         Route::get('/analytics', [AdminAnalyticsController::class, 'index'])->name('admin.analytics');
         Route::get('/analytics/data', [AdminAnalyticsController::class, 'data'])->name('admin.analytics.data');
+        Route::get('/analytics/boundary', [AdminAnalyticsController::class, 'boundary'])->name('admin.analytics.boundary');
         Route::get('/analytics/realtime', [AdminAnalyticsController::class, 'realtime'])->name('admin.analytics.realtime');
         Route::get('/analytics/export/xls', [AdminAnalyticsController::class, 'exportXls'])->name('admin.analytics.export_xls');
         Route::get('/analytics/export/pdf', [AdminAnalyticsController::class, 'exportPdf'])->name('admin.analytics.export_pdf');

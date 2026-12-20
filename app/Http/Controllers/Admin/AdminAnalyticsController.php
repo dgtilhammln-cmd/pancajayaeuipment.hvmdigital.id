@@ -37,6 +37,44 @@ class AdminAnalyticsController extends Controller
         ]);
     }
 
+    public function boundary(Request $request)
+    {
+        $raw = trim((string) $request->input('q', ''));
+        if ($raw === '') {
+            return response()->json(['geojson' => null]);
+        }
+
+        // Convert "Lamongan - Jawa Timur" -> "Lamongan, Jawa Timur, Indonesia"
+        $searchQuery = str_replace(' - ', ', ', $raw) . ', Indonesia';
+        $cacheKey = 'geo_boundary_' . md5(strtolower($searchQuery));
+
+        $geojson = \Illuminate\Support\Facades\Cache::remember($cacheKey, now()->addDays(30), function () use ($searchQuery) {
+            try {
+                $res = \Illuminate\Support\Facades\Http::timeout(8)
+                    ->withHeaders(['User-Agent' => 'PancaJayaEquipmentAdmin/1.0'])
+                    ->get('https://nominatim.openstreetmap.org/search', [
+                        'q'               => $searchQuery,
+                        'format'          => 'geojson',
+                        'polygon_geojson' => 1,
+                        'limit'           => 1,
+                    ]);
+                if ($res->successful()) {
+                    $json = $res->json();
+                    if (!empty($json['features'][0]['geometry'])) {
+                        $geom = $json['features'][0]['geometry'];
+                        if (in_array($geom['type'] ?? '', ['Polygon', 'MultiPolygon'], true)) {
+                            return $json['features'][0];
+                        }
+                    }
+                }
+            } catch (\Throwable $e) {
+            }
+            return null;
+        });
+
+        return response()->json(['geojson' => $geojson]);
+    }
+
     public function data(Request $request)
     {
         $period = $request->input('period', '30');
