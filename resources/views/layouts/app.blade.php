@@ -138,61 +138,24 @@
     {!! $headScripts !!}
 </head>
 <body>
-    {{-- Preloader --}}
+    {{-- Preloader: Clean Logo Only --}}
     <div id="cv-preloader">
-        @if($preloaderStyle === 'option_1')
-            {{-- OPSI 1: KLASIK MINIMALIS --}}
-            <div class="cv-preloader-op1">
-                <div class="cv-op1-logo-wrap">
-                    @if($preloaderLogo)
-                        <img src="{{ asset('storage/'.$preloaderLogo) }}" alt="Loading..." class="cv-op1-logo">
-                    @else
-                        <div style="font-family:'Montserrat',sans-serif;font-size:1.4rem;font-weight:800;color:#0F172A;">{{ strtoupper($companyName) }}</div>
-                    @endif
-                </div>
-                <div class="cv-op1-bar">
-                    <div class="cv-op1-bar-fill"></div>
-                </div>
+        <div class="cv-preloader-op1">
+            <div class="cv-op1-logo-wrap" style="margin-bottom:0;">
+                @if($preloaderLogo)
+                    <img src="{{ asset('storage/'.$preloaderLogo) }}" alt="{{ $settings['company_name'] ?? 'Panca Jaya Equipment' }}" class="cv-op1-logo" style="max-height:68px;width:auto;animation:pjeLogoPulse 1.6s ease-in-out infinite;">
+                @else
+                    <div style="font-family:'Montserrat',sans-serif;font-size:1.4rem;font-weight:800;color:#0F172A;">{{ strtoupper($companyName) }}</div>
+                @endif
             </div>
-        @else
-            {{-- OPSI 2: ENGINEERING / TEKNIK TELEMETRY --}}
-            <div class="cv-preloader-op2">
-                <div class="cv-op2-grid"></div>
-                <div class="cv-op2-box">
-                    <div class="cv-op2-corner cv-op2-corner-tl"></div>
-                    <div class="cv-op2-corner cv-op2-corner-tr"></div>
-                    <div class="cv-op2-corner cv-op2-corner-bl"></div>
-                    <div class="cv-op2-corner cv-op2-corner-br"></div>
-
-                    <div class="cv-op2-badge">
-                        <span class="cv-op2-badge-dot"></span>
-                        AUTOMOTIVE WORKSHOP EQUIPMENT
-                    </div>
-
-                    @if($preloaderLogo)
-                        <img src="{{ asset('storage/'.$preloaderLogo) }}" alt="{{ $settings['company_name'] ?? 'Panca Jaya Equipment' }}" class="cv-op2-logo">
-                    @else
-                        <div style="font-size:1.25rem;font-weight:800;color:#FFFFFF;letter-spacing:-0.02em;margin-bottom:1rem;">
-                            {{ strtoupper($companyName) }}
-                        </div>
-                    @endif
-
-                    <svg class="cv-op2-wave" viewBox="0 0 200 24">
-                        <path d="M0,12 L50,12 L65,2 L80,22 L95,8 L105,16 L115,12 L200,12" />
-                    </svg>
-
-                    <div class="cv-op2-telemetry">
-                        <div>PJE GROUP &bull; STATUS: <strong style="color:#22C55E;">READY</strong></div>
-                        <div>STANDARD: <strong>ISO 9001 / WORKSHOP PRO</strong></div>
-                    </div>
-
-                    <div class="cv-op2-track">
-                        <div class="cv-op2-fill"></div>
-                    </div>
-                </div>
-            </div>
-        @endif
+        </div>
     </div>
+    <style>
+        @keyframes pjeLogoPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.72; transform: scale(0.97); }
+        }
+    </style>
 
     <script>
         (function() {

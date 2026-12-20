@@ -256,11 +256,9 @@
                         </div>
                         <div class="pje-hist-lines">
                             <div class="pje-hist-line">
-                                <span class="pje-hist-num">01</span>
                                 <span class="pje-hist-l1">{{ $item['l1'] }}</span>
                             </div>
                             <div class="pje-hist-line">
-                                <span class="pje-hist-num">02</span>
                                 <span class="pje-hist-l2">{{ $item['l2'] }}</span>
                             </div>
                         </div>
