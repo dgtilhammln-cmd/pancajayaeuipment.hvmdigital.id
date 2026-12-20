@@ -235,10 +235,6 @@
         {{-- Header --}}
         <div class="order-modal-header">
             <div>
-                <span class="order-modal-pill">
-                    <span class="order-modal-pill-dot"></span>
-                    WhatsApp Marketing PJE
-                </span>
                 <h2 id="modal-title"
                     style="font-size:1.35rem;font-weight:600;color:#0F172A;margin:0 0 0.2rem;letter-spacing:-0.02em;">
                     Konsultasi &amp; Order</h2>
@@ -351,31 +347,54 @@
     let orderGpsRequested = false;
 
     async function reverseGeocodeOrder(lat, lng) {
+        // 1. Prioritize Nominatim for complete Indonesian administrative hierarchy (Desa -> Kecamatan -> Kota/Kab -> Provinsi)
         try {
-            const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lng)}&localityLanguage=id`);
-            if (r.ok) {
-                const d = await r.json();
-                const city = d.city || d.locality || d.principalSubdivision || '';
-                const region = d.principalSubdivision && d.principalSubdivision !== city ? d.principalSubdivision : '';
-                const cc = d.countryCode || 'ID';
-                const fullLabel = [city, region].filter(Boolean).join(', ');
+            const r2 = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&accept-language=id&addressdetails=1`);
+            if (r2.ok) {
+                const d2 = await r2.json();
+                const addr = d2.address || {};
+                const village  = addr.village || addr.suburb || addr.neighbourhood || addr.hamlet || '';
+                const district = addr.city_district || addr.district || '';
+                const regency  = addr.city || addr.town || addr.county || addr.municipality || '';
+                const province = addr.state || '';
+                const cc = (addr.country_code || 'id').toUpperCase();
+
+                const parts = [];
+                [village, district, regency, province].forEach(p => {
+                    const clean = (p || '').trim();
+                    if (clean && !parts.some(ex => ex.toLowerCase() === clean.toLowerCase())) {
+                        parts.push(clean);
+                    }
+                });
+                const fullLabel = parts.join(', ');
                 if (fullLabel) {
-                    return { label: fullLabel, city: city || region, countryCode: cc };
+                    return { label: fullLabel, city: regency || province || village, countryCode: cc };
                 }
             }
         } catch (e) {}
 
+        // 2. Fallback to BigDataCloud (extracting full administrative hierarchy if available)
         try {
-            const r2 = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&accept-language=id`);
-            if (r2.ok) {
-                const d2 = await r2.json();
-                const addr = d2.address || {};
-                const city = addr.city || addr.town || addr.county || addr.municipality || addr.state || '';
-                const state = addr.state && addr.state !== city ? addr.state : '';
-                const cc = (addr.country_code || 'id').toUpperCase();
-                const fullLabel = [city, state].filter(Boolean).join(', ');
+            const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lng)}&localityLanguage=id`);
+            if (r.ok) {
+                const d = await r.json();
+                const admins = (d.localityInfo && Array.isArray(d.localityInfo.administrative)) ? d.localityInfo.administrative : [];
+                const provObj = admins.find(a => a.adminLevel === 4) || null;
+                const regObj  = admins.find(a => a.adminLevel === 5 || a.adminLevel === 6) || null;
+                const distObj = admins.find(a => a.adminLevel === 7) || null;
+                const vilObj  = admins.find(a => a.adminLevel === 8 || a.adminLevel === 9) || null;
+
+                const parts = [];
+                [vilObj?.name || d.locality, distObj?.name, regObj?.name || d.city, provObj?.name || d.principalSubdivision].forEach(p => {
+                    const clean = (p || '').trim();
+                    if (clean && clean.toLowerCase() !== 'indonesia' && clean.toLowerCase() !== 'jawa' && !parts.some(ex => ex.toLowerCase() === clean.toLowerCase())) {
+                        parts.push(clean);
+                    }
+                });
+                const cc = d.countryCode || 'ID';
+                const fullLabel = parts.join(', ');
                 if (fullLabel) {
-                    return { label: fullLabel, city: city || state, countryCode: cc };
+                    return { label: fullLabel, city: regObj?.name || d.city || provObj?.name || '', countryCode: cc };
                 }
             }
         } catch (e) {}

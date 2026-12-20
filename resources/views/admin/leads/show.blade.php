@@ -155,8 +155,9 @@
                 <h3 class="premium-title">Informasi Kontak & Metadata</h3>
                 <div style="display:flex;flex-direction:column;">
                     @php
-                        $gpsLink = ($lead->latitude && $lead->longitude)
-                            ? ' <a href="https://maps.google.com/?q='.$lead->latitude.','.$lead->longitude.'" target="_blank" style="color:#0084ff;font-weight:700;text-decoration:underline;margin-left:6px;">(Buka Maps)</a>'
+                        $isSuperAdmin = auth()->check() && auth()->user()->role === 'superadmin';
+                        $gpsLink = ($isSuperAdmin && $lead->latitude && $lead->longitude)
+                            ? ' <span style="font-family:monospace;font-size:0.78rem;color:#0084ff;margin-left:6px;">(' . e(number_format((float)$lead->latitude, 5) . ', ' . number_format((float)$lead->longitude, 5)) . ')</span> <a href="https://maps.google.com/?q='.$lead->latitude.','.$lead->longitude.'" target="_blank" style="color:#0084ff;font-weight:700;text-decoration:underline;margin-left:4px;">Buka Maps</a>'
                             : '';
                     @endphp
                     @foreach([

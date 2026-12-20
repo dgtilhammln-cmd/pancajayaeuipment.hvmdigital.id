@@ -255,7 +255,14 @@
             <td class="td-cell">
               <div style="font-size:.875rem;font-weight:700;color:#1E293B;">{{ $lead->name }}</div>
               @if($lead->company)<div style="font-size:.75rem;color:#64748B;margin-top:2px;">{{ $lead->company }}</div>@endif
-              @if($lead->location)<div style="font-size:.72rem;color:#0F172A;font-weight:600;margin-top:2px;">📍 {{ $lead->location }}</div>@endif
+              @if($lead->location)
+                <div style="font-size:.72rem;color:#0F172A;font-weight:600;margin-top:2px;line-height:1.35;">📍 {{ $lead->location }}</div>
+              @endif
+              @if(auth()->check() && auth()->user()->role === 'superadmin' && $lead->latitude && $lead->longitude)
+                <div style="font-size:.68rem;color:#0084FF;font-family:monospace;margin-top:2px;">
+                  GPS: <a href="https://maps.google.com/?q={{ $lead->latitude }},{{ $lead->longitude }}" target="_blank" style="color:#0084FF;text-decoration:underline;">{{ number_format((float)$lead->latitude, 5) }}, {{ number_format((float)$lead->longitude, 5) }}</a>
+                </div>
+              @endif
             </td>
             <td class="td-cell">
               <div style="font-size:.85rem;color:#334155;font-weight:600;white-space:nowrap;">{{ $lead->phone }}</div>
@@ -289,7 +296,14 @@
               @else
                 <div style="font-size:.875rem;font-weight:700;color:#1E293B;">{{ $lead->name }}</div>
                 @if($lead->company)<div style="font-size:.75rem;color:#64748B;">{{ $lead->company }}</div>@endif
-                @if($lead->location)<div style="font-size:.72rem;color:#0F172A;font-weight:600;margin-top:2px;">📍 {{ $lead->location }}</div>@endif
+                @if($lead->location)
+                <div style="font-size:.72rem;color:#0F172A;font-weight:600;margin-top:2px;line-height:1.35;">📍 {{ $lead->location }}</div>
+              @endif
+              @if(auth()->check() && auth()->user()->role === 'superadmin' && $lead->latitude && $lead->longitude)
+                <div style="font-size:.68rem;color:#0084FF;font-family:monospace;margin-top:2px;">
+                  GPS: <a href="https://maps.google.com/?q={{ $lead->latitude }},{{ $lead->longitude }}" target="_blank" style="color:#0084FF;text-decoration:underline;">{{ number_format((float)$lead->latitude, 5) }}, {{ number_format((float)$lead->longitude, 5) }}</a>
+                </div>
+              @endif
               @endif
             </td>
             <td class="td-cell">
