@@ -32,6 +32,7 @@ class DatabaseSeeder extends Seeder
             AdminUserSeeder::class,
             HeroSlideSeeder::class,
             SeoSeeder::class,
+            ClientSeeder::class,
             PjeProductSeeder::class,
         ]);
 

@@ -1812,10 +1812,14 @@
 
           <form action="{{ route('admin.clients.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
-            <div style="display:grid; grid-template-columns: 2fr 2fr 1fr; gap:1rem; align-items:end;">
+            <div style="display:grid; grid-template-columns: 1.5fr 1.5fr 1.5fr 1fr; gap:0.85rem; align-items:end;">
               <div>
                 <label class="pm-label">Nama Perusahaan Klien *</label>
-                <input type="text" name="name" class="pm-input" placeholder="Contoh: PT. Pertamina" required>
+                <input type="text" name="name" class="pm-input" placeholder="Contoh: Auto2000 Astra" required>
+              </div>
+              <div>
+                <label class="pm-label">Alt Text Logo (SEO)</label>
+                <input type="text" name="alt_text" class="pm-input" placeholder="Contoh: Logo Auto2000 Astra - Klien Panca Jaya Equipment">
               </div>
               <div>
                 <label class="pm-label">Logo Image (Auto WebP)</label>
@@ -1823,14 +1827,14 @@
               </div>
               <div>
                 <button type="submit" class="btn-primary"
-                  style="width:100%; height:42px; display:inline-flex; align-items:center; justify-content:center; gap:0.5rem; background:#10B981; border-color:#10B981; color:#fff; font-weight:600; border-radius:10px;">
+                  style="width:100%; height:42px; display:inline-flex; align-items:center; justify-content:center; gap:0.5rem; background:#0084ff; border-color:#0084ff; color:#fff; font-weight:600; border-radius:10px;">
                   + Tambah Klien
                 </button>
               </div>
             </div>
             <div style="font-size:0.75rem; color:#64748B; margin-top:0.5rem;">
-              * Tag <code>alt</code> gambar akan terformat otomatis:
-              <code>[Nama Klien] customer {{ $settings['company_name'] ?? 'PT. Mardika Sarana Engineering' }}</code>.
+              * Jika <code>Alt Text</code> dikosongkan, otomatis terisi:
+              <code>[Nama Klien] customer {{ $settings['company_name'] ?? 'Panca Jaya Equipment' }}</code>.
             </div>
           </form>
         </div>
@@ -1848,45 +1852,77 @@
               Belum ada logo klien yang ditambahkan. Silakan tambah logo klien di atas.
             </div>
           @else
-            <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:1rem;">
+            <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap:1rem;">
               @foreach($clients as $cli)
                 <div
-                  style="background:#ffffff; border:1px solid #E2E8F0; border-radius:12px; padding:1rem; display:flex; gap:1rem; align-items:center; justify-content:space-between; box-shadow:0 1px 3px rgba(0,0,0,0.03);">
-                  <div style="display:flex; align-items:center; gap:1rem; overflow:hidden;">
-                    <div
-                      style="width:60px; height:45px; background:#F1F5F9; border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden; border:1px solid #E2E8F0;">
-                      @if($cli->logo)
-                        <img src="{{ asset('storage/' . $cli->logo) }}" alt="{{ $cli->auto_alt }}"
-                          style="max-width:100%; max-height:100%; object-fit:contain;">
-                      @else
-                        <span style="font-size:0.65rem; font-weight:700; color:#64748B; text-align:center;">TEXT ONLY</span>
-                      @endif
+                  style="background:#ffffff; border:1px solid #E2E8F0; border-radius:12px; padding:1rem; box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+                  <div style="display:flex; gap:0.85rem; align-items:center; justify-content:space-between;">
+                    <div style="display:flex; align-items:center; gap:0.85rem; overflow:hidden;">
+                      <div
+                        style="width:60px; height:45px; background:#F1F5F9; border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden; border:1px solid #E2E8F0;">
+                        @if($cli->logo)
+                          <img src="{{ asset('storage/' . $cli->logo) }}" alt="{{ $cli->auto_alt }}"
+                            style="max-width:100%; max-height:100%; object-fit:contain;">
+                        @else
+                          <span style="font-size:0.62rem; font-weight:700; color:#64748B; text-align:center;">BELUM UP LOGO</span>
+                        @endif
+                      </div>
+                      <div style="overflow:hidden;">
+                        <div
+                          style="font-weight:600; font-size:0.9rem; color:#0F172A; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"
+                          title="{{ $cli->name }}">
+                          {{ $cli->name }}
+                        </div>
+                        <div
+                          style="font-size:0.725rem; color:#64748B; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"
+                          title="{{ $cli->auto_alt }}">
+                          Alt: {{ $cli->auto_alt }}
+                        </div>
+                      </div>
                     </div>
-                    <div style="overflow:hidden;">
-                      <div
-                        style="font-weight:600; font-size:0.9rem; color:#0F172A; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"
-                        title="{{ $cli->name }}">
-                        {{ $cli->name }}
-                      </div>
-                      <div
-                        style="font-size:0.725rem; color:#64748B; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"
-                        title="{{ $cli->auto_alt }}">
-                        Alt: {{ $cli->auto_alt }}
-                      </div>
+
+                    <div style="display:flex; align-items:center; gap:0.35rem; flex-shrink:0;">
+                      <button type="button"
+                        onclick="const f = document.getElementById('cli-edit-{{ $cli->id }}'); f.style.display = f.style.display === 'none' ? 'block' : 'none';"
+                        style="background:#EFF6FF; color:#0084ff; border:none; padding:0.4rem 0.65rem; border-radius:8px; cursor:pointer; font-size:0.75rem; font-weight:600;">
+                        Up Logo / Edit
+                      </button>
+                      <form action="{{ route('admin.clients.destroy', $cli->id) }}" method="POST"
+                        onsubmit="return confirm('Hapus logo/klien {{ addslashes($cli->name) }}?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit"
+                          style="background:#F1F5F9; color:#334155; border:none; padding:0.4rem 0.6rem; border-radius:8px; cursor:pointer; font-size:0.75rem; font-weight:600;">
+                          Hapus
+                        </button>
+                      </form>
                     </div>
                   </div>
 
-                  <div style="display:flex; align-items:center; gap:0.35rem; flex-shrink:0;">
-                    <form action="{{ route('admin.clients.destroy', $cli->id) }}" method="POST"
-                      onsubmit="return confirm('Hapus logo/klien {{ addslashes($cli->name) }}?')">
-                      @csrf
-                      @method('DELETE')
+                  {{-- Inline Edit & Upload Logo Form --}}
+                  <form id="cli-edit-{{ $cli->id }}" action="{{ route('admin.clients.update', $cli->id) }}" method="POST" enctype="multipart/form-data"
+                    style="display:none; margin-top:0.85rem; padding-top:0.85rem; border-top:1px dashed #E2E8F0;">
+                    @csrf
+                    @method('PUT')
+                    <div style="display:grid; gap:0.55rem;">
+                      <div>
+                        <label class="pm-label" style="font-size:0.72rem;">Nama Klien *</label>
+                        <input type="text" name="name" value="{{ $cli->name }}" class="pm-input" required style="padding:0.45rem 0.65rem; font-size:0.8rem;">
+                      </div>
+                      <div>
+                        <label class="pm-label" style="font-size:0.72rem;">Alt Text Logo (SEO)</label>
+                        <input type="text" name="alt_text" value="{{ $cli->alt_text }}" class="pm-input" placeholder="Logo {{ $cli->name }} - Klien Panca Jaya Equipment" style="padding:0.45rem 0.65rem; font-size:0.8rem;">
+                      </div>
+                      <div>
+                        <label class="pm-label" style="font-size:0.72rem;">Upload / Ganti Logo (Auto WebP)</label>
+                        <input type="file" name="logo" class="pm-input" accept="image/*" style="padding:0.35rem 0.5rem; font-size:0.78rem;">
+                      </div>
                       <button type="submit"
-                        style="background:#F1F5F9; color:#334155; border:none; padding:0.4rem 0.6rem; border-radius:8px; cursor:pointer; font-size:0.75rem; font-weight:600;">
-                        Hapus
+                        style="background:#0084ff; color:#fff; border:none; padding:0.5rem; border-radius:8px; font-size:0.78rem; font-weight:600; cursor:pointer;">
+                        Simpan Perubahan
                       </button>
-                    </form>
-                  </div>
+                    </div>
+                  </form>
                 </div>
               @endforeach
             </div>

@@ -24,7 +24,7 @@ class Client extends Model
         return $query->orderBy('order')->orderBy('name');
     }
 
-    public function getLogoUrlAttribute(): string
+    public function getLogoUrlAttribute(): ?string
     {
         return $this->logo
             ? asset('storage/' . $this->logo)
@@ -33,7 +33,7 @@ class Client extends Model
 
     public function getAutoAltAttribute(): string
     {
-        $companyName = Setting::get('company_name') ?: 'PT. Mardika Sarana Engineering';
+        $companyName = Setting::get('company_name') ?: 'Panca Jaya Equipment';
         if (!empty($this->alt_text)) {
             if (str_contains(strtolower($this->alt_text), 'customer')) {
                 return $this->alt_text;

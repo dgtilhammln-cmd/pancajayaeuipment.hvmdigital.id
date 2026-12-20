@@ -1401,319 +1401,373 @@
         }
     </style>
 
-    {{-- ════ HERO SECTION: BLUE BREAKOUT CARD (GLINT STYLE + CHERY OMODA 5 WORKSHOP) ════ --}}
+    {{-- ════ HERO SECTION: CINEMATIC FULL-BLEED WORKSHOP + GLASS MENU (100% REFERENSI) ════ --}}
     @if(($settings['section_show_hero'] ?? '1') === '1')
         <style>
-            .pje-glint-hero {
+            .pje-cars-hero-outer {
                 background: #f8fafc;
-                padding: 2.5rem 0 3.75rem;
-                position: relative;
-                overflow: hidden;
+                padding: 1.25rem 0 0;
             }
-            .pje-glint-wrap {
-                max-width: 1280px;
+            .pje-cars-hero-wrap {
+                max-width: 1340px;
                 margin: 0 auto;
-                padding: 0 1.5rem;
+                padding: 0 1.25rem;
             }
-            /* Top Editorial Row */
-            .pje-glint-top {
+            .pje-cars-hero-card {
+                position: relative;
+                border-radius: 26px;
+                overflow: hidden;
+                min-height: 580px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                padding: 2.25rem 2.5rem;
+                background: #0f172a;
+                box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+            }
+            .pje-cars-hero-bg {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+                z-index: 0;
+            }
+            .pje-cars-hero-scrim {
+                position: absolute;
+                inset: 0;
+                background:
+                    linear-gradient(180deg, rgba(15, 23, 42, 0.12) 0%, rgba(15, 23, 42, 0.08) 48%, rgba(15, 23, 42, 0.72) 100%),
+                    linear-gradient(90deg, rgba(15, 23, 42, 0.45) 0%, rgba(15, 23, 42, 0) 55%);
+                z-index: 1;
+                pointer-events: none;
+            }
+            /* Top Row inside Hero */
+            .pje-cars-hero-top {
+                position: relative;
+                z-index: 3;
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 1.5rem;
+            }
+            .pje-cars-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                background: rgba(15, 23, 42, 0.52);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.22);
+                color: #ffffff;
+                padding: 0.45rem 0.95rem;
+                border-radius: 999px;
+                font-size: 0.76rem;
+                font-weight: 700;
+                letter-spacing: 0.04em;
+            }
+            .pje-cars-badge-dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: #0084ff;
+                box-shadow: 0 0 0 3px rgba(0, 132, 255, 0.35);
+            }
+            /* Floating Dark-Glass Menu Card (Right) */
+            .pje-cars-glass-nav {
+                width: 240px;
+                background: rgba(15, 23, 42, 0.58);
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                border-radius: 16px;
+                padding: 0.55rem 0.35rem;
+                box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+            }
+            .pje-cars-glass-link {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0.58rem 0.95rem;
+                border-radius: 10px;
+                color: rgba(255, 255, 255, 0.78);
+                text-decoration: none;
+                font-size: 0.88rem;
+                font-weight: 600;
+                transition: all 0.2s ease;
+            }
+            .pje-cars-glass-link:hover,
+            .pje-cars-glass-link.is-primary {
+                color: #ffffff;
+                background: rgba(255, 255, 255, 0.12);
+            }
+            .pje-cars-glass-link.is-primary svg {
+                color: #60a5fa;
+            }
+
+            /* Bottom Row: Headline Left + Dual Pill CTAs Right */
+            .pje-cars-hero-bottom {
+                position: relative;
+                z-index: 3;
                 display: flex;
                 align-items: flex-end;
                 justify-content: space-between;
                 gap: 2rem;
-                margin-bottom: 5.5rem;
-                position: relative;
-                z-index: 2;
+                margin-top: auto;
+                padding-top: 6rem;
             }
-            .pje-glint-title {
-                font-size: clamp(2.1rem, 4.1vw, 3.55rem);
+            .pje-cars-headline {
+                font-size: clamp(2rem, 4.1vw, 3.35rem);
                 font-weight: 800;
                 line-height: 1.08;
                 letter-spacing: -0.03em;
-                color: #0f172a;
-                margin: 0;
-                max-width: 680px;
-            }
-            .pje-glint-title .pje-blue {
-                color: #0084ff;
-            }
-            .pje-glint-sub {
-                max-width: 340px;
-                font-size: 0.92rem;
-                line-height: 1.55;
-                color: #475569;
-                margin: 0;
-                font-weight: 500;
-            }
-
-            /* Blue Rounded Card with Breakout Workshop Visual */
-            .pje-glint-card {
-                position: relative;
-                border-radius: 28px;
-                background: linear-gradient(135deg, #0084ff 0%, #005ce6 52%, #003d99 100%);
-                padding: 2rem 2rem 2.25rem;
-                min-height: 450px;
-                display: flex;
-                align-items: flex-end;
-                justify-content: center;
-                box-shadow: 0 28px 60px rgba(0, 92, 230, 0.26);
-                overflow: visible;
-            }
-            /* Clipped inner glow & floor reflection */
-            .pje-glint-bg-clip {
-                position: absolute;
-                inset: 0;
-                border-radius: 28px;
-                overflow: hidden;
-                pointer-events: none;
-                z-index: 1;
-            }
-            .pje-glint-bg-clip::before {
-                content: '';
-                position: absolute;
-                inset: 0;
-                background:
-                    radial-gradient(ellipse at 52% 28%, rgba(255, 255, 255, 0.28) 0%, rgba(0, 132, 255, 0) 60%),
-                    linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 61, 153, 0.35) 100%);
-            }
-
-            /* Breakout Image Container (Lift & Omoda 5 break above top edge) */
-            .pje-glint-visual-breakout {
-                position: relative;
-                z-index: 3;
-                width: 100%;
-                max-width: 820px;
-                margin: -110px auto 1.25rem;
-                border-radius: 24px;
-                overflow: hidden;
-                box-shadow: 0 26px 54px rgba(15, 23, 42, 0.32);
-                border: 3px solid rgba(255, 255, 255, 0.85);
-                background: #e2e8f0;
-                aspect-ratio: 16 / 9;
-            }
-            .pje-glint-visual-breakout img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                object-position: center 42%;
-                display: block;
-            }
-
-            /* Left & Right Translucent Glass Stat Cards */
-            .pje-glint-stat {
-                position: absolute;
-                z-index: 4;
-                width: 158px;
-                padding: 1rem 1.05rem;
-                border-radius: 16px;
-                background: rgba(255, 255, 255, 0.14);
-                backdrop-filter: blur(14px);
-                -webkit-backdrop-filter: blur(14px);
-                border: 1px solid rgba(255, 255, 255, 0.32);
                 color: #ffffff;
-                box-shadow: 0 12px 28px rgba(0, 30, 80, 0.16);
+                margin: 0;
+                max-width: 620px;
+                text-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
             }
-            .pje-glint-stat-left {
-                top: 2.25rem;
-                left: 2rem;
+            .pje-cars-headline .pje-blue-txt {
+                color: #60a5fa;
             }
-            .pje-glint-stat-right {
-                bottom: 2.25rem;
-                right: 2rem;
+            .pje-cars-ctas {
+                display: flex;
+                align-items: center;
+                gap: 0.85rem;
+                flex-shrink: 0;
             }
-            .pje-glint-stat-label {
-                font-size: 0.72rem;
-                font-weight: 600;
-                color: rgba(255, 255, 255, 0.85);
-                margin-bottom: 0.85rem;
-            }
-            .pje-glint-stat-val {
-                font-size: 2.1rem;
-                font-weight: 800;
-                line-height: 1;
-                letter-spacing: -0.03em;
-                margin-bottom: 0.45rem;
-            }
-            .pje-glint-stat-meta {
-                font-size: 0.62rem;
-                font-weight: 700;
-                letter-spacing: 0.06em;
-                text-transform: uppercase;
-                color: rgba(255, 255, 255, 0.82);
-                line-height: 1.35;
-            }
-
-            /* Bottom-Center White Floating CTA Pill */
-            .pje-glint-cta-wrap {
-                position: absolute;
-                bottom: 1.6rem;
-                left: 50%;
-                transform: translateX(-50%);
-                z-index: 5;
-            }
-            .pje-glint-cta {
+            .pje-cars-btn-glass {
                 display: inline-flex;
                 align-items: center;
                 gap: 0.75rem;
-                background: #ffffff;
-                color: #0f172a;
-                padding: 0.55rem 1.35rem 0.55rem 0.6rem;
-                border-radius: 14px;
+                padding: 0.45rem 0.5rem 0.45rem 1.25rem;
+                border-radius: 999px;
+                background: rgba(255, 255, 255, 0.18);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border: 1px solid rgba(255, 255, 255, 0.35);
+                color: #ffffff;
                 text-decoration: none;
-                font-size: 0.88rem;
+                font-size: 0.86rem;
                 font-weight: 700;
-                box-shadow: 0 14px 32px rgba(0, 30, 80, 0.25);
                 transition: all 0.25s ease;
                 white-space: nowrap;
             }
-            .pje-glint-cta:hover {
+            .pje-cars-btn-glass:hover {
+                background: rgba(255, 255, 255, 0.28);
+                color: #ffffff;
                 transform: translateY(-2px);
-                box-shadow: 0 18px 36px rgba(0, 30, 80, 0.32);
-                color: #0084ff;
             }
-            .pje-glint-cta-icon {
+            .pje-cars-btn-glass-circle {
                 width: 34px;
                 height: 34px;
-                border-radius: 10px;
-                background: #eff6ff;
-                color: #0084ff;
+                border-radius: 50%;
+                background: #ffffff;
+                color: #0f172a;
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                flex-shrink: 0;
+            }
+            .pje-cars-btn-white {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.75rem;
+                padding: 0.45rem 0.5rem 0.45rem 1.25rem;
+                border-radius: 999px;
+                background: #ffffff;
+                color: #0f172a;
+                text-decoration: none;
+                font-size: 0.86rem;
+                font-weight: 700;
+                box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+                transition: all 0.25s ease;
+                white-space: nowrap;
+                border: none;
+                cursor: pointer;
+            }
+            .pje-cars-btn-white:hover {
+                transform: translateY(-2px);
+                color: #0084ff;
+                box-shadow: 0 16px 34px rgba(0, 132, 255, 0.3);
+            }
+            .pje-cars-btn-white-circle {
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                background: #0084ff;
+                color: #ffffff;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
             }
 
-            /* Responsive Tablet & Mobile */
-            @media (max-width: 1120px) {
-                .pje-glint-stat-left {
-                    left: 1.25rem;
-                    top: 1.25rem;
-                }
-                .pje-glint-stat-right {
-                    right: 1.25rem;
-                    bottom: 1.25rem;
-                }
-                .pje-glint-visual-breakout {
-                    max-width: 680px;
-                    margin-top: -85px;
-                }
+            /* Client Logo Strip Directly Below Hero (matches reference) */
+            .pje-hero-clients-strip {
+                max-width: 1340px;
+                margin: 0 auto;
+                padding: 1.5rem 1.25rem 1.75rem;
             }
+            .pje-hero-clients-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1.5rem;
+                flex-wrap: wrap;
+            }
+            .pje-hero-client-item {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.55rem;
+                color: #475569;
+                font-size: 0.92rem;
+                font-weight: 700;
+                opacity: 0.85;
+                transition: opacity 0.2s ease;
+            }
+            .pje-hero-client-item:hover {
+                opacity: 1;
+                color: #0f172a;
+            }
+            .pje-hero-client-item img {
+                height: 30px;
+                max-width: 130px;
+                object-fit: contain;
+                filter: grayscale(100%);
+                opacity: 0.78;
+                transition: all 0.25s ease;
+            }
+            .pje-hero-client-item:hover img {
+                filter: grayscale(0%);
+                opacity: 1;
+            }
+
             @media (max-width: 991px) {
-                .pje-glint-hero {
-                    padding: 1.5rem 0 2.75rem;
+                .pje-cars-hero-card {
+                    min-height: 480px;
+                    padding: 1.5rem;
+                    border-radius: 20px;
                 }
-                .pje-glint-top {
+                .pje-cars-glass-nav {
+                    display: none;
+                }
+                .pje-cars-hero-bottom {
                     flex-direction: column;
                     align-items: flex-start;
-                    gap: 0.85rem;
-                    margin-bottom: 3.75rem;
+                    gap: 1.25rem;
+                    padding-top: 8rem;
                 }
-                .pje-glint-sub {
-                    max-width: 100%;
+                .pje-cars-ctas {
+                    flex-wrap: wrap;
                 }
-                .pje-glint-card {
-                    padding: 1.25rem 1rem 4.25rem;
-                    min-height: auto;
-                    flex-direction: column;
-                    align-items: center;
-                    border-radius: 22px;
-                }
-                .pje-glint-bg-clip {
-                    border-radius: 22px;
-                }
-                .pje-glint-visual-breakout {
-                    margin: -65px auto 1rem;
-                    border-radius: 18px;
-                }
-                .pje-glint-stat {
-                    position: static;
-                    width: 100%;
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                    padding: 0.75rem 1rem;
-                    margin-top: 0.6rem;
-                }
-                .pje-glint-stat-label {
-                    margin-bottom: 0;
-                }
-                .pje-glint-stat-val {
-                    font-size: 1.45rem;
-                    margin-bottom: 0;
-                }
-                .pje-glint-stat-meta {
-                    text-align: right;
-                }
-                .pje-glint-cta-wrap {
-                    bottom: 1.15rem;
+                .pje-hero-clients-row {
+                    justify-content: center;
+                    gap: 1.25rem 1.75rem;
                 }
             }
             @media (max-width: 520px) {
-                .pje-glint-top {
-                    margin-bottom: 3rem;
+                .pje-cars-hero-card {
+                    min-height: 420px;
+                    padding: 1.25rem;
                 }
-                .pje-glint-visual-breakout {
-                    margin-top: -50px;
-                    border-width: 2px;
+                .pje-cars-hero-bottom {
+                    padding-top: 6rem;
                 }
-                .pje-glint-stat-meta {
-                    display: none;
+                .pje-cars-btn-glass,
+                .pje-cars-btn-white {
+                    font-size: 0.8rem;
+                    padding: 0.38rem 0.42rem 0.38rem 1rem;
                 }
             }
         </style>
 
-        <section class="pje-glint-hero" id="home">
-            <div class="pje-glint-wrap">
-                {{-- Top Editorial Row --}}
-                <div class="pje-glint-top">
-                    <h1 class="pje-glint-title">
-                        Peralatan Bengkel<br>
-                        Standar <span class="pje-blue">Modern</span>
-                    </h1>
-                    <p class="pje-glint-sub">
-                        Distributor resmi peralatan bengkel otomotif sejak 2004. Solusi lengkap pengadaan, instalasi, dan purna jual se-Indonesia.
-                    </p>
-                </div>
+        <section class="pje-cars-hero-outer" id="home">
+            <div class="pje-cars-hero-wrap">
+                <div class="pje-cars-hero-card">
+                    <img src="{{ asset('images/hero-workshop-pje.jpg') }}?v={{ file_exists(public_path('images/hero-workshop-pje.jpg')) ? filemtime(public_path('images/hero-workshop-pje.jpg')) : '1' }}"
+                         alt="Bengkel Modern Panca Jaya Equipment dengan Chery Omoda 5, Two Post Lift dan Spooring 3D"
+                         class="pje-cars-hero-bg"
+                         width="1280" height="720"
+                         loading="eager" fetchpriority="high">
+                    <div class="pje-cars-hero-scrim"></div>
 
-                {{-- Blue Breakout Card --}}
-                <div class="pje-glint-card">
-                    <div class="pje-glint-bg-clip"></div>
+                    {{-- Top Row: Trust Pill + Floating Glass Menu --}}
+                    <div class="pje-cars-hero-top">
+                        <div class="pje-cars-badge">
+                            <span class="pje-cars-badge-dot"></span>
+                            <span>DISTRIBUTOR RESMI SEJAK 2004</span>
+                        </div>
 
-                    {{-- Left Glass Stat --}}
-                    <div class="pje-glint-stat pje-glint-stat-left">
-                        <div class="pje-glint-stat-label">Pengalaman</div>
-                        <div class="pje-glint-stat-val">22+</div>
-                        <div class="pje-glint-stat-meta">TAHUN MELAYANI<br>SEJAK 2004</div>
-                    </div>
-
-                    {{-- Center Breakout Workshop + Chery Omoda 5 + Two Post Lift --}}
-                    <div class="pje-glint-visual-breakout">
-                        <img src="{{ asset('images/hero-workshop-pje.jpg') }}?v={{ file_exists(public_path('images/hero-workshop-pje.jpg')) ? filemtime(public_path('images/hero-workshop-pje.jpg')) : '1' }}"
-                             alt="Bengkel Modern Panca Jaya Equipment dengan Two Post Lift dan Chery Omoda 5"
-                             width="1200" height="675"
-                             loading="eager" fetchpriority="high">
-                    </div>
-
-                    {{-- Right Glass Stat --}}
-                    <div class="pje-glint-stat pje-glint-stat-right">
-                        <div class="pje-glint-stat-label">Jangkauan</div>
-                        <div class="pje-glint-stat-val">100%</div>
-                        <div class="pje-glint-stat-meta">GARANSI &amp; INSTALASI<br>SELURUH INDONESIA</div>
-                    </div>
-
-                    {{-- Bottom-Center White Floating CTA --}}
-                    <div class="pje-glint-cta-wrap">
-                        <a href="{{ route('products') }}" class="pje-glint-cta">
-                            <span class="pje-glint-cta-icon">
-                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
+                        <nav class="pje-cars-glass-nav" aria-label="Menu Cepat">
+                            <a href="{{ route('products') }}" class="pje-cars-glass-link is-primary">
+                                <span>Katalog Produk</span>
+                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17"/>
                                 </svg>
-                            </span>
-                            <span>Lihat Katalog Produk</span>
-                        </a>
+                            </a>
+                            <a href="{{ route('about') }}" class="pje-cars-glass-link">
+                                <span>Tentang Kami</span>
+                            </a>
+                            <a href="{{ route('equipment') }}" class="pje-cars-glass-link">
+                                <span>Peralatan Kerja</span>
+                            </a>
+                            <a href="{{ route('articles') }}" class="pje-cars-glass-link">
+                                <span>Artikel &amp; Tips</span>
+                            </a>
+                            <a href="{{ route('contact') }}" class="pje-cars-glass-link">
+                                <span>Hubungi Kami</span>
+                            </a>
+                        </nav>
+                    </div>
+
+                    {{-- Bottom Row: Bold Headline + Dual Pill CTAs --}}
+                    <div class="pje-cars-hero-bottom">
+                        <h1 class="pje-cars-headline">
+                            Lengkapi Bengkel Anda,<br>
+                            <span class="pje-blue-txt">Mulai</span> Dari Sini.
+                        </h1>
+
+                        <div class="pje-cars-ctas">
+                            <a href="{{ route('products') }}" class="pje-cars-btn-glass">
+                                <span>Lihat Katalog</span>
+                                <span class="pje-cars-btn-glass-circle">
+                                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
+                                    </svg>
+                                </span>
+                            </a>
+
+                            <a href="{{ route('contact') }}" class="pje-cars-btn-white">
+                                <span>Konsultasi Gratis</span>
+                                <span class="pje-cars-btn-white-circle">
+                                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
+                                    </svg>
+                                </span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
+
+            {{-- Client Logo Strip Directly Below Hero --}}
+            @if(isset($clients) && $clients->count() > 0)
+                <div class="pje-hero-clients-strip">
+                    <div class="pje-hero-clients-row">
+                        @foreach($clients->take(6) as $cli)
+                            <div class="pje-hero-client-item" title="{{ $cli->name }}">
+                                @if($cli->logo)
+                                    <img src="{{ asset('storage/' . $cli->logo) }}" alt="{{ $cli->auto_alt }}" loading="lazy">
+                                @else
+                                    <svg width="16" height="16" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                    <span>{{ $cli->name }}</span>
+                                @endif
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
         </section>
     @endif {{-- END section_show_hero --}}
 

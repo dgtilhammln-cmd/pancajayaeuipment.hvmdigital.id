@@ -231,8 +231,35 @@
 <meta name="robots" content="{{ $robotsDirective }}">
 <link rel="canonical" href="{{ $canonical }}">
 
-@if(\App\Models\Setting::get('google_search_console'))
-    {!! \App\Models\Setting::get('google_search_console') !!}
+@php
+    $gscVal = trim((string) \App\Models\Setting::get('google_search_console', ''));
+    $ga4Id  = trim((string) \App\Models\Setting::get('google_analytics_id', ''));
+    $gtmId  = trim((string) \App\Models\Setting::get('google_tag_manager_id', ''));
+@endphp
+@if($gscVal !== '')
+    @if(str_contains($gscVal, '<meta'))
+        {!! $gscVal !!}
+    @else
+        <meta name="google-site-verification" content="{{ $gscVal }}">
+    @endif
+@endif
+@if($gtmId !== '')
+    {{-- Google Tag Manager --}}
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','{{ e($gtmId) }}');</script>
+@endif
+@if($ga4Id !== '')
+    {{-- Google Analytics 4 (GA4) --}}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ urlencode($ga4Id) }}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '{{ e($ga4Id) }}');
+    </script>
 @endif
 
 {{-- Open Graph --}}
