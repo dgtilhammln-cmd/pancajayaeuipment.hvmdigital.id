@@ -22,11 +22,51 @@
             width: 100%;
             box-sizing: border-box;
             margin: 0 auto;
-            padding: 2.25rem 1.5rem 4.5rem;
+            padding: 0.75rem 1.5rem 4.5rem;
             display: grid;
             grid-template-columns: 260px minmax(0, 1fr);
             gap: 2rem;
             align-items: start;
+        }
+        .sv-breadcrumb-bar {
+            max-width: 1340px;
+            width: 100%;
+            box-sizing: border-box;
+            margin: 0 auto;
+            padding: 1.15rem 1.5rem 0.25rem;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+        .sv-breadcrumb-bar a {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.15s ease;
+        }
+        .sv-breadcrumb-bar a:hover {
+            color: #0084ff;
+        }
+        .sv-breadcrumb-bar .sv-bc-sep {
+            color: #cbd5e1;
+        }
+        .sv-breadcrumb-bar .sv-bc-curr {
+            color: #0f172a;
+            font-weight: 600;
+        }
+        .sv-sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
 
         /* Left Vertical Category Sidebar */
@@ -528,11 +568,19 @@
         $allCatalogCount = \App\Models\Service::active()->catalog()->count();
     @endphp
 
-    @include('components.page-hero', [
-        'pageTitle'          => $pageHeroTitle,
-        'heroSettingPrefix'  => 'services',
-        'crumbs'             => $crumbs,
-    ])
+    <nav class="sv-breadcrumb-bar" aria-label="Breadcrumb">
+        @foreach($crumbs as $idx => $crumb)
+            @if($idx > 0)
+                <span class="sv-bc-sep">/</span>
+            @endif
+            @if(!empty($crumb['url']))
+                <a href="{{ $crumb['url'] }}">{{ $crumb['label'] }}</a>
+            @else
+                <span class="sv-bc-curr">{{ $crumb['label'] }}</span>
+            @endif
+        @endforeach
+    </nav>
+    <h1 class="sv-sr-only">{{ $pageHeroTitle }}</h1>
 
     <section class="sv-catalog-wrap">
         {{-- Left Vertical Category Sidebar --}}

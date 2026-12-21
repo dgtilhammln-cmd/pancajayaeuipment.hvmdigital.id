@@ -782,6 +782,11 @@
             if (!in_array($origUrl, $imgs)) {
                 $imgs[] = $origUrl;
             }
+        } elseif (file_exists(public_path("images/catalog/{$service->slug}.png"))) {
+            $catOrigUrl = asset("images/catalog/{$service->slug}.png");
+            if (!in_array($catOrigUrl, $imgs)) {
+                $imgs[] = $catOrigUrl;
+            }
         }
         if (is_array($service->gallery)) {
             foreach ($service->gallery as $g) {
