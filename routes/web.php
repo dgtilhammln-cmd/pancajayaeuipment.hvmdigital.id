@@ -7,6 +7,7 @@ use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\WorkshopConsultantController;
 use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\SitemapController;
@@ -76,7 +77,11 @@ Route::middleware(['track.pageview'])->group(function () {
     Route::get('/equipments', function () { return redirect()->route('equipment', [], 301); });
     Route::get('/articles', [ArticleController::class, 'index'])->name('articles');
     Route::get('/articles/{slug}', [ArticleController::class, 'show'])->name('articles.show');
-    Route::get('/contact', [ContactController::class, 'index'])->name('contact');
+    Route::get('/konsultan-bengkel', [WorkshopConsultantController::class, 'index'])->name('workshop.consultant');
+Route::get('/konsultan-bengkel/rekomendasi', [WorkshopConsultantController::class, 'recommend'])->name('workshop.consultant.recommend');
+Route::get('/kalkulator-bengkel', function () { return redirect()->route('workshop.consultant', [], 301); });
+
+Route::get('/contact', [ContactController::class, 'index'])->name('contact');
     Route::post('/contact', [ContactController::class, 'send'])->name('contact.send');
 
     // Legal: Terms & Privacy Policy

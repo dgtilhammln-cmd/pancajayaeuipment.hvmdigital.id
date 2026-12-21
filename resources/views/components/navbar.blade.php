@@ -96,6 +96,7 @@
         ['label' => 'Beranda', 'url' => route('home'), 'show' => '1'],
         ['label' => 'Tentang', 'url' => route('about'), 'show' => '1'],
         ['label' => 'Produk', 'url' => route('products'), 'show' => '1'],
+        ['label' => 'Konsultan Bengkel', 'url' => route('workshop.consultant'), 'show' => '1'],
         ['label' => 'Galeri', 'url' => route('gallery'), 'show' => '1'],
         ['label' => 'Equipment', 'url' => route('equipment'), 'show' => '1'],
         ['label' => 'Artikel', 'url' => route('articles'), 'show' => '1'],
@@ -164,6 +165,30 @@
         }
         if (!$insertedEq) {
             $updatedNavList[] = ['label' => 'Equipment', 'url' => route('equipment'), 'show' => '1'];
+        }
+        $headerMenus = $updatedNavList;
+    }
+
+    // Ensure Konsultan Bengkel is present right after Produk in header menus
+    $hasConsultantMenu = false;
+    foreach ($headerMenus as $m) {
+        if (str_contains(strtolower($m['url'] ?? ''), 'konsultan-bengkel') || str_contains(strtolower($m['label'] ?? ''), 'konsultan')) {
+            $hasConsultantMenu = true;
+            break;
+        }
+    }
+    if (!$hasConsultantMenu) {
+        $insertedCons = false;
+        $updatedNavList = [];
+        foreach ($headerMenus as $m) {
+            $updatedNavList[] = $m;
+            if (strtolower($m['label'] ?? '') === 'produk' || str_contains(strtolower($m['url'] ?? ''), 'product')) {
+                $updatedNavList[] = ['label' => 'Konsultan Bengkel', 'url' => route('workshop.consultant'), 'show' => '1'];
+                $insertedCons = true;
+            }
+        }
+        if (!$insertedCons) {
+            $updatedNavList[] = ['label' => 'Konsultan Bengkel', 'url' => route('workshop.consultant'), 'show' => '1'];
         }
         $headerMenus = $updatedNavList;
     }
