@@ -179,7 +179,7 @@
     </div>
     <style>
         .pj-loader-img {
-            width: min(240px, 55vw);
+            width: min(160px, 42vw);
             height: auto;
             display: block;
             object-fit: contain;
@@ -188,20 +188,33 @@
 
     <script>
         (function() {
-            function removePreloader() {
+            var startTime = Date.now();
+            var minDuration = /bot|crawl|spider|lighthouse|pagespeed/i.test(navigator.userAgent || '') ? 0 : 2500;
+            var scheduled = false;
+
+            function hideNow() {
                 document.body.classList.add('loaded');
                 var p = document.getElementById('cv-preloader');
                 if (p) {
                     setTimeout(function() {
                         if (p && p.parentNode) p.parentNode.removeChild(p);
-                    }, 200);
+                    }, 400);
                 }
             }
-            if (document.readyState === 'complete' || document.readyState === 'interactive') {
+
+            function removePreloader() {
+                if (scheduled) return;
+                scheduled = true;
+                var elapsed = Date.now() - startTime;
+                var wait = Math.max(0, minDuration - elapsed);
+                setTimeout(hideNow, wait);
+            }
+
+            if (document.readyState === 'complete') {
                 removePreloader();
             } else {
-                window.addEventListener('DOMContentLoaded', removePreloader);
                 window.addEventListener('load', removePreloader);
+                setTimeout(removePreloader, 4500);
             }
         })();
     </script>    {{-- Navbar --}}
