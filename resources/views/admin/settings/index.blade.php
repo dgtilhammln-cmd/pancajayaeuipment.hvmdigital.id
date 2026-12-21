@@ -521,7 +521,7 @@ TXT;
         </button>
     </div>
 
-    <form action="{{ route('admin.settings.update') }}" method="POST" enctype="multipart/form-data">
+    <form action="{{ route('admin.settings.update') }}" method="POST" enctype="multipart/form-data" novalidate>
         @csrf
 
         {{-- ================= TAB 1: UMUM ================= --}}
@@ -576,7 +576,7 @@ TXT;
                         <div class="pj-upload-box">
                             <div class="pj-upload-preview">
                                 @if ($g('logo'))
-                                    <img src="{{ asset($g('logo')) }}" alt="Logo saat ini">
+                                    <img src="{{ asset('storage/' . ltrim($g('logo'), '/')) }}" alt="Logo saat ini">
                                 @else
                                     <span class="pj-hint">Logo</span>
                                 @endif
@@ -593,7 +593,7 @@ TXT;
                         <div class="pj-upload-box">
                             <div class="pj-upload-preview">
                                 @if ($g('favicon'))
-                                    <img src="{{ asset($g('favicon')) }}" alt="Favicon saat ini">
+                                    <img src="{{ asset('storage/' . ltrim($g('favicon'), '/')) }}" alt="Favicon saat ini">
                                 @else
                                     <span class="pj-hint">Icon</span>
                                 @endif
@@ -697,7 +697,7 @@ TXT;
                         <div class="pj-upload-box">
                             <div class="pj-upload-preview">
                                 @if ($g('og_image_default'))
-                                    <img src="{{ asset($g('og_image_default')) }}" alt="OG Image default">
+                                    <img src="{{ asset('storage/' . ltrim($g('og_image_default'), '/')) }}" alt="OG Image default">
                                 @else
                                     <span class="pj-hint">OG</span>
                                 @endif
