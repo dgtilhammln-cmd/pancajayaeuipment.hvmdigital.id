@@ -252,6 +252,21 @@
         transform: translateY(-1px);
     }
 
+    .wk-disclaimer {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin: -0.55rem 0 0.95rem;
+        padding: 0 0.25rem;
+        font-size: 0.72rem;
+        color: #64748b;
+        line-height: 1.45;
+    }
+    .wk-disclaimer svg {
+        color: #94a3b8;
+        flex-shrink: 0;
+    }
+
     .wk-result-meta {
         display: flex;
         align-items: center;
@@ -505,6 +520,11 @@
             Konsultasi WA &rarr;
         </button>
     </div>
+
+    <p class="wk-disclaimer">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        Hasil bersifat estimasi awal. Spesifikasi teknis, kecocokan daya &amp; penawaran final dikonfirmasi tim teknis kami.
+    </p>
 
     <div class="wk-result-meta">
         <span><strong id="wkCount">{{ $result['total'] }}</strong> alat direkomendasikan</span>
