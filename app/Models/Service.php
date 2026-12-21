@@ -75,6 +75,11 @@ class Service extends Model
      */
     public function getHdStudioPngPath(): ?string
     {
+        $autoHdPath = "images/catalog-hd/{$this->slug}.png";
+        if (file_exists(public_path($autoHdPath))) {
+            return $autoHdPath;
+        }
+
         $exactMap = [
             'two-post-lift-clear-base-frame-heshbon-hl26k-lift-perbaikan-mobil-1351456' => 'images/cat-two-post-lift.png',
             'four-post-lift-heshbon-hl46h-lift-perbaikan-mobil-6227922'                => 'images/cat-four-post-lift.png',

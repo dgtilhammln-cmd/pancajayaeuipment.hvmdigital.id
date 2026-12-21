@@ -164,40 +164,88 @@
             display: flex;
             align-items: center;
             width: 100%;
-            max-width: 380px;
+            max-width: 360px;
+            height: 42px;
+            border-radius: 999px;
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            padding: 2px 3px 2px 0;
+            overflow: hidden;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
-        .sv-search-icon {
-            position: absolute;
-            left: 0.9rem;
-            color: #94a3b8;
-            pointer-events: none;
+        .sv-search-form:hover,
+        .sv-search-form:focus-within {
+            border-color: #0084ff;
+            box-shadow: 0 6px 20px rgba(0, 132, 255, 0.14);
+        }
+        .sv-search-input-box {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            height: 100%;
         }
         .sv-search-input {
             width: 100%;
-            height: 40px;
-            padding: 0 2.25rem 0 2.5rem;
-            border-radius: 10px;
-            border: 1px solid #e2e8f0;
-            background: #f8fafc;
+            height: 100%;
+            padding: 0 0.5rem 0 1.1rem;
+            border: none;
+            background: transparent;
             font-size: 0.82rem;
+            font-weight: 500;
             color: #0f172a;
             outline: none;
-            transition: all 0.2s ease;
         }
-        .sv-search-input:focus {
-            background: #ffffff;
-            border-color: #0084ff;
-            box-shadow: 0 0 0 3px rgba(0, 132, 255, 0.12);
+        .sv-search-ph {
+            position: absolute;
+            left: 1.1rem;
+            right: 0.35rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.8rem;
+            color: #94a3b8;
+            pointer-events: none;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: opacity 0.28s ease, transform 0.28s ease;
+        }
+        .sv-search-ph.is-switching {
+            opacity: 0;
+            transform: translateY(-75%);
+        }
+        .sv-search-ph.is-hidden {
+            opacity: 0 !important;
         }
         .sv-search-clear {
-            position: absolute;
-            right: 0.65rem;
             background: none;
             border: none;
             color: #94a3b8;
             cursor: pointer;
             display: none;
-            padding: 4px;
+            padding: 4px 6px;
+            flex-shrink: 0;
+            transition: color 0.15s ease;
+        }
+        .sv-search-clear:hover {
+            color: #0f172a;
+        }
+        .sv-search-go {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: #0084ff;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .sv-search-go:hover {
+            background: #006ce0;
+            transform: scale(1.04);
         }
 
         /* Minimalist E-Commerce Product Grid */
@@ -537,16 +585,21 @@
                 </p>
 
                 <form id="productSearchForm" class="sv-search-form" onsubmit="event.preventDefault(); window.triggerSearch(true);">
-                    <svg class="sv-search-icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
-                    <input type="text" id="productSearchInput" class="sv-search-input"
-                           placeholder="Cari: alat kuras oli matic..." value="{{ request('q') }}" autocomplete="off">
+                    <div class="sv-search-input-box">
+                        <input type="text" id="productSearchInput" class="sv-search-input"
+                               value="{{ request('q') }}" autocomplete="off" aria-label="Cari produk bengkel">
+                        <span class="sv-search-ph {{ request('q') ? 'is-hidden' : '' }}" id="svAnimatedPh">Cari alat bengkelmu...</span>
+                    </div>
                     <button type="button" id="productSearchClear" class="sv-search-clear" title="Hapus pencarian">
                         <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <line x1="18" y1="6" x2="6" y2="18"></line>
                             <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                    <button type="submit" class="sv-search-go" aria-label="Cari Produk">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="M21 21l-4.35-4.35"></path>
                         </svg>
                     </button>
                 </form>
@@ -593,21 +646,33 @@
                 let searchDebounceTimer = null;
                 let searchLogTimer = null;
 
+                const svAnimatedPh = document.getElementById('svAnimatedPh');
                 const svPlaceholders = [
+                    'Cari alat bengkelmu...',
                     'Cari: alat kuras oli matic...',
                     'Cari: lift 2 tiang...',
                     'Cari: mesin buka ban...',
                     'Cari: mesin tes bospom...',
-                    'Cari: bubut cakram rem...'
+                    'Cari: spooring 3D...'
                 ];
                 let svPhIdx = 0;
-                if (searchInput) {
+                function syncSvPhVisibility() {
+                    if (svAnimatedPh && searchInput) {
+                        svAnimatedPh.classList.toggle('is-hidden', searchInput.value.length > 0);
+                    }
+                }
+                syncSvPhVisibility();
+                if (svAnimatedPh && searchInput) {
                     setInterval(() => {
-                        if (document.activeElement !== searchInput && !searchInput.value) {
+                        if (searchInput.value.length > 0) return;
+                        svAnimatedPh.classList.add('is-switching');
+                        setTimeout(() => {
                             svPhIdx = (svPhIdx + 1) % svPlaceholders.length;
-                            searchInput.placeholder = svPlaceholders[svPhIdx];
-                        }
-                    }, 3200);
+                            svAnimatedPh.textContent = svPlaceholders[svPhIdx];
+                            svAnimatedPh.classList.remove('is-switching');
+                        }, 260);
+                    }, 2800);
+                    searchInput.addEventListener('input', syncSvPhVisibility);
                 }
 
                 function updateClearButton() {
