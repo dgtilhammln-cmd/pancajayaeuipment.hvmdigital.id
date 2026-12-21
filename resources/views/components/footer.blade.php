@@ -14,7 +14,8 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
     // 2. Red Floating CTA Banner
     $ctaTitle = !empty($s['footer_cta_title']) ? $s['footer_cta_title'] : 'Hubungi Kami untuk Konsultasi Gratis & Penawaran Harga';
     $ctaPhone = !empty($s['footer_cta_phone']) ? $s['footer_cta_phone'] : (!empty($s['phone']) ? $s['phone'] : '+62 821-3400-0565');
-    $ctaEmail = !empty($s['footer_cta_email']) ? $s['footer_cta_email'] : (!empty($s['email']) ? $s['email'] : 'info@pancajayaequipment.hvmdigital.id');
+    $ctaEmailRaw = !empty($s['footer_cta_email']) ? $s['footer_cta_email'] : (!empty($s['email']) ? $s['email'] : 'info@pancajayaequipment.com');
+    $ctaEmail = str_ireplace('pancajayaequipment.hvmdigital.id', 'pancajayaequipment.com', $ctaEmailRaw);
 
     // WA Setting
     $wa = \App\Models\WaSetting::primary() ?? \App\Models\WaSetting::where('is_active', true)->first();

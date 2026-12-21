@@ -11,7 +11,8 @@
     $waNav = \App\Models\WaSetting::primary();
 
     $headerModel = \App\Models\Setting::get('header_model', 'model_1');
-    $topbarEmail = \App\Models\Setting::get('header_topbar_email') ?: (\App\Models\Setting::get('company_email') ?: 'info@pancajayaequipment.hvmdigital.id');
+    $rawTopbarEmail = \App\Models\Setting::get('header_topbar_email') ?: (\App\Models\Setting::get('company_email') ?: 'info@pancajayaequipment.com');
+    $topbarEmail = str_ireplace('pancajayaequipment.hvmdigital.id', 'pancajayaequipment.com', $rawTopbarEmail);
     $topbarAddress = \App\Models\Setting::get('header_topbar_address') ?: (\App\Models\Setting::get('company_address') ?: 'Jl. Ambengan 1P-Q, Surabaya.');
     $topbarSocial = \App\Models\Setting::get('header_topbar_social_text', 'Follow us:');
     $model2SearchShow = \App\Models\Setting::get('header_model2_search_show', '1');
@@ -772,9 +773,34 @@
 
         /* ── Mobile Responsive ── */
         @media (max-width: 991px) {
+            .corp-topbar-inner {
+                padding: 0 0.75rem;
+                gap: 0.5rem;
+            }
+
             .corp-topbar-left {
-                font-size: 0.74rem;
-                gap: 0.75rem;
+                font-size: 0.7rem;
+                gap: 0.5rem;
+                min-width: 0;
+                flex: 1;
+                overflow: hidden;
+            }
+
+            .corp-topbar-left .corp-topbar-item {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                min-width: 0;
+            }
+
+            .corp-topbar-right {
+                flex-shrink: 0;
+                gap: 0.35rem;
+            }
+
+            .corp-topbar-right a {
+                width: 24px !important;
+                height: 24px !important;
             }
 
             .corp-topbar-divider,

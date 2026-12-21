@@ -71,7 +71,7 @@
     $phoneIntl        = !empty($primaryWaModel?->nomor_wa) ? $defaultPhoneIntl : $cleanText(\App\Models\Setting::get('phone_international', $defaultPhoneIntl));
     if (empty($phoneIntl)) $phoneIntl = '+6282134000565';
 
-    $companyEmail     = $cleanText(\App\Models\Setting::get('email', 'info@pancajayaequipment.hvmdigital.id'));
+    $companyEmail     = str_ireplace('pancajayaequipment.hvmdigital.id', 'pancajayaequipment.com', $cleanText(\App\Models\Setting::get('email', 'info@pancajayaequipment.com')));
 
     // Geo Coordinates Fix (Surabaya PJE default: -7.2559626, 112.7495876)
     $rawLat           = trim(\App\Models\Setting::get('geo_latitude', ''));

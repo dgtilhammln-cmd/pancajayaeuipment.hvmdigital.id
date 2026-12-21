@@ -1241,7 +1241,7 @@
         /* ── ELEGANT MINIMALIST CLIENT BAR ──────────── */
         .cv-clients-section {
             background: #ffffff;
-            padding: 1.5rem 0 1.75rem;
+            padding: 1.15rem 0 1.25rem;
             border-top: 1px solid #F1F5F9;
             border-bottom: 1px solid #F1F5F9;
             overflow: hidden;
@@ -1329,7 +1329,7 @@
 
         @media (max-width: 768px) {
             .cv-clients-section {
-                padding: 1.25rem 0 1.5rem;
+                padding: 0.9rem 0 1rem;
             }
 
             .cv-marquee-track {
@@ -1901,10 +1901,15 @@
         <style>
             .pje-who-section {
                 background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
-                padding: 5.5rem 0 5rem;
+                padding: 2.25rem 0 4.5rem;
                 position: relative;
                 overflow: hidden;
                 font-family: 'Montserrat', sans-serif;
+            }
+            @media (max-width: 768px) {
+                .pje-who-section {
+                    padding: 1.35rem 0 3.25rem;
+                }
             }
             .pje-who-wave {
                 position: absolute;
@@ -4647,74 +4652,26 @@
                     </p>
                 </div>
 
-                {{-- 3 Light Stat Cards --}}
-                <div class="pje-cov-stats">
-                    <div class="pje-cov-card" data-aos="fade-up" data-aos-delay="0">
-                        <div class="pje-cov-card-top">
-                            <span class="pje-cov-icon" aria-hidden="true">
-                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                                    <line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" />
-                                </svg>
-                            </span>
-                            <h3 class="pje-cov-card-title">{{ $settings['kota_stat_1_title'] ?? 'Berdiri Sejak ' . $foundingYear }}</h3>
-                        </div>
-                        <p class="pje-cov-card-sub">
-                            {{ $settings['kota_stat_1_sub'] ?? ('Berpengalaman lebih dari ' . ((date('Y') - 2004) . '+') . ' tahun melayani bengkel umum, dealer resmi ATPM, dan industri.') }}
-                        </p>
-                    </div>
-
-                    <div class="pje-cov-card" data-aos="fade-up" data-aos-delay="100">
-                        <div class="pje-cov-card-top">
-                            <span class="pje-cov-icon" aria-hidden="true">
-                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
-                                </svg>
-                            </span>
-                            <h3 class="pje-cov-card-title">{{ $settings['kota_stat_2_title'] ?? '500+ Bengkel & Dealer' }}</h3>
-                        </div>
-                        <p class="pje-cov-card-sub">
-                            {{ $settings['kota_stat_2_sub'] ?? 'Dipercaya oleh bengkel umum, dealer resmi ATPM (Toyota, Mitsubishi, Suzuki, Daihatsu, Honda AHASS), hingga institusi pendidikan kejuruan.' }}
-                        </p>
-                    </div>
-
-                    <div class="pje-cov-card" data-aos="fade-up" data-aos-delay="200">
-                        <div class="pje-cov-card-top">
-                            <span class="pje-cov-icon" aria-hidden="true">
-                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
-                                </svg>
-                            </span>
-                            <h3 class="pje-cov-card-title">{{ $settings['kota_stat_3_title'] ?? 'Principal Standar Internasional' }}</h3>
-                        </div>
-                        <p class="pje-cov-card-sub">
-                            {{ $settings['kota_stat_3_sub'] ?? 'Mendistribusikan produk berstandar ISO 9001 & KSA 9001 dari HESHBON, CEMB, Lawrence, HANATECH, EAE, dan TOOLS SPERO.' }}
-                        </p>
-                    </div>
-                </div>
-
-                {{-- Transparent Dot-Matrix Coverage Map (Blue Dots, No Card) --}}
-                <div class="pje-cov-map-frame" data-aos="fade-up">
-                    <canvas id="mseIndonesiaMap" style="width: 100%; height: auto; display: block; max-width: 100%; background: transparent;"></canvas>
+                {{-- Transparent Interactive Dot-Matrix Coverage Map (Blue Dots, Cursor-Reactive) --}}
+                <div class="pje-cov-map-frame" data-aos="fade-up" style="margin-top: 1.5rem;">
+                    <canvas id="mseIndonesiaMap" style="width: 100%; height: auto; display: block; max-width: 100%; background: transparent; cursor: crosshair;"></canvas>
                 </div>
             </div>
         </section>
 
-        {{-- Dot-Matrix Southeast Asia Coverage Map JS --}}
+        {{-- Interactive Dot-Matrix Southeast Asia Coverage Map JS --}}
         <script>
         (function() {
             var canvas = document.getElementById('mseIndonesiaMap');
             if (!canvas) return;
-            var dpr = window.devicePixelRatio || 1;
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
             var W = 1200, H = 540;
             canvas.width = W * dpr;
             canvas.height = H * dpr;
             canvas.style.width = '100%';
             canvas.style.height = 'auto';
             var ctx = canvas.getContext('2d');
-            ctx.scale(dpr, dpr);
 
-            // Bounding box for Southeast Asia (Asia Tenggara: ASEAN + Timor Leste)
             var lonMin = 92.0, lonMax = 144.0;
             var latMin = -12.0, latMax = 24.0;
             var padX = 40, padY = 30;
@@ -4733,8 +4690,202 @@
                 return [x, y];
             }
 
-            // Transparent background (blends with light section, no black card)
-            ctx.clearRect(0, 0, W, H);
+            var dots = [];
+            var cities = [
+                { name: 'SURABAYA (HQ)',      lon: 112.75, lat: -7.25, hq: true },
+                { name: 'JAKARTA',            lon: 106.85, lat: -6.21, hq: false },
+                { name: 'MEDAN',              lon: 98.67,  lat: 3.59,  hq: false },
+                { name: 'BALIKPAPAN',         lon: 116.83, lat: -1.27, hq: false },
+                { name: 'MAKASSAR',           lon: 119.42, lat: -5.14, hq: false },
+                { name: 'JAYAPURA',           lon: 140.72, lat: -2.53, hq: false },
+                { name: 'SINGAPORE',          lon: 103.82, lat: 1.35,  hq: false },
+                { name: 'KUALA LUMPUR',       lon: 101.69, lat: 3.14,  hq: false },
+                { name: 'HO CHI MINH',        lon: 106.63, lat: 10.82, hq: false },
+                { name: 'BANGKOK',            lon: 100.50, lat: 13.75, hq: false },
+                { name: 'MANILA',             lon: 120.98, lat: 14.60, hq: false },
+                { name: 'DILI (TIMOR LESTE)', lon: 125.58, lat: -8.56, hq: false }
+            ].map(function(c) {
+                var p = project(c.lon, c.lat);
+                c.cx = p[0];
+                c.cy = p[1];
+                return c;
+            });
+
+            var pointer = { x: -9999, y: -9999, vx: 0, vy: 0, active: false };
+            var rafId = null;
+
+            function drawFrame() {
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.clearRect(0, 0, W, H);
+
+                var radius = 120;
+                var stillMoving = pointer.active;
+
+                // Subtle soft radial halo under cursor
+                if (pointer.active) {
+                    var grad = ctx.createRadialGradient(pointer.x, pointer.y, 4, pointer.x, pointer.y, radius);
+                    grad.addColorStop(0, 'rgba(0, 132, 255, 0.12)');
+                    grad.addColorStop(1, 'rgba(0, 132, 255, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(pointer.x, pointer.y, radius, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                for (var i = 0; i < dots.length; i++) {
+                    var d = dots[i];
+                    var targetX = d.ox;
+                    var targetY = d.oy;
+                    var targetR = d.baseR;
+                    var targetA = d.baseA;
+
+                    if (pointer.active) {
+                        var dx = pointer.x - d.ox;
+                        var dy = pointer.y - d.oy;
+                        var dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < radius) {
+                            var norm = 1 - (dist / radius);
+                            var ease = norm * norm; // smooth bell curve
+
+                            // Rise upward (timbul) + gentle follow/attraction toward cursor movement
+                            var pull = d.isLand ? 10 * ease : 5 * ease;
+                            var lift = d.isLand ? 9 * ease : 4 * ease;
+                            targetX = d.ox + (dx / (dist || 1)) * pull + (pointer.vx * 0.18 * ease);
+                            targetY = d.oy + (dy / (dist || 1)) * pull - lift + (pointer.vy * 0.18 * ease);
+                            targetR = d.baseR + (d.isLand ? 2.2 * ease : 0.9 * ease);
+                            targetA = Math.min(1, d.baseA + (d.isLand ? 0.43 * ease : 0.18 * ease));
+                        }
+                    }
+
+                    // Smooth spring interpolation
+                    d.x += (targetX - d.x) * 0.22;
+                    d.y += (targetY - d.y) * 0.22;
+                    d.r += (targetR - d.r) * 0.22;
+                    d.a += (targetA - d.a) * 0.22;
+
+                    if (Math.abs(targetX - d.x) > 0.05 || Math.abs(targetY - d.y) > 0.05 || Math.abs(targetR - d.r) > 0.02) {
+                        stillMoving = true;
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(0, 132, 255, ' + d.a.toFixed(3) + ')';
+                    ctx.fill();
+                }
+
+                // Decay pointer velocity
+                pointer.vx *= 0.85;
+                pointer.vy *= 0.85;
+
+                // City Hub Pins (also gently pop when cursor is near)
+                for (var j = 0; j < cities.length; j++) {
+                    var c = cities[j];
+                    var cx = c.cx, cy = c.cy;
+                    if (cx < 0 || cx > W || cy < 0 || cy > H) continue;
+
+                    var popScale = 1;
+                    var popLift = 0;
+                    if (pointer.active) {
+                        var cdx = pointer.x - cx;
+                        var cdy = pointer.y - cy;
+                        var cdist = Math.sqrt(cdx * cdx + cdy * cdy);
+                        if (cdist < 90) {
+                            var ce = 1 - (cdist / 90);
+                            popScale = 1 + 0.28 * ce;
+                            popLift = 5 * ce;
+                        }
+                    }
+
+                    var py = cy - popLift;
+
+                    if (c.hq) {
+                        ctx.beginPath();
+                        ctx.arc(cx, py, 8 * popScale, 0, Math.PI * 2);
+                        ctx.strokeStyle = '#0084ff';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+
+                        ctx.beginPath();
+                        ctx.arc(cx, py, 3.5 * popScale, 0, Math.PI * 2);
+                        ctx.fillStyle = '#0084ff';
+                        ctx.fill();
+
+                        ctx.font = "bold 10px 'Montserrat', sans-serif";
+                        var txt = c.name;
+                        var tw = ctx.measureText(txt).width;
+                        ctx.fillStyle = '#0084ff';
+                        ctx.fillRect(cx - tw/2 - 6, py - 24, tw + 12, 16);
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(txt, cx, py - 16);
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(cx, py, 4 * popScale, 0, Math.PI * 2);
+                        ctx.strokeStyle = 'rgba(0, 132, 255, 0.72)';
+                        ctx.lineWidth = 1.25;
+                        ctx.stroke();
+
+                        ctx.beginPath();
+                        ctx.arc(cx, py, 2 * popScale, 0, Math.PI * 2);
+                        ctx.fillStyle = '#0084ff';
+                        ctx.fill();
+
+                        ctx.font = (popScale > 1.08 ? "700 10px" : "600 9px") + " 'Montserrat', sans-serif";
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'bottom';
+                        ctx.strokeStyle = '#FFFFFF';
+                        ctx.lineWidth = 3;
+                        ctx.strokeText(c.name, cx, py - 7);
+                        ctx.fillStyle = popScale > 1.08 ? '#0084ff' : '#0F172A';
+                        ctx.fillText(c.name, cx, py - 7);
+                    }
+                }
+
+                if (stillMoving) {
+                    rafId = requestAnimationFrame(drawFrame);
+                } else {
+                    rafId = null;
+                }
+            }
+
+            function scheduleDraw() {
+                if (!rafId) {
+                    rafId = requestAnimationFrame(drawFrame);
+                }
+            }
+
+            function updatePointer(clientX, clientY) {
+                var rect = canvas.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+                var nx = (clientX - rect.left) * (W / rect.width);
+                var ny = (clientY - rect.top) * (H / rect.height);
+                if (pointer.active) {
+                    pointer.vx = nx - pointer.x;
+                    pointer.vy = ny - pointer.y;
+                }
+                pointer.x = nx;
+                pointer.y = ny;
+                pointer.active = true;
+                scheduleDraw();
+            }
+
+            canvas.addEventListener('mousemove', function(e) {
+                updatePointer(e.clientX, e.clientY);
+            });
+            canvas.addEventListener('mouseleave', function() {
+                pointer.active = false;
+                scheduleDraw();
+            });
+            canvas.addEventListener('touchmove', function(e) {
+                if (e.touches && e.touches[0]) {
+                    updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+            canvas.addEventListener('touchend', function() {
+                pointer.active = false;
+                scheduleDraw();
+            });
 
             fetch('{{ asset("data/seaGeo.json") }}')
                 .then(function(r) {
@@ -4742,7 +4893,6 @@
                     return r.json();
                 })
                 .then(function(geo) {
-                    // 1. Offscreen canvas mask for pixel sampling
                     var off = document.createElement('canvas');
                     off.width = W;
                     off.height = H;
@@ -4769,105 +4919,31 @@
                         });
                     });
 
-                    // 2. Sample and draw gray dot-matrix (titik-titik abu-abu)
                     var imgData = octx.getImageData(0, 0, W, H).data;
                     var step = 6;
-                    var rLand = 1.9;
-                    var rSea = 0.8;
 
                     for (var y = 0; y < H; y += step) {
                         for (var x = 0; x < W; x += step) {
                             var idx = (y * W + x) * 4;
                             var isLand = imgData[idx] > 120;
-
-                            if (isLand) {
-                                // Land dot: crisp #0084ff blue
-                                ctx.beginPath();
-                                ctx.arc(x, y, rLand, 0, Math.PI * 2);
-                                ctx.fillStyle = 'rgba(0, 132, 255, 0.55)';
-                                ctx.fill();
-                            } else {
-                                // Subtle blue-tinted sea grid dot
-                                ctx.beginPath();
-                                ctx.arc(x, y, rSea, 0, Math.PI * 2);
-                                ctx.fillStyle = 'rgba(0, 132, 255, 0.08)';
-                                ctx.fill();
-                            }
+                            var baseR = isLand ? 1.9 : 0.8;
+                            var baseA = isLand ? 0.55 : 0.08;
+                            dots.push({
+                                ox: x, oy: y,
+                                x: x, y: y,
+                                r: baseR, baseR: baseR,
+                                a: baseA, baseA: baseA,
+                                isLand: isLand
+                            });
                         }
                     }
 
-                    // 3. City Hub Pins
-                    var cities = [
-                        { name: 'SURABAYA (HQ)',      lon: 112.75, lat: -7.25, hq: true },
-                        { name: 'JAKARTA',            lon: 106.85, lat: -6.21, hq: false },
-                        { name: 'MEDAN',              lon: 98.67,  lat: 3.59,  hq: false },
-                        { name: 'BALIKPAPAN',         lon: 116.83, lat: -1.27, hq: false },
-                        { name: 'MAKASSAR',           lon: 119.42, lat: -5.14, hq: false },
-                        { name: 'JAYAPURA',           lon: 140.72, lat: -2.53, hq: false },
-                        { name: 'SINGAPORE',          lon: 103.82, lat: 1.35,  hq: false },
-                        { name: 'KUALA LUMPUR',       lon: 101.69, lat: 3.14,  hq: false },
-                        { name: 'HO CHI MINH',        lon: 106.63, lat: 10.82, hq: false },
-                        { name: 'BANGKOK',            lon: 100.50, lat: 13.75, hq: false },
-                        { name: 'MANILA',             lon: 120.98, lat: 14.60, hq: false },
-                        { name: 'DILI (TIMOR LESTE)', lon: 125.58, lat: -8.56, hq: false }
-                    ];
-
-                    cities.forEach(function(c) {
-                        var p = project(c.lon, c.lat);
-                        var cx = p[0], cy = p[1];
-                        if (cx < 0 || cx > W || cy < 0 || cy > H) return;
-
-                        if (c.hq) {
-                            // Surabaya HQ: prominent red pin
-                            ctx.beginPath();
-                            ctx.arc(cx, cy, 8, 0, Math.PI * 2);
-                            ctx.strokeStyle = '#0084ff';
-                            ctx.lineWidth = 2;
-                            ctx.stroke();
-
-                            ctx.beginPath();
-                            ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
-                            ctx.fillStyle = '#0084ff';
-                            ctx.fill();
-
-                            // Red label badge
-                            ctx.font = "bold 10px 'Montserrat', sans-serif";
-                            var txt = c.name;
-                            var tw = ctx.measureText(txt).width;
-                            ctx.fillStyle = '#0084ff';
-                            ctx.fillRect(cx - tw/2 - 6, cy - 24, tw + 12, 16);
-                            ctx.fillStyle = '#FFFFFF';
-                            ctx.textAlign = 'center';
-                            ctx.textBaseline = 'middle';
-                            ctx.fillText(txt, cx, cy - 16);
-                        } else {
-                            // Regional pins: clean slate ring & center
-                            ctx.beginPath();
-                            ctx.arc(cx, cy, 4, 0, Math.PI * 2);
-                            ctx.strokeStyle = 'rgba(0, 132, 255, 0.65)';
-                            ctx.lineWidth = 1.25;
-                            ctx.stroke();
-
-                            ctx.beginPath();
-                            ctx.arc(cx, cy, 2, 0, Math.PI * 2);
-                            ctx.fillStyle = '#0084ff';
-                            ctx.fill();
-
-                            // Crisp dark text with white stroke for legibility on light map
-                            ctx.font = "600 9px 'Montserrat', sans-serif";
-                            ctx.textAlign = 'center';
-                            ctx.textBaseline = 'bottom';
-                            ctx.strokeStyle = '#FFFFFF';
-                            ctx.lineWidth = 3;
-                            ctx.strokeText(c.name, cx, cy - 7);
-                            ctx.fillStyle = '#0F172A';
-                            ctx.fillText(c.name, cx, cy - 7);
-                        }
-                    });
+                    drawFrame();
                 })
-                .catch(function(err) {
+                .catch(function() {
                     var fallbackImg = new Image();
                     fallbackImg.onload = function() {
+                        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                         ctx.drawImage(fallbackImg, 0, 0, W, H);
                     };
                     fallbackImg.src = '{{ asset("images/sea_map_final_preview.png") }}';
