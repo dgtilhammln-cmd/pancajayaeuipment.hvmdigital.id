@@ -552,23 +552,6 @@
                 </form>
             </div>
 
-            {{-- 7 Skenario Usaha Quick Filter --}}
-            @if(!empty($scenarios))
-                <div style="display:flex;align-items:center;gap:0.45rem;overflow-x:auto;padding-bottom:0.65rem;margin-bottom:1rem;scrollbar-width:none;">
-                    <a href="{{ route('products', request()->except('scenario', 'page')) }}"
-                       style="flex:0 0 auto;white-space:nowrap;padding:0.42rem 0.85rem;border-radius:999px;font-size:0.76rem;font-weight:700;text-decoration:none;border:1px solid {{ empty($activeScenario) ? '#0084ff' : '#e2e8f0' }};background:{{ empty($activeScenario) ? '#eff6ff' : '#ffffff' }};color:{{ empty($activeScenario) ? '#0084ff' : '#475569' }};">
-                        Semua Skenario
-                    </a>
-                    @foreach($scenarios as $sc)
-                        @php $scActive = !empty($activeScenario) && $activeScenario['slug'] === $sc['slug']; @endphp
-                        <a href="{{ route('products', array_merge(request()->except('page'), ['scenario' => $sc['slug']])) }}"
-                           style="flex:0 0 auto;white-space:nowrap;padding:0.42rem 0.85rem;border-radius:999px;font-size:0.76rem;font-weight:600;text-decoration:none;border:1px solid {{ $scActive ? '#0084ff' : '#e2e8f0' }};background:{{ $scActive ? '#0084ff' : '#ffffff' }};color:{{ $scActive ? '#ffffff' : '#475569' }};">
-                            {{ $sc['short'] }}
-                        </a>
-                    @endforeach
-                </div>
-            @endif
-
             <div class="sv-grid" id="productsGrid">
                 @include('services._items', ['services' => $services])
             </div>

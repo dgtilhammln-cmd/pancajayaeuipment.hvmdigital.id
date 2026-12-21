@@ -64,14 +64,23 @@ class ProductSmartSearchService
         $q = preg_replace('/\s+/', ' ', $q) ?? $q;
         $q = trim($q);
 
-        // Canonical replacements
+        // Canonical replacements (Bahasa Bengkel & variasi ejaan umum)
         $replacements = [
-            '/\b2\s*post\b/u'      => 'two post',
-            '/\b4\s*post\b/u'      => 'four post',
-            '/\b3\s+d\b/u'         => '3d',
-            '/\btyre\b/u'          => 'tire',
-            '/\bscissors\b/u'      => 'scissor',
-            '/\bhidrolis\b/u'      => 'hidrolik',
+            '/\b2\s*post\b/u'              => 'two post',
+            '/\b4\s*post\b/u'              => 'four post',
+            '/\b3\s+d\b/u'                 => '3d',
+            '/\btyre\b/u'                  => 'tire',
+            '/\bscissors\b/u'              => 'scissor',
+            '/\bhidrolis\b/u'              => 'hidrolik',
+            '/\bsporing\b/u'               => 'spooring',
+            '/\bbalansing\b/u'             => 'balancing',
+            '/\bmatik\b/u'                 => 'matic',
+            '/\bbosch\s*pump\b/u'          => 'bospom',
+            '/\bboschpump\b/u'             => 'bospom',
+            '/\binjektor\b/u'              => 'injector',
+            '/\bkompresor\b/u'             => 'compressor',
+            '/\bpelek\b/u'                 => 'velg',
+            '/\bshockbreaker\b/u'          => 'sokbreker',
         ];
 
         foreach ($replacements as $pattern => $replace) {

@@ -1,4 +1,4 @@
-﻿@extends('layouts.admin')
+@extends('layouts.admin')
 @section('title', isset($service) ? 'Edit Produk' : 'Tambah Produk')
 @section('page-title', isset($service) ? 'Edit Produk' : 'Tambah Produk')
 @section('content')

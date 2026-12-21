@@ -3817,19 +3817,9 @@
                     </div>
                 </div>
 
-                {{-- Right Column: Lihat Semua -> + 7 Skenario Usaha + White Editorial Cards + Progress Bar --}}
+                {{-- Right Column: Lihat Semua -> + White Editorial Cards + Progress Bar --}}
                 <div class="pje-prod-right" data-aos="fade-left">
-                    <div class="pje-prod-top-bar" style="flex-wrap:wrap;gap:0.75rem;">
-                        <div style="display:flex;align-items:center;gap:0.4rem;overflow-x:auto;max-width:100%;scrollbar-width:none;padding-bottom:2px;">
-                            @foreach(\App\Services\ProductSmartSearchService::SCENARIOS as $sc)
-                                <a href="{{ route('products', ['scenario' => $sc['slug']]) }}"
-                                   style="flex:0 0 auto;white-space:nowrap;padding:0.35rem 0.72rem;border-radius:999px;font-size:0.73rem;font-weight:600;color:#334155;background:#FFFFFF;border:1px solid #E2E8F0;text-decoration:none;transition:all 0.2s;"
-                                   onmouseover="this.style.borderColor='#0084FF';this.style.color='#0084FF';this.style.background='#EFF6FF';"
-                                   onmouseout="this.style.borderColor='#E2E8F0';this.style.color='#334155';this.style.background='#FFFFFF';">
-                                    {{ $sc['short'] }}
-                                </a>
-                            @endforeach
-                        </div>
+                    <div class="pje-prod-top-bar">
                         <a href="{{ $catalogBtnUrl }}" class="pje-prod-all-link">
                             {{ $catalogBtnText }}
                             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>

@@ -1351,7 +1351,7 @@
                 }
                 .pje-search-card {
                     width: 100%;
-                    max-width: 780px;
+                    max-width: 1120px;
                     background: #FFFFFF;
                     border-radius: 22px;
                     box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24);
@@ -1421,58 +1421,60 @@
                 .pje-search-values {
                     display: grid;
                     grid-template-columns: repeat(4, minmax(0, 1fr));
-                    gap: 0.75rem;
-                    padding: 1.15rem 1.35rem;
+                    gap: 0.6rem;
+                    padding: 0.65rem 1.35rem;
                     border-bottom: 1px solid #F1F5F9;
                 }
                 .pje-val-item {
                     display: flex;
-                    flex-direction: column;
+                    flex-direction: row;
                     align-items: center;
-                    text-align: center;
-                    gap: 0.5rem;
-                    padding: 0.65rem 0.5rem;
-                    border-radius: 14px;
+                    justify-content: center;
+                    text-align: left;
+                    gap: 0.55rem;
+                    padding: 0.45rem 0.6rem;
+                    border-radius: 12px;
                     text-decoration: none !important;
                     color: #0F172A;
                     transition: background 0.2s, transform 0.2s;
                 }
                 .pje-val-item:hover {
                     background: #F8FAFC;
-                    transform: translateY(-2px);
+                    transform: translateY(-1px);
                 }
                 .pje-val-icon {
-                    width: 44px;
-                    height: 44px;
-                    border-radius: 14px;
+                    width: 34px;
+                    height: 34px;
+                    border-radius: 10px;
+                    flex-shrink: 0;
                     background: linear-gradient(145deg, #EFF7FF 0%, #D6EAFF 100%);
                     color: #0084FF;
                     border: 1px solid rgba(0, 132, 255, 0.16);
-                    box-shadow: 0 8px 18px rgba(0, 132, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+                    box-shadow: 0 6px 14px rgba(0, 132, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
                     display: flex;
                     align-items: center;
                     justify-content: center;
                     transition: transform 0.2s ease, box-shadow 0.2s ease;
                 }
                 .pje-val-item:hover .pje-val-icon {
-                    transform: translateY(-2px);
-                    box-shadow: 0 10px 22px rgba(0, 132, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+                    transform: translateY(-1px);
+                    box-shadow: 0 8px 18px rgba(0, 132, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.95);
                 }
                 .pje-val-label {
                     font-size: 0.74rem;
                     font-weight: 600;
-                    line-height: 1.3;
+                    line-height: 1.25;
                     color: #334155;
                 }
                 .pje-search-body {
-                    padding: 1.15rem 1.35rem 1.45rem;
+                    padding: 0.95rem 1.35rem 1.2rem;
                 }
                 .pje-search-pop-head {
                     display: flex;
                     align-items: center;
                     justify-content: space-between;
                     gap: 0.75rem;
-                    margin-bottom: 0.95rem;
+                    margin-bottom: 0.75rem;
                 }
                 .pje-search-pop-title {
                     font-size: 0.95rem;
@@ -1501,7 +1503,12 @@
                 .pje-search-grid {
                     display: grid;
                     grid-template-columns: repeat(5, minmax(0, 1fr));
-                    gap: 0.85rem;
+                    gap: 0.75rem;
+                    max-height: 275px;
+                    overflow-y: auto;
+                    scrollbar-width: thin;
+                    scrollbar-color: #CBD5E1 transparent;
+                    padding-right: 2px;
                 }
                 .pje-sprod-card {
                     display: flex;
@@ -1509,8 +1516,8 @@
                     align-items: center;
                     text-align: center;
                     text-decoration: none !important;
-                    padding: 0.45rem;
-                    border-radius: 14px;
+                    padding: 0.4rem;
+                    border-radius: 12px;
                     transition: background 0.2s, transform 0.2s;
                 }
                 .pje-sprod-card:hover {
@@ -1519,16 +1526,17 @@
                 }
                 .pje-sprod-thumb {
                     width: 100%;
+                    max-width: 120px;
                     aspect-ratio: 1 / 1;
-                    border-radius: 14px;
+                    border-radius: 12px;
                     background: #F8FAFC;
                     border: 1px solid #EEF2F6;
                     overflow: hidden;
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    padding: 0.45rem;
-                    margin-bottom: 0.55rem;
+                    padding: 0.4rem;
+                    margin-bottom: 0.45rem;
                 }
                 .pje-sprod-thumb img {
                     width: 100%;
@@ -1902,11 +1910,15 @@
                             reloadBtn.style.display = data.is_search ? 'none' : 'inline-flex';
                         }
                         if (!items.length) {
-                            var waMsg = 'Halo Pancajaya Equipment, saya sedang mencari ' + (data.query || 'peralatan bengkel') + ', apakah tersedia?';
+                            if (!data.is_search) {
+                                grid.innerHTML = '<div class="pje-search-empty" style="grid-column:1/-1;width:100%;padding:1rem;">Ketik nama alat atau istilah bengkel (misal: <strong>alat kuras oli matic</strong>, <strong>lift 2 tiang</strong>).</div>';
+                                return;
+                            }
+                            var waMsg = 'Halo Pancajaya Equipment, saya sedang mencari ' + data.query + ', apakah tersedia?';
                             var waHref = 'https://wa.me/' + navWaNum + '?text=' + encodeURIComponent(waMsg);
-                            grid.innerHTML = '<div class="pje-search-empty" style="grid-column:1/-1;width:100%;">' +
-                                '<div>Produk untuk <strong>"' + esc(data.query) + '"</strong> belum ditemukan di katalog.</div>' +
-                                '<a href="' + waHref + '" target="_blank" rel="noopener" class="pje-search-wa-btn">' +
+                            grid.innerHTML = '<div class="pje-search-empty" style="grid-column:1/-1;width:100%;padding:1rem;flex-direction:row;justify-content:center;flex-wrap:wrap;">' +
+                                '<span>Hasil untuk <strong>"' + esc(data.query) + '"</strong> tidak ditemukan.</span>' +
+                                '<a href="' + waHref + '" target="_blank" rel="noopener" class="pje-search-wa-btn" style="padding:0.45rem 0.95rem;font-size:0.76rem;">' +
                                 'Tanya Sales via WhatsApp &rarr;</a>' +
                                 '</div>';
                             return;
