@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Cache;
 class Article extends Model
 {
     protected $fillable = [
-        'title', 'slug', 'content', 'excerpt', 'image', 'alt_text',
+        'title', 'slug', 'content', 'excerpt', 'key_summary', 'image', 'alt_text',
         'category', 'tags', 'is_published', 'published_at', 'views',
         'meta_title', 'meta_desc', 'meta_keywords', 'og_image', 'author',
         'faqs', 'cta_button', 'show_toc',

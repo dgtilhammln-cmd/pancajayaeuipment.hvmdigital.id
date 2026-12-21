@@ -589,14 +589,23 @@
                             </div>
                         </div>
 
-                        <div class="form-group" style="margin-bottom:0;">
-                            <label class="form-label">Excerpt / Ringkasan <span class="hint">(max 160
-                                    karakter)</span></label>
+                        <div class="form-group">
+                            <label class="form-label">Deskripsi Singkat / Excerpt <span class="hint">(max 160
+                                    karakter — tampil di kartu &amp; bawah judul)</span></label>
                             <textarea name="excerpt" class="form-textarea" rows="2" maxlength="500"
                                 oninput="document.getElementById('exc-cnt').textContent=this.value.length"
-                                placeholder="Tuliskan ringkasan singkat artikel di sini...">{{ old('excerpt', $a?->excerpt) }}</textarea>
+                                placeholder="Tuliskan deskripsi singkat artikel di sini...">{{ old('excerpt', $a?->excerpt) }}</textarea>
                             <div class="char-count"><span
                                     id="exc-cnt">{{ strlen(old('excerpt', $a?->excerpt ?? '')) }}</span>/500</div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Ringkasan Utama (TL;DR / Poin Inti) <span class="hint">(opsional — tampil di kotak biru Ringkasan Utama)</span></label>
+                            <textarea name="key_summary" class="form-textarea" rows="3" maxlength="1500"
+                                oninput="document.getElementById('sum-cnt').textContent=this.value.length"
+                                placeholder="Tuliskan poin ringkasan utama / kesimpulan cepat untuk pembaca...">{{ old('key_summary', $a?->key_summary ?? '') }}</textarea>
+                            <div class="char-count"><span
+                                    id="sum-cnt">{{ strlen(old('key_summary', $a?->key_summary ?? '')) }}</span>/1500</div>
                         </div>
                     </div>
 

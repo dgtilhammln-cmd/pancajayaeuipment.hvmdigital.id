@@ -876,7 +876,7 @@
             @endif
 
             {{-- TL;DR / Key Takeaways --}}
-            @if(!empty($article->excerpt))
+            @if(!empty($article->key_summary))
                 <div class="ars-tldr" data-aos="fade-up">
                     <div class="ars-tldr-head">
                         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -885,7 +885,7 @@
                         </svg>
                         Ringkasan Utama
                     </div>
-                    <p>{{ $article->excerpt }}</p>
+                    <p>{{ $article->key_summary }}</p>
                 </div>
             @endif
 
