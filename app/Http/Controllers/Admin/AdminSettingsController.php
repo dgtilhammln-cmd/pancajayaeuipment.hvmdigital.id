@@ -56,6 +56,24 @@ class AdminSettingsController extends Controller
             Setting::set('footer_social_wa', $wa);
         }
 
+        // Single source of truth sync for Email & Address
+        if ($request->has('email')) {
+            $em = trim((string) $request->input('email', ''));
+            Setting::set('contact_email', $em);
+            Setting::set('company_email', $em);
+            Setting::set('header_topbar_email', $em);
+        }
+        if ($request->has('address_full')) {
+            $addr = trim((string) $request->input('address_full', ''));
+            Setting::set('address', $addr);
+            Setting::set('footer_contact_address', $addr);
+        }
+        if ($request->has('address_street')) {
+            $street = trim((string) $request->input('address_street', ''));
+            Setting::set('company_address', $street);
+            Setting::set('header_topbar_address', $street);
+        }
+
         // Handle URL Domain (APP_URL) and APP_NAME synchronization to .env
         $envUpdates = [];
         if ($request->has('app_url')) {

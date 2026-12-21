@@ -1,1001 +1,919 @@
 @extends('layouts.admin')
-@section('title','Pengaturan Situs')
-@section('page-title','Pengaturan Situs')
+@section('title', 'Pengaturan Situs')
+@section('page-title', 'Pengaturan Situs')
+
 @section('content')
+@php
+    $g = fn(string $key, string $default = '') => \App\Models\Setting::get($key, $default);
+    $appUrl = rtrim(\App\Models\Setting::getAppUrl(), '/');
+
+    $defaultLlms = <<<'TXT'
+# Panca Jaya Equipment
+> Distributor resmi peralatan bengkel otomotif, car lift, mesin spooring 3D, wheel balancer, tire changer, dan perlengkapan workshop terpercaya di Indonesia sejak 2004.
+
+## Informasi Utama
+- Website: https://pancajayaequipment.com
+- Alamat: Jl. Ambengan 1P-Q, Surabaya, Jawa Timur
+- Fokus Produk: Two Post Lift, Four Post Lift, Scissor Lift, Mesin Spooring 3D, Wheel Balancer, Tyre Changer, ATF Exchanger, Kompresor & Perlengkapan Bengkel Resmi.
+TXT;
+
+    $seoPages = [
+        'home'     => ['label' => 'Beranda (Home)', 'title_ph' => 'Panca Jaya Equipment | Distributor Peralatan Bengkel Resmi', 'desc_ph' => 'Distributor resmi peralatan bengkel otomotif modern di Indonesia sejak 2004.'],
+        'about'    => ['label' => 'Tentang Kami', 'title_ph' => 'Tentang Panca Jaya Equipment | Sejak 2004', 'desc_ph' => 'Profil perusahaan distributor peralatan bengkel ATPM, dealer resmi, dan bengkel umum.'],
+        'services' => ['label' => 'Katalog Produk', 'title_ph' => 'Katalog Peralatan Bengkel Lengkap | Panca Jaya Equipment', 'desc_ph' => 'Temukan car lift, mesin spooring, tire changer, wheel balancer, dan alat servis berkala.'],
+        'articles' => ['label' => 'Artikel & Panduan', 'title_ph' => 'Artikel & Panduan Peralatan Bengkel | Panca Jaya Equipment', 'desc_ph' => 'Tips memilih peralatan bengkel, panduan perawatan alat, dan edukasi teknis otomotif.'],
+        'contact'  => ['label' => 'Kontak Kami', 'title_ph' => 'Hubungi Panca Jaya Equipment | Konsultasi Alat Bengkel', 'desc_ph' => 'Hubungi tim marketing & teknis Panca Jaya Equipment untuk penawaran alat bengkel.'],
+    ];
+
+    $socials = [
+        'wa'        => ['label' => 'WhatsApp',  'placeholder' => 'https://wa.me/6282134000565', 'color' => '#16a34a'],
+        'instagram' => ['label' => 'Instagram', 'placeholder' => 'https://instagram.com/pancajayaequipment', 'color' => '#e1306c'],
+        'tiktok'    => ['label' => 'TikTok',    'placeholder' => 'https://tiktok.com/@pancajayaequipment', 'color' => '#0f172a'],
+        'facebook'  => ['label' => 'Facebook',  'placeholder' => 'https://facebook.com/pancajayaequipment', 'color' => '#1877f2'],
+        'linkedin'  => ['label' => 'LinkedIn',  'placeholder' => 'https://linkedin.com/company/panca-jaya-equipment', 'color' => '#0a66c2'],
+        'youtube'   => ['label' => 'YouTube',   'placeholder' => 'https://youtube.com/@pancajayaequipment', 'color' => '#dc2626'],
+        'twitter'   => ['label' => 'X / Twitter', 'placeholder' => 'https://x.com/pancajayaequip', 'color' => '#0f172a'],
+    ];
+@endphp
 
 <style>
-/* ===== PREMIUM ADMIN THEME OVERRIDES FOR SETTINGS PAGE ===== */
-
-/* 1. Card Styles */
-.tab-section > div[style*="background:#FFFFFF"],
-.tab-section > div > div[style*="background:#FFFFFF"],
-.tab-section > div > div > div[style*="background:#FFFFFF"] {
-    background: #ffffff !important;
-    border-radius: 20px !important;
-    padding: 1.75rem !important;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.03) !important;
-    border: 1px solid #F8FAFC !important;
+.pj-settings-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding-bottom: 5.5rem;
 }
 
-/* 2. Card Headers (Icon Box + Title) */
-.tab-section [style*="background:#FFFFFF"] > div:first-child[style*="display:flex"] {
-    gap: .75rem !important;
-    margin-bottom: 1.75rem !important;
-    align-items: center !important;
-}
-.tab-section [style*="background:#FFFFFF"] > div:first-child[style*="display:flex"] > svg {
-    width: 34px !important;
-    height: 34px !important;
-    padding: 8px !important;
-    background: rgba(59,130,246,0.1) !important;
-    border-radius: 10px !important;
-    stroke: #3B82F6 !important;
-    color: #3B82F6 !important;
-    box-sizing: border-box !important;
-}
-.tab-section [style*="background:#FFFFFF"] > div:first-child[style*="display:flex"] > div {
-    font-size: .95rem !important;
-    font-weight: 800 !important;
-    color: #1E293B !important;
-    letter-spacing: normal !important;
-    text-transform: none !important;
+.pj-settings-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
 }
 
-/* 3. Form Inputs */
-.form-input {
-    width: 100% !important;
-    padding: .875rem 1rem !important;
-    background: #F8FAFC !important;
-    border: 1.5px solid #E4E7F0 !important;
-    border-radius: 12px !important;
-    font-size: .9rem !important;
-    color: #1E293B !important;
-    font-family: 'Montserrat', inherit !important;
-    font-weight: 500 !important;
-    outline: none !important;
-    box-sizing: border-box !important;
-    transition: all .2s !important;
-}
-.form-input:focus {
-    border-color: #3B82F6 !important;
-    background: #ffffff !important;
-    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1) !important;
+.pj-settings-subtitle {
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    color: #64748b;
 }
 
-/* 4. Form Labels */
-.form-label, 
-.tab-section label[style*="font-size:.7rem"] {
-    display: block !important;
-    font-size: .85rem !important;
-    font-weight: 700 !important;
-    color: #334155 !important;
-    margin-bottom: .5rem !important;
-    text-transform: none !important;
-    letter-spacing: normal !important;
-}
-.form-label span, 
-.tab-section label span {
-    font-weight: 500 !important;
-    color: #94A3B8 !important;
-    font-size: .75rem !important;
-    margin-left: 0.25rem !important;
+.pj-tabs-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #ffffff;
+    padding: 0.4rem;
+    border-radius: 16px;
+    border: 1px solid #eef2f7;
+    box-shadow: 0 2px 16px rgba(15, 23, 42, 0.04);
+    margin-bottom: 1.5rem;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
-/* 5. File Inputs (Uploaders) */
-input[type="file"].form-input {
-    padding: 1.25rem 1rem !important;
-    background: transparent !important;
-    border: 2px dashed #CBD5E1 !important;
-    border-radius: 12px !important;
-    color: #64748B !important;
-    cursor: pointer !important;
-}
-input[type="file"].form-input:hover {
-    border-color: #3B82F6 !important;
-    background: #F8FAFF !important;
-}
-input[type="file"]::file-selector-button {
-    background: #F1F5F9 !important;
-    border: 1px solid #E2E8F0 !important;
-    padding: 0.5rem 1.25rem !important;
-    border-radius: 8px !important;
-    color: #475569 !important;
-    font-weight: 600 !important;
-    font-size: .8rem !important;
-    cursor: pointer !important;
-    transition: all 0.2s !important;
-    margin-right: 1rem !important;
-}
-input[type="file"]::file-selector-button:hover {
-    background: #E2E8F0 !important;
-    color: #1E293B !important;
+.pj-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.15rem;
+    border-radius: 12px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
 }
 
-/* 6. Helpers / Descriptions */
-.tab-section p[style*="font-size:.7rem"],
-.tab-section p[style*="font-size:.75rem"] {
-    font-size: .75rem !important;
-    color: #94A3B8 !important;
-    margin-top: .5rem !important;
-    line-height: 1.5 !important;
-    font-weight: 500 !important;
+.pj-tab-btn:hover {
+    color: #0f172a;
+    background: #f8fafc;
 }
 
-/* 7. Image Previews */
-.tab-section div[style*="background:#F8FAFC"] {
-    background: #F8FAFC !important;
-    border: 1.5px solid #E4E7F0 !important;
-    border-radius: 12px !important;
-    padding: 1rem !important;
+.pj-tab-btn.active {
+    background: #0f172a;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
 }
 
-/* 8. Tab Buttons (Matching Page Management Style) */
-.pm-main-tab-btn {
-  padding: 0.75rem 1.5rem !important;
-  font-size: 0.9rem !important;
-  font-weight: 700 !important;
-  border-radius: 14px !important;
-  border: 1.5px solid #E2E8F0 !important;
-  background: #ffffff !important;
-  color: #64748B !important;
-  cursor: pointer !important;
-  transition: all 0.2s !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 0.5rem !important;
-  font-family: 'Montserrat', sans-serif !important;
+.pj-tab-panel {
+    display: none;
+    flex-direction: column;
+    gap: 1.25rem;
 }
 
-.pm-main-tab-btn:hover {
-  border-color: #CBD5E1 !important;
-  color: #0F172A !important;
+.pj-tab-panel.active {
+    display: flex;
 }
 
-.pm-main-tab-btn.active {
-  background: #0F172A !important;
-  color: #ffffff !important;
-  border-color: #0F172A !important;
-  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.2) !important;
+.pj-card {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #eef2f7;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
+    padding: 1.5rem;
 }
 
-/* 9. Premium Buttons */
-button[type="submit"][style*="background:#0F172A"] {
-    background: #3B82F6 !important;
-    color: #fff !important;
-    font-size: .875rem !important;
-    font-weight: 700 !important;
-    padding: .625rem 1.25rem !important;
-    border-radius: 10px !important;
-    border: none !important;
-    box-shadow: 0 4px 14px rgba(59,130,246,0.3) !important;
-    transition: all .2s !important;
-}
-button[type="submit"][style*="background:#0F172A"]:hover {
-    transform: translateY(-1px) !important;
-    box-shadow: 0 6px 20px rgba(59,130,246,0.4) !important;
-}
-a[target="_blank"][style*="border:1px solid"] {
-    background: #fff !important;
-    border: 1.5px solid #E4E7F0 !important;
-    color: #475569 !important;
-    font-size: .85rem !important;
-    font-weight: 600 !important;
-    padding: .625rem 1.25rem !important;
-    border-radius: 10px !important;
-    transition: all .2s !important;
-}
-a[target="_blank"][style*="border:1px solid"]:hover {
-    border-color: #3B82F6 !important;
-    color: #3B82F6 !important;
-    background: #F8FAFC !important;
-}
-button[style*="background:#25D366"] {
-    background: #10B981 !important;
-    color: #fff !important;
-    border-radius: 10px !important;
-    padding: .625rem 1.25rem !important;
-    font-size: .85rem !important;
-    font-weight: 700 !important;
-    box-shadow: 0 4px 14px rgba(16,185,129,0.2) !important;
-    transition: all .2s !important;
-    border: none !important;
-}
-button[style*="background:#25D366"]:hover {
-    transform: translateY(-1px) !important;
-    box-shadow: 0 6px 20px rgba(16,185,129,0.3) !important;
-}
-button[style*="background:rgba(37,211,102,.15)"] {
-    background: rgba(16,185,129,0.1) !important;
-    color: #10B981 !important;
-    border: 1px solid rgba(16,185,129,0.2) !important;
-    border-radius: 10px !important;
-    padding: .625rem 1.25rem !important;
-    font-size: .85rem !important;
-    font-weight: 700 !important;
-    transition: all .2s !important;
-}
-button[style*="background:rgba(37,211,102,.15)"]:hover {
-    background: rgba(16,185,129,0.15) !important;
-}
-</style><form method="POST" action="{{ route('admin.settings.update') }}" enctype="multipart/form-data" id="settings-form">
-@csrf @method('POST')
-
-{{-- Page Header --}}
-<div style="margin-bottom:1.5rem; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
-  <div>
-    <h1 style="font-size:1.375rem;font-weight:800;color:#0F172A;margin:0 0 .25rem;letter-spacing:-.02em;">Pengaturan Situs</h1>
-    <p style="font-size:.8125rem;color:var(--text3,#7A7A8A);margin:0;">Kelola konten, SEO, kontak & tampilan website</p>
-  </div>
-  <div style="display:flex;gap:.5rem;align-items:center;">
-    <a href="{{ route('home') }}" target="_blank" style="display:inline-flex;align-items:center;gap:.375rem;padding:.5rem 1rem;font-size:.8rem;font-weight:600;background:transparent;border:1px solid #CBD5E1;color:#475569;border-radius:4px;text-decoration:none;transition:all .2s;" onmouseover="this.style.borderColor='rgba(255,255,255,.4)';this.style.color='#fff'" onmouseout="this.style.borderColor='rgba(255,255,255,.15)';this.style.color='rgba(255,255,255,.6)'">
-      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-      Preview Website
-    </a>
-    <button type="submit" style="display:inline-flex;align-items:center;gap:.375rem;padding:.5rem 1.25rem;font-size:.875rem;font-weight:700;background:#0F172A;color:#ffffff;border:none;border-radius:4px;cursor:pointer;transition:all .2s;font-family:'Montserrat',sans-serif;" onmouseover="this.style.background='#1E293B'" onmouseout="this.style.background='#0F172A'">
-      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-      Simpan Semua
-    </button>
-  </div>
-</div>
-
-{{-- Tab Nav (Matching Page Management Style) --}}
-<div style="display:flex; gap:0.75rem; margin-bottom:1.5rem; flex-wrap:wrap;">
-  @php
-    $tabs = [
-      'general' => ['Umum', 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z'],
-      'seo'     => ['SEO & Head Scripts', 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z'],
-      'contact' => ['Kontak & Sosmed', 'M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z'],
-    ];
-  @endphp
-  @foreach($tabs as $tabKey => [$tabLabel, $tabIcon])
-  <button type="button" onclick="switchTab('{{ $tabKey }}')" id="tab-btn-{{ $tabKey }}"
-          class="pm-main-tab-btn {{ $loop->first ? 'active' : '' }}">
-    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="{{ $tabIcon }}"/></svg>
-    {{ $tabLabel }}
-  </button>
-  @endforeach
-</div>
-
-{{-- ======== TAB: UMUM ======== --}}
-<div id="tab-general" class="tab-section">
-
-  {{-- ━━━ IDENTITAS PERUSAHAAN ━━━ --}}
-  <div style="background:#FFFFFF;border:1px solid #E2E8F0;box-shadow:0 4px 15px rgba(0,0,0,0.03);border-radius:10px;padding:1.5rem;margin-bottom:1.25rem;">
-    <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:1.25rem;">
-      <svg width="14" height="14" fill="none" stroke="#0F172A" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
-      <div style="font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0F172A;">Identitas Perusahaan</div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
-      <div>
-        <label class="form-label" for="s-company_name">Nama Perusahaan</label>
-        <input type="text" name="company_name" id="s-company_name" class="form-input" value="{{ $settings['company_name'] ?? '' }}" placeholder="Nama Perusahaan Anda">
-        <p style="font-size:.7rem;color:#94A3B8;margin:.375rem 0 0;">Tampil di footer, halaman about, sitemap, dan seluruh halaman website.</p>
-      </div>
-      <div>
-        <label class="form-label" for="s-company_tagline">Tagline / Slogan</label>
-        <input type="text" name="company_tagline" id="s-company_tagline" class="form-input" value="{{ $settings['company_tagline'] ?? '' }}" placeholder="Tagline / Slogan Perusahaan">
-      </div>
-      <div>
-        <label class="form-label" for="s-address_street">Alamat Jalan</label>
-        <input type="text" name="address_street" id="s-address_street" class="form-input" value="{{ $settings['address_street'] ?? '' }}" placeholder="Jl. Tanjung Pinang No. 15">
-      </div>
-      <div>
-        <label class="form-label" for="s-address_province">Provinsi</label>
-        <select name="address_province" id="s-address_province" class="form-input" onchange="loadKabupaten(this.value)">
-          <option value="">-- Pilih Provinsi --</option>
-        </select>
-      </div>
-      <div>
-        <label class="form-label" for="s-address_city">Kota / Kabupaten</label>
-        <select name="address_city" id="s-address_city" class="form-input" onchange="loadKecamatan(this.value)">
-          <option value="">-- Pilih Kota --</option>
-        </select>
-      </div>
-      <div>
-        <label class="form-label" for="s-address_district">Kecamatan</label>
-        <select name="address_district" id="s-address_district" class="form-input">
-          <option value="">-- Pilih Kecamatan --</option>
-        </select>
-      </div>
-      <div>
-        <label class="form-label" for="s-address_postal">Kode Pos</label>
-        <input type="text" name="address_postal" id="s-address_postal" class="form-input" value="{{ $settings['address_postal'] ?? '' }}" placeholder="60177" maxlength="5" style="max-width:160px;">
-      </div>
-      <div>
-        <label class="form-label" for="s-address_full">Alamat Lengkap (Preview)</label>
-        <textarea name="address_full" id="s-address_full" class="form-input" rows="2" placeholder="Alamat lengkap otomatis terisi">{{ $settings['address_full'] ?? '' }}</textarea>
-        <p style="font-size:.7rem;color:#94A3B8;margin:.375rem 0 0;">Terisi otomatis saat Anda simpan, atau Anda bisa edit manual di sini.</p>
-      </div>
-    </div>
-  </div>
-
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem;">
-    {{-- Logo --}}
-    <div style="background:#FFFFFF;border:1px solid #E2E8F0;box-shadow:0 4px 15px rgba(0,0,0,0.03);border-radius:10px;padding:1.5rem;">
-      <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:1.25rem;">
-        <svg width="14" height="14" fill="none" stroke="#0F172A" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        <div style="font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0F172A;">Logo Perusahaan</div>
-      </div>
-      @if(!empty($settings['logo']))
-      <div style="margin-bottom:1rem;padding:1rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:6px;display:flex;align-items:center;gap:1rem;">
-        <img src="{{ asset('storage/'.$settings['logo']) }}" alt="Logo" style="height:48px;object-fit:contain;">
-        <span style="font-size:.75rem;color:#94A3B8;">Logo saat ini</span>
-      </div>
-      @endif
-      <label style="font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);display:block;margin-bottom:.5rem;">Upload Logo Baru</label>
-      <input type="file" name="logo" class="form-input" accept="image/*" style="padding:.5rem;">
-      <p style="font-size:.7rem;color:#94A3B8;margin:.5rem 0 0;">PNG/SVG transparan, min 400px lebar. Otomatis dikonversi ke WebP.</p>
-    </div>
-    {{-- Favicon --}}
-    <div style="background:#FFFFFF;border:1px solid #E2E8F0;box-shadow:0 4px 15px rgba(0,0,0,0.03);border-radius:10px;padding:1.5rem;">
-      <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:1.25rem;">
-        <svg width="14" height="14" fill="none" stroke="#0F172A" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-        <div style="font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0F172A;">Favicon Browser</div>
-      </div>
-      @if(!empty($settings['favicon']))
-      <div style="margin-bottom:1rem;padding:1rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:6px;display:flex;align-items:center;gap:1rem;">
-        <img src="{{ asset('storage/'.$settings['favicon']) }}" alt="Favicon" style="width:32px;height:32px;object-fit:contain;">
-        <span style="font-size:.75rem;color:#94A3B8;">Favicon saat ini</span>
-      </div>
-      @endif
-      <label style="font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);display:block;margin-bottom:.5rem;">Upload Favicon (ICO/PNG)</label>
-      <input type="file" name="favicon" class="form-input" accept=".ico,.png,.svg" style="padding:.5rem;">
-      <p style="font-size:.7rem;color:#94A3B8;margin:.5rem 0 0;">Rekomendasi: 32×32 atau 64×64 px format ICO/PNG.</p>
-    </div>
-
-    {{-- Company Profile --}}
-    <div style="background:#FFFFFF;border:1px solid #E2E8F0;box-shadow:0 4px 15px rgba(0,0,0,0.03);border-radius:10px;padding:1.5rem;grid-column:1/-1;">
-      <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:1.25rem;">
-        <svg width="14" height="14" fill="none" stroke="#0F172A" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        <div style="font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0F172A;">Company Profile (PDF)</div>
-      </div>
-      @if(!empty($settings['compro']))
-      <div style="margin-bottom:1rem;padding:1rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:6px;display:flex;align-items:center;justify-content:space-between;">
-        <div style="display:flex;align-items:center;gap:.5rem;">
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          <span style="font-size:.8rem;color:#0F172A;">{{ basename($settings['compro']) }}</span>
-        </div>
-        <a href="{{ asset('storage/'.$settings['compro']) }}" target="_blank" style="font-size:.7rem;color:#0F172A;text-decoration:none;">Buka File</a>
-      </div>
-      @endif
-      <label style="font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);display:block;margin-bottom:.5rem;">Upload Compro Baru</label>
-      <input type="file" name="compro" class="form-input" accept=".pdf,.doc,.docx" style="padding:.5rem;">
-      <p style="font-size:.7rem;color:#94A3B8;margin:.5rem 0 0;">Upload file PDF Company Profile. Akan tampil di menu header.</p>
-    </div>
-
-    {{-- Coverage Map --}}
-    <div style="background:#FFFFFF;border:1px solid #E2E8F0;box-shadow:0 4px 15px rgba(0,0,0,0.03);border-radius:10px;padding:1.5rem;grid-column:1/-1;">
-      <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:1.25rem;">
-        <svg width="14" height="14" fill="none" stroke="#0F172A" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <div style="font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0F172A;">Peta Jangkauan (Coverage Map)</div>
-      </div>
-      @if(!empty($settings['coverage_map']))
-      <div style="margin-bottom:1rem;padding:1rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:6px;">
-        <img src="{{ asset('storage/'.$settings['coverage_map']) }}" alt="Coverage Map" style="width:100%;max-height:300px;object-fit:contain;border-radius:4px;margin-bottom:.75rem;">
-        <span style="font-size:.75rem;color:#94A3B8;">Peta jangkauan saat ini</span>
-      </div>
-      @endif
-      <label style="font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);display:block;margin-bottom:.5rem;">Upload Gambar Peta</label>
-      <input type="file" name="coverage_map" class="form-input" accept="image/*" style="padding:.5rem;">
-      <p style="font-size:.7rem;color:#94A3B8;margin:.5rem 0 0;">Upload gambar peta Indonesia dengan titik-titik jangkauan. Otomatis dikonversi ke WebP. Tidak ada batas ukuran — gambar tampil penuh.</p>
-    </div>
-  </div>
-
-  <div style="background:#FFFFFF;border:1px solid #E2E8F0;box-shadow:0 4px 15px rgba(0,0,0,0.03);border-radius:10px;padding:1.5rem;">
-    <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:1.25rem;">
-      <svg width="14" height="14" fill="none" stroke="#0F172A" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-      <div style="font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0F172A;">Teks Umum</div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
-      <div>
-        <label class="form-label" for="s-footer_desc">Deskripsi Footer</label>
-        <input type="text" name="footer_desc" id="s-footer_desc" class="form-input" value="{{ $settings['footer_desc'] ?? '' }}" placeholder="Deskripsi singkat perusahaan...">
-        <p style="font-size:.7rem;color:#94A3B8;margin:.375rem 0 0;">Tampil di footer website sebagai deskripsi singkat perusahaan.</p>
-      </div>
-      <div>
-        <label class="form-label" for="s-copyright">Copyright Text</label>
-        <input type="text" name="copyright" id="s-copyright" class="form-input" value="{{ $settings['copyright'] ?? '' }}" placeholder="© {{ date('Y') }} Nama Perusahaan. All rights reserved.">
-        <p style="font-size:.7rem;color:#94A3B8;margin:.375rem 0 0;">Tampil di bagian bawah footer.</p>
-      </div>
-      <div>
-        <label class="form-label" for="s-founding_year" style="display:inline-flex;align-items:center;gap:0.3rem;">
-          <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-          Tahun Berdiri
-        </label>
-        <input type="number" name="founding_year" id="s-founding_year" class="form-input" value="{{ $settings['founding_year'] ?? '2013' }}" placeholder="2013" min="1900" max="{{ date('Y') }}" style="max-width:180px;">
-        <p style="font-size:.7rem;color:#94A3B8;margin:.375rem 0 0;">Otomatis tersinkron ke semua halaman: hero, statistik, footer, dan badge "Sejak xxxx".</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-{{-- ======== TAB: SEO ======== --}}
-<div id="tab-seo" class="tab-section" style="display:none;">
-  <div style="display:flex;flex-direction:column;gap:1.25rem;">
-
-    {{-- KONFIGURASI DOMAIN, NAMA APP & LLM (AI SEO) --}}
-    <div style="background:#FFFFFF;border:1.5px solid #3B82F6;box-shadow:0 8px 25px rgba(59,130,246,0.08);border-radius:14px;padding:1.75rem;">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid #F1F5F9;flex-wrap:wrap;gap:1rem;">
-        <div style="display:flex;align-items:center;gap:.625rem;">
-          <div style="width:36px;height:36px;border-radius:10px;background:rgba(59,130,246,0.1);display:flex;align-items:center;justify-content:center;">
-            <svg width="20" height="20" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          </div>
-          <div>
-            <div style="font-size:1rem;font-weight:800;color:#0F172A;">Konfigurasi Domain, Nama App & AI SEO (llms.txt)</div>
-            <div style="font-size:.75rem;color:#64748B;">Pengaturan dinamis URL domain, Nama App, serta integrasi AI Search Engine (ChatGPT, Claude, Perplexity, Gemini)</div>
-          </div>
-        </div>
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
-          <a href="{{ \App\Models\Setting::getAppUrl() }}/sitemap.xml" target="_blank" style="display:inline-flex;align-items:center;gap:.375rem;padding:.4rem .875rem;font-size:.75rem;font-weight:700;background:#F8FAFC;border:1px solid #E2E8F0;color:#334155;border-radius:8px;text-decoration:none;">
-            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
-            Sitemap.xml
-          </a>
-          <a href="{{ \App\Models\Setting::getAppUrl() }}/robots.txt" target="_blank" style="display:inline-flex;align-items:center;gap:.375rem;padding:.4rem .875rem;font-size:.75rem;font-weight:700;background:#F8FAFC;border:1px solid #E2E8F0;color:#334155;border-radius:8px;text-decoration:none;">
-            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-            Robots.txt
-          </a>
-          <a href="{{ \App\Models\Setting::getAppUrl() }}/llms.txt" target="_blank" style="display:inline-flex;align-items:center;gap:.375rem;padding:.4rem .875rem;font-size:.75rem;font-weight:700;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);color:#3B82F6;border-radius:8px;text-decoration:none;">
-            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            llms.txt
-          </a>
-        </div>
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem;">
-        {{-- 1. URL Domain --}}
-        <div>
-          <label class="form-label" for="s-app_url" style="display:inline-flex;align-items:center;gap:0.3rem;">
-            <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zM3.6 9h16.8M3.6 15h16.8M12 3a15.3 15.3 0 014 9 15.3 15.3 0 01-4 9 15.3 15.3 0 01-4-9 15.3 15.3 0 014-9z"></path></svg>
-            URL Domain (App URL)
-          </label>
-          <input type="url" name="app_url" id="s-app_url" class="form-input" 
-                 value="{{ $settings['app_url'] ?? config('app.url', 'https://pancajayaequipment.hvmdigital.id') }}" 
-                 placeholder="https://pancajayaequipment.hvmdigital.id">
-          <p style="font-size:.75rem;color:#64748B;margin:.375rem 0 0;line-height:1.4;">
-            <strong style="color:#0F172A;">Sinkron Otomatis:</strong> Diperbarui ke <code>.env (APP_URL)</code>, <code>sitemap.xml</code>, dan <code>robots.txt</code>.
-          </p>
-        </div>
-
-        {{-- 2. App Name --}}
-        <div>
-          <label class="form-label" for="s-app_name" style="display:inline-flex;align-items:center;gap:0.3rem;">
-            <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
-            Nama Aplikasi (App Name)
-          </label>
-          <input type="text" name="app_name" id="s-app_name" class="form-input" 
-                 value="{{ $settings['app_name'] ?? '' }}" 
-                 placeholder="{{ $settings['company_name'] ?? 'PT. Mardika Sarana Engineering' }}">
-          <p style="font-size:.75rem;color:#64748B;margin:.375rem 0 0;line-height:1.4;">
-            <strong style="color:#0F172A;">Fallback Otomatis:</strong> Jika dikosongkan, akan menggunakan Nama Perusahaan (<em>{{ $settings['company_name'] ?? 'PT. Mardika Sarana Engineering' }}</em>). Diperbarui ke <code>.env (APP_NAME)</code> & <code>sitemap</code>.
-          </p>
-        </div>
-      </div>
-
-      {{-- 3. Form llms.txt --}}
-      <div>
-        <label class="form-label" for="s-llms_txt" style="display:inline-flex;align-items:center;gap:0.3rem;">
-          <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-          Konten <code>llms.txt</code> (Format Informasi AI Search Engines)
-        </label>
-        @php
-          $siteUrlDefault = $settings['app_url'] ?? config('app.url', 'https://pancajayaequipment.hvmdigital.id');
-          $compNameDefault = !empty($settings['app_name']) ? $settings['app_name'] : ($settings['company_name'] ?? 'PT. Mardika Sarana Engineering');
-          $defaultLlms = "# {$compNameDefault}
-
-"
-              . "> Jasa konstruksi kelistrikan, filtrasi minyak trafo online, testing & commissioning gardu induk, dan maintenance transformator berstandar ISO sejak 1982.
-
-"
-              . "## Informasi Utama
-"
-              . "- **Nama Perusahaan**: {$compNameDefault}
-"
-              . "- **Situs Resmi**: {$siteUrlDefault}
-"
-              . "- **Email**: office@mse.co.id
-"
-              . "- **Telepon / WhatsApp**: 0818-0589-0181
-"
-              . "- **Alamat**: Jl. Tenggilis Lama IV No. 54, Surabaya, Jawa Timur, Indonesia
-
-"
-              . "## Layanan Utama
-"
-              . "- Filtrasi Minyak Trafo Online (High Vacuum Oil Purifier)
-"
-              . "- Testing & Commissioning Gardu Induk GIS / AIS
-"
-              . "- Pengujian Laboratorium Minyak Trafo (DGA, BDV, Kadar Air)
-"
-              . "- Overhaul & Rewinding Transformator Distribusi & Daya
-"
-              . "- Pengadaan Komponen & Perlengkapan Transformator
-
-"
-              . "## Halaman Penting
-"
-              . "- Layanan Kami: {$siteUrlDefault}/products
-"
-              . "- Equipment & Peralatan Uji: {$siteUrlDefault}/equipment
-"
-              . "- Profil Perusahaan: {$siteUrlDefault}/about
-"
-              . "- Artikel & Edukasi Teknis: {$siteUrlDefault}/articles
-"
-              . "- Kontak & Lokasi: {$siteUrlDefault}/contact
-"
-              . "- Sitemap XML: {$siteUrlDefault}/sitemap.xml
-";
-        @endphp
-        <textarea name="llms_txt" id="s-llms_txt" class="form-input" rows="9" 
-                  style="font-family:'Courier New', monospace; font-size:0.85rem; line-height:1.5; background:#0F172A; color:#38BDF8; border-color:#1E293B;"
-                  placeholder="Isi dokumen llms.txt...">{{ $settings['llms_txt'] ?? $defaultLlms }}</textarea>
-        <p style="font-size:.75rem;color:#64748B;margin:.375rem 0 0;line-height:1.4;">
-          Konten ini dibaca oleh bot AI Search (ChatGPT, Claude, Perplexity, Gemini) untuk memahami profil perusahaan dan struktur website. Dapat diakses secara publik pada URL <code>/llms.txt</code>.
-        </p>
-      </div>
-    </div>
-    
-    {{-- Google Search Console --}}
-    <div style="background:#FFFFFF;border:1px solid rgba(0,132,255,.22);border-radius:10px;padding:1.5rem;">
-      <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:1.25rem;">
-        <svg width="15" height="15" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
-        <div style="font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#0084ff;">Integrasi Google (GA4, GTM &amp; Google Search Console)</div>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
-        <div>
-          <label class="form-label" for="s-google_analytics_id">Google Analytics 4 (GA4 Measurement ID)</label>
-          <input type="text" name="google_analytics_id" id="s-google_analytics_id" class="form-input" value="{{ $settings['google_analytics_id'] ?? '' }}" placeholder="G-XXXXXXXXXX">
-          <p style="font-size:.7rem;color:#64748B;margin:.35rem 0 0;">Masukkan Measurement ID GA4 (contoh: <code>G-XXXXXXXXXX</code>). Script <code>gtag.js</code> otomatis terpasang di <code>&lt;head&gt;</code>.</p>
-        </div>
-        <div>
-          <label class="form-label" for="s-google_tag_manager_id">Google Tag Manager (GTM Container ID)</label>
-          <input type="text" name="google_tag_manager_id" id="s-google_tag_manager_id" class="form-input" value="{{ $settings['google_tag_manager_id'] ?? '' }}" placeholder="GTM-XXXXXXX">
-          <p style="font-size:.7rem;color:#64748B;margin:.35rem 0 0;">Masukkan Container ID GTM (contoh: <code>GTM-XXXXXXX</code>). Script GTM otomatis terpasang di <code>&lt;head&gt;</code>.</p>
-        </div>
-      </div>
-      <div>
-        <label class="form-label" for="s-google_search_console">Google Search Console (GSC Verification)</label>
-        <input type="text" name="google_search_console" id="s-google_search_console" class="form-input" value="{{ $settings['google_search_console'] ?? '' }}" placeholder="<meta name=&quot;google-site-verification&quot; content=&quot;...&quot; /> atau kode token">
-        <p style="font-size:.7rem;color:#64748B;margin:.375rem 0 0;">Paste meta tag HTML atau kode verifikasi dari Google Search Console di sini. Kode otomatis dipasang di bagian <code>&lt;head&gt;</code> website.</p>
-      </div>
-    </div>
-    @foreach([
-      ['key'=>'home','label'=>'Halaman Home','route'=>'/'],
-      ['key'=>'about','label'=>'Halaman About','route'=>'/about'],
-      ['key'=>'services','label'=>'Halaman Layanan','route'=>'/services'],
-      ['key'=>'gallery','label'=>'Halaman Galeri','route'=>'/gallery'],
-      ['key'=>'articles','label'=>'Halaman Artikel','route'=>'/articles'],
-      ['key'=>'contact','label'=>'Halaman Kontak','route'=>'/contact'],
-    ] as $page)
-    <div style="background:#FFFFFF;border:1px solid #E2E8F0;box-shadow:0 4px 15px rgba(0,0,0,0.03);border-radius:10px;padding:1.5rem;">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
-        <div style="display:flex;align-items:center;gap:.5rem;">
-          <svg width="13" height="13" fill="none" stroke="#0F172A" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <div style="font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0F172A;">{{ $page['label'] }}</div>
-        </div>
-        <a href="{{ url($page['route']) }}" target="_blank" style="display:flex;align-items:center;gap:.25rem;font-size:.7rem;color:#94A3B8;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#0F172A'" onmouseout="this.style.color='rgba(255,255,255,.3)'">
-          {{ $page['route'] }}
-          <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        </a>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr;gap:.875rem;">
-        <div>
-          <label class="form-label">Meta Title <span style="color:#94A3B8;font-weight:400;">(max 65 karakter)</span></label>
-          <input type="text" name="meta_title_{{ $page['key'] }}" class="form-input" maxlength="65"
-                 value="{{ $settings['meta_title_'.$page['key']] ?? '' }}"
-                 oninput="updateCounter(this,'cnt-title-{{ $page['key'] }}')"
-                 placeholder="{{ $page['label'] }} | Nama Perusahaan">
-          <div style="font-size:.7rem;color:#94A3B8;margin-top:.25rem;">
-            <span id="cnt-title-{{ $page['key'] }}">{{ strlen($settings['meta_title_'.$page['key']] ?? '') }}</span>/65 karakter
-          </div>
-        </div>
-        <div>
-          <label class="form-label">Meta Description <span style="color:#94A3B8;font-weight:400;">(max 160 karakter)</span></label>
-          <textarea name="meta_desc_{{ $page['key'] }}" class="form-input" rows="3" maxlength="160"
-                    oninput="updateCounter(this,'cnt-desc-{{ $page['key'] }}')"
-                    placeholder="Deskripsi halaman untuk mesin pencari...">{{ $settings['meta_desc_'.$page['key']] ?? '' }}</textarea>
-          <div style="font-size:.7rem;color:#94A3B8;margin-top:.25rem;">
-            <span id="cnt-desc-{{ $page['key'] }}">{{ strlen($settings['meta_desc_'.$page['key']] ?? '') }}</span>/160 karakter
-          </div>
-        </div>
-        <div>
-          <label class="form-label">Meta Keywords <span style="color:#94A3B8;font-weight:400;">(pisahkan koma)</span></label>
-          <input type="text" name="meta_keywords_{{ $page['key'] }}" class="form-input"
-                 value="{{ $settings['meta_keywords_'.$page['key']] ?? '' }}"
-                 placeholder="overhead crane, hoist, crane surabaya, ...">
-        </div>
-        @if($page['key'] === 'home')
-        <div>
-          <label class="form-label">Default OG Image <span style="color:#94A3B8;font-weight:400;">(1200×630px, untuk share media sosial)</span></label>
-          @if(!empty($settings['og_image_default']))
-          <div style="margin-bottom:.75rem;border-radius:6px;overflow:hidden;border:1px solid #E2E8F0;box-shadow:0 4px 15px rgba(0,0,0,0.03);">
-            <img src="{{ asset('storage/'.$settings['og_image_default']) }}" style="height:100px;width:100%;object-fit:cover;" alt="OG Image">
-          </div>
-          @endif
-          <input type="file" name="og_image_default" class="form-input" accept="image/*" style="padding:.5rem;">
-        </div>
-        @endif
-      </div>
-    </div>
-    @endforeach
-
-    {{-- Custom Scripts --}}
-    <div style="background:#FFFFFF;border:1px solid #E2E8F0;box-shadow:0 4px 15px rgba(0,0,0,0.03);border-radius:10px;padding:1.5rem;">
-    <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:1.25rem;">
-      <svg width="14" height="14" fill="none" stroke="#0F172A" stroke-width="2" viewBox="0 0 24 24"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-      <div style="font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0F172A;">Custom Scripts / Tags</div>
-    </div>
-    <p style="font-size:.75rem;color:#94A3B8;margin-bottom:1.25rem;line-height:1.6;">Gunakan area ini untuk memasukkan kode pelacakan seperti Google Analytics, Meta Pixel, atau custom CSS/JS. Pastikan Anda memasukkan tag lengkap (contoh: <code>&lt;script&gt;...&lt;/script&gt;</code>).</p>
-    
-    <div style="display:flex;flex-direction:column;gap:1.5rem;">
-      <div>
-        <label class="form-label" for="s-head_scripts">Script di dalam <code>&lt;head&gt;</code></label>
-        <textarea name="head_scripts" id="s-head_scripts" class="form-input" rows="8" placeholder="<!-- Google Tag Manager -->\n<script>...</script>" style="font-family:monospace; font-size:.8rem;">{{ $settings['head_scripts'] ?? '' }}</textarea>
-        <p style="font-size:.7rem;color:#94A3B8;margin:.375rem 0 0;">Cocok untuk meta tag verifikasi, Google Analytics (gtag), Meta Pixel base code, atau custom CSS.</p>
-      </div>
-      <div>
-        <label class="form-label" for="s-body_scripts">Script di akhir <code>&lt;body&gt;</code></label>
-        <textarea name="body_scripts" id="s-body_scripts" class="form-input" rows="8" placeholder="<!-- Live Chat Widget -->\n<script>...</script>" style="font-family:monospace; font-size:.8rem;">{{ $settings['body_scripts'] ?? '' }}</textarea>
-        <p style="font-size:.7rem;color:#94A3B8;margin:.375rem 0 0;">Cocok untuk widget live chat, event tracking pixel, atau custom Javascript yang membutuhkan DOM load selesai.</p>
-  </div>
-
-  </div>
-</div>
-
-  </div>
-</div>
-
-
-
-
-
-{{-- ======== TAB: KONTAK ======== --}}
-<div id="tab-contact" class="tab-section" style="display:none;">
-  <div style="display:flex;flex-direction:column;gap:1.25rem;">
-    <div style="background:#FFFFFF;border:1px solid #E2E8F0;box-shadow:0 4px 15px rgba(0,0,0,0.03);border-radius:10px;padding:1.5rem;">
-      <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:1.25rem;">
-        <svg width="14" height="14" fill="none" stroke="#0F172A" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-        <div style="font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0F172A;">Informasi Kontak</div>
-      </div>
-      <p style="font-size:.75rem;color:#94A3B8;margin-bottom:1.25rem;line-height:1.6;">Data di bawah ini akan tampil di <strong style="color:#475569;">Footer</strong>, halaman <strong style="color:#475569;">Kontak</strong>, dan <strong style="color:#475569;">Navbar</strong> website.</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
-        <div>
-          <label class="form-label" for="s-phone">Nomor Telepon Kantor</label>
-          <input type="text" name="phone" id="s-phone" class="form-input" value="{{ $settings['phone'] ?? '' }}" placeholder="031-XXXXXXXX">
-          <p style="font-size:.7rem;color:#94A3B8;margin:.375rem 0 0;">Tampil di footer & halaman kontak</p>
-        </div>
-        <div>
-          <label class="form-label" for="s-email">Email Perusahaan</label>
-          <input type="email" name="email" id="s-email" class="form-input" value="{{ $settings['email'] ?? '' }}" placeholder="karyaperdanateknik@gmail.com">
-          <p style="font-size:.7rem;color:#94A3B8;margin:.375rem 0 0;">Tampil di footer & halaman kontak</p>
-        </div>
-        <div style="grid-column:span 2;">
-          <label class="form-label" for="s-business_hours">Jam Operasional</label>
-          <input type="text" name="business_hours" id="s-business_hours" class="form-input" value="{{ $settings['business_hours'] ?? '' }}" placeholder="Senin – Sabtu, 08.00 – 17.00 WIB">
-          <p style="font-size:.7rem;color:#94A3B8;margin:.375rem 0 0;">Tampil di footer & halaman kontak</p>
-        </div>
-        <div style="grid-column:span 2;">
-          <label class="form-label" for="s-maps_embed">URL Google Maps Embed</label>
-          <input type="text" name="maps_embed" id="s-maps_embed" class="form-input" value="{{ $settings['maps_embed'] ?? '' }}" placeholder="https://maps.google.com/maps?q=...&output=embed">
-          <p style="font-size:.7rem;color:#94A3B8;margin:.375rem 0 0;">Buka Google Maps → Share → Embed a map → salin URL dari atribut src iframe-nya</p>
-        </div>
-      </div>
-    </div>
-
-    {{-- ═ CARD SOSIAL MEDIA TERPUSAT (HEADER & FOOTER) ═ --}}
-    @php
-      $showWa = ($settings['social_show_wa'] ?? '1') === '1';
-      $showIg = ($settings['social_show_instagram'] ?? '1') === '1';
-      $showTiktok = ($settings['social_show_tiktok'] ?? '1') === '1';
-      $showFb = ($settings['social_show_facebook'] ?? '1') === '1';
-      $showLi = ($settings['social_show_linkedin'] ?? '0') === '1';
-      $showYt = ($settings['social_show_youtube'] ?? '0') === '1';
-      $showTw = ($settings['social_show_twitter'] ?? '0') === '1';
-
-      $valWa = $settings['social_wa'] ?? ($settings['company_whatsapp'] ?? ($settings['phone_number'] ?? '082241162788'));
-      $valIg = $settings['social_instagram'] ?? ($settings['instagram'] ?? 'https://instagram.com');
-      $valTiktok = $settings['social_tiktok'] ?? ($settings['tiktok'] ?? 'https://tiktok.com');
-      $valFb = $settings['social_facebook'] ?? ($settings['facebook'] ?? 'https://facebook.com');
-      $valLi = $settings['social_linkedin'] ?? ($settings['linkedin'] ?? '');
-      $valYt = $settings['social_youtube'] ?? ($settings['youtube'] ?? '');
-      $valTw = $settings['social_twitter'] ?? ($settings['twitter'] ?? '');
-    @endphp
-    <div style="background:#FFFFFF;border:1px solid #E2E8F0;box-shadow:0 4px 15px rgba(0,0,0,0.03);border-radius:10px;padding:1.5rem;">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:0.75rem;">
-        <div style="display:flex;align-items:center;gap:.5rem;">
-          <svg width="18" height="18" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
-          </svg>
-          <div style="font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0F172A;">Media Sosial Terpusat (Header & Footer)</div>
-        </div>
-        <span style="font-size:0.75rem; font-weight:700; color:#0084ff; background:#e0f2fe; padding:3px 10px; border-radius:6px; border:1px solid #FECACA;">Pilih Maksimal 4 Sosmed Aktif</span>
-      </div>
-      <p style="font-size:.75rem;color:#64748B;margin-bottom:1.25rem;line-height:1.6;">
-        Tautan media sosial di bawah ini digunakan secara seragam di <strong>Header Opsi 2</strong> dan <strong>Footer Website</strong>. Centang kotak di samping untuk mengaktifkan (maksimal 4 aktif bersamaan).
-      </p>
-
-      <div style="display:grid;grid-template-columns:1fr;gap:1rem;">
-        {{-- 1. WhatsApp --}}
-        <div style="display:grid;grid-template-columns:auto 1fr;gap:0.75rem;align-items:center;background:#F8FAFC;padding:0.75rem 1rem;border-radius:8px;border:1px solid #E2E8F0;">
-          <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;min-width:130px;">
-            <input type="hidden" name="social_show_wa" value="0">
-            <input type="checkbox" name="social_show_wa" value="1" class="sosmed-checkbox" {{ $showWa ? 'checked' : '' }} onchange="checkMaxSosmed(this)" style="width:17px;height:17px;accent-color:#25D366;cursor:pointer;">
-            <span style="font-weight:700;font-size:0.85rem;color:#0F172A;">WhatsApp</span>
-          </label>
-          <input type="text" name="social_wa" class="form-input" value="{{ $valWa }}" placeholder="Contoh: 082241162788 atau https://wa.me/6282241162788">
-        </div>
-
-        {{-- 2. Instagram --}}
-        <div style="display:grid;grid-template-columns:auto 1fr;gap:0.75rem;align-items:center;background:#F8FAFC;padding:0.75rem 1rem;border-radius:8px;border:1px solid #E2E8F0;">
-          <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;min-width:130px;">
-            <input type="hidden" name="social_show_instagram" value="0">
-            <input type="checkbox" name="social_show_instagram" value="1" class="sosmed-checkbox" {{ $showIg ? 'checked' : '' }} onchange="checkMaxSosmed(this)" style="width:17px;height:17px;accent-color:#E1306C;cursor:pointer;">
-            <span style="font-weight:700;font-size:0.85rem;color:#0F172A;">Instagram</span>
-          </label>
-          <input type="text" name="social_instagram" class="form-input" value="{{ $valIg }}" placeholder="https://instagram.com/username">
-        </div>
-
-        {{-- 3. TikTok --}}
-        <div style="display:grid;grid-template-columns:auto 1fr;gap:0.75rem;align-items:center;background:#F8FAFC;padding:0.75rem 1rem;border-radius:8px;border:1px solid #E2E8F0;">
-          <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;min-width:130px;">
-            <input type="hidden" name="social_show_tiktok" value="0">
-            <input type="checkbox" name="social_show_tiktok" value="1" class="sosmed-checkbox" {{ $showTiktok ? 'checked' : '' }} onchange="checkMaxSosmed(this)" style="width:17px;height:17px;accent-color:#000000;cursor:pointer;">
-            <span style="font-weight:700;font-size:0.85rem;color:#0F172A;">TikTok</span>
-          </label>
-          <input type="text" name="social_tiktok" class="form-input" value="{{ $valTiktok }}" placeholder="https://tiktok.com/@username">
-        </div>
-
-        {{-- 4. Facebook --}}
-        <div style="display:grid;grid-template-columns:auto 1fr;gap:0.75rem;align-items:center;background:#F8FAFC;padding:0.75rem 1rem;border-radius:8px;border:1px solid #E2E8F0;">
-          <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;min-width:130px;">
-            <input type="hidden" name="social_show_facebook" value="0">
-            <input type="checkbox" name="social_show_facebook" value="1" class="sosmed-checkbox" {{ $showFb ? 'checked' : '' }} onchange="checkMaxSosmed(this)" style="width:17px;height:17px;accent-color:#1877F2;cursor:pointer;">
-            <span style="font-weight:700;font-size:0.85rem;color:#0F172A;">Facebook</span>
-          </label>
-          <input type="text" name="social_facebook" class="form-input" value="{{ $valFb }}" placeholder="https://facebook.com/pagename">
-        </div>
-
-        {{-- 5. LinkedIn --}}
-        <div style="display:grid;grid-template-columns:auto 1fr;gap:0.75rem;align-items:center;background:#F8FAFC;padding:0.75rem 1rem;border-radius:8px;border:1px solid #E2E8F0;">
-          <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;min-width:130px;">
-            <input type="hidden" name="social_show_linkedin" value="0">
-            <input type="checkbox" name="social_show_linkedin" value="1" class="sosmed-checkbox" {{ $showLi ? 'checked' : '' }} onchange="checkMaxSosmed(this)" style="width:17px;height:17px;accent-color:#0A66C2;cursor:pointer;">
-            <span style="font-weight:700;font-size:0.85rem;color:#0F172A;">LinkedIn</span>
-          </label>
-          <input type="text" name="social_linkedin" class="form-input" value="{{ $valLi }}" placeholder="https://linkedin.com/company/name">
-        </div>
-
-        {{-- 6. YouTube --}}
-        <div style="display:grid;grid-template-columns:auto 1fr;gap:0.75rem;align-items:center;background:#F8FAFC;padding:0.75rem 1rem;border-radius:8px;border:1px solid #E2E8F0;">
-          <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;min-width:130px;">
-            <input type="hidden" name="social_show_youtube" value="0">
-            <input type="checkbox" name="social_show_youtube" value="1" class="sosmed-checkbox" {{ $showYt ? 'checked' : '' }} onchange="checkMaxSosmed(this)" style="width:17px;height:17px;accent-color:#FF0000;cursor:pointer;">
-            <span style="font-weight:700;font-size:0.85rem;color:#0F172A;">YouTube</span>
-          </label>
-          <input type="text" name="social_youtube" class="form-input" value="{{ $valYt }}" placeholder="https://youtube.com/@channel">
-        </div>
-
-        {{-- 7. X / Twitter --}}
-        <div style="display:grid;grid-template-columns:auto 1fr;gap:0.75rem;align-items:center;background:#F8FAFC;padding:0.75rem 1rem;border-radius:8px;border:1px solid #E2E8F0;">
-          <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;min-width:130px;">
-            <input type="hidden" name="social_show_twitter" value="0">
-            <input type="checkbox" name="social_show_twitter" value="1" class="sosmed-checkbox" {{ $showTw ? 'checked' : '' }} onchange="checkMaxSosmed(this)" style="width:17px;height:17px;accent-color:#0F172A;cursor:pointer;">
-            <span style="font-weight:700;font-size:0.85rem;color:#0F172A;">X / Twitter</span>
-          </label>
-          <input type="text" name="social_twitter" class="form-input" value="{{ $valTw }}" placeholder="https://x.com/username">
-        </div>
-      </div>
-    </div>
-
-    <script>
-      function checkMaxSosmed(cb) {
-        const checkedList = document.querySelectorAll('.sosmed-checkbox:checked');
-        if (checkedList.length > 4) {
-          cb.checked = false;
-          alert('Perhatian: Maksimal 4 media sosial yang dapat aktif bersamaan untuk menjaga kerapian tampilan Header & Footer.');
-        }
-      }
-    </script>
-  </div>
-</div>
-
-</form>
-
-{{-- WhatsApp Numbers Management (Outside Settings Form to avoid DOM nesting issue) --}}
-<div id="wa-management-section" style="margin-top:1.5rem;">
-  @php $waSettings = \App\Models\WaSetting::ordered()->get(); @endphp
-  <div style="background:#FFFFFF;border:1px solid #E2E8F0;box-shadow:0 4px 15px rgba(0,0,0,0.03);border-radius:10px;padding:1.5rem;">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
-      <div style="display:flex;align-items:center;gap:.5rem;">
-        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" style="color:#25D366;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-        <div style="font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#25D366;">Nomor WhatsApp (Floating Button & Order Modal)</div>
-      </div>
-    </div>
-    <p style="font-size:.75rem;color:#94A3B8;margin-bottom:1.25rem;line-height:1.6;">Nomor di bawah ini digunakan pada <strong style="color:#475569;">tombol WA mengambang</strong> dan <strong style="color:#475569;">form order modal</strong> di website. Centang <em>Utama</em> untuk nomor yang aktif dipakai.</p>
-
-    {{-- WA Update Form (terpisah agar tidak konflik submit) --}}
-    <form method="POST" action="{{ route('admin.wa.update') }}">
-      @csrf
-      @forelse($waSettings as $wa)
-      <input type="hidden" name="ids[]" value="{{ $wa->id }}">
-      <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:1rem;margin-bottom:.75rem;">
-        <div style="display:grid;grid-template-columns:1fr 1fr auto auto;gap:.75rem;align-items:end;">
-          <div>
-            <label class="form-label">Label</label>
-            <input type="text" name="label[{{ $wa->id }}]" class="form-input" value="{{ $wa->label }}" placeholder="Contoh: WA Utama">
-          </div>
-          <div>
-            <label class="form-label">Nomor WA <span style="color:#94A3B8;font-weight:400;">(format: 08xxx / 628xxx)</span></label>
-            <input type="text" name="nomor_wa[{{ $wa->id }}]" class="form-input" value="{{ $wa->nomor_wa }}" placeholder="08xxxxxxxxxx / 628xxxxxxxxxx">
-          </div>
-          <div style="display:flex;flex-direction:column;gap:.375rem;align-items:center;">
-            <label class="form-label" style="text-align:center;">Utama</label>
-            <input type="radio" name="primary" value="{{ $wa->id }}" {{ $wa->is_primary ? 'checked' : '' }} style="width:18px;height:18px;accent-color:#0F172A;cursor:pointer;">
-          </div>
-          <div>
-            <label class="form-label" style="display:block;margin-bottom:.375rem;">Hapus</label>
-            <a href="#" onclick="if(confirm('Hapus nomor ini?')) { document.getElementById('del-wa-{{ $wa->id }}').submit(); } return false;"
-              style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:rgba(15, 23, 42,.1);border:1px solid rgba(15, 23, 42,.25);border-radius:6px;color:#64748B;text-decoration:none;">
-              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
-            </a>
-          </div>
-        </div>
-        <div style="margin-top:.75rem;">
-          <label class="form-label">Template Pesan WA</label>
-          <input type="text" name="template_pesan[{{ $wa->id }}]" class="form-input" value="{{ $wa->template_pesan }}" placeholder="Halo PT. Mardika Sarana Engineering, saya ingin konsultasi layanan [produk]">
-          <p style="font-size:.7rem;color:#94A3B8;margin:.25rem 0 0;">Gunakan [produk] untuk diganti nama produk secara otomatis.</p>
-        </div>
-      </div>
-      @empty
-      <div style="text-align:center;padding:1.5rem;color:#94A3B8;font-size:.8rem;">Belum ada nomor WhatsApp. Tambahkan di bawah.</div>
-      @endforelse
-      @if($waSettings->count() > 0)
-      <button type="submit" style="display:inline-flex;align-items:center;gap:.375rem;padding:.5rem 1.25rem;font-size:.8rem;font-weight:700;background:#25D366;color:#0F172A;border:none;border-radius:6px;cursor:pointer;margin-bottom:1rem;">
-        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-        Simpan Nomor WA
-      </button>
-      @endif
-    </form>
-
-    {{-- Add New WA Form --}}
-    <form method="POST" action="{{ route('admin.wa.store') }}" style="border-top:1px solid #E2E8F0;padding-top:1rem;margin-top:.5rem;">
-      @csrf
-      <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#475569;margin-bottom:.75rem;">+ Tambah Nomor Baru</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
-        <div>
-          <label class="form-label">Label</label>
-          <input type="text" name="label" class="form-input" placeholder="Contoh: WA CS Utama" required>
-        </div>
-        <div>
-          <label class="form-label">Nomor WA <span style="color:#94A3B8;font-weight:400;">(08xxx / 628xxx)</span></label>
-          <input type="text" name="nomor_wa" class="form-input" placeholder="081805890181" required>
-        </div>
-        <div style="grid-column:span 2;">
-          <label class="form-label">Template Pesan</label>
-          <input type="text" name="template_pesan" class="form-input" value="Halo PT. Mardika Sarana Engineering, saya ingin konsultasi layanan [produk]. Mohon informasi lebih lanjut. Terima kasih." placeholder="Halo PT. Mardika Sarana Engineering, saya ingin konsultasi layanan [produk]" required>
-        </div>
-      </div>
-      <button type="submit" style="margin-top:.75rem;display:inline-flex;align-items:center;gap:.375rem;padding:.5rem 1rem;font-size:.8rem;font-weight:700;background:rgba(37,211,102,.15);color:#166534;border:1px solid rgba(37,211,102,.4);border-radius:6px;cursor:pointer;">
-        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        Tambah Nomor
-      </button>
-    </form>
-  </div>
-</div>
-
-{{-- Hidden Delete Forms for WA --}}
-@php $waAll = \App\Models\WaSetting::all(); @endphp
-@foreach($waAll as $waItem)
-<form id="del-wa-{{ $waItem->id }}" method="POST" action="{{ route('admin.wa.destroy', $waItem->id) }}" style="display:none;">
-  @csrf @method('DELETE')
-</form>
-@endforeach
-
-{{-- Hidden Delete Forms for Hero Slides --}}
-@php $allSlidesHidden = \App\Models\HeroSlide::all(); @endphp
-@foreach($allSlidesHidden as $hs)
-<form id="del-slide-{{ $hs->id }}" method="POST" action="{{ route('admin.hero_slides.destroy', $hs->id) }}" style="display:none;">
-  @csrf @method('DELETE')
-</form>
-@endforeach
-
-<script>
-function switchTab(name) {
-    document.querySelectorAll('.tab-section').forEach(s => s.style.display='none');
-    document.querySelectorAll('[id^="tab-btn-"]').forEach(b => b.classList.remove('active'));
-    const targetTab = document.getElementById('tab-'+name);
-    if (targetTab) targetTab.style.display='block';
-    const targetBtn = document.getElementById('tab-btn-'+name);
-    if (targetBtn) targetBtn.classList.add('active');
-}
-function updateCounter(el, cntId) {
-    document.getElementById(cntId).textContent = el.value.length;
-}
-switchTab('general');
-</script>
-<script>
-// Gunakan API data-indonesia (ibnux) yang 100% reliable di hosting manapun (Raw GitHub)
-const API_BASE = 'https://ibnux.github.io/data-indonesia';
-const savedProvince = @json($settings['address_province'] ?? '');
-const savedCity     = @json($settings['address_city'] ?? '');
-const savedDistrict = @json($settings['address_district'] ?? '');
-
-async function loadProvinsi() {
-    try {
-        const res  = await fetch(`${API_BASE}/provinsi.json`);
-        const data = await res.json();
-        const sel  = document.getElementById('s-address_province');
-        sel.innerHTML = '<option value="">-- Pilih Provinsi --</option>';
-        data.forEach(p => {
-            const opt = document.createElement('option');
-            opt.value = p.id;
-            opt.textContent = p.nama;
-            if (p.nama === savedProvince || p.id === savedProvince) opt.selected = true;
-            sel.appendChild(opt);
-        });
-        if (sel.value) loadKabupaten(sel.value, true);
-    } catch(e) { console.warn('Gagal load provinsi:', e); }
+.pj-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid #f1f5f9;
 }
 
-async function loadKabupaten(provinceCode, initial = false) {
-    try {
-        const res  = await fetch(`${API_BASE}/kabupaten/${provinceCode}.json`);
-        const data = await res.json();
-        const sel  = document.getElementById('s-address_city');
-        sel.innerHTML = '<option value="">-- Pilih Kota --</option>';
-        data.forEach(c => {
-            const opt = document.createElement('option');
-            opt.value = c.id;
-            opt.textContent = c.nama;
-            if (c.nama === savedCity || c.id === savedCity) opt.selected = true;
-            sel.appendChild(opt);
-        });
-        if (initial && sel.value) loadKecamatan(sel.value, true);
-    } catch(e) { console.warn('Gagal load kabupaten:', e); }
+.pj-card-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
 }
 
-async function loadKecamatan(cityCode, initial = false) {
-    try {
-        const res  = await fetch(`${API_BASE}/kecamatan/${cityCode}.json`);
-        const data = await res.json();
-        const sel  = document.getElementById('s-address_district');
-        sel.innerHTML = '<option value="">-- Pilih Kecamatan --</option>';
-        data.forEach(d => {
-            const opt = document.createElement('option');
-            opt.value = d.id;
-            opt.textContent = d.nama;
-            if (d.nama === savedDistrict || d.id === savedDistrict) opt.selected = true;
-            sel.appendChild(opt);
-        });
-    } catch(e) { console.warn('Gagal load kecamatan:', e); }
+.pj-card-title .pj-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: #0084FF;
+    flex-shrink: 0;
 }
 
-// Auto-compose address_full when user changes fields
-function composeAddress() {
-    const street   = document.getElementById('s-address_street')?.value || '';
-    const district = document.getElementById('s-address_district')?.options[document.getElementById('s-address_district').selectedIndex]?.text || '';
-    const city     = document.getElementById('s-address_city')?.options[document.getElementById('s-address_city').selectedIndex]?.text || '';
-    const province = document.getElementById('s-address_province')?.options[document.getElementById('s-address_province').selectedIndex]?.text || '';
-    const postal   = document.getElementById('s-address_postal')?.value || '';
-    const parts    = [street, district, city, province, postal].filter(v => v && v !== '-- Pilih Provinsi --' && v !== '-- Pilih Kota --' && v !== '-- Pilih Kecamatan --');
-    if (parts.length > 1) {
-        document.getElementById('s-address_full').value = parts.join(', ');
+.pj-card-desc {
+    margin: 0.25rem 0 0;
+    font-size: 0.8125rem;
+    color: #64748b;
+}
+
+.pj-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+}
+
+.pj-col-full {
+    grid-column: 1 / -1;
+}
+
+.pj-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.pj-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.pj-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.pj-counter {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.pj-counter.warn {
+    color: #d97706;
+}
+
+.pj-counter.over {
+    color: #dc2626;
+}
+
+.pj-input,
+.pj-textarea {
+    width: 100%;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 0.68rem 0.9rem;
+    font-size: 0.875rem;
+    color: #0f172a;
+    background: #f8fafc;
+    transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+.pj-input:focus,
+.pj-textarea:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: #0084FF;
+    box-shadow: 0 0 0 4px rgba(0, 132, 255, 0.1);
+}
+
+.pj-textarea {
+    resize: vertical;
+    min-height: 88px;
+    line-height: 1.5;
+}
+
+.pj-textarea-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8125rem;
+    min-height: 120px;
+}
+
+.pj-hint {
+    font-size: 0.75rem;
+    color: #64748b;
+    line-height: 1.45;
+}
+
+.pj-upload-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 14px;
+    background: #f8fafc;
+}
+
+.pj-upload-preview {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.pj-upload-preview img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.pj-upload-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.pj-upload-meta input[type="file"] {
+    width: 100%;
+    font-size: 0.8125rem;
+    color: #475569;
+}
+
+.pj-seo-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.pj-seo-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #0f172a;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.pj-seo-chip:hover {
+    background: #e0f2fe;
+    color: #0284c7;
+}
+
+.pj-meta-group {
+    padding: 1rem;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1px solid #eef2f7;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.pj-meta-group-title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.pj-info-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: 16px;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+}
+
+.pj-info-banner-text {
+    font-size: 0.85rem;
+    color: #0c4a6e;
+    line-height: 1.5;
+}
+
+.pj-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1rem;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #bae6fd;
+    color: #0284c7;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.pj-btn-outline:hover {
+    background: #0284c7;
+    color: #ffffff;
+}
+
+.pj-social-row {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1px solid #eef2f7;
+}
+
+.pj-social-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #0f172a;
+    cursor: pointer;
+    user-select: none;
+}
+
+.pj-social-toggle input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #0084FF;
+    cursor: pointer;
+}
+
+.pj-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.pj-save-bar {
+    position: sticky;
+    bottom: 1rem;
+    z-index: 30;
+    margin-top: 1.5rem;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 0.85rem 1.25rem;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.pj-save-note {
+    font-size: 0.8125rem;
+    color: #64748b;
+}
+
+.pj-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.72rem 1.5rem;
+    border: none;
+    border-radius: 12px;
+    background: #0084FF;
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 132, 255, 0.28);
+    transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.pj-btn-primary:hover {
+    background: #0070d9;
+    transform: translateY(-1px);
+}
+
+.pj-alert {
+    padding: 0.9rem 1.15rem;
+    border-radius: 14px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+}
+
+.pj-alert-success {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+}
+
+.pj-alert-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+@media (max-width: 768px) {
+    .pj-card {
+        padding: 1.1rem;
+        border-radius: 16px;
+    }
+
+    .pj-grid-2,
+    .pj-social-row {
+        grid-template-columns: 1fr;
+    }
+
+    .pj-tabs-nav {
+        width: 100%;
+    }
+
+    .pj-save-bar {
+        flex-direction: column;
+        align-items: stretch;
+        bottom: 0.65rem;
+    }
+
+    .pj-save-note {
+        text-align: center;
+    }
+
+    .pj-btn-primary {
+        width: 100%;
     }
 }
+</style>
 
-document.addEventListener('DOMContentLoaded', () => {
-    loadProvinsi();
-    ['s-address_street','s-address_province','s-address_city','s-address_district','s-address_postal'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener('change', composeAddress);
-        if (el && id === 's-address_street') el.addEventListener('input', composeAddress);
-        if (el && id === 's-address_postal') el.addEventListener('input', composeAddress);
+<div class="pj-settings-wrap">
+    <div class="pj-settings-header">
+        <div>
+            <p class="pj-settings-subtitle">Kelola identitas perusahaan, SEO, script pelacakan, kontak utama, dan media sosial dari satu sumber terpusat.</p>
+        </div>
+    </div>
+
+    @if (session('success'))
+        <div class="pj-alert pj-alert-success">{{ session('success') }}</div>
+    @endif
+
+    @if ($errors->any())
+        <div class="pj-alert pj-alert-error">
+            {{ $errors->first() }}
+        </div>
+    @endif
+
+    <div class="pj-tabs-nav" role="tablist" aria-label="Tab Pengaturan Situs">
+        <button type="button" class="pj-tab-btn active" data-tab="general" role="tab" aria-selected="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.72 0-1.25.4-1.51 1z"/></svg>
+            Umum
+        </button>
+        <button type="button" class="pj-tab-btn" data-tab="seo" role="tab" aria-selected="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            SEO &amp; Head Scripts
+        </button>
+        <button type="button" class="pj-tab-btn" data-tab="contact" role="tab" aria-selected="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Kontak &amp; Sosmed
+        </button>
+    </div>
+
+    <form action="{{ route('admin.settings.update') }}" method="POST" enctype="multipart/form-data">
+        @csrf
+
+        {{-- ================= TAB 1: UMUM ================= --}}
+        <div class="pj-tab-panel active" id="tab-general" role="tabpanel">
+            <div class="pj-card">
+                <div class="pj-card-head">
+                    <div>
+                        <h2 class="pj-card-title"><span class="pj-dot"></span>Identitas Perusahaan</h2>
+                        <p class="pj-card-desc">Digunakan pada header, footer, copyright, dan metadata entitas.</p>
+                    </div>
+                </div>
+
+                <div class="pj-grid-2">
+                    <div class="pj-field">
+                        <label class="pj-label" for="company_name">Nama Perusahaan</label>
+                        <input class="pj-input" id="company_name" type="text" name="company_name" value="{{ $g('company_name', 'Panca Jaya Equipment') }}" placeholder="Panca Jaya Equipment">
+                    </div>
+
+                    <div class="pj-field">
+                        <label class="pj-label" for="founding_year">Tahun Berdiri</label>
+                        <input class="pj-input" id="founding_year" type="text" name="founding_year" value="{{ $g('founding_year', '2004') }}" placeholder="2004">
+                    </div>
+
+                    <div class="pj-field pj-col-full">
+                        <label class="pj-label" for="company_tagline">Tagline Perusahaan</label>
+                        <input class="pj-input" id="company_tagline" type="text" name="company_tagline" value="{{ $g('company_tagline', 'Distributor Resmi Peralatan Bengkel Otomotif') }}" placeholder="Distributor Resmi Peralatan Bengkel Otomotif">
+                    </div>
+
+                    <div class="pj-field pj-col-full">
+                        <label class="pj-label" for="footer_desc">Deskripsi Singkat Footer</label>
+                        <textarea class="pj-textarea" id="footer_desc" name="footer_desc" placeholder="Deskripsi singkat perusahaan di footer...">{{ $g('footer_desc') }}</textarea>
+                    </div>
+
+                    <div class="pj-field pj-col-full">
+                        <label class="pj-label" for="copyright">Teks Copyright</label>
+                        <input class="pj-input" id="copyright" type="text" name="copyright" value="{{ $g('copyright', '© ' . date('Y') . ' Panca Jaya Equipment. All Rights Reserved.') }}">
+                    </div>
+                </div>
+            </div>
+
+            <div class="pj-card">
+                <div class="pj-card-head">
+                    <div>
+                        <h2 class="pj-card-title"><span class="pj-dot"></span>Logo &amp; Favicon</h2>
+                        <p class="pj-card-desc">Unggah file gambar baru untuk mengganti logo utama atau ikon tab browser.</p>
+                    </div>
+                </div>
+
+                <div class="pj-grid-2">
+                    <div class="pj-field">
+                        <label class="pj-label" for="logo">Logo Website</label>
+                        <div class="pj-upload-box">
+                            <div class="pj-upload-preview">
+                                @if ($g('logo'))
+                                    <img src="{{ asset($g('logo')) }}" alt="Logo saat ini">
+                                @else
+                                    <span class="pj-hint">Logo</span>
+                                @endif
+                            </div>
+                            <div class="pj-upload-meta">
+                                <input id="logo" type="file" name="logo" accept="image/*">
+                                <div class="pj-hint" style="margin-top:0.35rem;">Format PNG/WEBP transparan disarankan.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pj-field">
+                        <label class="pj-label" for="favicon">Favicon Browser</label>
+                        <div class="pj-upload-box">
+                            <div class="pj-upload-preview">
+                                @if ($g('favicon'))
+                                    <img src="{{ asset($g('favicon')) }}" alt="Favicon saat ini">
+                                @else
+                                    <span class="pj-hint">Icon</span>
+                                @endif
+                            </div>
+                            <div class="pj-upload-meta">
+                                <input id="favicon" type="file" name="favicon" accept="image/*,.ico">
+                                <div class="pj-hint" style="margin-top:0.35rem;">Ukuran ideal 64x64 px (PNG/ICO).</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pj-card">
+                <div class="pj-card-head">
+                    <div>
+                        <h2 class="pj-card-title"><span class="pj-dot"></span>Alamat Kantor (Single Source of Truth)</h2>
+                        <p class="pj-card-desc">Tersinkronisasi otomatis ke topbar, footer, halaman kontak, dan schema JSON-LD.</p>
+                    </div>
+                </div>
+
+                <div class="pj-grid-2">
+                    <div class="pj-field pj-col-full">
+                        <label class="pj-label" for="address_street">Alamat Singkat (Topbar &amp; Ringkas)</label>
+                        <input class="pj-input" id="address_street" type="text" name="address_street" value="{{ $g('address_street', 'Jl. Ambengan 1P-Q, Surabaya') }}" placeholder="Jl. Ambengan 1P-Q, Surabaya">
+                    </div>
+
+                    <div class="pj-field pj-col-full">
+                        <label class="pj-label" for="address_full">Alamat Lengkap (Footer, Kontak &amp; Schema)</label>
+                        <textarea class="pj-textarea" id="address_full" name="address_full" placeholder="Jl. Ambengan 1P-Q, Ketabang, Kec. Genteng, Surabaya, Jawa Timur 60272">{{ $g('address_full', 'Jl. Ambengan 1P-Q, Surabaya, Jawa Timur') }}</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- ================= TAB 2: SEO & HEAD SCRIPTS ================= --}}
+        <div class="pj-tab-panel" id="tab-seo" role="tabpanel">
+            <div class="pj-card">
+                <div class="pj-card-head">
+                    <div>
+                        <h2 class="pj-card-title"><span class="pj-dot"></span>Domain &amp; Konfigurasi Utama</h2>
+                        <p class="pj-card-desc">Mengatur canonical URL, Open Graph, dan endpoint teknis mesin pencari.</p>
+                    </div>
+                </div>
+
+                <div class="pj-grid-2">
+                    <div class="pj-field">
+                        <label class="pj-label" for="app_url">Domain / Base URL (APP_URL)</label>
+                        <input class="pj-input" id="app_url" type="url" name="app_url" value="{{ $g('app_url', config('app.url')) }}" placeholder="https://pancajayaequipment.com">
+                    </div>
+
+                    <div class="pj-field">
+                        <label class="pj-label" for="app_name">Nama Aplikasi (APP_NAME)</label>
+                        <input class="pj-input" id="app_name" type="text" name="app_name" value="{{ $g('app_name', config('app.name', 'Panca Jaya Equipment')) }}" placeholder="Panca Jaya Equipment">
+                    </div>
+
+                    <div class="pj-field pj-col-full">
+                        <span class="pj-label">Endpoint SEO Aktif</span>
+                        <div class="pj-seo-links">
+                            <a href="{{ $appUrl }}/sitemap.xml" target="_blank" rel="noopener" class="pj-seo-chip">sitemap.xml ↗</a>
+                            <a href="{{ $appUrl }}/robots.txt" target="_blank" rel="noopener" class="pj-seo-chip">robots.txt ↗</a>
+                            <a href="{{ $appUrl }}/llms.txt" target="_blank" rel="noopener" class="pj-seo-chip">llms.txt ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="pj-field pj-col-full">
+                        <label class="pj-label" for="llms_txt">Konten <code>/llms.txt</code> (AI / GEO Readiness)</label>
+                        <textarea class="pj-textarea pj-textarea-code" id="llms_txt" name="llms_txt" rows="7">{{ $g('llms_txt', $defaultLlms) }}</textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pj-card">
+                <div class="pj-card-head">
+                    <div>
+                        <h2 class="pj-card-title"><span class="pj-dot"></span>Integrasi Google &amp; OG Image Default</h2>
+                        <p class="pj-card-desc">ID pelacakan analitik dan gambar cadangan saat halaman dibagikan.</p>
+                    </div>
+                </div>
+
+                <div class="pj-grid-2">
+                    <div class="pj-field">
+                        <label class="pj-label" for="google_analytics_id">Google Analytics (GA4 ID)</label>
+                        <input class="pj-input" id="google_analytics_id" type="text" name="google_analytics_id" value="{{ $g('google_analytics_id') }}" placeholder="G-XXXXXXXXXX">
+                    </div>
+
+                    <div class="pj-field">
+                        <label class="pj-label" for="google_tag_manager_id">Google Tag Manager ID</label>
+                        <input class="pj-input" id="google_tag_manager_id" type="text" name="google_tag_manager_id" value="{{ $g('google_tag_manager_id') }}" placeholder="GTM-XXXXXXX">
+                    </div>
+
+                    <div class="pj-field">
+                        <label class="pj-label" for="google_search_console">Google Search Console Verification</label>
+                        <input class="pj-input" id="google_search_console" type="text" name="google_search_console" value="{{ $g('google_search_console') }}" placeholder="Kode meta content verifikasi">
+                    </div>
+
+                    <div class="pj-field">
+                        <label class="pj-label" for="og_image_default">Default OG Image (1200×630 px)</label>
+                        <div class="pj-upload-box">
+                            <div class="pj-upload-preview">
+                                @if ($g('og_image_default'))
+                                    <img src="{{ asset($g('og_image_default')) }}" alt="OG Image default">
+                                @else
+                                    <span class="pj-hint">OG</span>
+                                @endif
+                            </div>
+                            <div class="pj-upload-meta">
+                                <input id="og_image_default" type="file" name="og_image_default" accept="image/*">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pj-card">
+                <div class="pj-card-head">
+                    <div>
+                        <h2 class="pj-card-title"><span class="pj-dot"></span>Meta Title &amp; Description per Halaman</h2>
+                        <p class="pj-card-desc">Disarankan Title ≤ 60 karakter dan Description ≤ 160 karakter.</p>
+                    </div>
+                </div>
+
+                <div class="pj-grid-2">
+                    @foreach ($seoPages as $slug => $meta)
+                        <div class="pj-meta-group {{ $slug === 'home' ? 'pj-col-full' : '' }}">
+                            <div class="pj-meta-group-title">{{ $meta['label'] }}</div>
+
+                            <div class="pj-field">
+                                <div class="pj-label-row">
+                                    <label class="pj-label" for="meta_title_{{ $slug }}">Meta Title</label>
+                                    <span class="pj-counter" data-counter-for="meta_title_{{ $slug }}" data-limit="60">0 / 60</span>
+                                </div>
+                                <input class="pj-input js-char-watch" id="meta_title_{{ $slug }}" type="text" name="meta_title_{{ $slug }}" value="{{ $g('meta_title_' . $slug) }}" placeholder="{{ $meta['title_ph'] }}">
+                            </div>
+
+                            <div class="pj-field">
+                                <div class="pj-label-row">
+                                    <label class="pj-label" for="meta_desc_{{ $slug }}">Meta Description</label>
+                                    <span class="pj-counter" data-counter-for="meta_desc_{{ $slug }}" data-limit="160">0 / 160</span>
+                                </div>
+                                <textarea class="pj-textarea js-char-watch" id="meta_desc_{{ $slug }}" name="meta_desc_{{ $slug }}" rows="2" placeholder="{{ $meta['desc_ph'] }}">{{ $g('meta_desc_' . $slug) }}</textarea>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+            <div class="pj-card">
+                <div class="pj-card-head">
+                    <div>
+                        <h2 class="pj-card-title"><span class="pj-dot"></span>Custom Head &amp; Body Scripts</h2>
+                        <p class="pj-card-desc">Sisipkan kode pixel, chat widget, atau tag pihak ketiga dengan hati-hati.</p>
+                    </div>
+                </div>
+
+                <div class="pj-grid-2">
+                    <div class="pj-field">
+                        <label class="pj-label" for="head_scripts">Scripts di dalam <code>&lt;head&gt;</code></label>
+                        <textarea class="pj-textarea pj-textarea-code" id="head_scripts" name="head_scripts" placeholder="<!-- Meta Pixel / custom head script -->">{{ $g('head_scripts') }}</textarea>
+                    </div>
+
+                    <div class="pj-field">
+                        <label class="pj-label" for="body_scripts">Scripts sebelum <code>&lt;/body&gt;</code></label>
+                        <textarea class="pj-textarea pj-textarea-code" id="body_scripts" name="body_scripts" placeholder="<!-- Custom body script -->">{{ $g('body_scripts') }}</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- ================= TAB 3: KONTAK & SOSMED ================= --}}
+        <div class="pj-tab-panel" id="tab-contact" role="tabpanel">
+            <div class="pj-info-banner">
+                <div class="pj-info-banner-text">
+                    <strong>Nomor WhatsApp Marketing &amp; Auto-Rotasi Lead</strong> dikelola terpisah agar tidak terjadi duplikasi data.
+                </div>
+                <a href="{{ route('admin.wa.index') }}" class="pj-btn-outline">Kelola Nomor WhatsApp →</a>
+            </div>
+
+            <div class="pj-card">
+                <div class="pj-card-head">
+                    <div>
+                        <h2 class="pj-card-title"><span class="pj-dot"></span>Kontak Resmi &amp; Peta Lokasi</h2>
+                        <p class="pj-card-desc">Email &amp; telepon tersinkronisasi otomatis ke topbar, footer, halaman kontak, dan schema.</p>
+                    </div>
+                </div>
+
+                <div class="pj-grid-2">
+                    <div class="pj-field">
+                        <label class="pj-label" for="phone">Telepon Kantor</label>
+                        <input class="pj-input" id="phone" type="text" name="phone" value="{{ $g('phone', '(031) 5312345') }}" placeholder="(031) 5312345">
+                    </div>
+
+                    <div class="pj-field">
+                        <label class="pj-label" for="email">Email Resmi</label>
+                        <input class="pj-input" id="email" type="email" name="email" value="{{ $g('email', 'info@pancajayaequipment.com') }}" placeholder="info@pancajayaequipment.com">
+                    </div>
+
+                    <div class="pj-field pj-col-full">
+                        <label class="pj-label" for="business_hours">Jam Operasional</label>
+                        <input class="pj-input" id="business_hours" type="text" name="business_hours" value="{{ $g('business_hours', 'Senin - Jumat: 08:00 - 17:00 WIB | Sabtu: 08:00 - 15:00 WIB') }}" placeholder="Senin - Jumat: 08:00 - 17:00 WIB | Sabtu: 08:00 - 15:00 WIB">
+                    </div>
+
+                    <div class="pj-field pj-col-full">
+                        <label class="pj-label" for="maps_embed">URL Embed Google Maps (atau kode iframe)</label>
+                        <textarea class="pj-textarea" id="maps_embed" name="maps_embed" rows="2" placeholder="https://www.google.com/maps/embed?pb=...">{{ $g('maps_embed') }}</textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pj-card">
+                <div class="pj-card-head">
+                    <div>
+                        <h2 class="pj-card-title"><span class="pj-dot"></span>Media Sosial Resmi</h2>
+                        <p class="pj-card-desc">Centang media sosial yang ingin ditampilkan di topbar &amp; footer (maksimal 4 aktif).</p>
+                    </div>
+                    <span class="pj-badge-pill" id="pj-social-count">0 / 4 aktif</span>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:0.75rem;">
+                    @foreach ($socials as $key => $item)
+                        @php $isChecked = $g('social_show_' . $key) === '1'; @endphp
+                        <div class="pj-social-row">
+                            <label class="pj-social-toggle">
+                                <input type="hidden" name="social_show_{{ $key }}" value="0">
+                                <input type="checkbox" class="js-social-check" name="social_show_{{ $key }}" value="1" {{ $isChecked ? 'checked' : '' }}>
+                                <span style="color: {{ $item['color'] }};">{{ $item['label'] }}</span>
+                            </label>
+                            <input class="pj-input" type="url" name="social_{{ $key }}" value="{{ $g('social_' . $key) }}" placeholder="{{ $item['placeholder'] }}">
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+
+        <div class="pj-save-bar">
+            <span class="pj-save-note">Semua perubahan di 3 tab tersimpan sekaligus saat tombol Simpan diklik.</span>
+            <button type="submit" class="pj-btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Simpan Pengaturan
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const tabBtns = document.querySelectorAll('.pj-tab-btn');
+    const tabPanels = document.querySelectorAll('.pj-tab-panel');
+    const storageKey = 'pj_admin_settings_tab';
+
+    function activateTab(tabName) {
+        tabBtns.forEach(btn => {
+            const active = btn.dataset.tab === tabName;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        tabPanels.forEach(panel => {
+            panel.classList.toggle('active', panel.id === 'tab-' + tabName);
+        });
+        try {
+            localStorage.setItem(storageKey, tabName);
+        } catch (e) {}
+    }
+
+    const urlTab = new URLSearchParams(window.location.search).get('tab');
+    let initialTab = 'general';
+    try {
+        initialTab = urlTab || localStorage.getItem(storageKey) || 'general';
+    } catch (e) {
+        initialTab = urlTab || 'general';
+    }
+    if (!document.getElementById('tab-' + initialTab)) {
+        initialTab = 'general';
+    }
+    activateTab(initialTab);
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+    });
+
+    // Character counters for SEO fields
+    document.querySelectorAll('.js-char-watch').forEach(input => {
+        const counter = document.querySelector('[data-counter-for="' + input.id + '"]');
+        if (!counter) return;
+        const limit = parseInt(counter.dataset.limit || '160', 10);
+
+        const updateCount = () => {
+            const len = input.value.length;
+            counter.textContent = len + ' / ' + limit;
+            counter.classList.remove('warn', 'over');
+            if (len > limit) {
+                counter.classList.add('over');
+            } else if (len > limit * 0.85) {
+                counter.classList.add('warn');
+            }
+        };
+        updateCount();
+        input.addEventListener('input', updateCount);
+    });
+
+    // Max 4 active social media guard
+    const socialChecks = document.querySelectorAll('.js-social-check');
+    const socialBadge = document.getElementById('pj-social-count');
+
+    function syncSocialCount(changedInput) {
+        const checked = Array.from(socialChecks).filter(c => c.checked);
+        if (checked.length > 4 && changedInput) {
+            changedInput.checked = false;
+            alert('Maksimal 4 media sosial aktif agar tampilan topbar & footer tetap rapi.');
+        }
+        const finalCount = Array.from(socialChecks).filter(c => c.checked).length;
+        if (socialBadge) {
+            socialBadge.textContent = finalCount + ' / 4 aktif';
+        }
+    }
+
+    syncSocialCount(null);
+    socialChecks.forEach(chk => {
+        chk.addEventListener('change', () => syncSocialCount(chk));
     });
 });
 </script>
-<style>
-@keyframes fadeIn { from { opacity:0; transform:translateY(-5px); } to { opacity:1; transform:translateY(0); } }
-</style>
 @endsection
-

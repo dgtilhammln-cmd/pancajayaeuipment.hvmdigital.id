@@ -27,7 +27,7 @@ class AdminAuth
     public function handle(Request $request, Closure $next)
     {
         if (!session('admin_logged_in') || !session('admin_id')) {
-            return redirect('/admin/login')->with('error', 'Silakan login terlebih dahulu.');
+            return redirect('/admin/login');
         }
 
         $user = User::find(session('admin_id'));
