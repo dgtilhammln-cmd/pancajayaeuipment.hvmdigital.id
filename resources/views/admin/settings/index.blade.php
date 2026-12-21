@@ -576,7 +576,8 @@ TXT;
                         <div class="pj-upload-box">
                             <div class="pj-upload-preview">
                                 @if ($g('logo'))
-                                    <img src="{{ asset('storage/' . ltrim($g('logo'), '/')) }}" alt="Logo saat ini">
+                                    @php $logoPath = ltrim($g('logo'), '/'); $logoVer = file_exists(public_path('storage/' . $logoPath)) ? filemtime(public_path('storage/' . $logoPath)) : time(); @endphp
+                                    <img src="{{ asset('storage/' . $logoPath) }}?v={{ $logoVer }}" alt="Logo saat ini">
                                 @else
                                     <span class="pj-hint">Logo</span>
                                 @endif
@@ -593,7 +594,8 @@ TXT;
                         <div class="pj-upload-box">
                             <div class="pj-upload-preview">
                                 @if ($g('favicon'))
-                                    <img src="{{ asset('storage/' . ltrim($g('favicon'), '/')) }}" alt="Favicon saat ini">
+                                    @php $favPath = ltrim($g('favicon'), '/'); $favVer = file_exists(public_path('storage/' . $favPath)) ? filemtime(public_path('storage/' . $favPath)) : time(); @endphp
+                                    <img src="{{ asset('storage/' . $favPath) }}?v={{ $favVer }}" alt="Favicon saat ini">
                                 @else
                                     <span class="pj-hint">Icon</span>
                                 @endif

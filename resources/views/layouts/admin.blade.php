@@ -4,12 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
 @php $adminLogo = \App\Models\Setting::get('logo'); @endphp
-@php 
-$favicon = \App\Models\Setting::get('favicon') ? asset('storage/'.\App\Models\Setting::get('favicon')) : asset('favicon.ico');
+@php
+$favRel = ltrim((string) \App\Models\Setting::get('favicon', ''), '/');
+if ($favRel !== '' && file_exists(public_path('storage/' . $favRel))) {
+    $favicon = asset('storage/' . $favRel) . '?v=' . filemtime(public_path('storage/' . $favRel));
+} elseif (file_exists(public_path('favicon.png'))) {
+    $favicon = asset('favicon.png') . '?v=' . filemtime(public_path('favicon.png'));
+} else {
+    $favicon = asset('favicon.ico') . (file_exists(public_path('favicon.ico')) ? '?v=' . filemtime(public_path('favicon.ico')) : '');
+}
 @endphp
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>@yield('title','Dashboard') | {{ $companyName }} Admin</title>
-<link rel="icon" type="image/x-icon" href="{{ $favicon }}">
+<link rel="icon" type="image/png" href="{{ $favicon }}">
 <link rel="shortcut icon" href="{{ $favicon }}">
 <link rel="apple-touch-icon" href="{{ $favicon }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">

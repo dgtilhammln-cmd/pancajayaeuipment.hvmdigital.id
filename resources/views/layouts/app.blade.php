@@ -8,7 +8,14 @@
     @php
         // Single cached DB call for ALL settings — prevents N+1 queries per page load
         $layoutSettings  = \App\Models\Setting::getAllAsArray();
-        $favicon         = !empty($layoutSettings['favicon']) ? asset('storage/'.$layoutSettings['favicon']) : asset('favicon.ico');
+        $favRel          = ltrim((string) ($layoutSettings['favicon'] ?? ''), '/');
+        if ($favRel !== '' && file_exists(public_path('storage/' . $favRel))) {
+            $favicon = asset('storage/' . $favRel) . '?v=' . filemtime(public_path('storage/' . $favRel));
+        } elseif (file_exists(public_path('favicon.png'))) {
+            $favicon = asset('favicon.png') . '?v=' . filemtime(public_path('favicon.png'));
+        } else {
+            $favicon = asset('favicon.ico') . (file_exists(public_path('favicon.ico')) ? '?v=' . filemtime(public_path('favicon.ico')) : '');
+        }
         $tAccent         = $layoutSettings['color_accent'] ?? null;
         $tMain           = $layoutSettings['color_main']   ?? null;
         $tText           = $layoutSettings['color_text']   ?? null;
