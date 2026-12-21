@@ -31,7 +31,12 @@ class OptimizeResponseMiddleware
                 // 2. Auto-rewrite /storage/*.jpg|png to .webp if .webp file exists on disk
                 $content = $this->rewriteWebpImages($content);
 
-                // 3. Minify HTML
+                // 3. Protect public contact info (email, phone, wa.me) from HTML scrapers via XOR+Base64 JS hydration
+                if (!$request->is('admin*') && !$request->is('mcp*')) {
+                    $content = $this->protectContacts($content);
+                }
+
+                // 4. Minify HTML
                 $content = $this->minifyHtml($content);
 
                 $response->setContent($content);
@@ -144,5 +149,98 @@ class OptimizeResponseMiddleware
         }
 
         return trim($html);
+    }
+
+    /**
+     * Obfuscate contact links (mailto, tel, wa.me) and visible email/phone text in <body>
+     * so non-JS scrapers (Python requests/BeautifulSoup/curl) cannot harvest contact info.
+     */
+    private function protectContacts(string $html): string
+    {
+        $bodyPos = stripos($html, '<body');
+        if ($bodyPos === false) {
+            return $html;
+        }
+
+        $head = substr($html, 0, $bodyPos);
+        $body = substr($html, $bodyPos);
+
+        $key = substr(bin2hex(random_bytes(6)), 0, 10);
+        $encode = static function (string $plain) use ($key): string {
+            $out = '';
+            $kLen = strlen($key);
+            $pLen = strlen($plain);
+            for ($i = 0; $i < $pLen; $i++) {
+                $out .= chr(ord($plain[$i]) ^ ord($key[$i % $kLen]));
+            }
+            return base64_encode($out);
+        };
+
+        $protected = [];
+        $idx = 0;
+        $body = preg_replace_callback('/<(script|style|textarea|pre|noscript)\b[^>]*>.*?<\/\1>/is', function ($m) use (&$protected, &$idx) {
+            $token = "%%PJ_CONTACT_SAFE_{$idx}%%";
+            $protected[$token] = $m[0];
+            $idx++;
+            return $token;
+        }, $body);
+
+        // 1. Obfuscate href="mailto:...", href="tel:...", href="https://wa.me/..."
+        $body = preg_replace_callback(
+            '/\bhref=(["\'])((?:mailto:|tel:|https?:\/\/(?:www\.)?wa\.me\/)[^"\']+)\1/i',
+            function ($m) use ($encode) {
+                $enc = $encode(html_entity_decode($m[2], ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+                return 'href="#contact" data-pj-c="' . $enc . '"';
+            },
+            $body
+        );
+
+        // 2. Obfuscate visible email & Indonesian phone numbers in text nodes only
+        $body = preg_replace_callback(
+            '/>([^<]+)</',
+            function ($m) use ($encode) {
+                $text = $m[1];
+                if (trim($text) === '') {
+                    return $m[0];
+                }
+
+                // Mask email addresses
+                $text = preg_replace_callback(
+                    '/[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}/',
+                    fn ($em) => '<span class="pj-c-mask" data-pj-t="' . $encode($em[0]) . '"></span>',
+                    $text
+                );
+
+                // Mask phone / WhatsApp numbers (min 9 digits)
+                $text = preg_replace_callback(
+                    '/(?:\+62|62|0|\(0\d{2,3}\))[\s\-]?(?:[0-9][\s\-]?){7,13}[0-9]/',
+                    function ($ph) use ($encode) {
+                        $digits = preg_replace('/\D+/', '', $ph[0]);
+                        if (strlen($digits) < 9 || strlen($digits) > 15) {
+                            return $ph[0];
+                        }
+                        return '<span class="pj-c-mask" data-pj-t="' . $encode($ph[0]) . '"></span>';
+                    },
+                    $text
+                );
+
+                return '>' . $text . '<';
+            },
+            $body
+        );
+
+        if (!empty($protected)) {
+            $body = str_replace(array_keys($protected), array_values($protected), $body);
+        }
+
+        $decoder = '<script>(function(){var k=' . json_encode($key) . ';function d(b){try{var s=atob(b),o="",i=0;for(;i<s.length;i++){o+=String.fromCharCode(s.charCodeAt(i)^k.charCodeAt(i%k.length));}return o;}catch(e){return "";}}function h(){document.querySelectorAll("[data-pj-c]").forEach(function(el){var v=d(el.getAttribute("data-pj-c"));if(v)el.setAttribute("href",v);el.removeAttribute("data-pj-c");});document.querySelectorAll("[data-pj-t]").forEach(function(el){var v=d(el.getAttribute("data-pj-t"));if(v)el.textContent=v;el.removeAttribute("data-pj-t");});}window.__pjHydrateContacts=h;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",h);}else{h();}})();</script>';
+
+        if (stripos($body, '</body>') !== false) {
+            $body = preg_replace('/<\/body>/i', $decoder . '</body>', $body, 1);
+        } else {
+            $body .= $decoder;
+        }
+
+        return $head . $body;
     }
 }

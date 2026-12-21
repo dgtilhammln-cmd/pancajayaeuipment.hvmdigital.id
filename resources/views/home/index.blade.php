@@ -1761,40 +1761,39 @@
                     </div>
                 </div>
             </div>
-
-            {{-- Client Logo Strip Directly Below Hero (Single-Row Smooth Slow Marquee) --}}
-            @if(isset($clients) && $clients->count() > 0)
-                <div class="pje-hero-clients-strip">
-                    <div class="pje-hero-clients-track">
-                        @for($rep = 0; $rep < 2; $rep++)
-                            @foreach($clients as $cli)
-                                <div class="pje-hero-client-item" title="{{ $cli->name }}" @if($rep === 1) aria-hidden="true" @endif>
-                                    @if($cli->logo)
-                                        <img src="{{ asset('storage/' . $cli->logo) }}" alt="{{ $rep === 0 ? $cli->auto_alt : '' }}" loading="lazy">
-                                    @else
-                                        <svg width="16" height="16" fill="none" stroke="#0084ff" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                        </svg>
-                                        <span>{{ $cli->name }}</span>
-                                    @endif
-                                </div>
-                            @endforeach
-                        @endfor
-                    </div>
-                </div>
-            @endif
         </section>
     @endif {{-- END section_show_hero --}}
 
     {{-- ════ PREMIUM CLIENTS BAR (MINIMALIST & ELEGANT SLOW MARQUEE) ════ --}}
     @php
-        $dbLogoClients = isset($clients) ? $clients->filter(fn($c) => !empty($c->logo)) : collect();
+        $resolveClientSrc = function ($c) {
+            $logo = ltrim((string) ($c->logo ?? ''), '/');
+            if ($logo !== '' && file_exists(public_path('storage/' . $logo))) {
+                return asset('storage/' . $logo);
+            }
+            if ($logo !== '' && file_exists(public_path('images/' . $logo))) {
+                return asset('images/' . $logo);
+            }
+            $slugFile = 'images/clients/' . \Illuminate\Support\Str::slug((string) $c->name) . '.png';
+            if (file_exists(public_path($slugFile))) {
+                return asset($slugFile);
+            }
+            return null;
+        };
+
+        $dbLogoClients = isset($clients)
+            ? $clients->map(function ($c) use ($resolveClientSrc) {
+                $src = $resolveClientSrc($c);
+                return $src ? [
+                    'src'  => $src,
+                    'alt'  => $c->auto_alt,
+                    'name' => $c->name,
+                ] : null;
+            })->filter()->values()
+            : collect();
+
         $displayClients = $dbLogoClients->count() >= 18
-            ? $dbLogoClients->map(fn($c) => [
-                'src'  => asset('storage/' . $c->logo),
-                'alt'  => $c->auto_alt,
-                'name' => $c->name,
-            ])
+            ? $dbLogoClients
             : collect(\Database\Seeders\ClientSeeder::clientData())->map(fn($c) => [
                 'src'  => asset('images/clients/' . $c['slug'] . '.png'),
                 'alt'  => 'Logo ' . $c['name'] . ' customer ' . ($companyName ?? 'Panca Jaya Equipment'),
@@ -4674,11 +4673,37 @@
                     padding: 0.85rem 0.95rem 0.95rem;
                 }
                 .pje-hq-card-title {
-                    margin: 0 0 0.35rem;
+                    margin: 0 0 0.28rem;
                     font-size: 0.84rem;
                     font-weight: 700;
                     color: #0F172A;
                     line-height: 1.3;
+                }
+                .pje-hq-rating {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.35rem;
+                    margin: 0 0 0.45rem;
+                    padding: 0.2rem 0.5rem;
+                    border-radius: 999px;
+                    background: #F8FAFC;
+                    border: 1px solid #E2E8F0;
+                    line-height: 1;
+                }
+                .pje-hq-rating-score {
+                    font-size: 0.72rem;
+                    font-weight: 700;
+                    color: #0F172A;
+                }
+                .pje-hq-rating-stars {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 1.5px;
+                }
+                .pje-hq-rating-label {
+                    font-size: 0.66rem;
+                    font-weight: 500;
+                    color: #64748B;
                 }
                 .pje-hq-card-addr {
                     margin: 0 0 0.65rem;
@@ -4785,6 +4810,30 @@
                         <img src="{{ asset('images/pje-office-hq.jpg') }}" alt="Kantor Panca Jaya Equipment Surabaya" class="pje-hq-card-img" loading="lazy">
                         <div class="pje-hq-card-body">
                             <h4 class="pje-hq-card-title">Kantor Panca Jaya Equipment</h4>
+                            <div class="pje-hq-rating" aria-label="Rating Google 4.6 dari 5">
+                                <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                                </svg>
+                                <span class="pje-hq-rating-score">4.6</span>
+                                <span class="pje-hq-rating-stars" aria-hidden="true">
+                                    @for ($i = 0; $i < 4; $i++)
+                                        <svg width="11" height="11" viewBox="0 0 20 20" fill="#F59E0B"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.17c.969 0 1.371 1.24.588 1.81l-3.374 2.452a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.374-2.451a1 1 0 00-1.175 0l-3.374 2.451c-.784.57-1.838-.196-1.539-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.05 9.394c-.783-.57-.38-1.81.588-1.81h4.17a1 1 0 00.95-.69l1.286-3.967z"/></svg>
+                                    @endfor
+                                    <svg width="11" height="11" viewBox="0 0 20 20">
+                                        <defs>
+                                            <linearGradient id="pjeStar46">
+                                                <stop offset="60%" stop-color="#F59E0B"/>
+                                                <stop offset="60%" stop-color="#E2E8F0"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <path fill="url(#pjeStar46)" d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.17c.969 0 1.371 1.24.588 1.81l-3.374 2.452a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.374-2.451a1 1 0 00-1.175 0l-3.374 2.451c-.784.57-1.838-.196-1.539-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.05 9.394c-.783-.57-.38-1.81.588-1.81h4.17a1 1 0 00.95-.69l1.286-3.967z"/>
+                                    </svg>
+                                </span>
+                                <span class="pje-hq-rating-label">Google</span>
+                            </div>
                             <p class="pje-hq-card-addr">
                                 {{ $settings['address'] ?? 'Jl. Ambengan 1P-Q, Kompleks Pertokoan Ambengan Indah, Kel. Ketabang, Kec. Genteng, Surabaya 60272, Jawa Timur' }}
                             </p>

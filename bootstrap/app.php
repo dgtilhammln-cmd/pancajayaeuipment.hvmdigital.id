@@ -29,6 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
         
         $middleware->web(append: [
+            \App\Http\Middleware\AntiScrapingMiddleware::class,
             \App\Http\Middleware\CaptureUtmMiddleware::class,
             \App\Http\Middleware\OptimizeResponseMiddleware::class,
         ]);
