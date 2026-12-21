@@ -13,6 +13,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        padding: 1rem;
+        box-sizing: border-box;
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.3s ease;
@@ -236,7 +238,7 @@
         <div class="order-modal-header">
             <div>
                 <h2 id="modal-title"
-                    style="font-size:1.35rem;font-weight:600;color:#0F172A;margin:0 0 0.2rem;letter-spacing:-0.02em;">
+                    style="font-size:clamp(1.1rem, 4vw, 1.35rem);font-weight:600;color:#0F172A;margin:0 0 0.2rem;letter-spacing:-0.02em;">
                     Konsultasi &amp; Order</h2>
                 <p style="font-size:0.84rem;font-weight:400;color:#64748B;margin:0;">Terhubung otomatis ke tim marketing kami via WhatsApp.</p>
             </div>

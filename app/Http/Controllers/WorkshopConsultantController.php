@@ -12,7 +12,7 @@ class WorkshopConsultantController extends Controller
 {
     public function index(Request $request)
     {
-        $settings = Setting::getAllCached();
+        $settings = Setting::getAllAsArray();
         $comp     = $settings['company_name'] ?? 'Panca Jaya Equipment';
         $scenarios = ProductSmartSearchService::SCENARIOS;
 
