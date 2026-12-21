@@ -981,10 +981,24 @@
                     </nav>
                 </div>
 
-                {{-- Right: Search & CTA Button --}}
+                {{-- Right: Expanding Inline Search & CTA Button --}}
                 <div class="corp-nav-right">
                     @if(($model2SearchShow ?? '1') === '1')
-                        <button type="button" class="corp-search-btn" onclick="toggleCorpSearchBar()" aria-label="Cari">
+                        <div class="pje-inline-search-wrap" id="pjeInlineSearchWrap">
+                            <form action="{{ route('products') }}" method="GET" class="pje-inline-search" id="pjeInlineSearchForm">
+                                <div class="pje-inline-input-box">
+                                    <input type="text" id="pjeInlineSearchInput" name="q" autocomplete="off" aria-label="Cari alat bengkel">
+                                    <span class="pje-inline-ph" id="pjeAnimatedPh">Cari alat bengkelmu...</span>
+                                </div>
+                                <button type="button" class="pje-inline-go" id="pjeInlineSearchBtn" aria-label="Cari">
+                                    <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <circle cx="11" cy="11" r="8" />
+                                        <path d="M21 21l-4.35-4.35" />
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
+                        <button type="button" class="corp-search-btn pje-mobile-search-btn" onclick="toggleCorpSearchBar()" aria-label="Cari">
                             <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
                                 viewBox="0 0 24 24">
                                 <circle cx="11" cy="11" r="8" />
@@ -1022,6 +1036,66 @@
                             <path d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
                     </button>
+                </div>
+            </div>
+        </div>
+
+        {{-- Desktop & Tablet Landscape Realtime Search Mega Dropdown (Matches Produk Mega Menu) --}}
+        <div id="pjeSearchMegaPanel" class="pje-mega-panel" aria-hidden="true">
+            <div class="pje-mega-card" style="padding:0;overflow:hidden;">
+                <div class="pje-search-values">
+                    <a href="{{ route('contact') }}" class="pje-val-item">
+                        <div class="pje-val-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <rect x="1.5" y="4" width="14" height="12" rx="2.5" fill="rgba(0,132,255,0.22)" stroke="#0084FF" stroke-width="1.8"/>
+                                <path d="M15.5 8h4l3 3.5V16h-7V8z" fill="rgba(0,132,255,0.35)" stroke="#0084FF" stroke-width="1.8" stroke-linejoin="round"/>
+                                <circle cx="6" cy="18" r="2.2" fill="#0084FF"/><circle cx="18" cy="18" r="2.2" fill="#0084FF"/>
+                            </svg>
+                        </div>
+                        <span class="pje-val-label">Kirim Seluruh Indonesia</span>
+                    </a>
+                    <a href="{{ route('about') }}" class="pje-val-item">
+                        <div class="pje-val-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2L4 5.5v6c0 5.2 3.4 9.8 8 11 4.6-1.2 8-5.8 8-11v-6L12 2z" fill="rgba(0,132,255,0.24)" stroke="#0084FF" stroke-width="1.8" stroke-linejoin="round"/>
+                                <path d="M9 12.2l2.1 2.1 4.2-4.5" stroke="#0084FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="pje-val-label">Garansi &amp; Sparepart</span>
+                    </a>
+                    <a href="{{ route('contact') }}" class="pje-val-item">
+                        <div class="pje-val-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="M14.7 6.3a4.5 4.5 0 00-6.2 6.2l-5.3 5.3a1.8 1.8 0 002.5 2.5l5.3-5.3a4.5 4.5 0 006.2-6.2l-2.3 2.3-2.5-2.5 2.3-2.3z" fill="rgba(0,132,255,0.26)" stroke="#0084FF" stroke-width="1.8" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="pje-val-label">Instalasi &amp; Training</span>
+                    </a>
+                    <a href="{{ route('products') }}" class="pje-val-item">
+                        <div class="pje-val-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="3" width="7.5" height="7.5" rx="2" fill="rgba(0,132,255,0.24)" stroke="#0084FF" stroke-width="1.8"/>
+                                <rect x="13.5" y="3" width="7.5" height="7.5" rx="2" fill="rgba(0,132,255,0.36)" stroke="#0084FF" stroke-width="1.8"/>
+                                <rect x="3" y="13.5" width="7.5" height="7.5" rx="2" fill="rgba(0,132,255,0.36)" stroke="#0084FF" stroke-width="1.8"/>
+                                <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="rgba(0,132,255,0.24)" stroke="#0084FF" stroke-width="1.8"/>
+                            </svg>
+                        </div>
+                        <span class="pje-val-label">Katalog Lengkap PJE</span>
+                    </a>
+                </div>
+                <div class="pje-search-body">
+                    <div class="pje-search-pop-head">
+                        <h4 class="pje-search-pop-title" id="pjeDropSearchTitle">Pencarian terpopuler</h4>
+                        <button type="button" id="pjeDropSearchReloadBtn" class="pje-search-reload">
+                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/>
+                            </svg>
+                            <span>Muat ulang</span>
+                        </button>
+                    </div>
+                    <div class="pje-search-grid" id="pjeDropSearchResults">
+                        <div class="pje-search-empty" style="grid-column:1/-1;width:100%;">Memuat produk...</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1332,6 +1406,109 @@
         {{-- Interactive Search Popup Modal --}}
         <div id="pjeSearchModal" class="pje-search-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Pencarian Produk">
             <style>
+                .pje-inline-search-wrap {
+                    display: none;
+                    position: relative;
+                }
+                .pje-mobile-search-btn {
+                    display: inline-flex;
+                }
+                @media (min-width: 1024px) {
+                    .pje-inline-search-wrap {
+                        display: flex;
+                        align-items: center;
+                        justify-content: flex-end;
+                    }
+                    .pje-mobile-search-btn {
+                        display: none !important;
+                    }
+                    .pje-inline-search {
+                        display: flex;
+                        align-items: center;
+                        justify-content: flex-end;
+                        width: 40px;
+                        height: 40px;
+                        border-radius: 999px;
+                        background: #F8FAFC;
+                        border: 1px solid #E2E8F0;
+                        overflow: hidden;
+                        transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.2s, background 0.2s;
+                    }
+                    .pje-inline-search-wrap:hover .pje-inline-search,
+                    .pje-inline-search-wrap.is-open .pje-inline-search,
+                    .pje-inline-search:focus-within {
+                        width: 310px;
+                        background: #FFFFFF;
+                        border-color: #0084FF;
+                        box-shadow: 0 6px 20px rgba(0, 132, 255, 0.14);
+                    }
+                    .pje-inline-input-box {
+                        position: relative;
+                        flex: 1;
+                        min-width: 0;
+                        height: 100%;
+                        opacity: 0;
+                        transition: opacity 0.2s ease;
+                    }
+                    .pje-inline-search-wrap:hover .pje-inline-input-box,
+                    .pje-inline-search-wrap.is-open .pje-inline-input-box,
+                    .pje-inline-search:focus-within .pje-inline-input-box {
+                        opacity: 1;
+                    }
+                    .pje-inline-input-box input {
+                        width: 100%;
+                        height: 100%;
+                        border: none;
+                        outline: none;
+                        background: transparent;
+                        padding: 0 0.5rem 0 1rem;
+                        font-size: 0.82rem;
+                        font-family: 'Montserrat', sans-serif;
+                        font-weight: 500;
+                        color: #0F172A;
+                    }
+                    .pje-inline-ph {
+                        position: absolute;
+                        left: 1rem;
+                        right: 0.35rem;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        font-size: 0.8rem;
+                        color: #94A3B8;
+                        pointer-events: none;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        transition: opacity 0.28s ease, transform 0.28s ease;
+                    }
+                    .pje-inline-ph.is-switching {
+                        opacity: 0;
+                        transform: translateY(-75%);
+                    }
+                    .pje-inline-ph.is-hidden {
+                        opacity: 0 !important;
+                    }
+                    .pje-inline-go {
+                        width: 38px;
+                        height: 38px;
+                        border-radius: 50%;
+                        border: none;
+                        background: transparent;
+                        color: #0F172A;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: pointer;
+                        flex-shrink: 0;
+                        transition: background 0.2s, color 0.2s;
+                    }
+                    .pje-inline-search-wrap:hover .pje-inline-go,
+                    .pje-inline-search-wrap.is-open .pje-inline-go,
+                    .pje-inline-search:focus-within .pje-inline-go {
+                        background: #0084FF;
+                        color: #FFFFFF;
+                    }
+                }
                 .pje-search-backdrop {
                     position: fixed;
                     inset: 0;
@@ -1573,13 +1750,38 @@
                 }
                 .pje-search-empty {
                     text-align: center;
-                    padding: 1.5rem 1rem;
+                    padding: 1rem 0.5rem;
                     color: #64748B;
-                    font-size: 0.85rem;
+                    font-size: 0.82rem;
                     display: flex;
                     flex-direction: column;
                     align-items: center;
-                    gap: 0.75rem;
+                    gap: 0.65rem;
+                }
+                .pje-search-chips {
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 0.45rem;
+                }
+                .pje-search-chip {
+                    border: 1px solid #E2E8F0;
+                    background: #F8FAFC;
+                    color: #334155;
+                    font-size: 0.75rem;
+                    font-weight: 600;
+                    font-family: 'Montserrat', sans-serif;
+                    padding: 0.35rem 0.8rem;
+                    border-radius: 999px;
+                    cursor: pointer;
+                    transition: all 0.18s ease;
+                }
+                .pje-search-chip:hover {
+                    border-color: #0084FF;
+                    background: #EFF6FF;
+                    color: #0084FF;
+                    transform: translateY(-1px);
                 }
                 .pje-search-wa-btn {
                     display: inline-flex;
@@ -1600,7 +1802,110 @@
                     transform: translateY(-1px);
                 }
                 @media (max-width: 720px) {
-                    .pje-search-backdrop {
+                    .pje-inline-search-wrap {
+                    display: none;
+                    position: relative;
+                }
+                .pje-mobile-search-btn {
+                    display: inline-flex;
+                }
+                @media (min-width: 1024px) {
+                    .pje-inline-search-wrap {
+                        display: flex;
+                        align-items: center;
+                        justify-content: flex-end;
+                    }
+                    .pje-mobile-search-btn {
+                        display: none !important;
+                    }
+                    .pje-inline-search {
+                        display: flex;
+                        align-items: center;
+                        justify-content: flex-end;
+                        width: 40px;
+                        height: 40px;
+                        border-radius: 999px;
+                        background: #F8FAFC;
+                        border: 1px solid #E2E8F0;
+                        overflow: hidden;
+                        transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.2s, background 0.2s;
+                    }
+                    .pje-inline-search-wrap:hover .pje-inline-search,
+                    .pje-inline-search-wrap.is-open .pje-inline-search,
+                    .pje-inline-search:focus-within {
+                        width: 310px;
+                        background: #FFFFFF;
+                        border-color: #0084FF;
+                        box-shadow: 0 6px 20px rgba(0, 132, 255, 0.14);
+                    }
+                    .pje-inline-input-box {
+                        position: relative;
+                        flex: 1;
+                        min-width: 0;
+                        height: 100%;
+                        opacity: 0;
+                        transition: opacity 0.2s ease;
+                    }
+                    .pje-inline-search-wrap:hover .pje-inline-input-box,
+                    .pje-inline-search-wrap.is-open .pje-inline-input-box,
+                    .pje-inline-search:focus-within .pje-inline-input-box {
+                        opacity: 1;
+                    }
+                    .pje-inline-input-box input {
+                        width: 100%;
+                        height: 100%;
+                        border: none;
+                        outline: none;
+                        background: transparent;
+                        padding: 0 0.5rem 0 1rem;
+                        font-size: 0.82rem;
+                        font-family: 'Montserrat', sans-serif;
+                        font-weight: 500;
+                        color: #0F172A;
+                    }
+                    .pje-inline-ph {
+                        position: absolute;
+                        left: 1rem;
+                        right: 0.35rem;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        font-size: 0.8rem;
+                        color: #94A3B8;
+                        pointer-events: none;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        transition: opacity 0.28s ease, transform 0.28s ease;
+                    }
+                    .pje-inline-ph.is-switching {
+                        opacity: 0;
+                        transform: translateY(-75%);
+                    }
+                    .pje-inline-ph.is-hidden {
+                        opacity: 0 !important;
+                    }
+                    .pje-inline-go {
+                        width: 38px;
+                        height: 38px;
+                        border-radius: 50%;
+                        border: none;
+                        background: transparent;
+                        color: #0F172A;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: pointer;
+                        flex-shrink: 0;
+                        transition: background 0.2s, color 0.2s;
+                    }
+                    .pje-inline-search-wrap:hover .pje-inline-go,
+                    .pje-inline-search-wrap.is-open .pje-inline-go,
+                    .pje-inline-search:focus-within .pje-inline-go {
+                        background: #0084FF;
+                        color: #FFFFFF;
+                    }
+                }
+                .pje-search-backdrop {
                         padding: 3.5rem 0.75rem 1rem;
                     }
                     .pje-search-values {
@@ -1892,8 +2197,8 @@
                 return d.innerHTML;
             }
 
-            window.loadPjeSearchProducts = function(q, shuffle, shouldLog) {
-                if (!grid) return;
+            function renderSearchResultsTo(targetGrid, targetTitle, targetReload, q, shuffle, shouldLog) {
+                if (!targetGrid) return;
                 var url = '{{ route('api.products.search') }}?q=' + encodeURIComponent(q || '')
                     + (shuffle ? '&shuffle=1' : '')
                     + (shouldLog ? '&log=1' : '');
@@ -1901,29 +2206,37 @@
                     .then(function(r) { return r.json(); })
                     .then(function(data) {
                         var items = data.items || [];
-                        if (titleEl) {
-                            titleEl.textContent = data.is_search
+                        if (targetTitle) {
+                            targetTitle.textContent = data.is_search
                                 ? ('Hasil pencarian "' + data.query + '"')
                                 : 'Pencarian terpopuler';
                         }
-                        if (reloadBtn) {
-                            reloadBtn.style.display = data.is_search ? 'none' : 'inline-flex';
+                        if (targetReload) {
+                            targetReload.style.display = data.is_search ? 'none' : 'inline-flex';
                         }
                         if (!items.length) {
+                            var quickChips = ['alat kuras oli matic', 'lift 2 tiang', 'mesin buka ban', 'mesin tes bospom', 'spooring 3d']
+                                .map(function(c) {
+                                    return '<button type="button" class="pje-search-chip" onclick="window.quickPjeSearch(\'' + c + '\')">' + c + '</button>';
+                                }).join('');
                             if (!data.is_search) {
-                                grid.innerHTML = '<div class="pje-search-empty" style="grid-column:1/-1;width:100%;padding:1rem;">Ketik nama alat atau istilah bengkel (misal: <strong>alat kuras oli matic</strong>, <strong>lift 2 tiang</strong>).</div>';
+                                targetGrid.innerHTML = '<div class="pje-search-empty" style="grid-column:1/-1;width:100%;">' +
+                                    '<div class="pje-search-chips">' + quickChips + '</div>' +
+                                    '</div>';
                                 return;
                             }
                             var waMsg = 'Halo Pancajaya Equipment, saya sedang mencari ' + data.query + ', apakah tersedia?';
                             var waHref = 'https://wa.me/' + navWaNum + '?text=' + encodeURIComponent(waMsg);
-                            grid.innerHTML = '<div class="pje-search-empty" style="grid-column:1/-1;width:100%;padding:1rem;flex-direction:row;justify-content:center;flex-wrap:wrap;">' +
-                                '<span>Hasil untuk <strong>"' + esc(data.query) + '"</strong> tidak ditemukan.</span>' +
-                                '<a href="' + waHref + '" target="_blank" rel="noopener" class="pje-search-wa-btn" style="padding:0.45rem 0.95rem;font-size:0.76rem;">' +
-                                'Tanya Sales via WhatsApp &rarr;</a>' +
+                            targetGrid.innerHTML = '<div class="pje-search-empty" style="grid-column:1/-1;width:100%;">' +
+                                '<div style="display:flex;align-items:center;justify-content:center;gap:0.75rem;flex-wrap:wrap;">' +
+                                '<span>Hasil untuk <strong>"' + esc(data.query) + '"</strong> belum ditemukan.</span>' +
+                                '<a href="' + waHref + '" target="_blank" rel="noopener" class="pje-search-wa-btn" style="padding:0.42rem 0.9rem;font-size:0.75rem;">Tanya Sales via WhatsApp &rarr;</a>' +
+                                '</div>' +
+                                '<div class="pje-search-chips">' + quickChips + '</div>' +
                                 '</div>';
                             return;
                         }
-                        grid.innerHTML = items.map(function(item) {
+                        targetGrid.innerHTML = items.map(function(item) {
                             var aliasHtml = item.matched_alias
                                 ? '<span class="pje-sprod-alias" title="Cocok untuk: ' + esc(item.matched_alias) + '">Cocok untuk: ' + esc(item.matched_alias) + '</span>'
                                 : '';
@@ -1935,7 +2248,143 @@
                         }).join('');
                     })
                     .catch(function() {});
+            }
+
+            window.quickPjeSearch = function(kw) {
+                var inlineInp = document.getElementById('pjeInlineSearchInput');
+                var dropPanel = document.getElementById('pjeSearchMegaPanel');
+                if (dropPanel && dropPanel.classList.contains('is-open') && inlineInp) {
+                    inlineInp.value = kw;
+                    inlineInp.dispatchEvent(new Event('input'));
+                    inlineInp.focus();
+                    return;
+                }
+                if (!input) return;
+                input.value = kw;
+                input.focus();
+                loadPjeSearchProducts(kw, false, true);
             };
+
+            window.loadPjeSearchProducts = function(q, shuffle, shouldLog) {
+                renderSearchResultsTo(grid, titleEl, reloadBtn, q, shuffle, shouldLog);
+            };
+
+            // Desktop Expanding Inline Search + Realtime Mega Dropdown
+            (function initInlineHeaderSearch() {
+                var wrap = document.getElementById('pjeInlineSearchWrap');
+                var form = document.getElementById('pjeInlineSearchForm');
+                var inlineInp = document.getElementById('pjeInlineSearchInput');
+                var inlineBtn = document.getElementById('pjeInlineSearchBtn');
+                var phEl = document.getElementById('pjeAnimatedPh');
+                var dropPanel = document.getElementById('pjeSearchMegaPanel');
+                var dropGrid = document.getElementById('pjeDropSearchResults');
+                var dropTitle = document.getElementById('pjeDropSearchTitle');
+                var dropReload = document.getElementById('pjeDropSearchReloadBtn');
+                var mainNavEl = document.querySelector('.corp-main-nav');
+                if (!wrap || !inlineInp || !dropPanel) return;
+
+                var phIdx2 = 0;
+                var phTexts = [
+                    'Cari alat bengkelmu...',
+                    'Cari: alat kuras oli matic...',
+                    'Cari: lift 2 tiang...',
+                    'Cari: mesin buka ban...',
+                    'Cari: mesin tes bospom...',
+                    'Cari: spooring 3D...'
+                ];
+
+                function syncPhVisibility() {
+                    if (!phEl) return;
+                    phEl.classList.toggle('is-hidden', inlineInp.value.length > 0);
+                }
+
+                setInterval(function() {
+                    if (!phEl || inlineInp.value.length > 0) return;
+                    phEl.classList.add('is-switching');
+                    setTimeout(function() {
+                        phIdx2 = (phIdx2 + 1) % phTexts.length;
+                        phEl.textContent = phTexts[phIdx2];
+                        phEl.classList.remove('is-switching');
+                    }, 260);
+                }, 2800);
+
+                function syncDropTop() {
+                    if (!mainNavEl) return;
+                    var rect = mainNavEl.getBoundingClientRect();
+                    dropPanel.style.top = Math.max(0, Math.round(rect.bottom)) + 'px';
+                }
+
+                function openSearchDropdown() {
+                    if (window.innerWidth < 1024) return;
+                    syncDropTop();
+                    wrap.classList.add('is-open');
+                    dropPanel.classList.add('is-open');
+                    dropPanel.setAttribute('aria-hidden', 'false');
+                    if (!dropPanel.dataset.loadedOnce) {
+                        dropPanel.dataset.loadedOnce = '1';
+                        renderSearchResultsTo(dropGrid, dropTitle, dropReload, inlineInp.value.trim(), false, false);
+                    }
+                }
+
+                function closeSearchDropdown() {
+                    wrap.classList.remove('is-open');
+                    dropPanel.classList.remove('is-open');
+                    dropPanel.setAttribute('aria-hidden', 'true');
+                }
+
+                var dTimer = null, dLogTimer = null;
+
+                inlineInp.addEventListener('focus', openSearchDropdown);
+                inlineInp.addEventListener('input', function() {
+                    syncPhVisibility();
+                    openSearchDropdown();
+                    var val = inlineInp.value.trim();
+                    clearTimeout(dTimer);
+                    clearTimeout(dLogTimer);
+                    dTimer = setTimeout(function() {
+                        renderSearchResultsTo(dropGrid, dropTitle, dropReload, val, false, false);
+                    }, 280);
+                    if (val.length >= 3) {
+                        dLogTimer = setTimeout(function() {
+                            renderSearchResultsTo(dropGrid, dropTitle, dropReload, val, false, true);
+                        }, 850);
+                    }
+                });
+
+                if (inlineBtn) {
+                    inlineBtn.addEventListener('click', function() {
+                        if (!wrap.classList.contains('is-open') || !inlineInp.value.trim()) {
+                            openSearchDropdown();
+                            inlineInp.focus();
+                        } else if (form) {
+                            form.submit();
+                        }
+                    });
+                }
+
+                if (dropReload) {
+                    dropReload.addEventListener('click', function() {
+                        renderSearchResultsTo(dropGrid, dropTitle, dropReload, '', true, false);
+                    });
+                }
+
+                document.addEventListener('click', function(e) {
+                    if (!wrap.contains(e.target) && !dropPanel.contains(e.target)) {
+                        closeSearchDropdown();
+                    }
+                });
+
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape' && dropPanel.classList.contains('is-open')) {
+                        closeSearchDropdown();
+                        inlineInp.blur();
+                    }
+                });
+
+                window.addEventListener('scroll', function() {
+                    if (dropPanel.classList.contains('is-open')) syncDropTop();
+                }, { passive: true });
+            })();
 
             if (modal) {
                 modal.addEventListener('click', function(e) {

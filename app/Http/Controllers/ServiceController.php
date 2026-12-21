@@ -461,12 +461,11 @@ class ServiceController extends Controller
         }
 
         $pool = Service::active()->catalog()->with('category')
-            ->orderByDesc('views')
-            ->orderByDesc('id')
+            ->ordered()
             ->limit(15)
             ->get();
         if ($pool->isEmpty()) {
-            $pool = Service::active()->with('category')->orderByDesc('views')->limit(15)->get();
+            $pool = Service::active()->with('category')->ordered()->limit(15)->get();
         }
         $items = ($shuffle ? $pool->shuffle() : $pool)->take(5)->values();
 
