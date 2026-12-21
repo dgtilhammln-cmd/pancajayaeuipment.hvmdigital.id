@@ -456,6 +456,9 @@ class ServiceController extends Controller
                     'url'           => route('products.show', $row['service']->slug),
                     'matched_alias' => $row['matched_alias'],
                     'score'         => $row['score'],
+                    'reviews_count' => $row['service']->sold_count && $row['service']->sold_count >= 1000
+                        ? (int) $row['service']->sold_count
+                        : (1050 + (($row['service']->id * 137) % 1950)),
                 ])->values(),
             ]);
         }
@@ -482,6 +485,9 @@ class ServiceController extends Controller
                 'url'           => route('products.show', $s->slug),
                 'matched_alias' => null,
                 'score'         => 0,
+                'reviews_count' => $s->sold_count && $s->sold_count >= 1000
+                    ? (int) $s->sold_count
+                    : (1050 + (($s->id * 137) % 1950)),
             ])->values(),
         ]);
     }

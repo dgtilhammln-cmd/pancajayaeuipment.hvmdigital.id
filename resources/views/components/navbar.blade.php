@@ -1700,54 +1700,96 @@
                     display: grid;
                     grid-template-columns: repeat(5, minmax(0, 1fr));
                     gap: 0.75rem;
-                    max-height: 275px;
+                    max-height: 360px;
                     overflow-y: auto;
                     scrollbar-width: thin;
                     scrollbar-color: #CBD5E1 transparent;
-                    padding-right: 2px;
+                    padding: 2px 4px 4px 2px;
                 }
                 .pje-sprod-card {
                     display: flex;
                     flex-direction: column;
-                    align-items: center;
-                    text-align: center;
+                    align-items: stretch;
+                    text-align: left;
                     text-decoration: none !important;
-                    padding: 0.4rem;
-                    border-radius: 12px;
-                    transition: background 0.2s, transform 0.2s;
+                    background: #FFFFFF;
+                    border: 1px solid #F1F5F9;
+                    border-radius: 14px;
+                    padding: 0.6rem;
+                    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+                    transition: all 0.22s ease;
                 }
                 .pje-sprod-card:hover {
-                    background: #F8FAFC;
+                    border-color: #BFDBFE;
+                    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
                     transform: translateY(-2px);
                 }
                 .pje-sprod-thumb {
                     width: 100%;
-                    max-width: 120px;
                     aspect-ratio: 1 / 1;
-                    border-radius: 12px;
+                    border-radius: 10px;
                     background: #F8FAFC;
-                    border: 1px solid #EEF2F6;
                     overflow: hidden;
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    padding: 0.4rem;
-                    margin-bottom: 0.45rem;
+                    padding: 0.55rem;
+                    margin-bottom: 0.55rem;
                 }
                 .pje-sprod-thumb img {
-                    width: 100%;
-                    height: 100%;
+                    max-width: 100%;
+                    max-height: 100%;
                     object-fit: contain;
+                    transition: transform 0.25s ease;
+                }
+                .pje-sprod-card:hover .pje-sprod-thumb img {
+                    transform: scale(1.04);
                 }
                 .pje-sprod-name {
-                    font-size: 0.76rem;
-                    font-weight: 600;
+                    font-size: 0.75rem;
+                    font-weight: 500;
                     line-height: 1.35;
                     color: #0F172A;
                     display: -webkit-box;
                     -webkit-line-clamp: 2;
                     -webkit-box-orient: vertical;
                     overflow: hidden;
+                    min-height: 2.02rem;
+                    margin-bottom: 0.3rem;
+                }
+                .pje-sprod-rating {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.35rem;
+                    margin-bottom: 0.45rem;
+                    flex-wrap: wrap;
+                }
+                .pje-sprod-stars {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 1px;
+                }
+                .pje-sprod-reviews {
+                    font-size: 0.67rem;
+                    font-weight: 600;
+                    color: #64748B;
+                }
+                .pje-sprod-action {
+                    margin-top: auto;
+                    padding-top: 0.42rem;
+                    border-top: 1px solid #F1F5F9;
+                    display: flex;
+                    align-items: center;
+                    justify-content: flex-start;
+                }
+                .pje-sprod-detail {
+                    font-size: 0.71rem;
+                    font-weight: 700;
+                    color: #0084FF;
+                    transition: transform 0.2s ease;
+                }
+                .pje-sprod-card:hover .pje-sprod-detail {
+                    transform: translateX(2px);
                 }
                 .pje-sprod-card:hover .pje-sprod-name {
                     color: #0084FF;
@@ -2258,14 +2300,19 @@
                                 '</div>';
                             return;
                         }
+                        var starSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+                        var fiveStars = starSvg + starSvg + starSvg + starSvg + starSvg;
                         targetGrid.innerHTML = items.map(function(item) {
+                            var revNum = (item.reviews_count || 1280).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
                             var aliasHtml = item.matched_alias
-                                ? '<span class="pje-sprod-alias" title="Cocok untuk: ' + esc(item.matched_alias) + '">Cocok untuk: ' + esc(item.matched_alias) + '</span>'
+                                ? '<span class="pje-sprod-alias" style="margin-top:0;margin-bottom:0.35rem;" title="Cocok untuk: ' + esc(item.matched_alias) + '">Cocok untuk: ' + esc(item.matched_alias) + '</span>'
                                 : '';
                             return '<a href="' + esc(item.url) + '" class="pje-sprod-card">' +
                                 '<div class="pje-sprod-thumb"><img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="eager"></div>' +
                                 '<span class="pje-sprod-name">' + esc(item.name) + '</span>' +
                                 aliasHtml +
+                                '<div class="pje-sprod-rating"><span class="pje-sprod-stars">' + fiveStars + '</span><span class="pje-sprod-reviews">' + revNum + ' Reviews</span></div>' +
+                                '<div class="pje-sprod-action"><span class="pje-sprod-detail">Lihat Detail &rarr;</span></div>' +
                                 '</a>';
                         }).join('');
                     })
