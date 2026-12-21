@@ -1447,13 +1447,16 @@
                         flex: 1;
                         min-width: 0;
                         height: 100%;
+                        overflow: hidden;
                         opacity: 0;
+                        pointer-events: none;
                         transition: opacity 0.2s ease;
                     }
                     .pje-inline-search-wrap:hover .pje-inline-input-box,
                     .pje-inline-search-wrap.is-open .pje-inline-input-box,
                     .pje-inline-search:focus-within .pje-inline-input-box {
                         opacity: 1;
+                        pointer-events: auto;
                     }
                     .pje-inline-input-box input {
                         width: 100%;
@@ -1843,13 +1846,16 @@
                         flex: 1;
                         min-width: 0;
                         height: 100%;
+                        overflow: hidden;
                         opacity: 0;
+                        pointer-events: none;
                         transition: opacity 0.2s ease;
                     }
                     .pje-inline-search-wrap:hover .pje-inline-input-box,
                     .pje-inline-search-wrap.is-open .pje-inline-input-box,
                     .pje-inline-search:focus-within .pje-inline-input-box {
                         opacity: 1;
+                        pointer-events: auto;
                     }
                     .pje-inline-input-box input {
                         width: 100%;
@@ -2316,6 +2322,8 @@
 
                 function openSearchDropdown() {
                     if (window.innerWidth < 1024) return;
+                    var prodMega = document.getElementById('pjeMegaPanel');
+                    if (prodMega) prodMega.classList.remove('is-open');
                     syncDropTop();
                     wrap.classList.add('is-open');
                     dropPanel.classList.add('is-open');
@@ -2327,7 +2335,9 @@
                 }
 
                 function closeSearchDropdown() {
-                    wrap.classList.remove('is-open');
+                    if (!inlineInp.value.trim()) {
+                        wrap.classList.remove('is-open');
+                    }
                     dropPanel.classList.remove('is-open');
                     dropPanel.setAttribute('aria-hidden', 'true');
                 }
