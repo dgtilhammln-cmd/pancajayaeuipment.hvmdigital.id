@@ -17,6 +17,12 @@
         max-width: 100%;
     }
 
+    .sv-breadcrumb-bar,
+    .wk-wrap,
+    .wk-wrap * {
+        font-family: 'Montserrat', sans-serif !important;
+    }
+
     .sv-breadcrumb-bar {
         max-width: 1340px;
         width: 100%;
@@ -36,9 +42,7 @@
         font-weight: 500;
         transition: color 0.15s ease;
     }
-    .sv-breadcrumb-bar a:hover {
-        color: #0084ff;
-    }
+    .sv-breadcrumb-bar a:hover { color: #0084ff; }
     .sv-breadcrumb-bar .sv-bc-sep { color: #cbd5e1; }
     .sv-breadcrumb-bar .sv-bc-curr { color: #0f172a; font-weight: 600; }
 
@@ -50,14 +54,14 @@
         padding: 0.35rem 1.5rem 4.25rem;
     }
 
-    /* iOS-style Compact Configurator Dock */
+    /* Compact iOS Configurator Dock */
     .ios-dock {
         background: #ffffff;
         border: 1px solid #e5e7eb;
         border-radius: 20px;
         padding: 1rem 1.15rem;
         box-shadow: 0 4px 20px rgba(15, 23, 42, 0.035);
-        margin-bottom: 1.1rem;
+        margin-bottom: 1rem;
         display: flex;
         flex-direction: column;
         gap: 0.85rem;
@@ -65,49 +69,72 @@
 
     .ios-row-label {
         font-size: 0.7rem;
-        font-weight: 600;
+        font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.04em;
         color: #64748b;
-        margin-bottom: 0.4rem;
-        display: block;
+        margin-bottom: 0.42rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+    }
+    .ios-row-label svg {
+        color: #0084ff;
+        flex-shrink: 0;
     }
 
+    /* Proportional full-width iOS segmented track (zero wasted gray space) */
     .ios-seg-scroll {
         display: flex;
-        flex-wrap: wrap;
-        gap: 0.35rem;
+        align-items: stretch;
+        gap: 0.25rem;
         background: #f2f4f7;
         padding: 0.25rem;
         border-radius: 12px;
+        width: 100%;
+        box-sizing: border-box;
     }
 
     .ios-seg-btn {
+        flex: 1 1 0;
+        min-width: max-content;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
         border: none;
         background: transparent;
         color: #475569;
-        font-size: 0.76rem;
+        font-size: 0.74rem;
         font-weight: 500;
-        padding: 0.42rem 0.78rem;
+        padding: 0.46rem 0.65rem;
         border-radius: 9px;
         cursor: pointer;
         transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
         white-space: nowrap;
-        line-height: 1.25;
+        line-height: 1.2;
     }
-    .ios-seg-btn:hover {
-        color: #0f172a;
+    .ios-seg-btn svg {
+        opacity: 0.7;
+        flex-shrink: 0;
+        transition: opacity 0.15s ease, color 0.15s ease;
     }
+    .ios-seg-btn:hover { color: #0f172a; }
+    .ios-seg-btn:hover svg { opacity: 1; }
     .ios-seg-btn.active {
         background: #ffffff;
         color: #0f172a;
         font-weight: 600;
         box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1), 0 0 0 0.5px rgba(15, 23, 42, 0.04);
     }
+    .ios-seg-btn.active svg {
+        color: #0084ff;
+        opacity: 1;
+    }
 
     .ios-controls-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: 1.45fr 0.9fr 1.15fr;
         gap: 0.85rem;
         align-items: start;
     }
@@ -118,17 +145,16 @@
         align-items: center;
         gap: 0.4rem;
     }
-    .ios-custom-box.show {
-        display: flex;
-    }
+    .ios-custom-box.show { display: flex; }
 
     .ios-input {
         width: 100%;
         border: 1px solid #d1d5db;
         background: #f9fafb;
         border-radius: 10px;
-        padding: 0.44rem 0.72rem;
-        font-size: 0.8rem;
+        padding: 0.46rem 0.78rem;
+        font-size: 0.78rem;
+        font-weight: 500;
         color: #0f172a;
         box-sizing: border-box;
         transition: border-color 0.15s ease, background-color 0.15s ease;
@@ -155,14 +181,14 @@
     }
     .ios-search-wrap svg {
         position: absolute;
-        left: 0.75rem;
+        left: 0.85rem;
         top: 50%;
         transform: translateY(-50%);
         color: #94a3b8;
         pointer-events: none;
     }
     .ios-search-wrap .ios-input {
-        padding-left: 2.15rem;
+        padding-left: 2.3rem;
         border-radius: 999px;
         background: #f2f4f7;
         border-color: transparent;
@@ -182,8 +208,8 @@
         background: #f8fafc;
         border: 1px solid #e5e7eb;
         border-radius: 16px;
-        padding: 0.75rem 1rem;
-        margin-bottom: 1.15rem;
+        padding: 0.7rem 0.95rem;
+        margin-bottom: 1.05rem;
     }
     .ios-chips {
         display: flex;
@@ -198,22 +224,18 @@
         background: #ffffff;
         border: 1px solid #e2e8f0;
         color: #0f172a;
-        font-size: 0.74rem;
+        font-size: 0.73rem;
         font-weight: 600;
-        padding: 0.32rem 0.68rem;
+        padding: 0.34rem 0.72rem;
         border-radius: 999px;
     }
-    .ios-chip-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #0084ff;
-    }
+    .ios-chip svg { color: #0084ff; flex-shrink: 0; }
+
     .ios-wa-btn {
         display: inline-flex;
         align-items: center;
-        gap: 0.4rem;
-        padding: 0.5rem 1rem;
+        gap: 0.45rem;
+        padding: 0.52rem 1.05rem;
         border-radius: 999px;
         border: none;
         background: #0084ff;
@@ -235,8 +257,8 @@
         align-items: center;
         justify-content: space-between;
         gap: 0.75rem;
-        margin-bottom: 0.9rem;
-        font-size: 0.8rem;
+        margin-bottom: 0.85rem;
+        font-size: 0.78rem;
         color: #64748b;
     }
 
@@ -335,7 +357,13 @@
         color: #ffffff;
     }
 
-    @media (max-width: 1024px) {
+    @media (max-width: 1120px) {
+        .ios-seg-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .ios-seg-scroll::-webkit-scrollbar { display: none; }
         .ios-controls-grid {
             grid-template-columns: 1fr;
             gap: 0.7rem;
@@ -355,13 +383,6 @@
             padding: 0.85rem;
             border-radius: 16px;
         }
-        .ios-seg-scroll {
-            flex-wrap: nowrap;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-        }
-        .ios-seg-scroll::-webkit-scrollbar { display: none; }
         .ios-wa-btn {
             width: 100%;
             justify-content: center;
@@ -383,7 +404,10 @@
     {{-- Compact iOS Configurator Dock --}}
     <section class="ios-dock" aria-label="Konfigurasi Bengkel">
         <div>
-            <span class="ios-row-label">Jenis Usaha</span>
+            <span class="ios-row-label">
+                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+                Jenis Usaha
+            </span>
             <div class="ios-seg-scroll" data-group="scenario">
                 @foreach($scenarios as $slug => $sc)
                     <button type="button"
@@ -395,6 +419,7 @@
                 <button type="button"
                         class="ios-seg-btn {{ $selected['scenario'] === 'custom' ? 'active' : '' }}"
                         data-value="custom">
+                    <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
                     Custom
                 </button>
             </div>
@@ -402,7 +427,10 @@
 
         <div class="ios-controls-grid">
             <div>
-                <span class="ios-row-label">Tinggi Plafon / Area</span>
+                <span class="ios-row-label">
+                    <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20h14V9.5"/></svg>
+                    Tinggi Plafon / Area
+                </span>
                 <div class="ios-seg-scroll" data-group="ceiling">
                     <button type="button" class="ios-seg-btn {{ $selected['ceiling'] === 'low' ? 'active' : '' }}" data-value="low">&lt; 3,5m</button>
                     <button type="button" class="ios-seg-btn {{ $selected['ceiling'] === 'medium' ? 'active' : '' }}" data-value="medium">3,5–3,9m</button>
@@ -417,7 +445,10 @@
             </div>
 
             <div>
-                <span class="ios-row-label">Daya Listrik</span>
+                <span class="ios-row-label">
+                    <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    Daya Listrik
+                </span>
                 <div class="ios-seg-scroll" data-group="power">
                     <button type="button" class="ios-seg-btn {{ $selected['power'] === '1phase' ? 'active' : '' }}" data-value="1phase">1 Phase</button>
                     <button type="button" class="ios-seg-btn {{ $selected['power'] === '3phase' ? 'active' : '' }}" data-value="3phase">3 Phase</button>
@@ -430,7 +461,10 @@
             </div>
 
             <div>
-                <span class="ios-row-label">Skala / Jumlah Bay</span>
+                <span class="ios-row-label">
+                    <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                    Skala / Jumlah Bay
+                </span>
                 <div class="ios-seg-scroll" data-group="scale">
                     <button type="button" class="ios-seg-btn {{ $selected['scale'] === 'starter' ? 'active' : '' }}" data-value="starter">1–2 Bay</button>
                     <button type="button" class="ios-seg-btn {{ $selected['scale'] === 'growing' ? 'active' : '' }}" data-value="growing">3–5 Bay</button>
@@ -460,10 +494,14 @@
     <div class="ios-summary-bar">
         <div class="ios-chips" id="wkChips">
             @foreach($result['chips'] as $chip)
-                <span class="ios-chip"><span class="ios-chip-dot"></span>{{ $chip }}</span>
+                <span class="ios-chip">
+                    <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    {{ $chip }}
+                </span>
             @endforeach
         </div>
         <button type="button" id="wkWaCta" class="ios-wa-btn">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
             Konsultasi WA &rarr;
         </button>
     </div>
@@ -533,8 +571,9 @@
         waText = data.wa_text || waText;
         countEl.textContent = data.total || 0;
 
+        var checkSvg = '<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
         chipsEl.innerHTML = (data.chips || []).map(function (c) {
-            return '<span class="ios-chip"><span class="ios-chip-dot"></span>' + esc(c) + '</span>';
+            return '<span class="ios-chip">' + checkSvg + esc(c) + '</span>';
         }).join('');
 
         var starSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';

@@ -180,19 +180,36 @@ class WorkshopConsultantController extends Controller
             }
         }
 
-        // Prioritize relevant lift & catalog items first
-        $matched = $matched->sortByDesc(function (Service $s) use ($effectiveCeiling) {
+        // Prioritize relevant lift, voltage/phase compatibility & catalog items
+        $matched = $matched->sortByDesc(function (Service $s) use ($effectiveCeiling, $params) {
             $score = $s->show_in_catalog ? 2 : 0;
             $slug  = strtolower($s->slug);
+            $specText = strtolower(json_encode($s->specifications ?? []) . ' ' . strip_tags((string) $s->description));
+
             if ($effectiveCeiling === 'low' && (str_contains($slug, 'scissor') || str_contains($slug, 'mid-rise') || str_contains($slug, 'base-frame'))) {
-                $score += 3;
+                $score += 4;
             } elseif ($effectiveCeiling === 'medium' && (str_contains($slug, 'base-frame') || str_contains($slug, 'scissor'))) {
-                $score += 3;
+                $score += 4;
             } elseif ($effectiveCeiling === 'high' && (str_contains($slug, 'two-post-lift') || str_contains($slug, 'four-post-lift'))) {
-                $score += 3;
+                $score += 4;
             } elseif ($effectiveCeiling === 'outdoor' && (str_contains($slug, 'single-post') || str_contains($slug, 'cuci'))) {
-                $score += 3;
+                $score += 4;
             }
+
+            // Voltage/Phase awareness from actual product description/specs
+            if ($params['power'] === '1phase') {
+                if (str_contains($specText, '220v') || str_contains($specText, '1 phase') || str_contains($specText, '1-phase')) {
+                    $score += 2;
+                }
+                if (str_contains($specText, '380v') && !str_contains($specText, '220v')) {
+                    $score -= 3;
+                }
+            } elseif ($params['power'] === '3phase') {
+                if (str_contains($specText, '380v') || str_contains($specText, '3 phase') || str_contains($specText, '3-phase')) {
+                    $score += 2;
+                }
+            }
+
             return $score;
         })->values();
 
