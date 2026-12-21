@@ -14,6 +14,7 @@ use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\McpController;
+use App\Http\Controllers\McpOAuthController;
 use App\Http\Controllers\Admin\AdminMcpController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminDashboardController;
@@ -238,6 +239,15 @@ Route::prefix('admin')->group(function () {
         Route::delete('/mcp/sessions/{session}', [AdminMcpController::class, 'revokeSession'])->name('admin.mcp.sessions.revoke');
     });
 });
+
+// MCP OAuth 2.0 + PKCE Discovery & Authorization (for Gemini & Claude Web Connectors)
+Route::get('/.well-known/oauth-protected-resource', [McpOAuthController::class, 'protectedResource']);
+Route::get('/.well-known/oauth-protected-resource/mcp', [McpOAuthController::class, 'protectedResource']);
+Route::get('/.well-known/oauth-authorization-server', [McpOAuthController::class, 'authorizationServer']);
+Route::post('/oauth/register', [McpOAuthController::class, 'register']);
+Route::get('/oauth/authorize', [McpOAuthController::class, 'showAuthorize']);
+Route::post('/oauth/authorize', [McpOAuthController::class, 'approveAuthorize']);
+Route::post('/oauth/token', [McpOAuthController::class, 'token']);
 
 // MCP Streamable HTTP / JSON-RPC 2.0 Endpoint (Claude & Gemini)
 Route::get('/mcp', [McpController::class, 'info'])->name('mcp.info');

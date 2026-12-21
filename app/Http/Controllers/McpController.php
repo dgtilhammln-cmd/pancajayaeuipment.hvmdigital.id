@@ -20,12 +20,23 @@ use Illuminate\Support\Str;
 
 class McpController extends Controller
 {
-    public function info()
+    public function info(Request $request)
     {
+        $authHeader = $request->header('Authorization', '');
+        if (!str_starts_with($authHeader, 'Bearer ')) {
+            return response()->json([
+                'error'   => 'unauthorized',
+                'message' => 'OAuth 2.0 or Bearer authentication required.',
+            ], 401)->header(
+                'WWW-Authenticate',
+                'Bearer resource_metadata="' . rtrim(url('/'), '/') . '/.well-known/oauth-protected-resource"'
+            );
+        }
+
         return response()->json([
             'name'     => 'Panca Jaya Equipment MCP Server',
             'protocol' => 'MCP JSON-RPC 2.0 (Streamable HTTP)',
-            'auth'     => 'Bearer Token + Mandatory Admin Login Session (mcp_auth_login)',
+            'auth'     => 'OAuth 2.0 PKCE + Bearer Token',
             'status'   => Setting::get('mcp_enabled', '0') === '1' ? 'online' : 'disabled',
         ]);
     }
@@ -59,14 +70,17 @@ class McpController extends Controller
 
         // Layer 4: Bearer Token Validation
         $authHeader = $request->header('Authorization', '');
+        $metaHeader = 'Bearer resource_metadata="' . rtrim(url('/'), '/') . '/.well-known/oauth-protected-resource"';
         if (!str_starts_with($authHeader, 'Bearer ')) {
-            return $this->rpcError(null, -32003, 'Authorization Bearer token wajib disertakan.', 401);
+            return $this->rpcError(null, -32003, 'Authorization Bearer token wajib disertakan.', 401)
+                ->header('WWW-Authenticate', $metaHeader);
         }
         $plainToken = trim(substr($authHeader, 7));
         $token = McpToken::where('token_hash', hash('sha256', $plainToken))->first();
         if (!$token || !$token->isValid()) {
             $this->logAudit(null, $token?->id, 'invalid_token', 'denied', $ip, 'Bearer token tidak valid atau kadaluarsa.');
-            return $this->rpcError(null, -32003, 'Bearer token tidak valid, dicabut, atau sudah kadaluarsa.', 401);
+            return $this->rpcError(null, -32003, 'Bearer token tidak valid, dicabut, atau sudah kadaluarsa.', 401)
+                ->header('WWW-Authenticate', $metaHeader);
         }
         $token->update(['last_used_at' => now()]);
 

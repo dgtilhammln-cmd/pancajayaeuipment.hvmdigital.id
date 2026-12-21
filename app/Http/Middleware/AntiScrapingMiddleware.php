@@ -78,6 +78,8 @@ class AntiScrapingMiddleware
         if (
             $request->is('admin*') ||
             $request->is('mcp*') ||
+            $request->is('oauth*') ||
+            $request->is('.well-known/*') ||
             $request->is('up') ||
             $request->is('sitemap.xml') ||
             $request->is('robots.txt') ||

@@ -16,10 +16,12 @@ return Application::configure(basePath: dirname(__DIR__))
         // Trust all proxies (required for correct IP detection on Hostinger, Rumahweb, etc.)
         $middleware->trustProxies(at: '*');
 
-        // Exempt MCP JSON-RPC endpoint from CSRF (authenticated via Bearer token + Login Session)
+        // Exempt MCP JSON-RPC & OAuth endpoints from CSRF
         $middleware->validateCsrfTokens(except: [
             'mcp',
             'mcp/*',
+            'oauth/register',
+            'oauth/token',
         ]);
 
         // Register custom middleware aliases
