@@ -167,22 +167,22 @@
     @if(!empty($layoutGtmId))
         <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ urlencode($layoutGtmId) }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     @endif
-    {{-- Preloader: Clean Logo Only --}}
+    {{-- Preloader: Animated WebP --}}
     <div id="cv-preloader">
         <div class="cv-preloader-op1">
-            <div class="cv-op1-logo-wrap" style="margin-bottom:0;">
-                @if($preloaderLogo)
-                    <img src="{{ asset('storage/'.$preloaderLogo) }}" alt="{{ $settings['company_name'] ?? 'Panca Jaya Equipment' }}" class="cv-op1-logo" style="max-height:68px;width:auto;animation:pjeLogoPulse 1.6s ease-in-out infinite;">
-                @else
-                    <div style="font-family:'Montserrat',sans-serif;font-size:1.4rem;font-weight:800;color:#0F172A;">{{ strtoupper($companyName) }}</div>
-                @endif
-            </div>
+            <img src="{{ asset('images/pancajaya_loading.webp') }}?v={{ file_exists(public_path('images/pancajaya_loading.webp')) ? filemtime(public_path('images/pancajaya_loading.webp')) : '1' }}"
+                 alt="{{ $settings['company_name'] ?? 'Panca Jaya Equipment' }}"
+                 class="pj-loader-img"
+                 loading="eager"
+                 fetchpriority="high">
         </div>
     </div>
     <style>
-        @keyframes pjeLogoPulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.72; transform: scale(0.97); }
+        .pj-loader-img {
+            width: min(320px, 70vw);
+            height: auto;
+            display: block;
+            object-fit: contain;
         }
     </style>
 
