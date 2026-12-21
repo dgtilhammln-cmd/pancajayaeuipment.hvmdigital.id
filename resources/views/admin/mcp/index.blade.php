@@ -52,8 +52,16 @@
             </label>
 
             <div style="margin-bottom:1rem;">
-                <label style="display:block;font-size:0.8rem;font-weight:700;color:#334155;margin-bottom:0.35rem;">Durasi Sesi Login MCP (Menit)</label>
-                <input type="number" name="mcp_session_ttl_minutes" min="5" max="1440" value="{{ $settings['mcp_session_ttl_minutes'] ?? 120 }}" style="width:100%;padding:0.55rem 0.75rem;border:1px solid #cbd5e1;border-radius:8px;font-size:0.86rem;">
+                <label style="display:block;font-size:0.8rem;font-weight:700;color:#334155;margin-bottom:0.35rem;">Durasi Sesi Login MCP</label>
+                @php $currTtl = (int) ($settings['mcp_session_ttl_minutes'] ?? 120); @endphp
+                <select name="mcp_session_ttl_minutes" style="width:100%;padding:0.55rem 0.75rem;border:1px solid #cbd5e1;border-radius:8px;font-size:0.86rem;background:#fff;">
+                    <option value="120" {{ $currTtl === 120 ? 'selected' : '' }}>2 Jam (120 Menit)</option>
+                    <option value="1440" {{ $currTtl === 1440 ? 'selected' : '' }}>1 Hari (24 Jam)</option>
+                    <option value="10080" {{ $currTtl === 10080 ? 'selected' : '' }}>7 Hari (Mingguan)</option>
+                    <option value="43200" {{ $currTtl === 43200 ? 'selected' : '' }}>30 Hari (Bulanan)</option>
+                    <option value="129600" {{ $currTtl === 129600 ? 'selected' : '' }}>90 Hari (3 Bulan)</option>
+                    <option value="525600" {{ $currTtl === 525600 ? 'selected' : '' }}>1 Tahun (365 Hari)</option>
+                </select>
             </div>
 
             <div style="margin-bottom:1.15rem;">
@@ -93,31 +101,38 @@
     </div>
 
     {{-- Panduan Koneksi Claude & Gemini --}}
+    @php $displayTok = session('new_mcp_token') ?: 'TOKEN_ANDA'; @endphp
     <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:1.5rem;">
-        <h2 style="font-size:1.05rem;font-weight:800;color:#0f172a;margin:0 0 0.75rem;">Konfigurasi Koneksi Claude &amp; Gemini</h2>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+        <h2 style="font-size:1.05rem;font-weight:800;color:#0f172a;margin:0 0 0.75rem;">Konfigurasi Koneksi Claude &amp; Gemini (1-Klik Salin)</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:1.25rem;">
             <div>
-                <div style="font-size:0.82rem;font-weight:700;color:#334155;margin-bottom:0.4rem;">Claude Desktop / Claude Code (<code>mcp-remote</code>)</div>
-                <pre style="background:#0f172a;color:#e2e8f0;padding:0.9rem;border-radius:10px;font-size:0.75rem;overflow:auto;margin:0;">{
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.4rem;">
+                    <span style="font-size:0.82rem;font-weight:700;color:#334155;">Claude Desktop / Claude Code (<code>mcp-remote</code>)</span>
+                    <button type="button" onclick="copyMcpBlock('mcpCfgClaude', this)" style="padding:0.28rem 0.65rem;background:#0084ff;color:#fff;border:none;border-radius:7px;font-size:0.72rem;font-weight:700;cursor:pointer;">Salin Config</button>
+                </div>
+                <pre id="mcpCfgClaude" style="background:#0f172a;color:#e2e8f0;padding:0.9rem;border-radius:10px;font-size:0.75rem;overflow:auto;margin:0;">{
   "mcpServers": {
     "panca-jaya": {
       "command": "npx",
       "args": [
         "-y", "mcp-remote", "{{ $mcpUrl }}",
-        "--header", "Authorization: Bearer TOKEN_ANDA"
+        "--header", "Authorization: Bearer {{ $displayTok }}"
       ]
     }
   }
 }</pre>
             </div>
             <div>
-                <div style="font-size:0.82rem;font-weight:700;color:#334155;margin-bottom:0.4rem;">Gemini CLI / Antigravity (<code>mcp_config.json</code>)</div>
-                <pre style="background:#0f172a;color:#e2e8f0;padding:0.9rem;border-radius:10px;font-size:0.75rem;overflow:auto;margin:0;">{
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.4rem;">
+                    <span style="font-size:0.82rem;font-weight:700;color:#334155;">Gemini CLI / Antigravity (<code>mcp_config.json</code>)</span>
+                    <button type="button" onclick="copyMcpBlock('mcpCfgGemini', this)" style="padding:0.28rem 0.65rem;background:#0084ff;color:#fff;border:none;border-radius:7px;font-size:0.72rem;font-weight:700;cursor:pointer;">Salin Config</button>
+                </div>
+                <pre id="mcpCfgGemini" style="background:#0f172a;color:#e2e8f0;padding:0.9rem;border-radius:10px;font-size:0.75rem;overflow:auto;margin:0;">{
   "mcpServers": {
     "panca-jaya": {
       "httpUrl": "{{ $mcpUrl }}",
       "headers": {
-        "Authorization": "Bearer TOKEN_ANDA"
+        "Authorization": "Bearer {{ $displayTok }}"
       }
     }
   }
@@ -125,8 +140,19 @@
             </div>
         </div>
         <p style="font-size:0.78rem;color:#64748b;margin:0.85rem 0 0;">
-            * Setelah terhubung, AI wajib memanggil tool <code>mcp_auth_login</code> dengan <strong>email &amp; password akun admin</strong> Anda sebelum menjalankan CRUD produk, kategori, artikel, klien, testimoni, atau settings.
+            * Setelah terhubung, cukup bilang ke AI: <em>"Login ke MCP Panca Jaya dengan email &amp; password admin saya"</em> (AI akan memanggil <code>mcp_auth_login</code>), lalu siap CRUD produk, kategori, artikel, klien, testimoni, dan settings.
         </p>
+        <script>
+        function copyMcpBlock(id, btn) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            navigator.clipboard.writeText(el.innerText).then(function() {
+                var old = btn.textContent;
+                btn.textContent = 'Tersalin!';
+                setTimeout(function() { btn.textContent = old; }, 1800);
+            });
+        }
+        </script>
     </div>
 
     {{-- Daftar Token --}}

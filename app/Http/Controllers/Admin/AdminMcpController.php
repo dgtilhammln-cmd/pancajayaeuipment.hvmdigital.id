@@ -40,7 +40,7 @@ class AdminMcpController extends Controller
 
         Setting::set('mcp_enabled', $request->boolean('mcp_enabled') ? '1' : '0');
         Setting::set('mcp_require_session_login', $request->boolean('mcp_require_session_login') ? '1' : '0');
-        Setting::set('mcp_session_ttl_minutes', (string) max(5, min(1440, (int) $request->input('mcp_session_ttl_minutes', 120))));
+        Setting::set('mcp_session_ttl_minutes', (string) max(5, min(525600, (int) $request->input('mcp_session_ttl_minutes', 43200))));
         Setting::set('mcp_allowed_ips', trim((string) $request->input('mcp_allowed_ips', '')));
 
         return redirect()->route('admin.mcp.index')->with('success', 'Pengaturan keamanan MCP berhasil diperbarui.');
@@ -62,7 +62,7 @@ class AdminMcpController extends Controller
             'user_id'      => $user->id,
             'name'         => $request->input('name'),
             'token_hash'   => hash('sha256', $plain),
-            'token_prefix' => substr($plain, 0, 14) . '...',
+            'token_prefix' => substr($plain, 0, 12) . '...',
             'scopes'       => $scopes,
             'is_active'    => true,
             'expires_at'   => $request->input('expires_at') ?: null,
