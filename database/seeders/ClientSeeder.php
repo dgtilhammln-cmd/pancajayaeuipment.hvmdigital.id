@@ -7,86 +7,44 @@ use Illuminate\Database\Seeder;
 
 class ClientSeeder extends Seeder
 {
+    public static function clientData(): array
+    {
+        return [
+            ['name' => 'Toyota',                    'slug' => 'toyota',                    'city' => 'Nasional', 'industry' => 'Dealer Resmi ATPM'],
+            ['name' => 'Mitsubishi Motors',         'slug' => 'mitsubishi-motors',         'city' => 'Nasional', 'industry' => 'Dealer Resmi ATPM'],
+            ['name' => 'Chery',                     'slug' => 'chery',                     'city' => 'Nasional', 'industry' => 'Dealer Resmi ATPM'],
+            ['name' => 'Dinas Pendidikan',          'slug' => 'dinas-pendidikan',          'city' => 'Nasional', 'industry' => 'Institusi Pendidikan'],
+            ['name' => 'Kementerian Pendidikan',    'slug' => 'kementerian-pendidikan',    'city' => 'Nasional', 'industry' => 'Institusi Pemerintah'],
+            ['name' => 'Kementerian Perhubungan',   'slug' => 'kementerian-perhubungan',   'city' => 'Nasional', 'industry' => 'Institusi Pemerintah'],
+            ['name' => 'Kixx',                      'slug' => 'kixx',                      'city' => 'Nasional', 'industry' => 'Oli & Pelumas'],
+            ['name' => 'BM1',                       'slug' => 'bm1',                       'city' => 'Nasional', 'industry' => 'Oli & Pelumas'],
+            ['name' => 'GBT Lubricants',            'slug' => 'gbt-lubricants',            'city' => 'Nasional', 'industry' => 'Oli & Pelumas'],
+            ['name' => 'Suzuki',                    'slug' => 'suzuki',                    'city' => 'Nasional', 'industry' => 'Dealer Resmi ATPM'],
+            ['name' => 'Daihatsu',                  'slug' => 'daihatsu',                  'city' => 'Nasional', 'industry' => 'Dealer Resmi ATPM'],
+            ['name' => 'Jaecoo',                    'slug' => 'jaecoo',                    'city' => 'Nasional', 'industry' => 'Dealer Resmi ATPM'],
+            ['name' => 'CV Gapura Surya',           'slug' => 'cv-gapura-surya',           'city' => 'Indonesia', 'industry' => 'Mitra Industri'],
+            ['name' => 'PT Era Kaltim Plantations', 'slug' => 'pt-era-kaltim-plantations', 'city' => 'Kalimantan Timur', 'industry' => 'Perkebunan & Armada'],
+            ['name' => 'Universitas Kristen Petra', 'slug' => 'universitas-kristen-petra', 'city' => 'Surabaya', 'industry' => 'Universitas'],
+            ['name' => 'DBM Motorsport',            'slug' => 'dbm-motorsport',            'city' => 'Surabaya', 'industry' => 'Bengkel & Motorsport'],
+            ['name' => 'Honda AHASS',               'slug' => 'honda-ahass',               'city' => 'Nasional', 'industry' => 'Bengkel Resmi Motor'],
+            ['name' => 'B-Quik',                    'slug' => 'b-quik',                    'city' => 'Nasional', 'industry' => 'Bengkel Umum Modern'],
+        ];
+    }
+
     public function run(): void
     {
-        $clients = [
-            [
-                'name'      => 'Auto2000 Astra',
-                'alt_text'  => 'Logo Auto2000 Astra - Klien Dealer Resmi Panca Jaya Equipment',
-                'city'      => 'Surabaya',
-                'industry'  => 'Dealer Resmi ATPM',
-                'order'     => 1,
-                'is_active' => true,
-            ],
-            [
-                'name'      => 'Honda Surabaya Center',
-                'alt_text'  => 'Logo Honda Surabaya Center - Klien Dealer Resmi Panca Jaya Equipment',
-                'city'      => 'Surabaya',
-                'industry'  => 'Dealer Resmi ATPM',
-                'order'     => 2,
-                'is_active' => true,
-            ],
-            [
-                'name'      => 'Bengkel BOS',
-                'alt_text'  => 'Logo Bengkel BOS - Mitra Bengkel Umum Panca Jaya Equipment',
-                'city'      => 'Jakarta',
-                'industry'  => 'Bengkel Umum Modern',
-                'order'     => 3,
-                'is_active' => true,
-            ],
-            [
-                'name'      => 'Nawilis Auto Service',
-                'alt_text'  => 'Logo Nawilis Auto Service - Mitra Bengkel Spooring Panca Jaya Equipment',
-                'city'      => 'Jakarta',
-                'industry'  => 'Bengkel Spooring & Ban',
-                'order'     => 4,
-                'is_active' => true,
-            ],
-            [
-                'name'      => 'Shop & Drive Astra',
-                'alt_text'  => 'Logo Shop & Drive Astra - Mitra Bengkel Cepat Panca Jaya Equipment',
-                'city'      => 'Indonesia',
-                'industry'  => 'Fast Service Outlet',
-                'order'     => 5,
-                'is_active' => true,
-            ],
-            [
-                'name'      => 'Mitsubishi Sun Star Motor',
-                'alt_text'  => 'Logo Mitsubishi Sun Star Motor - Klien Dealer Resmi Panca Jaya Equipment',
-                'city'      => 'Surabaya',
-                'industry'  => 'Dealer Resmi ATPM',
-                'order'     => 6,
-                'is_active' => true,
-            ],
-            [
-                'name'      => 'SMK Otomotif & BLK Indonesia',
-                'alt_text'  => 'Logo SMK Otomotif & BLK - Mitra Pendidikan Vokasi Panca Jaya Equipment',
-                'city'      => 'Jawa Timur',
-                'industry'  => 'Institusi Pendidikan',
-                'order'     => 7,
-                'is_active' => true,
-            ],
-            [
-                'name'      => 'PO & Armada Logistik Nasional',
-                'alt_text'  => 'Logo Armada Bus & Truk Nasional - Klien Heavy Duty Panca Jaya Equipment',
-                'city'      => 'Indonesia',
-                'industry'  => 'Armada Bus & Truk',
-                'order'     => 8,
-                'is_active' => true,
-            ],
-        ];
+        Client::query()->delete();
 
-        foreach ($clients as $c) {
-            Client::updateOrCreate(
-                ['name' => $c['name']],
-                [
-                    'alt_text'  => $c['alt_text'],
-                    'city'      => $c['city'],
-                    'industry'  => $c['industry'],
-                    'order'     => $c['order'],
-                    'is_active' => $c['is_active'],
-                ]
-            );
+        foreach (self::clientData() as $idx => $c) {
+            Client::create([
+                'name'      => $c['name'],
+                'logo'      => 'clients/' . $c['slug'] . '.png',
+                'alt_text'  => 'Logo ' . $c['name'] . ' - Klien Panca Jaya Equipment',
+                'city'      => $c['city'],
+                'industry'  => $c['industry'],
+                'order'     => $idx + 1,
+                'is_active' => true,
+            ]);
         }
     }
 }

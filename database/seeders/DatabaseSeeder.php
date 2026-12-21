@@ -221,20 +221,7 @@ class DatabaseSeeder extends Seeder
         GalleryProject::query()->delete();
 
         // ── Clients ──────────────────────────────────────────────────
-        Client::query()->delete();
-        $clients = [
-            ['name'=>'Toyota',                         'city'=>'Nasional',    'order'=>1],
-            ['name'=>'Mitsubishi Motors',              'city'=>'Nasional',    'order'=>2],
-            ['name'=>'Suzuki & Daihatsu',              'city'=>'Nasional',    'order'=>3],
-            ['name'=>'Honda AHASS',                    'city'=>'Nasional',    'order'=>4],
-            ['name'=>'B-Quik',                         'city'=>'Nasional',    'order'=>5],
-            ['name'=>'Universitas Kristen Petra',      'city'=>'Surabaya',    'order'=>6],
-        ];
-        foreach ($clients as $c) {
-            Client::updateOrCreate(['name'=>$c['name']], array_merge($c, [
-                'is_active'=>true,'created_at'=>now(),'updated_at'=>now()
-            ]));
-        }
+        $this->call(ClientSeeder::class);
 
         // ── Testimonials ─────────────────────────────────────────────
         Testimonial::truncate();

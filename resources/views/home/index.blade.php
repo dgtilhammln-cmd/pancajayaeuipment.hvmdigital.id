@@ -1788,9 +1788,20 @@
 
     {{-- ════ PREMIUM CLIENTS BAR (MINIMALIST & ELEGANT SLOW MARQUEE) ════ --}}
     @php
-        $logoClients = isset($clients) ? $clients->filter(fn($c) => !empty($c->logo)) : collect();
+        $dbLogoClients = isset($clients) ? $clients->filter(fn($c) => !empty($c->logo)) : collect();
+        $displayClients = $dbLogoClients->count() >= 18
+            ? $dbLogoClients->map(fn($c) => [
+                'src'  => asset('storage/' . $c->logo),
+                'alt'  => $c->auto_alt,
+                'name' => $c->name,
+            ])
+            : collect(\Database\Seeders\ClientSeeder::clientData())->map(fn($c) => [
+                'src'  => asset('images/clients/' . $c['slug'] . '.png'),
+                'alt'  => 'Logo ' . $c['name'] . ' customer ' . ($companyName ?? 'Panca Jaya Equipment'),
+                'name' => $c['name'],
+            ]);
     @endphp
-    @if(($settings['section_show_client'] ?? '1') === '1' && $logoClients->count() > 0)
+    @if(($settings['section_show_client'] ?? '1') === '1' && $displayClients->count() > 0)
         @php
             $clientSectionBg = \App\Models\Setting::get('page_home_client_bg') ?? '#FFFFFF';
         @endphp
@@ -1799,10 +1810,10 @@
                 <div class="cv-marquee-track">
                     {{-- Loop twice to create seamless infinite scroll effect --}}
                     @foreach([1, 2] as $loopGroup)
-                        @foreach($logoClients as $client)
+                        @foreach($displayClients as $client)
                             <div class="cv-client-minimal-item">
-                                <img src="{{ asset('storage/' . $client->logo) }}" alt="{{ $client->auto_alt }}"
-                                    class="cv-client-logo-img" title="{{ $client->name }}" loading="lazy">
+                                <img src="{{ $client['src'] }}" alt="{{ $client['alt'] }}"
+                                    class="cv-client-logo-img" title="{{ $client['name'] }}" loading="lazy">
                             </div>
                         @endforeach
                     @endforeach
@@ -4690,7 +4701,8 @@
                 return [x, y];
             }
 
-            var dots = [];
+            var landDots = [];
+            var seaCanvas = null;
             var cities = [
                 { name: 'SURABAYA (HQ)',      lon: 112.75, lat: -7.25, hq: true },
                 { name: 'JAKARTA',            lon: 106.85, lat: -6.21, hq: false },
@@ -4718,7 +4730,13 @@
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 ctx.clearRect(0, 0, W, H);
 
+                // 1. Blit pre-rendered static sea dots in 1 call (~0.1ms)
+                if (seaCanvas) {
+                    ctx.drawImage(seaCanvas, 0, 0, W, H);
+                }
+
                 var radius = 120;
+                var radiusSq = radius * radius;
                 var stillMoving = pointer.active;
 
                 // Subtle soft radial halo under cursor
@@ -4732,44 +4750,67 @@
                     ctx.fill();
                 }
 
-                for (var i = 0; i < dots.length; i++) {
-                    var d = dots[i];
-                    var targetX = d.ox;
-                    var targetY = d.oy;
-                    var targetR = d.baseR;
-                    var targetA = d.baseA;
+                // 2. Batch all resting land dots into ONE single path, and collect ~150 active dots
+                var activeDots = [];
+                ctx.beginPath();
 
-                    if (pointer.active) {
-                        var dx = pointer.x - d.ox;
-                        var dy = pointer.y - d.oy;
-                        var dist = Math.sqrt(dx * dx + dy * dy);
-                        if (dist < radius) {
-                            var norm = 1 - (dist / radius);
-                            var ease = norm * norm; // smooth bell curve
+                for (var i = 0; i < landDots.length; i++) {
+                    var d = landDots[i];
+                    var dx = pointer.x - d.ox;
+                    var dy = pointer.y - d.oy;
+                    var distSq = pointer.active ? (dx * dx + dy * dy) : 99999999;
 
-                            // Rise upward (timbul) + gentle follow/attraction toward cursor movement
-                            var pull = d.isLand ? 10 * ease : 5 * ease;
-                            var lift = d.isLand ? 9 * ease : 4 * ease;
-                            targetX = d.ox + (dx / (dist || 1)) * pull + (pointer.vx * 0.18 * ease);
-                            targetY = d.oy + (dy / (dist || 1)) * pull - lift + (pointer.vy * 0.18 * ease);
-                            targetR = d.baseR + (d.isLand ? 2.2 * ease : 0.9 * ease);
-                            targetA = Math.min(1, d.baseA + (d.isLand ? 0.43 * ease : 0.18 * ease));
-                        }
-                    }
+                    if (distSq < radiusSq) {
+                        var dist = Math.sqrt(distSq);
+                        var norm = 1 - (dist / radius);
+                        var ease = norm * norm;
+                        var invDist = dist > 0.001 ? (1 / dist) : 0;
 
-                    // Smooth spring interpolation
-                    d.x += (targetX - d.x) * 0.22;
-                    d.y += (targetY - d.y) * 0.22;
-                    d.r += (targetR - d.r) * 0.22;
-                    d.a += (targetA - d.a) * 0.22;
+                        var targetX = d.ox + dx * invDist * (10 * ease) + (pointer.vx * 0.18 * ease);
+                        var targetY = d.oy + dy * invDist * (10 * ease) - (9 * ease) + (pointer.vy * 0.18 * ease);
+                        var targetR = 1.9 + (2.2 * ease);
+                        var targetA = Math.min(1, 0.55 + (0.43 * ease));
 
-                    if (Math.abs(targetX - d.x) > 0.05 || Math.abs(targetY - d.y) > 0.05 || Math.abs(targetR - d.r) > 0.02) {
+                        d.x += (targetX - d.x) * 0.24;
+                        d.y += (targetY - d.y) * 0.24;
+                        d.r += (targetR - d.r) * 0.24;
+                        d.a += (targetA - d.a) * 0.24;
+                        d.dirty = true;
                         stillMoving = true;
-                    }
+                        activeDots.push(d);
+                    } else if (d.dirty) {
+                        d.x += (d.ox - d.x) * 0.22;
+                        d.y += (d.oy - d.y) * 0.22;
+                        d.r += (1.9 - d.r) * 0.22;
+                        d.a += (0.55 - d.a) * 0.22;
 
+                        if (Math.abs(d.ox - d.x) < 0.08 && Math.abs(d.oy - d.y) < 0.08 && Math.abs(1.9 - d.r) < 0.04) {
+                            d.x = d.ox;
+                            d.y = d.oy;
+                            d.r = 1.9;
+                            d.a = 0.55;
+                            d.dirty = false;
+                            ctx.moveTo(d.ox + 1.9, d.oy);
+                            ctx.arc(d.ox, d.oy, 1.9, 0, Math.PI * 2);
+                        } else {
+                            stillMoving = true;
+                            activeDots.push(d);
+                        }
+                    } else {
+                        ctx.moveTo(d.ox + 1.9, d.oy);
+                        ctx.arc(d.ox, d.oy, 1.9, 0, Math.PI * 2);
+                    }
+                }
+
+                ctx.fillStyle = 'rgba(0, 132, 255, 0.55)';
+                ctx.fill();
+
+                // 3. Draw only the ~150 active/elevated dots
+                for (var k = 0; k < activeDots.length; k++) {
+                    var ad = activeDots[k];
                     ctx.beginPath();
-                    ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(0, 132, 255, ' + d.a.toFixed(3) + ')';
+                    ctx.arc(ad.x, ad.y, ad.r, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(0, 132, 255, ' + ad.a.toFixed(2) + ')';
                     ctx.fill();
                 }
 
@@ -4922,21 +4963,32 @@
                     var imgData = octx.getImageData(0, 0, W, H).data;
                     var step = 6;
 
+                    seaCanvas = document.createElement('canvas');
+                    seaCanvas.width = W;
+                    seaCanvas.height = H;
+                    var sctx = seaCanvas.getContext('2d');
+                    sctx.beginPath();
+
                     for (var y = 0; y < H; y += step) {
                         for (var x = 0; x < W; x += step) {
                             var idx = (y * W + x) * 4;
                             var isLand = imgData[idx] > 120;
-                            var baseR = isLand ? 1.9 : 0.8;
-                            var baseA = isLand ? 0.55 : 0.08;
-                            dots.push({
-                                ox: x, oy: y,
-                                x: x, y: y,
-                                r: baseR, baseR: baseR,
-                                a: baseA, baseA: baseA,
-                                isLand: isLand
-                            });
+                            if (isLand) {
+                                landDots.push({
+                                    ox: x, oy: y,
+                                    x: x, y: y,
+                                    r: 1.9, a: 0.55,
+                                    dirty: false
+                                });
+                            } else {
+                                sctx.moveTo(x + 0.8, y);
+                                sctx.arc(x, y, 0.8, 0, Math.PI * 2);
+                            }
                         }
                     }
+
+                    sctx.fillStyle = 'rgba(0, 132, 255, 0.08)';
+                    sctx.fill();
 
                     drawFrame();
                 })
