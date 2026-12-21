@@ -1548,11 +1548,48 @@
                 .pje-sprod-card:hover .pje-sprod-name {
                     color: #0084FF;
                 }
+                .pje-sprod-alias {
+                    display: inline-block;
+                    margin-top: 0.3rem;
+                    font-size: 0.66rem;
+                    font-weight: 600;
+                    color: #0369A1;
+                    background: #E0F2FE;
+                    padding: 0.14rem 0.42rem;
+                    border-radius: 6px;
+                    line-height: 1.25;
+                    max-width: 100%;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
                 .pje-search-empty {
                     text-align: center;
-                    padding: 1.75rem 1rem;
+                    padding: 1.5rem 1rem;
                     color: #64748B;
                     font-size: 0.85rem;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 0.75rem;
+                }
+                .pje-search-wa-btn {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.45rem;
+                    background: #0084FF;
+                    color: #FFFFFF !important;
+                    font-size: 0.8rem;
+                    font-weight: 700;
+                    padding: 0.6rem 1.15rem;
+                    border-radius: 10px;
+                    text-decoration: none;
+                    box-shadow: 0 4px 12px rgba(0, 132, 255, 0.25);
+                    transition: transform 0.2s ease, background 0.2s ease;
+                }
+                .pje-search-wa-btn:hover {
+                    background: #006CE0;
+                    transform: translateY(-1px);
                 }
                 @media (max-width: 720px) {
                     .pje-search-backdrop {
@@ -1820,6 +1857,26 @@
             var titleEl = document.getElementById('pjeSearchPopTitle');
             var reloadBtn = document.getElementById('pjeSearchReloadBtn');
             var timer = null;
+            var logTimer = null;
+            var navWaNum = '{{ preg_replace('/[^0-9]/', '', \App\Models\Setting::get('whatsapp_number', '6282134000565')) }}';
+            var placeholders = [
+                'Cari: alat kuras oli matic...',
+                'Cari: lift 2 tiang...',
+                'Cari: mesin buka ban...',
+                'Cari: mesin tes bospom...',
+                'Cari: bubut cakram rem...'
+            ];
+            var phIdx = 0;
+
+            if (input) {
+                input.placeholder = placeholders[0];
+                setInterval(function() {
+                    if (document.activeElement !== input) {
+                        phIdx = (phIdx + 1) % placeholders.length;
+                        input.placeholder = placeholders[phIdx];
+                    }
+                }, 3200);
+            }
 
             function esc(str) {
                 var d = document.createElement('div');
@@ -1827,9 +1884,11 @@
                 return d.innerHTML;
             }
 
-            window.loadPjeSearchProducts = function(q, shuffle) {
+            window.loadPjeSearchProducts = function(q, shuffle, shouldLog) {
                 if (!grid) return;
-                var url = '{{ route('api.products.search') }}?q=' + encodeURIComponent(q || '') + (shuffle ? '&shuffle=1' : '');
+                var url = '{{ route('api.products.search') }}?q=' + encodeURIComponent(q || '')
+                    + (shuffle ? '&shuffle=1' : '')
+                    + (shouldLog ? '&log=1' : '');
                 fetch(url, { headers: { 'Accept': 'application/json' } })
                     .then(function(r) { return r.json(); })
                     .then(function(data) {
@@ -1843,13 +1902,23 @@
                             reloadBtn.style.display = data.is_search ? 'none' : 'inline-flex';
                         }
                         if (!items.length) {
-                            grid.innerHTML = '<div class="pje-search-empty" style="grid-column:1/-1;width:100%;">Produk tidak ditemukan. Coba kata kunci lain seperti <strong>Lift</strong>, <strong>Spooring</strong>, atau <strong>Tyre Changer</strong>.</div>';
+                            var waMsg = 'Halo Pancajaya Equipment, saya sedang mencari ' + (data.query || 'peralatan bengkel') + ', apakah tersedia?';
+                            var waHref = 'https://wa.me/' + navWaNum + '?text=' + encodeURIComponent(waMsg);
+                            grid.innerHTML = '<div class="pje-search-empty" style="grid-column:1/-1;width:100%;">' +
+                                '<div>Produk untuk <strong>"' + esc(data.query) + '"</strong> belum ditemukan di katalog.</div>' +
+                                '<a href="' + waHref + '" target="_blank" rel="noopener" class="pje-search-wa-btn">' +
+                                'Tanya Sales via WhatsApp &rarr;</a>' +
+                                '</div>';
                             return;
                         }
                         grid.innerHTML = items.map(function(item) {
+                            var aliasHtml = item.matched_alias
+                                ? '<span class="pje-sprod-alias" title="Cocok untuk: ' + esc(item.matched_alias) + '">Cocok untuk: ' + esc(item.matched_alias) + '</span>'
+                                : '';
                             return '<a href="' + esc(item.url) + '" class="pje-sprod-card">' +
                                 '<div class="pje-sprod-thumb"><img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="eager"></div>' +
                                 '<span class="pje-sprod-name">' + esc(item.name) + '</span>' +
+                                aliasHtml +
                                 '</a>';
                         }).join('');
                     })
@@ -1869,15 +1938,21 @@
             if (input) {
                 input.addEventListener('input', function() {
                     clearTimeout(timer);
+                    clearTimeout(logTimer);
                     var val = input.value.trim();
                     timer = setTimeout(function() {
-                        loadPjeSearchProducts(val, false);
-                    }, 220);
+                        loadPjeSearchProducts(val, false, false);
+                    }, 300);
+                    if (val.length >= 3) {
+                        logTimer = setTimeout(function() {
+                            loadPjeSearchProducts(val, false, true);
+                        }, 850);
+                    }
                 });
             }
             if (reloadBtn) {
                 reloadBtn.addEventListener('click', function() {
-                    loadPjeSearchProducts('', true);
+                    loadPjeSearchProducts('', true, false);
                 });
             }
         })();

@@ -7,23 +7,32 @@ use App\Models\ServiceCategory;
 use App\Models\Setting;
 use App\Models\WaSetting;
 use App\Models\Testimonial;
+use App\Services\ProductSmartSearchService;
+use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class ServiceController extends Controller
 {
-    public function index()
+    private function paginateSearchResults($results, int $perPage = 12): LengthAwarePaginator
+    {
+        $page = max(1, (int) request('page', 1));
+        $total = $results->count();
+        $items = $results->forPage($page, $perPage)->map(function ($row) {
+            $svc = $row['service'];
+            $svc->matched_alias = $row['matched_alias'] ?? null;
+            return $svc;
+        })->values();
+
+        return (new LengthAwarePaginator($items, $total, $perPage, $page, [
+            'path'  => request()->url(),
+            'query' => request()->query(),
+        ]))->withQueryString();
+    }
+
+    public function index(ProductSmartSearchService $smartSearch)
     {
         $categories = ServiceCategory::all();
-        $query = Service::active()->catalog()->ordered();
-
-        // 1. Search filter
-        $search = trim(request('q', ''));
-        if ($search !== '') {
-            $query->where(function($w) use ($search) {
-                $w->where('name', 'like', "%{$search}%")
-                  ->orWhere('short_desc', 'like', "%{$search}%")
-                  ->orWhere('description', 'like', "%{$search}%");
-            });
-        }
+        $scenarios  = ProductSmartSearchService::SCENARIOS;
 
         if (request()->has('category')) {
             $catSlug = request()->get('category');
@@ -35,12 +44,28 @@ class ServiceController extends Controller
             }
         }
 
-        $services = $query->paginate(12)->withQueryString();
+        $search   = trim((string) request('q', ''));
+        $scenario = trim((string) request('scenario', ''));
+        $activeScenario = ($scenario !== '' && isset($scenarios[$scenario])) ? $scenarios[$scenario] : null;
+
+        if ($search !== '' || $activeScenario !== null) {
+            $results = $smartSearch->search($search, [
+                'catalog_only' => true,
+                'scenario'     => $activeScenario ? $activeScenario['slug'] : null,
+            ]);
+            $services = $this->paginateSearchResults($results, 12);
+
+            if ($search !== '' && (request()->boolean('log') || !request()->ajax())) {
+                $smartSearch->logSearch($search, $results->count(), session('detected_city'));
+            }
+        } else {
+            $services = Service::active()->catalog()->ordered()->paginate(12)->withQueryString();
+        }
 
         // AJAX / Infinite Scroll / Live Search response
         if (request()->ajax() || request()->wantsJson() || request('ajax') == '1') {
             return response()->json([
-                'html'         => view('services._items', compact('services'))->render(),
+                'html'         => view('services._items', ['services' => $services, 'searchQuery' => $search])->render(),
                 'hasMorePages' => $services->hasMorePages(),
                 'nextPageUrl'  => $services->nextPageUrl(),
                 'total'        => $services->total(),
@@ -78,34 +103,40 @@ class ServiceController extends Controller
             })->toArray(),
         ]);
 
-        return view('services.index', compact('services', 'categories', 'settings', 'seo', 'schema'));
+        return view('services.index', compact('services', 'categories', 'settings', 'seo', 'schema', 'scenarios', 'activeScenario'));
     }
 
-    public function category(string $slug)
+    public function category(string $slug, ProductSmartSearchService $smartSearch)
     {
         $activeCategory = ServiceCategory::where('slug', $slug)->firstOrFail();
         $categories     = ServiceCategory::all();
-        $query          = Service::active()->catalog()->ordered()
-            ->whereHas('category', function($q) use ($slug) {
-                $q->where('slug', $slug);
-            });
+        $scenarios      = ProductSmartSearchService::SCENARIOS;
 
-        // Search filter within category
-        $search = trim(request('q', ''));
-        if ($search !== '') {
-            $query->where(function($w) use ($search) {
-                $w->where('name', 'like', "%{$search}%")
-                  ->orWhere('short_desc', 'like', "%{$search}%")
-                  ->orWhere('description', 'like', "%{$search}%");
-            });
+        $search   = trim((string) request('q', ''));
+        $scenario = trim((string) request('scenario', ''));
+        $activeScenario = ($scenario !== '' && isset($scenarios[$scenario])) ? $scenarios[$scenario] : null;
+
+        if ($search !== '' || $activeScenario !== null) {
+            $results = $smartSearch->search($search, [
+                'catalog_only'  => true,
+                'category_slug' => $slug,
+                'scenario'      => $activeScenario ? $activeScenario['slug'] : null,
+            ]);
+            $services = $this->paginateSearchResults($results, 12);
+
+            if ($search !== '' && (request()->boolean('log') || !request()->ajax())) {
+                $smartSearch->logSearch($search, $results->count(), session('detected_city'));
+            }
+        } else {
+            $services = Service::active()->catalog()->ordered()
+                ->whereHas('category', fn($q) => $q->where('slug', $slug))
+                ->paginate(12)->withQueryString();
         }
-
-        $services = $query->paginate(12)->withQueryString();
 
         // AJAX / Infinite Scroll / Live Search response
         if (request()->ajax() || request()->wantsJson() || request('ajax') == '1') {
             return response()->json([
-                'html'         => view('services._items', compact('services'))->render(),
+                'html'         => view('services._items', ['services' => $services, 'searchQuery' => $search])->render(),
                 'hasMorePages' => $services->hasMorePages(),
                 'nextPageUrl'  => $services->nextPageUrl(),
                 'total'        => $services->total(),
@@ -148,7 +179,7 @@ class ServiceController extends Controller
             })->toArray(),
         ]);
 
-        return view('services.index', compact('services', 'categories', 'activeCategory', 'settings', 'seo', 'schema'));
+        return view('services.index', compact('services', 'categories', 'activeCategory', 'settings', 'seo', 'schema', 'scenarios', 'activeScenario'));
     }
 
     public function show(string $slug)
@@ -396,45 +427,62 @@ class ServiceController extends Controller
         return view('services.show', compact('service', 'settings', 'similarProducts', 'related', 'wa', 'seo', 'schema', 'faq', 'breadcrumbs', 'testimonials', 'supportingArticles'));
     }
 
-    public function searchJson(Request $request)
+    public function searchJson(Request $request, ProductSmartSearchService $smartSearch)
     {
         $q = trim((string) $request->input('q', ''));
         $shuffle = $request->boolean('shuffle');
+        $shouldLog = $request->boolean('log');
 
         if ($q !== '') {
-            $items = Service::active()
-                ->with('category')
-                ->where(function ($query) use ($q) {
-                    $query->where('name', 'like', "%{$q}%")
-                        ->orWhere('short_desc', 'like', "%{$q}%")
-                        ->orWhere('sku', 'like', "%{$q}%")
-                        ->orWhereHas('category', fn($cq) => $cq->where('name', 'like', "%{$q}%"));
-                })
-                ->orderByDesc('is_featured')
-                ->orderByDesc('views')
-                ->limit(5)
-                ->get();
-        } else {
-            $pool = Service::active()->catalog()->with('category')
-                ->orderByDesc('views')
-                ->orderByDesc('id')
-                ->limit(15)
-                ->get();
-            if ($pool->isEmpty()) {
-                $pool = Service::active()->with('category')->orderByDesc('views')->limit(15)->get();
+            $results = $smartSearch->search($q, [
+                'catalog_only' => false,
+                'limit'        => 10,
+            ]);
+
+            if ($shouldLog) {
+                $smartSearch->logSearch($q, $results->count(), session('detected_city'));
             }
-            $items = ($shuffle ? $pool->shuffle() : $pool)->take(5)->values();
+
+            return response()->json([
+                'is_search' => true,
+                'query'     => $q,
+                'total'     => $results->count(),
+                'items'     => $results->map(fn($row) => [
+                    'id'            => $row['service']->id,
+                    'name'          => $row['service']->name,
+                    'slug'          => $row['service']->slug,
+                    'category'      => $row['service']->category->name ?? 'Peralatan Bengkel',
+                    'image'         => $row['service']->image_url,
+                    'url'           => route('products.show', $row['service']->slug),
+                    'matched_alias' => $row['matched_alias'],
+                    'score'         => $row['score'],
+                ])->values(),
+            ]);
         }
 
+        $pool = Service::active()->catalog()->with('category')
+            ->orderByDesc('views')
+            ->orderByDesc('id')
+            ->limit(15)
+            ->get();
+        if ($pool->isEmpty()) {
+            $pool = Service::active()->with('category')->orderByDesc('views')->limit(15)->get();
+        }
+        $items = ($shuffle ? $pool->shuffle() : $pool)->take(5)->values();
+
         return response()->json([
-            'is_search' => $q !== '',
-            'query'     => $q,
+            'is_search' => false,
+            'query'     => '',
+            'total'     => $items->count(),
             'items'     => $items->map(fn($s) => [
-                'id'       => $s->id,
-                'name'     => $s->name,
-                'category' => $s->category->name ?? 'Peralatan Bengkel',
-                'image'    => $s->image_url,
-                'url'      => route('products.show', $s->slug),
+                'id'            => $s->id,
+                'name'          => $s->name,
+                'slug'          => $s->slug,
+                'category'      => $s->category->name ?? 'Peralatan Bengkel',
+                'image'         => $s->image_url,
+                'url'           => route('products.show', $s->slug),
+                'matched_alias' => null,
+                'score'         => 0,
             ])->values(),
         ]);
     }

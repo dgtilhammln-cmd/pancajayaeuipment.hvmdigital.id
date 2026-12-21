@@ -151,6 +151,38 @@
     </div>
   </div>
 
+  {{-- Smart Search (Bahasa Bengkel) & Skenario Usaha --}}
+  <div style="background:#fff;border-radius:20px;padding:1.75rem 2rem;box-shadow:0 2px 20px rgba(0,0,0,0.04);">
+    <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid #F1F5F9;">
+      <div style="width:36px;height:36px;background:rgba(0,132,255,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+        <svg width="18" height="18" fill="none" stroke="#0084FF" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <div>
+        <h3 style="font-size:.95rem;font-weight:800;color:#1E293B;margin:0;">Smart Search (Bahasa Bengkel) &amp; Skenario Usaha</h3>
+        <p style="font-size:.75rem;color:#94A3B8;margin:0;">Sinonim pencarian lapangan &amp; pengelompokan 7 skenario usaha bengkel</p>
+      </div>
+    </div>
+
+    <div style="margin-bottom:1.25rem;">
+      <label style="display:block;font-size:.8rem;font-weight:700;color:#334155;margin-bottom:.45rem;">Sinonim Bahasa Bengkel <span style="font-weight:400;color:#94A3B8;">(pisahkan dengan koma)</span></label>
+      <textarea name="search_aliases" rows="3" placeholder="contoh: alat kuras oli matic, mesin kuras oli matic, alat flushing oli matic"
+        style="width:100%;padding:.75rem 1rem;background:#F8FAFC;border:1.5px solid #E4E7F0;border-radius:10px;font-size:.875rem;color:#1E293B;font-family:inherit;outline:none;resize:vertical;box-sizing:border-box;">{{ old('search_aliases') }}</textarea>
+    </div>
+
+    <div>
+      <label style="display:block;font-size:.8rem;font-weight:700;color:#334155;margin-bottom:.55rem;">Skenario Usaha Relevan</label>
+      @php $selectedScenarios = old('business_scenarios', []); @endphp
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.55rem;">
+        @foreach(\App\Services\ProductSmartSearchService::SCENARIOS as $sc)
+          <label style="display:flex;align-items:center;gap:.55rem;padding:.55rem .75rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;cursor:pointer;font-size:.8rem;font-weight:600;color:#334155;">
+            <input type="checkbox" name="business_scenarios[]" value="{{ $sc['slug'] }}" {{ in_array($sc['slug'], $selectedScenarios, true) ? 'checked' : '' }} style="accent-color:#0084FF;width:16px;height:16px;">
+            <span>{{ $sc['name'] }}</span>
+          </label>
+        @endforeach
+      </div>
+    </div>
+  </div>
+
   @include('admin.partials.seo-fields', ['item'=>$s])
 
 </div>

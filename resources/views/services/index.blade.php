@@ -536,13 +536,13 @@
                     dari <strong>{{ $services->total() }}</strong> produk
                 </p>
 
-                <form id="productSearchForm" class="sv-search-form" onsubmit="event.preventDefault(); window.triggerSearch();">
+                <form id="productSearchForm" class="sv-search-form" onsubmit="event.preventDefault(); window.triggerSearch(true);">
                     <svg class="sv-search-icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <circle cx="11" cy="11" r="8"></circle>
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                     </svg>
                     <input type="text" id="productSearchInput" class="sv-search-input"
-                           placeholder="Cari produk bengkel..." value="{{ request('q') }}" autocomplete="off">
+                           placeholder="Cari: alat kuras oli matic..." value="{{ request('q') }}" autocomplete="off">
                     <button type="button" id="productSearchClear" class="sv-search-clear" title="Hapus pencarian">
                         <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -551,6 +551,23 @@
                     </button>
                 </form>
             </div>
+
+            {{-- 7 Skenario Usaha Quick Filter --}}
+            @if(!empty($scenarios))
+                <div style="display:flex;align-items:center;gap:0.45rem;overflow-x:auto;padding-bottom:0.65rem;margin-bottom:1rem;scrollbar-width:none;">
+                    <a href="{{ route('products', request()->except('scenario', 'page')) }}"
+                       style="flex:0 0 auto;white-space:nowrap;padding:0.42rem 0.85rem;border-radius:999px;font-size:0.76rem;font-weight:700;text-decoration:none;border:1px solid {{ empty($activeScenario) ? '#0084ff' : '#e2e8f0' }};background:{{ empty($activeScenario) ? '#eff6ff' : '#ffffff' }};color:{{ empty($activeScenario) ? '#0084ff' : '#475569' }};">
+                        Semua Skenario
+                    </a>
+                    @foreach($scenarios as $sc)
+                        @php $scActive = !empty($activeScenario) && $activeScenario['slug'] === $sc['slug']; @endphp
+                        <a href="{{ route('products', array_merge(request()->except('page'), ['scenario' => $sc['slug']])) }}"
+                           style="flex:0 0 auto;white-space:nowrap;padding:0.42rem 0.85rem;border-radius:999px;font-size:0.76rem;font-weight:600;text-decoration:none;border:1px solid {{ $scActive ? '#0084ff' : '#e2e8f0' }};background:{{ $scActive ? '#0084ff' : '#ffffff' }};color:{{ $scActive ? '#ffffff' : '#475569' }};">
+                            {{ $sc['short'] }}
+                        </a>
+                    @endforeach
+                </div>
+            @endif
 
             <div class="sv-grid" id="productsGrid">
                 @include('services._items', ['services' => $services])
@@ -591,6 +608,24 @@
                 let nextPageUrl = @json($services->nextPageUrl());
                 let isLoading = false;
                 let searchDebounceTimer = null;
+                let searchLogTimer = null;
+
+                const svPlaceholders = [
+                    'Cari: alat kuras oli matic...',
+                    'Cari: lift 2 tiang...',
+                    'Cari: mesin buka ban...',
+                    'Cari: mesin tes bospom...',
+                    'Cari: bubut cakram rem...'
+                ];
+                let svPhIdx = 0;
+                if (searchInput) {
+                    setInterval(() => {
+                        if (document.activeElement !== searchInput && !searchInput.value) {
+                            svPhIdx = (svPhIdx + 1) % svPlaceholders.length;
+                            searchInput.placeholder = svPlaceholders[svPhIdx];
+                        }
+                    }, 3200);
+                }
 
                 function updateClearButton() {
                     if (searchClear && searchInput) {
@@ -599,7 +634,7 @@
                 }
                 updateClearButton();
 
-                window.triggerSearch = function () {
+                window.triggerSearch = function (shouldLog = false) {
                     const query = searchInput ? searchInput.value.trim() : '';
                     updateClearButton();
 
@@ -613,6 +648,9 @@
                     window.history.replaceState({}, '', url.toString());
 
                     url.searchParams.set('ajax', '1');
+                    if (shouldLog && query.length >= 3) {
+                        url.searchParams.set('log', '1');
+                    }
                     if (skeleton) skeleton.style.display = 'block';
                     if (endNotice) endNotice.style.display = 'none';
 
@@ -642,7 +680,11 @@
                     searchInput.addEventListener('input', function () {
                         updateClearButton();
                         clearTimeout(searchDebounceTimer);
-                        searchDebounceTimer = setTimeout(window.triggerSearch, 350);
+                        clearTimeout(searchLogTimer);
+                        searchDebounceTimer = setTimeout(() => window.triggerSearch(false), 300);
+                        if (searchInput.value.trim().length >= 3) {
+                            searchLogTimer = setTimeout(() => window.triggerSearch(true), 850);
+                        }
                     });
                 }
 

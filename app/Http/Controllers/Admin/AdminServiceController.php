@@ -40,6 +40,9 @@ class AdminServiceController extends Controller
             'meta_title'    => 'nullable|max:70',
             'meta_desc'     => 'nullable|max:165',
             'meta_keywords' => 'nullable|max:500',
+            'search_aliases' => 'nullable|string|max:2000',
+            'business_scenarios' => 'nullable|array',
+            'business_scenarios.*' => 'string|max:100',
             'image'         => 'nullable|image|max:5120',
             'brochure'      => 'nullable|mimes:pdf,jpg,jpeg,png|max:10240',
             'og_image'      => 'nullable|image|max:5120',
@@ -62,6 +65,7 @@ class AdminServiceController extends Controller
 
         $v['is_active'] = $request->boolean('is_active', true);
         $v['order']     = $v['order'] ?? 0;
+        $v['business_scenarios'] = $request->input('business_scenarios', []);
 
         if (empty($v['meta_title'])) $v['meta_title'] = $v['name'].' | '.\App\Models\Setting::get('company_name', config('app.name'));
         if (empty($v['meta_desc']))  $v['meta_desc']  = Str::limit(strip_tags($v['short_desc'] ?? ''), 155);
@@ -138,6 +142,9 @@ class AdminServiceController extends Controller
             'meta_title'    => 'nullable|max:70',
             'meta_desc'     => 'nullable|max:165',
             'meta_keywords' => 'nullable|max:500',
+            'search_aliases' => 'nullable|string|max:2000',
+            'business_scenarios' => 'nullable|array',
+            'business_scenarios.*' => 'string|max:100',
             'image'         => 'nullable|image|max:5120',
             'brochure'      => 'nullable|mimes:pdf,jpg,jpeg,png|max:10240',
             'og_image'      => 'nullable|image|max:5120',
@@ -162,6 +169,7 @@ class AdminServiceController extends Controller
 
         $v['is_active'] = $request->boolean('is_active', true);
         $v['order']     = $v['order'] ?? $service->order;
+        $v['business_scenarios'] = $request->input('business_scenarios', []);
 
         if ($request->hasFile('image')) {
             $this->deleteStorageFile($service->image);

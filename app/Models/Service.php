@@ -15,17 +15,19 @@ class Service extends Model
         'price', 'rating', 'sold_count', 'shopee_link', 'tokopedia_link', 'tiktok_link',
         'icon', 'order', 'is_active', 'show_in_catalog',
         'meta_title', 'meta_desc', 'meta_keywords',
+        'search_aliases', 'business_scenarios',
     ];
 
     protected $casts = [
-        'is_active'       => 'boolean',
-        'show_in_catalog' => 'boolean',
-        'order'          => 'integer',
-        'price'          => 'float',
-        'rating'         => 'float',
-        'gallery'        => 'array',
-        'specifications' => 'array',
-        'faqs'           => 'array',
+        'is_active'          => 'boolean',
+        'show_in_catalog'    => 'boolean',
+        'order'              => 'integer',
+        'price'              => 'float',
+        'rating'             => 'float',
+        'gallery'            => 'array',
+        'specifications'     => 'array',
+        'faqs'               => 'array',
+        'business_scenarios' => 'array',
     ];
 
     public function getFormattedPriceAttribute(): ?string

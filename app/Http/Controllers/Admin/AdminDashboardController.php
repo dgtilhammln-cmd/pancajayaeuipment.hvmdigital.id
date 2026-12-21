@@ -94,10 +94,21 @@ class AdminDashboardController extends Controller
 
         $recentLeads = Lead::orderByDesc('created_at')->limit(8)->get();
 
+        $zeroResultSearches = collect();
+        try {
+            $zeroResultSearches = \App\Models\SearchLog::where('results_count', 0)
+                ->selectRaw('query, COUNT(*) as total_hits, MAX(created_at) as last_seen')
+                ->groupBy('query')
+                ->orderByDesc('total_hits')
+                ->limit(12)
+                ->get();
+        } catch (\Throwable $e) {}
+
         return view('admin.dashboard.index', array_merge($data, [
-            'start_date'   => $start_date,
-            'end_date'     => $end_date,
-            'recentLeads'  => $recentLeads,
+            'start_date'         => $start_date,
+            'end_date'           => $end_date,
+            'recentLeads'        => $recentLeads,
+            'zeroResultSearches' => $zeroResultSearches,
         ]));
     }
 }

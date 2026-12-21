@@ -14,6 +14,14 @@
         <div class="sv-card-body">
             <h2 class="sv-card-title">{{ $service->name }}</h2>
 
+            @if(!empty($service->matched_alias))
+                <div style="margin-bottom:0.4rem;">
+                    <span style="display:inline-block;font-size:0.66rem;font-weight:600;color:#0369A1;background:#E0F2FE;padding:0.15rem 0.45rem;border-radius:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="Cocok untuk: {{ $service->matched_alias }}">
+                        Cocok untuk: {{ $service->matched_alias }}
+                    </span>
+                </div>
+            @endif
+
             <div class="sv-card-rating">
                 <span class="sv-card-stars" aria-label="Rating {{ number_format($service->rating ?: 4.8, 1) }}">
                     @for($st = 0; $st < 5; $st++)
@@ -37,10 +45,23 @@
         </div>
     </a>
 @empty
+    @php
+        $kw = trim($searchQuery ?? request('q', ''));
+        $waNum = preg_replace('/[^0-9]/', '', \App\Models\Setting::get('whatsapp_number', '6282134000565'));
+        $waMsg = $kw !== ''
+            ? "Halo Pancajaya Equipment, saya sedang mencari {$kw}, apakah tersedia?"
+            : "Halo Pancajaya Equipment, saya ingin konsultasi peralatan bengkel.";
+    @endphp
     <div class="sv-empty">
         <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
         </svg>
-        <p>Belum ada produk yang ditemukan untuk kata kunci atau kategori ini.</p>
+        <p style="margin:0 0 0.85rem;font-weight:600;color:#334155;">
+            {{ $kw !== '' ? 'Produk untuk "' . $kw . '" belum ditemukan di katalog.' : 'Belum ada produk yang ditemukan untuk kategori atau skenario ini.' }}
+        </p>
+        <a href="https://wa.me/{{ $waNum }}?text={{ urlencode($waMsg) }}" target="_blank" rel="noopener"
+           style="display:inline-flex;align-items:center;gap:0.45rem;background:#0084ff;color:#ffffff;font-size:0.82rem;font-weight:700;padding:0.62rem 1.2rem;border-radius:10px;text-decoration:none;box-shadow:0 4px 12px rgba(0,132,255,0.25);">
+            Tanya Sales via WhatsApp &rarr;
+        </a>
     </div>
 @endforelse

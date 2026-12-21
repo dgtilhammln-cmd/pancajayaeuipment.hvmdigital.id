@@ -402,6 +402,41 @@ function downloadReport(format) {
   </div>
 </div>
 
+{{-- ZERO-RESULT SEARCH LOGS (BAHASA BENGKEL WIDGET) --}}
+<div style="background:#FFFFFF;border-radius:20px;box-shadow:0 4px 15px rgba(0,0,0,0.03);overflow:hidden;margin-top:1.75rem;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:1.25rem 2rem;border-bottom:1px solid var(--border);gap:1rem;flex-wrap:wrap;">
+    <div>
+      <div style="font-size:1.05rem;font-weight:700;color:var(--text1);">Pencarian Tidak Ketemu (Zero-Result Logs)</div>
+      <div style="font-size:.78rem;color:var(--text3);margin-top:.2rem;">Istilah bahasa bengkel yang dicari pengunjung namun belum cocok — salin ke <code>search_aliases</code> produk terkait.</div>
+    </div>
+    <a href="{{ route('admin.services.index') }}" style="font-size:.8rem;font-weight:700;color:#0084FF;text-decoration:none;">Kelola Produk &rarr;</a>
+  </div>
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;">
+      <thead>
+        <tr>
+          <th style="padding:.85rem 2rem;text-align:left;font-size:.73rem;font-weight:700;color:var(--text3);background:var(--bg3);border-bottom:1px solid var(--border);">Kata Kunci Dicari</th>
+          <th style="padding:.85rem 2rem;text-align:center;font-size:.73rem;font-weight:700;color:var(--text3);background:var(--bg3);border-bottom:1px solid var(--border);">Frekuensi</th>
+          <th style="padding:.85rem 2rem;text-align:right;font-size:.73rem;font-weight:700;color:var(--text3);background:var(--bg3);border-bottom:1px solid var(--border);">Terakhir Dicari</th>
+        </tr>
+      </thead>
+      <tbody>
+        @forelse(($zeroResultSearches ?? collect()) as $zr)
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:.85rem 2rem;font-size:.85rem;font-weight:700;color:#1E293B;">
+              <code style="background:#FEF3C7;color:#92400E;padding:.2rem .55rem;border-radius:6px;">{{ $zr->query }}</code>
+            </td>
+            <td style="padding:.85rem 2rem;text-align:center;font-size:.85rem;font-weight:700;color:#0084FF;">{{ $zr->total_hits }}x</td>
+            <td style="padding:.85rem 2rem;text-align:right;font-size:.8rem;color:var(--text3);">{{ \Carbon\Carbon::parse($zr->last_seen)->diffForHumans() }}</td>
+          </tr>
+        @empty
+          <tr><td colspan="3" style="padding:2rem;text-align:center;color:var(--text3);font-size:.875rem;">Belum ada pencarian kosong (0 hasil) tercatat.</td></tr>
+        @endforelse
+      </tbody>
+    </table>
+  </div>
+</div>
+
 {{-- Quick Actions --}}
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2rem;">
   @foreach([
