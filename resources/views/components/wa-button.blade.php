@@ -6,6 +6,7 @@
     if (str_starts_with($cleanWa, '0')) {
         $cleanWa = '62' . substr($cleanWa, 1);
     }
+    $isHomeWa = request()->routeIs('home');
 @endphp
 <style>
     .wa-float {
@@ -17,6 +18,13 @@
         align-items: center;
         gap: 0.7rem;
         font-family: 'Montserrat', sans-serif;
+        transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s ease;
+    }
+    .wa-float.wa-float--home-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(18px);
     }
     .wa-float-pill {
         background: #FFFFFF;
@@ -97,7 +105,7 @@
     }
 </style>
 
-<div class="wa-float" aria-label="Chat WhatsApp">
+<div id="pjeWaFloat" class="wa-float {{ $isHomeWa ? 'wa-float--home-hidden' : '' }}" aria-label="Chat WhatsApp">
     <button
         type="button"
         onclick="typeof openOrderModal === 'function' ? openOrderModal('Floating Button') : window.open('https://wa.me/{{ $cleanWa }}', '_blank')"
@@ -115,3 +123,23 @@
         <span class="wa-float-online" aria-hidden="true"></span>
     </button>
 </div>
+
+@if($isHomeWa)
+<script>
+(function() {
+    var waEl = document.getElementById('pjeWaFloat');
+    if (!waEl) return;
+
+    function syncHomeWaFloat() {
+        var heroEl = document.querySelector('main section, .pje-hero-section, .hero-section');
+        var threshold = heroEl ? Math.max(260, heroEl.offsetHeight - 140) : 420;
+        var shouldShow = (window.scrollY || window.pageYOffset || 0) >= threshold;
+        waEl.classList.toggle('wa-float--home-hidden', !shouldShow);
+    }
+
+    window.addEventListener('scroll', syncHomeWaFloat, { passive: true });
+    document.addEventListener('DOMContentLoaded', syncHomeWaFloat);
+    syncHomeWaFloat();
+})();
+</script>
+@endif

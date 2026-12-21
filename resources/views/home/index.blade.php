@@ -4631,6 +4631,113 @@
                     box-shadow: none;
                     overflow: visible;
                 }
+                .pje-hq-hotspot {
+                    position: absolute;
+                    width: 96px;
+                    height: 44px;
+                    transform: translate(-50%, -62%);
+                    background: transparent;
+                    border: none;
+                    cursor: pointer;
+                    z-index: 6;
+                    padding: 0;
+                }
+                .pje-hq-card {
+                    position: absolute;
+                    z-index: 15;
+                    width: 272px;
+                    background: #FFFFFF;
+                    border: 1px solid #E2E8F0;
+                    border-radius: 16px;
+                    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.16);
+                    overflow: hidden;
+                    text-align: left;
+                    opacity: 0;
+                    visibility: hidden;
+                    pointer-events: none;
+                    transform: translate(-50%, calc(-100% - 14px)) scale(0.96);
+                    transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
+                }
+                .pje-hq-card.is-visible {
+                    opacity: 1;
+                    visibility: visible;
+                    pointer-events: auto;
+                    transform: translate(-50%, calc(-100% - 18px)) scale(1);
+                }
+                .pje-hq-card-img {
+                    width: 100%;
+                    height: 132px;
+                    object-fit: cover;
+                    display: block;
+                }
+                .pje-hq-card-body {
+                    padding: 0.85rem 0.95rem 0.95rem;
+                }
+                .pje-hq-card-title {
+                    margin: 0 0 0.35rem;
+                    font-size: 0.84rem;
+                    font-weight: 700;
+                    color: #0F172A;
+                    line-height: 1.3;
+                }
+                .pje-hq-card-addr {
+                    margin: 0 0 0.65rem;
+                    font-size: 0.72rem;
+                    color: #64748B;
+                    line-height: 1.48;
+                }
+                .pje-hq-maps-btn {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.35rem;
+                    padding: 0.34rem 0.72rem;
+                    border-radius: 8px;
+                    border: 1px solid #E2E8F0;
+                    background: #F8FAFC;
+                    color: #0F172A;
+                    font-size: 0.72rem;
+                    font-weight: 600;
+                    text-decoration: none;
+                    transition: all 0.2s ease;
+                }
+                .pje-hq-maps-btn:hover {
+                    border-color: #0084FF;
+                    background: #EFF6FF;
+                    color: #0084FF;
+                }
+                .pje-hq-close {
+                    display: none;
+                    position: absolute;
+                    top: 8px;
+                    right: 8px;
+                    width: 26px;
+                    height: 26px;
+                    border-radius: 50%;
+                    border: none;
+                    background: rgba(15, 23, 42, 0.68);
+                    color: #FFFFFF;
+                    align-items: center;
+                    justify-content: center;
+                    cursor: pointer;
+                }
+                @media (max-width: 640px) {
+                    .pje-hq-card {
+                        left: 50% !important;
+                        top: auto !important;
+                        bottom: 0.5rem;
+                        width: min(292px, calc(100% - 1.5rem));
+                        transform: translate(-50%, 8px) scale(0.96);
+                    }
+                    .pje-hq-card.is-visible {
+                        transform: translate(-50%, 0) scale(1);
+                    }
+                    .pje-hq-card-img {
+                        height: 118px;
+                    }
+                    .pje-hq-close {
+                        display: inline-flex;
+                    }
+                }
                 @media (max-width: 768px) {
                     .pje-cov-section {
                         padding: 3.75rem 0;
@@ -4664,8 +4771,33 @@
                 </div>
 
                 {{-- Transparent Interactive Dot-Matrix Coverage Map (Blue Dots, Cursor-Reactive) --}}
-                <div class="pje-cov-map-frame" data-aos="fade-up" style="margin-top: 1.5rem;">
+                <div class="pje-cov-map-frame" id="pjeCovMapFrame" data-aos="fade-up" style="margin-top: 1.5rem;">
                     <canvas id="mseIndonesiaMap" style="width: 100%; height: auto; display: block; max-width: 100%; background: transparent; cursor: crosshair;"></canvas>
+
+                    <button type="button" id="pjeHqHotspot" class="pje-hq-hotspot" aria-label="Lihat Kantor Panca Jaya Equipment Surabaya"></button>
+
+                    <div id="pjeHqCard" class="pje-hq-card" role="dialog" aria-label="Kantor Panca Jaya Equipment">
+                        <button type="button" id="pjeHqCloseBtn" class="pje-hq-close" aria-label="Tutup">
+                            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                                <path d="M18 6L6 18M6 6l12 12"/>
+                            </svg>
+                        </button>
+                        <img src="{{ asset('images/pje-office-hq.jpg') }}" alt="Kantor Panca Jaya Equipment Surabaya" class="pje-hq-card-img" loading="lazy">
+                        <div class="pje-hq-card-body">
+                            <h4 class="pje-hq-card-title">Kantor Panca Jaya Equipment</h4>
+                            <p class="pje-hq-card-addr">
+                                {{ $settings['address'] ?? 'Jl. Ambengan 1P-Q, Kompleks Pertokoan Ambengan Indah, Kel. Ketabang, Kec. Genteng, Surabaya 60272, Jawa Timur' }}
+                            </p>
+                            <a href="https://maps.google.com/maps?ll=-7.255963,112.749588&z=17&t=m&hl=id&gl=US&mapclient=embed&q=7%C2%B015%2721.5%22S%20112%C2%B044%2758.5%22E%20-7.255963%2C%20112.749588@-7.255962599999999,112.7495876"
+                               target="_blank" rel="noopener noreferrer" class="pje-hq-maps-btn">
+                                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <circle cx="12" cy="11" r="3" />
+                                </svg>
+                                Buka via Maps &rarr;
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -4927,6 +5059,57 @@
                 pointer.active = false;
                 scheduleDraw();
             });
+
+            // Surabaya HQ Hover / Tap Popover Card
+            (function initHqPopover() {
+                var hqCity = cities.find(function(c) { return c.hq; });
+                var hotspot = document.getElementById('pjeHqHotspot');
+                var card = document.getElementById('pjeHqCard');
+                var closeBtn = document.getElementById('pjeHqCloseBtn');
+                var frame = document.getElementById('pjeCovMapFrame');
+                if (!hqCity || !hotspot || !card || !frame) return;
+
+                var leftPct = (hqCity.cx / W) * 100;
+                var topPct = (hqCity.cy / H) * 100;
+                hotspot.style.left = leftPct + '%';
+                hotspot.style.top = topPct + '%';
+                card.style.left = leftPct + '%';
+                card.style.top = topPct + '%';
+
+                var hideTimer = null;
+                function showCard() {
+                    clearTimeout(hideTimer);
+                    card.classList.add('is-visible');
+                }
+                function scheduleHide() {
+                    clearTimeout(hideTimer);
+                    hideTimer = setTimeout(function() {
+                        card.classList.remove('is-visible');
+                    }, 180);
+                }
+
+                hotspot.addEventListener('mouseenter', showCard);
+                hotspot.addEventListener('mouseleave', scheduleHide);
+                card.addEventListener('mouseenter', showCard);
+                card.addEventListener('mouseleave', scheduleHide);
+
+                hotspot.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    if (card.classList.contains('is-visible')) card.classList.remove('is-visible');
+                    else showCard();
+                });
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        card.classList.remove('is-visible');
+                    });
+                }
+                document.addEventListener('click', function(e) {
+                    if (!frame.contains(e.target)) {
+                        card.classList.remove('is-visible');
+                    }
+                });
+            })();
 
             fetch('{{ asset("data/seaGeo.json") }}')
                 .then(function(r) {

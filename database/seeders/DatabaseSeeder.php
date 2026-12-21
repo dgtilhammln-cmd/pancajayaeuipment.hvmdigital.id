@@ -223,6 +223,9 @@ class DatabaseSeeder extends Seeder
         // ── Clients ──────────────────────────────────────────────────
         $this->call(ClientSeeder::class);
 
+        // ── MCP Server Settings & Tokens ─────────────────────────────
+        $this->call(McpSeeder::class);
+
         // ── Testimonials ─────────────────────────────────────────────
         Testimonial::truncate();
         Testimonial::insert([
