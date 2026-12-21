@@ -678,11 +678,13 @@ TXT;
                     <div class="pj-field">
                         <label class="pj-label" for="google_analytics_id">Google Analytics (GA4 ID)</label>
                         <input class="pj-input" id="google_analytics_id" type="text" name="google_analytics_id" value="{{ $g('google_analytics_id') }}" placeholder="G-XXXXXXXXXX">
+                        <span class="pj-hint">Kosongkan jika GA4 sudah dipasang di dalam container GTM (mencegah double-tracking).</span>
                     </div>
 
                     <div class="pj-field">
                         <label class="pj-label" for="google_tag_manager_id">Google Tag Manager ID</label>
                         <input class="pj-input" id="google_tag_manager_id" type="text" name="google_tag_manager_id" value="{{ $g('google_tag_manager_id') }}" placeholder="GTM-XXXXXXX">
+                        <span class="pj-hint">Format: <code>GTM-XXXXXXX</code>. Otomatis terpasang di &lt;head&gt; &amp; &lt;body&gt;.</span>
                     </div>
 
                     <div class="pj-field">

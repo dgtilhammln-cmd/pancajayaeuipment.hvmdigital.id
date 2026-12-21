@@ -4,10 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    {{-- Google Search Console Verification (set via Admin > Pengaturan) --}}
-    @if(!empty($googleVerif))
-        {!! $googleVerif !!}
-    @endif
 
     @php
         // Single cached DB call for ALL settings — prevents N+1 queries per page load
@@ -27,7 +23,8 @@
         $preloaderStyle  = $layoutSettings['preloader_style'] ?? 'option_2';
         $scrollbarThumb  = $layoutSettings['scrollbar_thumb_color'] ?? '#00875A';
         $scrollbarTrack  = $layoutSettings['scrollbar_track_color'] ?? '#F1F5F9';
-        $googleVerif     = $layoutSettings['google_verification'] ?? '';
+        $rawLayoutGtm    = trim((string) ($layoutSettings['google_tag_manager_id'] ?? ''));
+        $layoutGtmId     = preg_match('/^GTM-[A-Z0-9]+$/i', $rawLayoutGtm) ? strtoupper($rawLayoutGtm) : '';
     @endphp
 
     {{-- SEO Component --}}
@@ -160,6 +157,9 @@
     {!! $headScripts !!}
 </head>
 <body>
+    @if(!empty($layoutGtmId))
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ urlencode($layoutGtmId) }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    @endif
     {{-- Preloader: Clean Logo Only --}}
     <div id="cv-preloader">
         <div class="cv-preloader-op1">

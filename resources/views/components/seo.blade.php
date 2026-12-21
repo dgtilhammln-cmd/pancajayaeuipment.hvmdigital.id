@@ -264,9 +264,12 @@
 <link rel="canonical" href="{{ $canonical }}">
 
 @php
-    $gscVal = trim((string) \App\Models\Setting::get('google_search_console', ''));
-    $ga4Id  = trim((string) \App\Models\Setting::get('google_analytics_id', ''));
-    $gtmId  = trim((string) \App\Models\Setting::get('google_tag_manager_id', ''));
+    $gscVal    = trim((string) \App\Models\Setting::get('google_search_console', ''));
+    $rawGa4Id  = trim((string) \App\Models\Setting::get('google_analytics_id', ''));
+    $rawGtmId  = trim((string) \App\Models\Setting::get('google_tag_manager_id', ''));
+    $ga4Id     = preg_match('/^G-[A-Z0-9-]+$/i', $rawGa4Id) ? strtoupper($rawGa4Id) : '';
+    $gtmId     = preg_match('/^GTM-[A-Z0-9]+$/i', $rawGtmId) ? strtoupper($rawGtmId) : '';
+    $customHead = (string) \App\Models\Setting::get('head_scripts', '');
 @endphp
 @if($gscVal !== '')
     @if(str_contains($gscVal, '<meta'))
@@ -283,7 +286,7 @@
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','{{ e($gtmId) }}');</script>
 @endif
-@if($ga4Id !== '')
+@if($ga4Id !== '' && !str_contains(strtoupper($customHead), $ga4Id))
     {{-- Google Analytics 4 (GA4) --}}
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ urlencode($ga4Id) }}"></script>
     <script>
