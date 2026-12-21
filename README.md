@@ -1,466 +1,120 @@
-# ⚡ HVM Digital — Modular B2B Business Web Platform
+# Panca Jaya Equipment — Web Platform & CMS
 
-**Arsitektur:** White-Label · Database-Driven · Headless-Ready · Full CMS  
-**Framework:** Laravel 13.x (PHP 8.3+)  
-**Pola Desain:** Modular CMS — seluruh konten, warna, teks, SEO, dan tampilan dikontrol penuh via database tanpa hardcode
+Platform web resmi **Panca Jaya Equipment** (Distributor Peralatan Bengkel Otomotif sejak 2004, Surabaya) berbasis **Laravel 13.x (PHP 8.3+)**, MySQL, dan Blade.
 
 ---
 
-## 🧠 Konsep Arsitektur: Modular Web CMS
-
-Platform ini dirancang dengan filosofi **"zero-hardcode"** — tidak ada teks, warna, URL, atau konfigurasi yang dikunci di source code. Setiap aspek website dikontrol melalui **sistem Settings berbasis database** yang di-cache secara otomatis.
-
-### Prinsip Utama:
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                    DATABASE (settings table)                     │
-│                    key=value, group, type                        │
-└──────────────┬──────────────────────────────┬───────────────────┘
-               │ Setting::getAllAsArray()       │ Setting::get(key)
-               ▼                               ▼
-    ┌─────────────────┐               ┌──────────────────┐
-    │  Controllers    │               │  Blade Views     │
-    │  (lokal cache)  │               │  ($settings[key])│
-    └────────┬────────┘               └────────┬─────────┘
-             │                                 │
-             ▼                                 ▼
-    ┌──────────────────────────────────────────────────────┐
-    │                  RENDERED HTML                       │
-    │   Konten dinamis · SEO dinamis · Warna dinamis      │
-    └──────────────────────────────────────────────────────┘
-```
-
-**Akibatnya:** Satu codebase yang sama bisa di-deploy untuk klien yang berbeda hanya dengan menjalankan `DatabaseSeeder` yang berbeda — tidak perlu modifikasi source code apapun.
-
----
-
-## 🛠 Tech Stack
+## 1. Tech Stack
 
 | Komponen | Detail |
 |---|---|
-| **Framework** | Laravel 13.x (PHP 8.3+) |
-| **Database** | MySQL (production) / SQLite (development) |
-| **Template Engine** | Blade — semua konten dinamis dari DB |
-| **Image Processing** | Intervention Image 4.0 — auto-convert semua upload ke **WebP** |
-| **Caching** | Laravel File Cache — settings di-cache 7200s per key |
-| **PDF Export** | barryvdh/laravel-dompdf 3.0 |
-| **Excel Export** | maatwebsite/excel 3.1 |
-| **Sitemap** | spatie/laravel-sitemap 8.0 — auto-generate XML sitemap |
-| **CSS** | Vanilla CSS + Design Tokens berbasis CSS Custom Properties |
-| **Hosting** | Hostinger Shared (web root: `public_html/`) |
-| **Deploy** | PowerShell → SSH → Git pull → Artisan seed + optimize |
+| **Framework** | Laravel 13.x (`laravel/framework ^13.7`), PHP `^8.3` |
+| **Database** | MySQL (production) |
+| **Frontend** | Blade + Vanilla CSS/JS, font `Montserrat`, WebP assets |
+| **Image Processing** | `intervention/image 4.0` + PHP GD (auto WebP conversion) |
+| **Export & Sitemap** | `barryvdh/laravel-dompdf`, `maatwebsite/excel`, `spatie/laravel-sitemap` |
+| **Server / Hosting** | Apache / LiteSpeed (`.htaccess` di `public/`) |
 
 ---
 
-## ⚙️ Sistem Settings — Otak Platform
+## 2. Arsitektur & Fitur Utama
 
-### Model `Setting` (key-value store dengan cache)
+### A. Katalog Produk & URL Compatibility
+- **Katalog Utama:** `/product` dan `/products` (menampilkan seluruh produk aktif dengan filter kategori, 7 Skenario Usaha, dan Smart Search).
+- **Detail Produk:** `/product/{slug}` — foto produk `1:1` (aset HD studio di `public/images/catalog-hd/{slug}.png` sebagai slide utama + gambar asli di `storage/services/pje/` sebagai slide berikutnya untuk menjaga indeks SEO lama), spesifikasi teknis, FAQ tersinkron dengan JSON-LD `Product` schema, serta produk sejenis & artikel terkait.
+- **Kategori:** `/products/{slug}` (mendukung URL kategori lama agar peringkat SEO tetap utuh).
 
-```php
-// Read (dengan L2 cache 2 jam)
-Setting::get('company_name')             // → "Nama Klien"
-Setting::get('page_about_hero_title')    // → "Judul Halaman About"
+### B. Smart Search "Bahasa Bengkel" & 7 Skenario Usaha
+- **Service:** `App\Services\ProductSmartSearchService`
+- Mencocokkan istilah lapangan bengkel (*"alat kuras oli matic"*, *"mesin tes bospom"*, *"lift 2 tiang"*) terhadap `name`, `slug`, `search_aliases`, dan `business_scenarios`.
+- Pencarian dengan 0 hasil dicatat ke tabel `search_logs` untuk evaluasi admin dan menampilkan CTA WhatsApp otomatis.
+- **Artisan Command:**
+  ```bash
+  php artisan products:seed-workshop-aliases
+  ```
 
-// Bulk read (1 query, cached ke array flat)
-Setting::getAllAsArray()   // → ['key' => 'value', ...]
+### C. Konsultan Kebutuhan Bengkel (`/konsultan-bengkel`)
+- **Controller:** `App\Http\Controllers\WorkshopConsultantController`
+- **View:** `resources/views/consultant/index.blade.php` (gaya iOS segmented control, mendukung input `Custom` untuk tinggi plafon, daya listrik, jumlah bay, dan kata kunci alat).
+- Merekomendasikan produk katalog sesuai jenis usaha, tinggi plafon (aturan clearance *Clear Base* vs *Base Frame / Scissor Lift*), daya listrik, dan skala bay + catatan teknis singkat dan tombol konsultasi WA.
 
-// Write (auto-invalidate cache)
-Setting::set('key', $value, 'text', 'group')
-```
+### D. Artikel & SEO / AEO / GEO
+- **Halaman:** `/articles` dan `/articles/{slug}`
+- **Model & Controller:** `App\Models\Article`, `App\Http\Controllers\Admin\AdminArticleController`
+- Mendukung kolom terpisah `excerpt` (deskripsi singkat) dan `key_summary` (kotak **Ringkasan Utama**), TOC otomatis, FAQ schema, hotlink image cleaner ke WebP lokal, serta JSON-LD terpusat di `resources/views/components/seo.blade.php`.
+- **Integrasi Google:** `Google Search Console`, `GA4`, dan `Google Tag Manager` (`<head>` script + `<body>` `<noscript>`) dikelola di `/admin/settings` tab **SEO & Head Scripts**.
+- **Endpoint Teknis:** `/sitemap.xml`, `/robots.txt`, `/llms.txt`.
 
-### Kategori Setting yang Tersedia
+### E. WhatsApp Auto-Rotation, Leads Tracker & Analytics
+- **Auto-Rotasi Marketing:** Pengaturan nomor WA di `/admin/wa-settings` merotasi lead antar tim marketing secara bergilir dan mencatat tujuan marketing ke `/admin/leads`.
+- **Analytics & Peta:** `/admin/analytics` mencatat pageview, klik WA/telepon/email, sumber AI (`ai_visit`), serta lokasi kota.
 
-| Group | Key Contoh | Keterangan |
-|---|---|---|
-| `general` | `company_name`, `company_phone` | Identitas bisnis |
-| `hero` | `hero_headline`, `hero_subheadline`, `hero_cta_primary` | Teks hero homepage |
-| `section` | `value_section_label`, `aplikasi_section_title` | Judul tiap section homepage |
-| `about` | `about_heading`, `about_text`, `visi`, `misi` | Konten halaman about |
-| `stats` | `stat_years`, `stat_clients`, `stat_products` | Statistik bisnis |
-| `contact` | `phone`, `wa1`, `email`, `address` | Informasi kontak |
-| `footer` | `footer_desc`, `copyright` | Teks footer |
-| `seo` | `meta_title_home`, `meta_desc_home` | SEO meta global |
-| `page_hero` | `page_about_hero_label`, `page_product_hero_title` | Hero per halaman inner |
-| `page_management` | `header_accent_color`, `gallery_badge_color` | Warna & gaya per section |
-| `image` | `logo`, `about_image`, `og_image_default` | Aset gambar global |
+### F. Integrasi MCP (Claude & Gemini) + OAuth 2.0 PKCE
+- **Endpoint MCP:** `POST /mcp` (JSON-RPC 2.0) dan `GET /mcp`
+- **OAuth 2.0 + PKCE (RFC 9728 / 8414 / 7591):**
+  - `GET /.well-known/oauth-protected-resource`
+  - `GET /.well-known/oauth-authorization-server`
+  - `POST /oauth/register`
+  - `GET/POST /oauth/authorize` (`App\Http\Controllers\McpOAuthController` + `resources/views/mcp/oauth-authorize.blade.php`)
+  - `POST /oauth/token`
+- **Panel Superadmin:** `/admin/mcp` (kill-switch endpoint, IP allowlist, durasi sesi hingga 1 tahun/bulanan, manajemen Bearer token, audit log, dan tombol salin konfigurasi JSON 1-klik).
+
+### G. Admin Panel (`/admin`)
+- **Pengaturan Situs (`/admin/settings`):** 3 tab terpusat (`Umum`, `SEO & Head Scripts`, `Kontak & Sosmed`) dengan sinkronisasi single-source-of-truth untuk email & alamat di `AdminSettingsController`.
+- **Loading Screen:** Menggunakan aset `public/images/pancajaya_loading.webp` pada `resources/views/layouts/app.blade.php`.
 
 ---
 
-## 🌐 Dynamic SEO Architecture
+## 3. Keamanan & Optimasi Bandwidth / Server
 
-Semua metadata SEO **100% dinamis** — tidak ada yang hardcode di HTML.
+### Keamanan Berlapis
+1. **Admin Auth (`AdminAuth` & `AdminAuthController`):**
+   - Rate limit login (`5` percobaan gagal / menit per email + IP).
+   - `session()->regenerate()` saat login dan `invalidate() + regenerateToken()` saat logout.
+2. **Anti-Scraping & Probe Blocking (`App\Http\Middleware\AntiScrapingMiddleware`):**
+   - Didaftarkan sebagai global middleware paling awal di `bootstrap/app.php`.
+   - Langsung menolak (`403`) jalur scanner umum (`/wp-login.php`, `/.env`, `/.git`, `xmlrpc.php`, `phpmyadmin`, file `.sql`/`.bak`) tanpa menyentuh Blade atau database.
+   - Memblokir UA scraper (`python-requests`, `scrapy`, `curl/`, `wget/`, `playwright`, `puppeteer`, `selenium`, dll.) dan menerapkan rate limit 90 req/menit per IP pada halaman publik, sambil tetap mengizinkan crawler resmi (`Googlebot`, `Bingbot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`, `WhatsApp`).
+3. **Obfuskasi Kontak JS (`OptimizeResponseMiddleware::protectContacts`):**
+   - Link `mailto:`, `tel:`, `wa.me/` serta teks email/nomor telepon di `<body>` halaman publik diacak per-request dengan XOR + Base64 dan didekode otomatis di browser (`__pjHydrateContacts`), menjaga JSON-LD `<head>` tetap utuh.
+4. **Rate Limiting Endpoint Publik:** `POST /track/{type}` dibatasi 60 req/menit per IP di `TrackingController`.
+5. **Proteksi `.htaccess` (`public/.htaccess`):** Menolak akses HTTP ke dotfiles (`.env`, `.git`, `.htaccess`) dan file manifest (`composer.json`, `artisan`, `package.json`), serta memasang header `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, dan `X-Permitted-Cross-Domain-Policies`.
+6. **SSRF Guard:** `HandlesImageUpload::downloadOrDecodeImageToWebP()` memblokir rentang IP privat/loopback (`FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE`) dengan batas ukuran 8 MB.
 
-### Komponen SEO Terpusat (`components/seo.blade.php`)
+### Optimasi Bandwidth & Beban Server
+- **HTTP Caching & `304 Not Modified`:** `OptimizeResponseMiddleware` memakai `Vary: Accept-Encoding` (tidak terpecah oleh `User-Agent`), `Cache-Control: public, max-age=1800, s-maxage=3600`, dan mengembalikan `304 Not Modified` jika `If-None-Match` cocok dengan `ETag`.
+- **Kompresi & WebP:** `public/.htaccess` mengaktifkan GZIP/Brotli, cache 1 tahun untuk aset statis (`immutable`), dan auto-serve `.webp` jika tersedia.
 
-```html
-<!-- Meta Tags Dinamis -->
-<title>{{ $seo['title'] }}</title>
-<meta name="description" content="{{ $seo['description'] }}">
-<meta name="keywords" content="{{ $seo['keywords'] }}">
+---
 
-<!-- Open Graph (Facebook / WhatsApp Preview) -->
-<meta property="og:title" content="{{ $seo['title'] }}">
-<meta property="og:image" content="{{ $seo['og_image'] }}">
+## 4. Artisan Commands Penting
 
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image">
-
-<!-- Canonical URL (selalu HTTPS production) -->
-<link rel="canonical" href="{{ $seo['canonical'] }}">
-
-<!-- Geo Meta (Local SEO) -->
-<meta name="geo.region" content="ID">
-<meta name="geo.placename" content="{{ Setting::get('address') }}">
-```
-
-### JSON-LD Schema Markup (Dinamis per Halaman)
-
-| Halaman | Schema Type |
+| Command | Fungsi |
 |---|---|
-| Homepage | `LocalBusiness`, `WebSite` |
-| Produk List | `ItemList` |
-| Produk Detail | `Product`, `FAQPage`, `BreadcrumbList` |
-| Artikel Detail | `Article`, `FAQPage`, `BreadcrumbList` |
-| Kontak | `FAQPage` |
-| Galeri | `ImageObject` |
-
-Semua nilai dalam schema (nama bisnis, URL, alamat, rating, dsb) diambil dari database — tidak ada nilai statis di source code.
-
----
-
-## 📄 Page Management — Customizable Per Halaman
-
-Admin dapat mengkustomisasi **hero section setiap halaman inner** melalui `/admin/page-management` tanpa menyentuh kode.
-
-### Halaman yang Fully Configurable via Admin:
-
-| Halaman | Setting Keys | Akses Admin |
-|---|---|---|
-| **Homepage** | Hero slides, section labels, button colors, warna aksen | Tab Homepage |
-| **Header** | Warna utama, warna hover, menu navigasi | Tab Header |
-| **About** | `page_about_hero_label`, `page_about_hero_title`, `page_about_hero_desc` | Tab About |
-| **Produk** | `page_product_hero_label`, `page_product_hero_title`, `page_product_hero_desc` | Tab Produk |
-| **Artikel** | `page_article_hero_label`, `page_article_hero_title`, `page_article_hero_desc` | Tab Artikel |
-| **Kontak** | `page_contact_hero_label`, `page_contact_hero_title`, `page_contact_hero_desc` | Tab Kontak |
-| **Gallery** | Warna hover overlay, warna badge aktif, shadow color | Sub-tab Galeri |
-| **Client Section** | Logo auto-WebP, auto alt text (`[klien] customer [bisnis]`) | Sub-tab Client |
-| **Hero Slides** | Judul, subtitle, gambar (auto-WebP, 3448×914px) | Sub-tab Hero |
+| `php artisan migrate --force` | Menjalankan migrasi database (termasuk kolom `key_summary` artikel & tabel MCP) |
+| `php artisan db:seed` | Menjalankan seeder awal |
+| `php artisan products:seed-workshop-aliases` | Mengisi `search_aliases` & `business_scenarios` produk |
+| `php artisan sitemap:generate` | Generate ulang `sitemap.xml` |
+| `php artisan images:optimize` | Optimasi gambar existing ke WebP |
+| `php artisan view:clear && php artisan view:cache` | Kompilasi cache seluruh Blade template (mencegah race condition runtime) |
+| `php artisan optimize:clear` | Menghapus seluruh cache config, route, view, dan aplikasi |
 
 ---
 
-## 🖼 Image Pipeline — Auto WebP Conversion
-
-**Setiap gambar yang di-upload otomatis diproses:**
-
-```
-Upload (any format)
-    │
-    ▼
-Intervention Image 4.0
-    ├─ Resize (sesuai target: banner, logo, thumbnail)
-    ├─ Convert → WebP
-    └─ Kualitas 80-85% (lossy, optimal size)
-    │
-    ▼
-storage/app/public/{category}/{uuid}.webp
-    │
-    ▼
-public_html/storage → symlink
-    │
-    ▼
-https://domain.com/storage/{category}/{uuid}.webp
-```
-
-**Target size per kategori:**
-| Kategori | Max Width | Kualitas | Rasio |
-|---|---|---|---|
-| Hero Slide | 3448px | 85% | Ultra-wide |
-| Logo Klien | 500px | 85% | Flexible |
-| Gambar Produk | 1920px | 85% | Auto |
-| Galeri | 1920px | 85% | Auto |
-| Artikel | 1200px | 80% | Auto |
-| Pages / Settings | 1920px | 85% | Auto |
-
----
-
-## 🔄 Auto-Hide Logic — Smart Section Visibility
-
-Section di homepage **otomatis sembunyi** jika tidak ada konten — tidak perlu toggle manual:
-
-```php
-// homepage (home/index.blade.php)
-@if($galleryProjects->count())      // Gallery section hanya tampil jika ada foto
-@if($clients->count())              // Client marquee hanya tampil jika ada logo klien
-@if($testimonials->count())         // Testimoni hanya tampil jika ada data
-
-// Berlaku juga di:
-// - components/testimonials.blade.php
-// - Semua conditional section homepage
-```
-
----
-
-## 📊 Internal Analytics (Privacy-First)
-
-Tracking kunjungan tanpa Google Analytics — data tersimpan lokal di database:
-
-```
-Request masuk → Middleware track.pageview
-    │
-    ├─ URL, Referrer, User Agent
-    ├─ Device Type (Mobile/Tablet/Desktop)
-    ├─ IP → Geo lookup via ip-api.com (cached 24 jam)
-    └─ Simpan ke tabel analytics_events
-```
-
-**Export:** Excel & PDF dari admin dashboard.
-
----
-
-## 🔒 Admin Panel — Modul Lengkap
-
-URL: `/admin` — Protected via session middleware `admin.auth`
-
-| Modul | URL | Fungsi |
-|---|---|---|
-| Dashboard | `/admin` | Statistik, grafik, leads terbaru |
-| Analytics | `/admin/analytics` | Kunjungan, device, referrer, realtime, export |
-| Leads | `/admin/leads` | Inquiry dari form kontak & order |
-| Produk | `/admin/services` | CRUD produk, gambar, FAQ, meta SEO |
-| Galeri | `/admin/gallery` | CRUD foto, auto-WebP, auto alt text |
-| Artikel | `/admin/articles` | CRUD blog, rich content, meta SEO |
-| Klien | `/admin/clients` | Logo mitra, auto-WebP, auto alt text |
-| Testimoni | `/admin/testimonials` | CRUD review pelanggan |
-| WhatsApp | `/admin/wa-settings` | Multi-nomor WA, template pesan |
-| Settings | `/admin/settings` | Identitas, kontak, sosmed, SEO global |
-| **Page Management** | `/admin/page-management` | Kustomisasi semua halaman (6 tab utama) |
-
----
-
-## ⚡ Performance Architecture
-
-```
-┌─────────────────────────────────────────────────┐
-│  LAYER 1: HTTP Cache (.htaccess)                │
-│  Gambar: 1 tahun · CSS/JS: 1 bulan              │
-└────────────────────────┬────────────────────────┘
-                         │
-┌────────────────────────▼────────────────────────┐
-│  LAYER 2: Laravel Cache (File Driver)           │
-│  Settings: 7200s · IP Geo: 86400s               │
-└────────────────────────┬────────────────────────┘
-                         │
-┌────────────────────────▼────────────────────────┐
-│  LAYER 3: Blade View Cache                      │
-│  php artisan view:cache                         │
-└────────────────────────┬────────────────────────┘
-                         │
-┌────────────────────────▼────────────────────────┐
-│  LAYER 4: Frontend Optimizations                │
-│  · CSS Inline (no render-blocking)              │
-│  · Font non-blocking (media="print" swap)       │
-│  · JS deferred / async                          │
-│  · LCP Preload pada gambar hero                 │
-│  · loading="lazy" semua gambar non-hero         │
-│  · WebP format (50-70% lebih kecil dari JPG)    │
-└─────────────────────────────────────────────────┘
-```
-
----
-
-## 📁 Struktur Direktori
-
-```
-├── app/
-│   ├── Http/
-│   │   ├── Controllers/
-│   │   │   ├── HomeController.php          # Homepage
-│   │   │   ├── ServiceController.php       # Produk list & detail
-│   │   │   ├── ArticleController.php       # Blog list & detail
-│   │   │   ├── AboutController.php         # About page
-│   │   │   ├── ContactController.php       # Contact + form handler
-│   │   │   ├── GalleryController.php       # Gallery page
-│   │   │   └── Admin/
-│   │   │       ├── AdminPageManagementController.php
-│   │   │       ├── AdminHeroSlideController.php
-│   │   │       ├── AdminClientController.php
-│   │   │       ├── AdminGalleryController.php
-│   │   │       └── ... (14 controller admin)
-│   │   ├── Middleware/
-│   │   │   ├── AdminAuthMiddleware.php
-│   │   │   └── TrackPageview.php           # Internal analytics
-│   │   └── Traits/
-│   │       └── HandlesImageUpload.php      # WebP conversion pipeline
-│   ├── Models/
-│   │   ├── Setting.php                     # Key-value store + cache
-│   │   ├── Service.php                     # Produk
-│   │   ├── GalleryProject.php              # Foto galeri + auto alt
-│   │   ├── Article.php                     # Blog
-│   │   ├── Client.php                      # Logo klien + auto alt
-│   │   ├── Testimonial.php
-│   │   ├── HeroSlide.php
-│   │   ├── WaSetting.php
-│   │   ├── Lead.php
-│   │   └── AnalyticsEvent.php
-│   └── Providers/
-│       └── AppServiceProvider.php          # View::share global vars
-├── database/
-│   ├── migrations/                         # 20+ migration
-│   └── seeders/
-│       ├── DatabaseSeeder.php              # Master seeder (settings + content)
-│       ├── HeroSlideSeeder.php
-│       ├── CategorySeeder.php
-│       └── SeoSeeder.php
-├── resources/views/
-│   ├── layouts/
-│   │   ├── app.blade.php                  # Layout public
-│   │   └── admin.blade.php                # Layout admin
-│   ├── components/
-│   │   ├── seo.blade.php                  # Semua meta, OG, schema JSON-LD
-│   │   ├── navbar.blade.php
-│   │   ├── footer.blade.php
-│   │   ├── keunggulan.blade.php           # Section keunggulan (modular)
-│   │   ├── testimonials.blade.php         # Auto-hide jika kosong
-│   │   ├── order-modal.blade.php          # Modal WA multi-number
-│   │   └── wa-button.blade.php
-│   ├── home/ · services/ · gallery/
-│   ├── articles/ · about/ · contact/
-│   └── admin/
-│       └── page_management/
-│           └── index.blade.php            # 6 main tabs + subtabs
-├── routes/web.php                         # Semua route public + admin
-├── public_html/                           # Web root Hostinger
-│   ├── .htaccess                          # Cache headers + FollowSymLinks
-│   ├── index.php
-│   └── storage → symlink
-└── deploy.ps1                             # Deploy script (PowerShell → SSH)
-```
-
----
-
-## 🗃 Database Schema
-
-| Tabel | Keterangan |
-|---|---|
-| `settings` | **Key-value store** — seluruh konfigurasi site dinamis |
-| `services` | Produk/layanan (CRUD admin) |
-| `service_categories` | Kategori produk |
-| `gallery_projects` | Foto galeri + auto alt text |
-| `articles` | Blog/artikel + meta SEO |
-| `clients` | Logo klien, auto alt = "[klien] customer [bisnis]" |
-| `testimonials` | Testimoni pelanggan |
-| `hero_slides` | Slide banner homepage |
-| `wa_settings` | Multi-nomor WhatsApp + template pesan |
-| `leads` | Inquiry dari form (kontak, order) + UTM tracking |
-| `analytics_events` | Kunjungan halaman (privasi-first, no GA) |
-| `users` | Admin panel login |
-| `cache` | Laravel cache storage |
-| `jobs` | Queue jobs |
-
----
-
-## 🚀 Setup & Deployment
-
-### Local Development
+## 5. Checklist Deploy ke Server Production
 
 ```bash
-git clone <repo-url>
-cd <project>
-
-composer install
-
-cp .env.example .env
-# Edit DB_* dan APP_URL
-
-php artisan key:generate
-php artisan migrate
-php artisan db:seed        # Seed settings + konten default
+git pull origin main
+composer install --no-dev --optimize-autoloader
+php artisan migrate --force
 php artisan storage:link
-
-php artisan serve
+php artisan view:clear
+php artisan view:cache
+php artisan config:cache
+php artisan route:cache
 ```
 
-### Deploy ke Production (PowerShell)
-
-```powershell
-./deploy   # atau: powershell -ExecutionPolicy Bypass -File .\deploy.ps1
-```
-
-Script otomatis:
-1. `git add . && git commit && git push origin main`
-2. SSH ke server → `git pull`
-3. `php artisan migrate --force`
-4. `php artisan db:seed --class=DatabaseSeeder --force`
-5. Sync `public_html/`, storage symlink, permissions
-6. `php artisan optimize` + `view:cache` + `event:cache`
-
-### Environment Variables Kritis
-
-```env
-APP_NAME="Nama Klien"
-APP_ENV=production
-APP_DEBUG=false
-APP_URL=https://domain-klien.com
-
-DB_CONNECTION=mysql
-DB_DATABASE=...
-DB_USERNAME=...
-DB_PASSWORD=...
-
-FILESYSTEM_DISK=public
-CACHE_STORE=file
-SESSION_DRIVER=file
-```
-
----
-
-## 🔧 White-Label Deployment Checklist
-
-Untuk deploy ke klien baru dengan codebase yang sama:
-
-- [ ] Buat `.env` baru dengan kredensial DB klien
-- [ ] Update `DatabaseSeeder.php` — ubah `company_name`, konten default, artikel, klien seed
-- [ ] Jalankan `php artisan db:seed`
-- [ ] Upload logo & gambar via admin panel (`/admin/settings`)
-- [ ] Kustomisasi warna via `/admin/page-management` → Tab Header
-- [ ] Update teks semua halaman via `/admin/page-management` → Tab About/Produk/Artikel/Kontak
-- [ ] Update hero slides via `/admin/page-management` → Sub-tab Hero Section
-- [ ] Upload logo klien via `/admin/clients`
-- [ ] Tambah nomor WA via `/admin/wa-settings`
-- [ ] Verifikasi SEO: meta title, description, schema JSON-LD via `/admin/settings`
-
----
-
-## 📦 Composer Packages
-
-| Package | Versi | Fungsi |
-|---|---|---|
-| `laravel/framework` | ^13.7 | Core framework |
-| `intervention/image` | 4.0 | Auto-resize & convert → WebP |
-| `barryvdh/laravel-dompdf` | ^3.0 | PDF export (leads, analytics) |
-| `maatwebsite/excel` | ^3.1 | Excel export (leads, analytics) |
-| `spatie/laravel-sitemap` | 8.0 | Auto XML sitemap |
-
----
-
-## 🔗 Route Map
-
-| Halaman | URL | Controller |
-|---|---|---|
-| Beranda | `/` | `HomeController@index` |
-| Produk | `/products` | `ServiceController@index` |
-| Detail Produk | `/products/{slug}` | `ServiceController@show` |
-| Galeri | `/gallery` | `GalleryController@index` |
-| Artikel | `/articles` | `ArticleController@index` |
-| Detail Artikel | `/articles/{slug}` | `ArticleController@show` |
-| About | `/about` | `AboutController@index` |
-| Kontak | `/contact` | `ContactController@index` |
-| Sitemap XML | `/sitemap.xml` | Auto (spatie) |
-| Sitemap HTML | `/sitemap` | `SitemapController` |
-| **Admin** | `/admin/*` | Admin controllers |
-| Page Management | `/admin/page-management` | `AdminPageManagementController` |
-
----
-
-*Dibangun oleh **HVM Digital** — dgtilhammln-cmd*  
-*Arsitektur: Modular Database-Driven CMS · Zero-Hardcode · White-Label Ready*
+Catatan setelah deploy:
+- Pastikan `APP_ENV=production` dan `APP_DEBUG=false` di `.env` server.
+- Pastikan `public/images/clients/` dan `public/images/catalog-hd/` ikut ter-deploy bersama repository.
+- Untuk mengaktifkan konektor Gemini / Claude via OAuth 2.0, pastikan master switch **MCP Server** di `/admin/mcp` dalam keadaan aktif.

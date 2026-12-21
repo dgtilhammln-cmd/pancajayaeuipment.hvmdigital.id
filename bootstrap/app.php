@@ -30,8 +30,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'track.pageview'  => TrackPageView::class,
         ]);
         
+        // Run AntiScrapingMiddleware globally before routing/404 views to save CPU & DB
+        $middleware->prepend(\App\Http\Middleware\AntiScrapingMiddleware::class);
+
         $middleware->web(append: [
-            \App\Http\Middleware\AntiScrapingMiddleware::class,
             \App\Http\Middleware\CaptureUtmMiddleware::class,
             \App\Http\Middleware\OptimizeResponseMiddleware::class,
         ]);

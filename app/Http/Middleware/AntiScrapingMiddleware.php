@@ -75,6 +75,12 @@ class AntiScrapingMiddleware
 
     public function handle(Request $request, Closure $next): Response
     {
+        // Zero-DB early drop for common vulnerability / exploit scanners
+        $path = strtolower(ltrim($request->path(), '/'));
+        if (preg_match('/^(wp-login\.php|wp-admin|wp-content|wp-includes|xmlrpc\.php|\.env|\.git|phpmyadmin|pma|adminer|vendor\/phpunit)|(\.(?:sql|bak|old|orig|swp))$/i', $path)) {
+            return response('Forbidden.', 403);
+        }
+
         if (
             $request->is('admin*') ||
             $request->is('mcp*') ||

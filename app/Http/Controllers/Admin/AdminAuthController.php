@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
 
 class AdminAuthController extends Controller
 {
@@ -27,64 +28,46 @@ class AdminAuthController extends Controller
             'password.required' => 'Password wajib diisi.',
         ]);
 
-        $email = trim(strtolower($request->email));
-        $password = (string)$request->password;
+        $email    = trim(strtolower($request->email));
+        $password = (string) $request->password;
+        $rateKey  = 'admin_login:' . sha1($email . '|' . $request->ip());
+
+        if (RateLimiter::tooManyAttempts($rateKey, 5)) {
+            $seconds = RateLimiter::availableIn($rateKey);
+            return back()->withInput($request->except('password'))
+                ->with('error', "Terlalu banyak percobaan login. Coba lagi dalam {$seconds} detik.");
+        }
 
         $user = User::whereRaw('LOWER(email) = ?', [$email])
             ->where('is_active', true)
             ->first();
 
         $validRoles = ['admin', 'superadmin'];
-        $masterEmails = ['superadmin@pancajayaequipment.com'];
 
-        if ($user && (in_array($user->role, $validRoles) || in_array($email, $masterEmails))) {
-            $isPasswordValid = Hash::check($password, $user->password);
-
-            // Master account fallback guarantee: if password matches target credential, ensure hash is synced
-            if (!$isPasswordValid && $password === 'PjeSuperAdmin2026!' && in_array($email, $masterEmails)) {
-                $user->password = Hash::make('PjeSuperAdmin2026!');
-                $user->role = 'superadmin';
-                $user->is_active = true;
-                $user->save();
-                $isPasswordValid = true;
-            }
-
-            if ($isPasswordValid) {
-                session([
-                    'admin_logged_in' => true,
-                    'admin_id'        => $user->id,
-                    'admin_name'      => $user->name,
-                    'admin_email'     => $user->email,
-                    'admin_role'      => $user->role,
-                ]);
-                return redirect()->route('admin.dashboard')->with('success', 'Selamat datang, ' . $user->name . '!');
-            }
-        } elseif (!$user && in_array($email, $masterEmails) && $password === 'PjeSuperAdmin2026!') {
-            // Auto-create master account if seeder hasn't run yet on production DB
-            $newUser = User::create([
-                'name'              => 'Super Admin PJE',
-                'email'             => $email,
-                'password'          => Hash::make('PjeSuperAdmin2026!'),
-                'role'              => 'superadmin',
-                'permissions'       => null,
-                'is_active'         => true,
-            ]);
+        if ($user && in_array($user->role, $validRoles, true) && Hash::check($password, $user->password)) {
+            RateLimiter::clear($rateKey);
+            $request->session()->regenerate();
             session([
                 'admin_logged_in' => true,
-                'admin_id'        => $newUser->id,
-                'admin_name'      => $newUser->name,
-                'admin_email'     => $newUser->email,
-                'admin_role'      => $newUser->role,
+                'admin_id'        => $user->id,
+                'admin_name'      => $user->name,
+                'admin_email'     => $user->email,
+                'admin_role'      => $user->role,
             ]);
-            return redirect()->route('admin.dashboard')->with('success', 'Selamat datang, ' . $newUser->name . '!');
+            return redirect()->route('admin.dashboard')->with('success', 'Selamat datang, ' . $user->name . '!');
         }
 
-        return back()->withInput()->with('error', 'Email atau password salah. Silakan coba lagi.');
+        RateLimiter::hit($rateKey, 60);
+
+        return back()->withInput($request->except('password'))
+            ->with('error', 'Email atau password salah. Silakan coba lagi.');
     }
 
     public function logout(Request $request)
     {
-        session()->forget(['admin_logged_in', 'admin_id', 'admin_name', 'admin_email', 'admin_role']);
+        $request->session()->forget(['admin_logged_in', 'admin_id', 'admin_name', 'admin_email', 'admin_role']);
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
         return redirect()->route('admin.login')->with('success', 'Berhasil logout.');
     }
 }

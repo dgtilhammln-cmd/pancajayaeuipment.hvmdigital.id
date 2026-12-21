@@ -42,12 +42,17 @@ class OptimizeResponseMiddleware
                 $response->setContent($content);
             }
 
-            // HTTP Caching & Speed Headers
-            if (!$request->is('admin*') && $request->isMethod('GET')) {
+            // HTTP Caching & Speed Headers (Vary only Accept-Encoding so proxy/LiteSpeed cache is shared, not fragmented by User-Agent)
+            if (!$request->is('admin*') && !$request->is('oauth*') && $request->isMethod('GET')) {
                 $response->headers->set('Cache-Control', 'public, max-age=1800, s-maxage=3600, must-revalidate');
-                $response->headers->set('Vary', 'Accept-Encoding, User-Agent');
-                $etag = md5($response->getContent());
-                $response->headers->set('ETag', '"' . $etag . '"');
+                $response->headers->set('Vary', 'Accept-Encoding');
+                $etag = '"' . md5((string) $response->getContent()) . '"';
+                $response->headers->set('ETag', $etag);
+
+                if (trim((string) $request->header('If-None-Match', '')) === $etag) {
+                    $response->setStatusCode(304);
+                    $response->setContent('');
+                }
             } else {
                 $response->headers->set('Cache-Control', 'no-cache, private');
             }
@@ -85,7 +90,7 @@ class OptimizeResponseMiddleware
                 $relativePath = $m[2];
                 $webpPath = preg_replace('/\.(png|jpg|jpeg)$/i', '.webp', $relativePath);
 
-                if (Storage::disk('public')->exists($webpPath)) {
+                if (file_exists(public_path('storage/' . $webpPath))) {
                     $webpUrl = str_replace($relativePath, $webpPath, $fullUrl);
                     return 'src="' . $webpUrl . '"';
                 }

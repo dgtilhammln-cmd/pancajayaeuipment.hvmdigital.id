@@ -103,10 +103,22 @@
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
     Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(self)"
+    Header always set X-Permitted-Cross-Domain-Policies "none"
 
     # Vary for compressed responses
     Header append Vary Accept-Encoding
 </IfModule>
+
+# Block direct HTTP access to sensitive dotfiles & manifests
+<FilesMatch "^\.(env|git|htaccess|htpasswd)|^(composer\.(json|lock)|package(-lock)?\.json|artisan|phpunit\.xml)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
 
 # ── Serve WebP to Supporting Browsers ─────────────────────────────────────────
 <IfModule mod_rewrite.c>

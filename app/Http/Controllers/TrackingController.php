@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AnalyticsEvent;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 
 class TrackingController extends Controller
 {
@@ -11,6 +12,12 @@ class TrackingController extends Controller
 
     public function track(Request $request, string $type)
     {
+        $ip = $request->ip() ?? 'unknown';
+        if (RateLimiter::tooManyAttempts('track:' . $ip, 60)) {
+            return response()->json(['ok' => false, 'message' => 'Too many requests'], 429);
+        }
+        RateLimiter::hit('track:' . $ip, 60);
+
         if (!in_array($type, $this->allowedTypes)) {
             return response()->json(['ok' => false], 400);
         }
