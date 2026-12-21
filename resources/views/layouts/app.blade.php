@@ -179,7 +179,7 @@
     </div>
     <style>
         .pj-loader-img {
-            width: min(160px, 42vw);
+            width: min(110px, 30vw);
             height: auto;
             display: block;
             object-fit: contain;
