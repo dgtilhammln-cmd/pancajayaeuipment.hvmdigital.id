@@ -256,6 +256,15 @@ trait HandlesImageUpload
             return null;
         }
 
+        $host = parse_url($src, PHP_URL_HOST);
+        if (!$host) {
+            return null;
+        }
+        $ip = gethostbyname($host);
+        if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+            return null;
+        }
+
         try {
             $res = \Illuminate\Support\Facades\Http::timeout(10)
                 ->withHeaders(['User-Agent' => 'Mozilla/5.0 (compatible; PJE-MediaBot/1.0)'])

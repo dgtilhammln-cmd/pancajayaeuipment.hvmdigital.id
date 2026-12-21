@@ -29,8 +29,9 @@ class ServiceController extends Controller
         ]))->withQueryString();
     }
 
-    public function index(ProductSmartSearchService $smartSearch)
+    public function index(?ProductSmartSearchService $smartSearch = null)
     {
+        $smartSearch = $smartSearch ?? app(ProductSmartSearchService::class);
         $categories = ServiceCategory::all();
         $scenarios  = ProductSmartSearchService::SCENARIOS;
 
@@ -106,8 +107,9 @@ class ServiceController extends Controller
         return view('services.index', compact('services', 'categories', 'settings', 'seo', 'schema', 'scenarios', 'activeScenario'));
     }
 
-    public function category(string $slug, ProductSmartSearchService $smartSearch)
+    public function category(string $slug, ?ProductSmartSearchService $smartSearch = null)
     {
+        $smartSearch = $smartSearch ?? app(ProductSmartSearchService::class);
         $activeCategory = ServiceCategory::where('slug', $slug)->firstOrFail();
         $categories     = ServiceCategory::all();
         $scenarios      = ProductSmartSearchService::SCENARIOS;
@@ -427,8 +429,9 @@ class ServiceController extends Controller
         return view('services.show', compact('service', 'settings', 'similarProducts', 'related', 'wa', 'seo', 'schema', 'faq', 'breadcrumbs', 'testimonials', 'supportingArticles'));
     }
 
-    public function searchJson(Request $request, ProductSmartSearchService $smartSearch)
+    public function searchJson(Request $request, ?ProductSmartSearchService $smartSearch = null)
     {
+        $smartSearch = $smartSearch ?? app(ProductSmartSearchService::class);
         $q = trim((string) $request->input('q', ''));
         $shuffle = $request->boolean('shuffle');
         $shouldLog = $request->boolean('log');
