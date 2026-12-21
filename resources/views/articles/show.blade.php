@@ -1144,6 +1144,8 @@
         </section>
     @endif
 
+    @include('components.client-marquee')
+
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             // Wrap tables inside article content for clean mobile horizontal scroll

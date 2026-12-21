@@ -678,6 +678,8 @@
         </div>
     </section>
 
+    @include('components.client-marquee')
+
     @push('scripts')
         <script>
             document.addEventListener('DOMContentLoaded', function () {
