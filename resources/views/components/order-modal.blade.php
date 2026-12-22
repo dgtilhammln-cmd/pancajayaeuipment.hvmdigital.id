@@ -529,7 +529,8 @@
                     body: JSON.stringify({
                         source: source,
                         page_url: window.location.href,
-                        page_title: document.title
+                        page_title: document.title,
+                        visitor_uid: window.__pjVisitorUid || ''
                     })
                 });
                 const data = await res.json();
@@ -606,6 +607,10 @@
         btn.textContent = 'Mengirim...';
 
         const data = new FormData(this);
+        if (window.__pjVisitorUid) {
+            data.append('visitor_uid', window.__pjVisitorUid);
+        }
+        window.__pjActionEvent = 'form_submit';
 
         try {
             const res = await fetch('/request-order', {

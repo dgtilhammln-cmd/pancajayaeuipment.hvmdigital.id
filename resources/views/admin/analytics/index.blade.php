@@ -365,6 +365,76 @@
         </div>
     </div>
 
+    {{-- User Experience & Visitor Journey --}}
+    <div class="an-card" style="margin-bottom:1.25rem;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:0.9rem;">
+            <div>
+                <h2 style="font-size:0.98rem;font-weight:700;color:#0F172A;margin:0 0 0.15rem;">User Experience &amp; Visitor Journey</h2>
+                <p style="font-size:0.74rem;color:#64748B;margin:0;">Alur halaman pengunjung (Mobile/Desktop), durasi aktif, scroll depth, dan auto-clean database.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem;">
+                <select id="ux-filter-device" onchange="loadUxJourney()" style="padding:0.35rem 0.6rem;font-size:0.75rem;border:1px solid #CBD5E1;border-radius:8px;background:#F8FAFC;font-weight:600;color:#0F172A;">
+                    <option value="all">Semua Device</option>
+                    <option value="mobile">Mobile</option>
+                    <option value="desktop">Desktop</option>
+                    <option value="tablet">Tablet</option>
+                </select>
+                <select id="ux-filter-days" onchange="loadUxJourney()" style="padding:0.35rem 0.6rem;font-size:0.75rem;border:1px solid #CBD5E1;border-radius:8px;background:#F8FAFC;font-weight:600;color:#0F172A;">
+                    <option value="7">7 Hari</option>
+                    <option value="14" selected>14 Hari</option>
+                    <option value="30">30 Hari</option>
+                    <option value="90">90 Hari</option>
+                </select>
+                <select id="ux-retention-days" title="Jadwal Auto-Clean" style="padding:0.35rem 0.6rem;font-size:0.75rem;border:1px solid #CBD5E1;border-radius:8px;background:#F8FAFC;font-weight:600;color:#0F172A;">
+                    <option value="7">Auto-Clean: 7 Hari</option>
+                    <option value="14">Auto-Clean: 14 Hari</option>
+                    <option value="30">Auto-Clean: 30 Hari</option>
+                    <option value="60">Auto-Clean: 60 Hari</option>
+                    <option value="90">Auto-Clean: 90 Hari</option>
+                    <option value="0">Auto-Clean: Manual</option>
+                </select>
+                <button type="button" onclick="applyUxPrune('retention')" style="padding:0.36rem 0.72rem;font-size:0.74rem;font-weight:700;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;border-radius:8px;cursor:pointer;">Terapkan &amp; Bersihkan</button>
+                <button type="button" onclick="downloadUxPdf()" style="padding:0.38rem 0.8rem;font-size:0.74rem;font-weight:700;border:none;background:#0084FF;color:#FFFFFF;border-radius:8px;cursor:pointer;">Download PDF UX</button>
+            </div>
+        </div>
+
+        <div class="an-grid-4" style="margin-bottom:0.9rem;">
+            <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:0.75rem 0.9rem;">
+                <div style="font-size:0.7rem;color:#64748B;font-weight:600;">Total Sesi Terekam</div>
+                <div id="ux-kpi-sessions" style="font-size:1.35rem;font-weight:800;color:#0F172A;">—</div>
+            </div>
+            <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:0.75rem 0.9rem;">
+                <div style="font-size:0.7rem;color:#64748B;font-weight:600;">Mobile / Desktop</div>
+                <div id="ux-kpi-device" style="font-size:1.35rem;font-weight:800;color:#0084FF;">—</div>
+            </div>
+            <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:0.75rem 0.9rem;">
+                <div style="font-size:0.7rem;color:#64748B;font-weight:600;">Rata-rata Durasi / Hal</div>
+                <div id="ux-kpi-duration" style="font-size:1.35rem;font-weight:800;color:#0F172A;">—</div>
+            </div>
+            <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:0.75rem 0.9rem;">
+                <div style="font-size:0.7rem;color:#64748B;font-weight:600;">Scroll &amp; Konversi</div>
+                <div id="ux-kpi-scroll" style="font-size:1.35rem;font-weight:800;color:#10B981;">—</div>
+            </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:0.78rem;min-width:680px;">
+                <thead>
+                    <tr style="background:#F8FAFC;border-bottom:1px solid #E2E8F0;text-align:left;color:#475569;">
+                        <th style="padding:0.6rem 0.7rem;">Waktu</th>
+                        <th style="padding:0.6rem 0.7rem;">Device</th>
+                        <th style="padding:0.6rem 0.7rem;">Kota &amp; Sumber</th>
+                        <th style="padding:0.6rem 0.7rem;">Alur Halaman (Entry &rarr; Exit)</th>
+                        <th style="padding:0.6rem 0.7rem;text-align:right;">Total Stay</th>
+                    </tr>
+                </thead>
+                <tbody id="ux-journey-tbody">
+                    <tr><td colspan="5" style="padding:1rem;text-align:center;color:#94A3B8;">Memuat data UX Journey...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
     @push('scripts')
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -796,6 +866,77 @@
                     window.location.href = url;
                 }
             }
+
+            function escUx(str) {
+                const d = document.createElement('div');
+                d.textContent = str || '';
+                return d.innerHTML;
+            }
+
+            function loadUxJourney() {
+                const device = document.getElementById('ux-filter-device')?.value || 'all';
+                const days = document.getElementById('ux-filter-days')?.value || '14';
+                fetch(`/admin/analytics/ux-data?days=${days}&device=${device}`)
+                    .then(r => r.json())
+                    .then(res => {
+                        document.getElementById('ux-kpi-sessions').textContent = res.sessions_count ?? 0;
+                        document.getElementById('ux-kpi-device').textContent = `${res.mobile_pct ?? 0}% / ${res.desktop_pct ?? 0}%`;
+                        document.getElementById('ux-kpi-duration').textContent = `${res.avg_duration ?? 0} dtk`;
+                        document.getElementById('ux-kpi-scroll').textContent = `${res.avg_scroll ?? 0}% (${res.converted_cnt ?? 0} lead)`;
+
+                        const retSel = document.getElementById('ux-retention-days');
+                        if (retSel && res.retention_days !== undefined) {
+                            retSel.value = String(res.retention_days);
+                        }
+
+                        const tbody = document.getElementById('ux-journey-tbody');
+                        const list = res.sessions || [];
+                        if (!list.length) {
+                            tbody.innerHTML = '<tr><td colspan="5" style="padding:1.25rem;text-align:center;color:#94A3B8;">Belum ada perjalanan pengunjung terekam pada periode ini.</td></tr>';
+                            return;
+                        }
+
+                        tbody.innerHTML = list.map(s => {
+                            const pathHtml = (s.steps || []).map((st, idx) => {
+                                const arrow = idx > 0 ? ' <span style="color:#94A3B8;">&rarr;</span> ' : '';
+                                return `${arrow}<span style="background:#F1F5F9;padding:0.15rem 0.45rem;border-radius:6px;display:inline-block;margin:1px 0;"><strong>${escUx(st.path)}</strong> <span style="color:#64748B;">(${st.sec}s · ${st.scroll}%)</span></span>`;
+                            }).join('');
+                            const convBadge = s.converted ? ' <span style="background:#ECFDF5;color:#059669;padding:0.12rem 0.45rem;border-radius:999px;font-size:0.68rem;font-weight:700;">Converted</span>' : '';
+                            return `<tr style="border-bottom:1px solid #F1F5F9;">
+                                <td style="padding:0.6rem 0.7rem;white-space:nowrap;color:#475569;">${escUx(s.started_at)}</td>
+                                <td style="padding:0.6rem 0.7rem;"><strong>${escUx(s.device_type)}</strong><div style="font-size:0.7rem;color:#94A3B8;">${escUx(s.browser)} / ${escUx(s.os)}</div></td>
+                                <td style="padding:0.6rem 0.7rem;">${escUx(s.city)}<div style="font-size:0.7rem;color:#0084FF;font-weight:600;">${escUx(s.source)}${convBadge}</div></td>
+                                <td style="padding:0.6rem 0.7rem;line-height:1.6;">${pathHtml}</td>
+                                <td style="padding:0.6rem 0.7rem;text-align:right;white-space:nowrap;"><strong>${s.total_sec} dtk</strong><div style="font-size:0.7rem;color:#64748B;">${s.steps_count} hal · ${s.max_scroll}%</div></td>
+                            </tr>`;
+                        }).join('');
+                    })
+                    .catch(() => {});
+            }
+
+            function applyUxPrune(mode) {
+                const days = document.getElementById('ux-retention-days')?.value || '14';
+                const token = document.querySelector('meta[name="csrf-token"]')?.content || '';
+                fetch('/admin/analytics/ux-prune', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token, 'Accept': 'application/json' },
+                    body: JSON.stringify({ mode: mode, retention_days: days })
+                })
+                .then(r => r.json())
+                .then(res => {
+                    alert(res.message || 'Auto-clean berhasil diperbarui.');
+                    loadUxJourney();
+                })
+                .catch(() => alert('Gagal memperbarui auto-clean.'));
+            }
+
+            function downloadUxPdf() {
+                const device = document.getElementById('ux-filter-device')?.value || 'all';
+                const days = document.getElementById('ux-filter-days')?.value || '14';
+                window.open(`/admin/analytics/ux-pdf?days=${days}&device=${device}`, '_blank');
+            }
+
+            document.addEventListener('DOMContentLoaded', loadUxJourney);
         </script>
     @endpush
 @endsection

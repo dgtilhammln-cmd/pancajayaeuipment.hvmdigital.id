@@ -200,6 +200,30 @@
                 </div>
                 @endif
             </div>
+
+            @php
+                $leadJourney = !empty($lead->visitor_uid)
+                    ? \App\Models\VisitorJourney::where('visitor_uid', $lead->visitor_uid)->orderBy('id')->get()
+                    : collect();
+            @endphp
+            @if($leadJourney->count() > 0)
+            <div class="premium-card">
+                <h3 class="premium-title">Riwayat Halaman Dikunjungi (UX Journey)</h3>
+                <div style="display:flex;flex-direction:column;gap:0.6rem;">
+                    @foreach($leadJourney as $step)
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.6rem 0.75rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;font-size:0.8rem;">
+                            <div style="min-width:0;">
+                                <div style="font-weight:700;color:#0F172A;word-break:break-all;">{{ $step->page_path }}</div>
+                                <div style="font-size:0.72rem;color:#64748B;">{{ $step->created_at?->format('d M H:i') }} &bull; {{ ucfirst($step->device_type) }} ({{ $step->browser }})</div>
+                            </div>
+                            <div style="text-align:right;white-space:nowrap;font-weight:700;color:#0084ff;">
+                                {{ $step->duration_sec }} dtk &bull; {{ $step->scroll_pct }}% scroll
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+            @endif
         </div>
 
         {{-- Kanan: Pesan & Status --}}

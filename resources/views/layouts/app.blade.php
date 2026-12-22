@@ -395,6 +395,83 @@
     })();
     </script>
 
+    {{-- Smart Lightweight Visitor UX & Journey Tracker (Zero Polling) --}}
+    <script>
+    (function() {
+        try {
+            if (/bot|crawl|spider|slurp|headless/i.test(navigator.userAgent || '')) return;
+            var vuid = '';
+            try {
+                vuid = sessionStorage.getItem('pj_vuid') || localStorage.getItem('pj_vuid') || '';
+                if (!vuid) {
+                    vuid = 'pj_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 9);
+                }
+                sessionStorage.setItem('pj_vuid', vuid);
+                localStorage.setItem('pj_vuid', vuid);
+            } catch (e) {
+                vuid = 'pj_' + Math.random().toString(36).slice(2, 10);
+            }
+            window.__pjVisitorUid = vuid;
+
+            var activeMs = 0;
+            var lastVisibleAt = document.hidden ? 0 : Date.now();
+            var maxScroll = 0;
+            var sent = false;
+            window.__pjActionEvent = null;
+
+            function updateScroll() {
+                var docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+                var pct = docH > 0 ? Math.min(100, Math.round((window.scrollY / docH) * 100)) : 100;
+                if (pct > maxScroll) maxScroll = pct;
+            }
+            window.addEventListener('scroll', updateScroll, { passive: true });
+            updateScroll();
+
+            function flushStep() {
+                if (sent) return;
+                sent = true;
+                if (lastVisibleAt > 0) {
+                    activeMs += (Date.now() - lastVisibleAt);
+                    lastVisibleAt = 0;
+                }
+                var sec = Math.max(1, Math.round(activeMs / 1000));
+                var token = document.querySelector('meta[name="csrf-token"]');
+                fetch('/track/ux-step', {
+                    method: 'POST',
+                    keepalive: true,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': token ? token.content : '',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        visitor_uid: vuid,
+                        page_path: window.location.pathname || '/',
+                        page_title: (document.title || '').slice(0, 180),
+                        referrer: document.referrer || '',
+                        duration_sec: sec,
+                        scroll_pct: maxScroll,
+                        action_event: window.__pjActionEvent
+                    })
+                }).catch(function() {});
+            }
+
+            document.addEventListener('visibilitychange', function() {
+                if (document.hidden) {
+                    if (lastVisibleAt > 0) {
+                        activeMs += (Date.now() - lastVisibleAt);
+                        lastVisibleAt = 0;
+                    }
+                    flushStep();
+                } else {
+                    lastVisibleAt = Date.now();
+                }
+            });
+            window.addEventListener('pagehide', flushStep);
+        } catch (e) {}
+    })();
+    </script>
+
     {{-- Service Worker: Offline & Fast Cache for User Devices --}}
     <script>
     if ('serviceWorker' in navigator) {

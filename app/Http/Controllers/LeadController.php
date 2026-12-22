@@ -62,6 +62,7 @@ class LeadController extends Controller
         $leadData = $validated;
         unset($leadData['full_location']);
         $leadData['location'] = $storedLocation;
+        $leadData['visitor_uid'] = substr(preg_replace('/[^a-zA-Z0-9_-]/', '', (string) $request->input('visitor_uid', '')), 0, 40) ?: null;
 
         $lead = Lead::create(array_merge($leadData, [
             'source'       => $request->input('source', 'Website'),
@@ -150,6 +151,7 @@ class LeadController extends Controller
             'page_url'    => $pageUrl,
             'ip_address'  => $request->ip(),
             'device_type' => AnalyticsEvent::detectDevice($request->userAgent() ?? ''),
+            'visitor_uid' => substr(preg_replace('/[^a-zA-Z0-9_-]/', '', (string) $request->input('visitor_uid', '')), 0, 40) ?: null,
             'wa_number'   => $nomor,
             'notes'       => 'Marketing: ' . ($wa?->label ?: 'CS Utama') . ($nomor ? ' (+' . $nomor . ')' : ''),
             'status'      => 'new',

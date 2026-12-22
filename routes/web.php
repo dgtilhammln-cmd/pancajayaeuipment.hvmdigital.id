@@ -104,6 +104,7 @@ Route::get('/sitemap.xml', [SitemapController::class, 'xml'])->name('sitemap');
 // Public maintenance/debug routes removed for security (use Artisan CLI).
 
 // Tracking endpoint
+Route::post('/track/ux-step', [TrackingController::class, 'trackUxStep'])->name('track.ux_step');
 Route::post('/track/{type}', [TrackingController::class, 'track'])->name('track');
 
 /*
@@ -125,6 +126,9 @@ Route::prefix('admin')->group(function () {
         Route::get('/analytics/realtime', [AdminAnalyticsController::class, 'realtime'])->name('admin.analytics.realtime');
         Route::get('/analytics/export/xls', [AdminAnalyticsController::class, 'exportXls'])->name('admin.analytics.export_xls');
         Route::get('/analytics/export/pdf', [AdminAnalyticsController::class, 'exportPdf'])->name('admin.analytics.export_pdf');
+        Route::get('/analytics/ux-data', [AdminAnalyticsController::class, 'uxData'])->name('admin.analytics.ux_data');
+        Route::post('/analytics/ux-prune', [AdminAnalyticsController::class, 'uxPrune'])->name('admin.analytics.ux_prune');
+        Route::get('/analytics/ux-pdf', [AdminAnalyticsController::class, 'uxPdf'])->name('admin.analytics.ux_pdf');
 
         Route::get('/settings', [AdminSettingsController::class, 'index'])->name('admin.settings');
         Route::post('/settings', [AdminSettingsController::class, 'update'])->name('admin.settings.update');

@@ -345,4 +345,119 @@ class AdminAnalyticsController extends Controller
 
         return view('admin.exports.analytics_pdf', compact('data', 'totals', 'topPages', 'aiSources', 'aiTotal', 'from', 'to'));
     }
+
+    private function buildUxSummary(int $days = 14, string $deviceFilter = 'all'): array
+    {
+        $from = now()->subDays(max(1, $days));
+        $q = \App\Models\VisitorJourney::where('created_at', '>=', $from);
+        if (in_array($deviceFilter, ['mobile', 'desktop', 'tablet'], true)) {
+            $q->where('device_type', $deviceFilter);
+        }
+
+        $rows = $q->orderBy('id', 'asc')->limit(2000)->get();
+
+        $totalSteps   = $rows->count();
+        $avgDuration  = $totalSteps > 0 ? round($rows->avg('duration_sec')) : 0;
+        $avgScroll    = $totalSteps > 0 ? round($rows->avg('scroll_pct')) : 0;
+
+        $grouped = $rows->groupBy('visitor_uid')->map(function ($steps, $uid) {
+            $first = $steps->first();
+            $last  = $steps->last();
+            $totalDur = (int) $steps->sum('duration_sec');
+            $maxScroll = (int) $steps->max('scroll_pct');
+            $converted = $steps->contains(fn ($s) => !empty($s->action_event));
+
+            return [
+                'visitor_uid' => $uid,
+                'device_type' => $first->device_type,
+                'browser'     => $first->browser,
+                'os'          => $first->os,
+                'city'        => $steps->pluck('city')->filter()->first() ?: '-',
+                'source'      => $first->referrer_source ?: 'Direct',
+                'entry_page'  => $first->page_path,
+                'exit_page'   => $last->page_path,
+                'steps_count' => $steps->count(),
+                'total_sec'   => $totalDur,
+                'max_scroll'  => $maxScroll,
+                'converted'   => $converted,
+                'started_at'  => $first->created_at ? $first->created_at->format('d/m H:i') : '-',
+                'last_ts'     => $last->created_at ? $last->created_at->timestamp : 0,
+                'steps'       => $steps->map(fn ($s) => [
+                    'path'   => $s->page_path,
+                    'sec'    => $s->duration_sec,
+                    'scroll' => $s->scroll_pct,
+                    'action' => $s->action_event,
+                ])->values()->all(),
+            ];
+        })->sortByDesc('last_ts')->values();
+
+        $sessionsCount = $grouped->count();
+        $mobileCount   = $grouped->where('device_type', 'mobile')->count();
+        $desktopCount  = $grouped->where('device_type', 'desktop')->count();
+        $tabletCount   = $grouped->where('device_type', 'tablet')->count();
+        $convertedCnt  = $grouped->where('converted', true)->count();
+
+        $retentionDays = (int) \App\Models\Setting::get('ux_retention_days', '14');
+
+        return [
+            'retention_days' => $retentionDays,
+            'total_records'  => \App\Models\VisitorJourney::count(),
+            'sessions_count' => $sessionsCount,
+            'mobile_pct'     => $sessionsCount > 0 ? round(($mobileCount / $sessionsCount) * 100) : 0,
+            'desktop_pct'    => $sessionsCount > 0 ? round(($desktopCount / $sessionsCount) * 100) : 0,
+            'tablet_pct'     => $sessionsCount > 0 ? round(($tabletCount / $sessionsCount) * 100) : 0,
+            'avg_duration'   => $avgDuration,
+            'avg_scroll'     => $avgScroll,
+            'converted_cnt'  => $convertedCnt,
+            'sessions'       => $grouped->take(40)->values()->all(),
+        ];
+    }
+
+    public function uxData(Request $request)
+    {
+        $days   = max(1, min(180, (int) $request->query('days', 14)));
+        $device = (string) $request->query('device', 'all');
+
+        return response()->json($this->buildUxSummary($days, $device));
+    }
+
+    public function uxPrune(Request $request)
+    {
+        $mode = (string) $request->input('mode', 'retention');
+        if ($mode === 'all') {
+            $deleted = \App\Models\VisitorJourney::query()->delete();
+            return response()->json(['ok' => true, 'deleted' => $deleted, 'message' => "Semua {$deleted} log UX berhasil dibersihkan."]);
+        }
+
+        $days = (int) $request->input('retention_days', \App\Models\Setting::get('ux_retention_days', '14'));
+        $days = in_array($days, [0, 7, 14, 30, 60, 90, 180], true) ? $days : 14;
+        \App\Models\Setting::set('ux_retention_days', (string) $days, 'text', 'analytics');
+
+        $deleted = $days > 0 ? \App\Models\VisitorJourney::pruneOldRecords($days) : 0;
+        return response()->json([
+            'ok'             => true,
+            'retention_days' => $days,
+            'deleted'        => $deleted,
+            'message'        => $days > 0
+                ? "Auto-clean diatur ke {$days} hari. {$deleted} data lama dibersihkan."
+                : 'Auto-clean diatur ke Manual.',
+        ]);
+    }
+
+    public function uxPdf(Request $request)
+    {
+        $days    = max(1, min(180, (int) $request->query('days', 14)));
+        $device  = (string) $request->query('device', 'all');
+        $summary = $this->buildUxSummary($days, $device);
+        $company = \App\Models\Setting::get('company_name', 'Panca Jaya Equipment');
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('admin.exports.ux_journey_pdf', [
+            'summary' => $summary,
+            'days'    => $days,
+            'device'  => $device,
+            'company' => $company,
+        ])->setPaper('a4', 'landscape');
+
+        return $pdf->download('laporan-ux-journey-' . now()->format('Y-m-d') . '.pdf');
+    }
 }
