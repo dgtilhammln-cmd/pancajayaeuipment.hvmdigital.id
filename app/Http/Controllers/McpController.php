@@ -2,16 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AnalyticsEvent;
 use App\Models\Article;
 use App\Models\Client;
+use App\Models\Lead;
 use App\Models\McpAuditLog;
 use App\Models\McpSession;
 use App\Models\McpToken;
+use App\Models\SearchLog;
 use App\Models\Service;
 use App\Models\ServiceCategory;
 use App\Models\Setting;
 use App\Models\Testimonial;
 use App\Models\User;
+use App\Models\VisitorJourney;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
@@ -91,22 +95,28 @@ class McpController extends Controller
         $params  = $payload['params'] ?? [];
 
         if ($method === 'initialize') {
-            $this->logAudit($token->user_id, $token->id, 'initialize', 'ok', $ip, 'Client connected.');
+            $reqProto = $params['protocolVersion'] ?? '2024-11-05';
+            $proto = in_array($reqProto, ['2024-11-05', '2025-03-26', '2025-06-18'], true) ? $reqProto : '2024-11-05';
+            $this->logAudit($token->user_id, $token->id, 'initialize', 'ok', $ip, 'Client connected (' . $proto . ').');
             return response()->json([
                 'jsonrpc' => '2.0',
                 'id'      => $id,
                 'result'  => [
-                    'protocolVersion' => '2024-11-05',
+                    'protocolVersion' => $proto,
                     'capabilities'    => ['tools' => (object) []],
                     'serverInfo'      => [
                         'name'    => 'panca-jaya-equipment-mcp',
-                        'version' => '1.0.0',
+                        'version' => '1.1.0',
                     ],
                 ],
             ]);
         }
 
-        if ($method === 'notifications/initialized' || $method === 'ping') {
+        if ($method === 'notifications/initialized' || $method === 'notifications/cancelled') {
+            return response('', 202);
+        }
+
+        if ($method === 'ping') {
             return response()->json(['jsonrpc' => '2.0', 'id' => $id, 'result' => (object) []]);
         }
 
@@ -209,7 +219,7 @@ class McpController extends Controller
         }
 
         RateLimiter::clear($bfKey);
-        $ttlMinutes = max(5, min(1440, (int) Setting::get('mcp_session_ttl_minutes', 120)));
+        $ttlMinutes = max(5, min(525600, (int) Setting::get('mcp_session_ttl_minutes', 43200)));
 
         $session = McpSession::create([
             'session_id'       => 'mcpsess_' . Str::random(40),
@@ -248,9 +258,8 @@ class McpController extends Controller
             $s = McpSession::where('session_id', $sid)->where('mcp_token_id', $token->id)->first();
             return ($s && $s->isValid()) ? $s : null;
         }
-        // Fallback: latest active session bound to same token AND same client IP
+        // Fallback: latest active session bound to this OAuth/Bearer token (cloud MCP clients rotate outbound IPs)
         $s = McpSession::where('mcp_token_id', $token->id)
-            ->where('ip_address', $request->ip())
             ->where('expires_at', '>', now())
             ->latest('id')
             ->first();
@@ -454,21 +463,116 @@ class McpController extends Controller
                 Testimonial::findOrFail((int) $args['id'])->delete();
                 return ['deleted' => true, 'id' => (int) $args['id']];
 
-            // ── SETTINGS (settings) ─────────────────────────────────────────
-            case 'get_settings':
-                $this->requireAccess($token, $user, 'read', 'settings');
-                $keys = $args['keys'] ?? ['company_name', 'company_tagline', 'phone', 'email', 'address', 'meta_title_home', 'meta_desc_home'];
-                return Setting::whereIn('key', $keys)->pluck('value', 'key');
+            // ── ANALYTICS, REPORTS & UX JOURNEY (Read-Only) ───────────────
+            case 'get_analytics_summary':
+                $this->requireAccess($token, $user, 'read', 'analytics');
+                $days = max(1, min(365, (int) ($args['days'] ?? 30)));
+                $from = !empty($args['start_date']) ? \Carbon\Carbon::parse($args['start_date'])->startOfDay() : now()->subDays($days)->startOfDay();
+                $to   = !empty($args['end_date']) ? \Carbon\Carbon::parse($args['end_date'])->endOfDay() : now()->endOfDay();
 
-            case 'update_setting':
-                $this->requireAccess($token, $user, 'write', 'settings');
-                $key = (string) ($args['key'] ?? '');
-                if (str_starts_with($key, 'mcp_')) {
-                    throw new \RuntimeException('Pengaturan keamanan MCP hanya dapat diubah melalui panel Super Admin.');
+                $pageviews   = AnalyticsEvent::ofType('pageview')->whereBetween('created_at', [$from, $to])->count();
+                $waClicks    = AnalyticsEvent::ofType('wa_click')->whereBetween('created_at', [$from, $to])->count();
+                $phoneClicks = AnalyticsEvent::ofType('phone_click')->whereBetween('created_at', [$from, $to])->count();
+                $emailClicks = AnalyticsEvent::ofType('email_click')->whereBetween('created_at', [$from, $to])->count();
+                $leadsCount  = Lead::whereBetween('created_at', [$from, $to])->count();
+
+                return [
+                    'period'          => ['from' => $from->toDateString(), 'to' => $to->toDateString()],
+                    'pageviews'       => $pageviews,
+                    'wa_clicks'       => $waClicks,
+                    'phone_clicks'    => $phoneClicks,
+                    'email_clicks'    => $emailClicks,
+                    'leads_count'     => $leadsCount,
+                    'conversion_rate' => $waClicks > 0 ? round(($leadsCount / $waClicks) * 100, 2) : 0,
+                    'ai_sources'      => AnalyticsEvent::aiSourceBreakdown($from, $to),
+                    'top_pages'       => AnalyticsEvent::topPagesByPath($from, $to, 15),
+                ];
+
+            case 'get_ux_journeys':
+                $this->requireAccess($token, $user, 'read', 'analytics');
+                $days   = max(1, min(180, (int) ($args['days'] ?? 14)));
+                $limit  = max(1, min(100, (int) ($args['limit'] ?? 30)));
+                $device = (string) ($args['device'] ?? 'all');
+
+                $q = VisitorJourney::where('created_at', '>=', now()->subDays($days));
+                if (in_array($device, ['mobile', 'desktop', 'tablet'], true)) {
+                    $q->where('device_type', $device);
                 }
-                Setting::set($key, (string) ($args['value'] ?? ''));
-                Cache::forget('home_page_data');
-                return ['key' => $key, 'updated' => true];
+                $rows = $q->orderBy('id', 'asc')->limit(2000)->get();
+
+                $grouped = $rows->groupBy('visitor_uid')->map(function ($steps, $uid) {
+                    $first = $steps->first();
+                    $last  = $steps->last();
+                    return [
+                        'short_id'    => strtoupper(substr(str_replace(['pj_', '_'], '', $uid), -6)),
+                        'ip_hash'     => $first->ip_hash ?: '-',
+                        'device_type' => $first->device_type,
+                        'screen_res'  => $first->screen_res ?: '-',
+                        'browser'     => $first->browser,
+                        'os'          => $first->os,
+                        'city'        => $steps->pluck('city')->filter()->first() ?: '-',
+                        'source'      => $first->referrer_source ?: 'Direct',
+                        'entry_page'  => $first->page_path,
+                        'exit_page'   => $last->page_path,
+                        'steps_count' => $steps->count(),
+                        'total_sec'   => (int) $steps->sum('duration_sec'),
+                        'max_scroll'  => (int) $steps->max('scroll_pct'),
+                        'converted'   => $steps->contains(fn ($s) => !empty($s->action_event)),
+                        'started_at'  => $first->created_at?->toIso8601String(),
+                        'last_ts'     => $last->created_at?->timestamp ?? 0,
+                        'steps'       => $steps->map(fn ($s) => [
+                            'path'   => $s->page_path,
+                            'sec'    => $s->duration_sec,
+                            'scroll' => $s->scroll_pct,
+                            'action' => $s->action_event,
+                        ])->values()->all(),
+                    ];
+                })->sortByDesc('last_ts')->values();
+
+                $totalSess = $grouped->count();
+                return [
+                    'retention_days' => (int) Setting::get('ux_retention_days', '14'),
+                    'sessions_count' => $totalSess,
+                    'mobile_pct'     => $totalSess > 0 ? round(($grouped->where('device_type', 'mobile')->count() / $totalSess) * 100) : 0,
+                    'desktop_pct'    => $totalSess > 0 ? round(($grouped->where('device_type', 'desktop')->count() / $totalSess) * 100) : 0,
+                    'avg_duration'   => $rows->count() > 0 ? round($rows->avg('duration_sec')) : 0,
+                    'avg_scroll'     => $rows->count() > 0 ? round($rows->avg('scroll_pct')) : 0,
+                    'converted_cnt'  => $grouped->where('converted', true)->count(),
+                    'sessions'       => $grouped->take($limit)->values()->all(),
+                ];
+
+            case 'list_leads':
+                $this->requireAccess($token, $user, 'read', 'leads');
+                $limit = max(1, min(100, (int) ($args['limit'] ?? 30)));
+                $q = Lead::latest();
+                if (!empty($args['status'])) {
+                    $q->where('status', $args['status']);
+                }
+                if (!empty($args['days'])) {
+                    $q->where('created_at', '>=', now()->subDays(max(1, (int) $args['days'])));
+                }
+                return $q->limit($limit)->get(['id', 'ref_code', 'lead_type', 'name', 'company', 'location', 'phone', 'product', 'source', 'device_type', 'wa_number', 'status', 'utm_source', 'utm_campaign', 'created_at']);
+
+            case 'get_lead':
+                $this->requireAccess($token, $user, 'read', 'leads');
+                $lead = Lead::findOrFail((int) $args['id']);
+                $journey = !empty($lead->visitor_uid)
+                    ? VisitorJourney::where('visitor_uid', $lead->visitor_uid)->orderBy('id')->get(['page_path', 'duration_sec', 'scroll_pct', 'action_event', 'created_at'])
+                    : [];
+                return ['lead' => $lead, 'ux_journey' => $journey];
+
+            case 'list_search_logs':
+                $this->requireAccess($token, $user, 'read', 'analytics');
+                $limit = max(1, min(100, (int) ($args['limit'] ?? 30)));
+                $q = SearchLog::query();
+                if (!empty($args['only_zero_results'])) {
+                    $q->where('results_count', 0);
+                }
+                return $q->selectRaw('query, COUNT(*) as search_count, MAX(results_count) as results_count, MAX(created_at) as last_searched_at')
+                    ->groupBy('query')
+                    ->orderByDesc('search_count')
+                    ->limit($limit)
+                    ->get();
 
             default:
                 throw new \RuntimeException("Tool '{$tool}' tidak dikenal.");
@@ -564,8 +668,11 @@ class McpController extends Controller
             ['name' => 'create_testimonial', 'description' => 'Tambah testimoni baru.', 'inputSchema' => $obj(['name' => $str('Nama'), 'company' => $str('Perusahaan/Bengkel'), 'content' => $str('Isi testimoni')], ['name', 'content'])],
             ['name' => 'delete_testimonial', 'description' => 'Hapus testimoni.', 'inputSchema' => $obj(['id' => $int('ID testimoni')], ['id'])],
 
-            ['name' => 'get_settings', 'description' => 'Baca pengaturan situs.', 'inputSchema' => $obj([])],
-            ['name' => 'update_setting', 'description' => 'Ubah 1 setting situs (non-keamanan MCP).', 'inputSchema' => $obj(['key' => $str('Key setting'), 'value' => $str('Nilai setting')], ['key', 'value'])],
+            ['name' => 'get_analytics_summary', 'description' => 'Baca ringkasan laporan analytics (pageview, klik WA/telp/email, leads, konversi, AI search, top pages).', 'inputSchema' => $obj(['days' => $int('Jumlah hari terakhir (default 30)'), 'start_date' => $str('Tanggal mulai YYYY-MM-DD'), 'end_date' => $str('Tanggal akhir YYYY-MM-DD')])],
+            ['name' => 'get_ux_journeys', 'description' => 'Baca lengkap data User Experience & Visitor Journey (mobile/desktop, durasi aktif, scroll depth, alur halaman per visitor).', 'inputSchema' => $obj(['days' => $int('Jumlah hari terakhir (default 14)'), 'device' => $str('Filter: all, mobile, desktop, tablet'), 'limit' => $int('Maksimal sesi (default 30)')])],
+            ['name' => 'list_leads', 'description' => 'Baca daftar laporan leads masuk & rotasi WA marketing.', 'inputSchema' => $obj(['status' => $str('Filter status: new, contacted, closed'), 'days' => $int('Filter N hari terakhir'), 'limit' => $int('Maksimal data (default 30)')])],
+            ['name' => 'get_lead', 'description' => 'Detail lengkap 1 lead beserta riwayat halaman UX Journey sebelum menghubungi.', 'inputSchema' => $obj(['id' => $int('ID lead')], ['id'])],
+            ['name' => 'list_search_logs', 'description' => 'Baca log pencarian produk pengunjung (termasuk kata kunci tanpa hasil).', 'inputSchema' => $obj(['only_zero_results' => $bool('Hanya pencarian 0 hasil'), 'limit' => $int('Maksimal data')])],
         ];
     }
 }

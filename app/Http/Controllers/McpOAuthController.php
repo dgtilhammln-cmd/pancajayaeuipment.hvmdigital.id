@@ -177,20 +177,22 @@ class McpOAuthController extends Controller
 
         // Auto-create authenticated MCP session since user just logged in on /oauth/authorize
         McpSession::create([
-            'mcp_token_id'  => $token->id,
-            'user_id'       => $payload['user_id'],
-            'session_token' => Str::random(48),
-            'ip_address'    => $request->ip(),
-            'expires_at'    => now()->addMinutes($ttlMinutes),
+            'session_id'       => 'mcpsess_' . Str::random(40),
+            'mcp_token_id'     => $token->id,
+            'user_id'          => $payload['user_id'],
+            'ip_address'       => $request->ip(),
+            'user_agent'       => substr((string) $request->userAgent(), 0, 250),
+            'expires_at'       => now()->addMinutes($ttlMinutes),
+            'last_activity_at' => now(),
         ]);
 
         McpAuditLog::create([
             'user_id'      => $payload['user_id'],
             'mcp_token_id' => $token->id,
-            'tool_name'    => 'oauth_authorize',
+            'action'       => 'oauth_authorize',
             'status'       => 'ok',
             'ip_address'   => $request->ip(),
-            'summary'      => 'OAuth 2.0 PKCE token & session issued.',
+            'details'      => 'OAuth 2.0 PKCE token & session issued.',
         ]);
 
         return response()->json([

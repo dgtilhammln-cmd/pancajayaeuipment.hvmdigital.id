@@ -98,10 +98,19 @@
     </style>
 </head>
 <body>
+    @php
+        $pjeLogo = \App\Models\Setting::get('logo');
+        $pjeName = \App\Models\Setting::get('company_name', 'Panca Jaya Equipment');
+    @endphp
     <div class="oauth-card">
-        <span class="oauth-badge">MCP OAuth 2.0 Security</span>
+        @if($pjeLogo && file_exists(public_path('storage/' . ltrim($pjeLogo, '/'))))
+            <div style="margin-bottom:0.85rem;">
+                <img src="{{ asset('storage/' . ltrim($pjeLogo, '/')) }}" alt="{{ $pjeName }}" style="max-height:42px;width:auto;object-fit:contain;">
+            </div>
+        @endif
+        <span class="oauth-badge">MCP OAuth 2.0 &bull; {{ $pjeName }}</span>
         <h1>Hubungkan Gemini / Claude</h1>
-        <p class="sub">Masuk dengan akun Admin Panca Jaya Equipment untuk mengizinkan akses CRUD konten via MCP.</p>
+        <p class="sub">Masuk dengan akun Admin {{ $pjeName }} untuk mengizinkan akses data &amp; analitik via MCP.</p>
 
         @if ($errors->any())
             <div class="err">{{ $errors->first() }}</div>
