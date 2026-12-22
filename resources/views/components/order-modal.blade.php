@@ -199,6 +199,33 @@
         box-shadow: 0 12px 28px rgba(0, 132, 255, 0.34);
     }
 
+    .order-gps-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.32rem;
+        padding: 0.28rem 0.72rem;
+        margin-bottom: 0.5rem;
+        border-radius: 9999px;
+        background: #EFF6FF;
+        border: 1px solid #BFDBFE;
+        color: #0084FF;
+        font-size: 0.72rem;
+        font-weight: 600;
+        font-family: 'Montserrat', sans-serif;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.18s ease;
+    }
+    .order-gps-pill:hover {
+        background: #0084FF;
+        border-color: #0084FF;
+        color: #ffffff;
+    }
+    .order-gps-pill:disabled {
+        opacity: 0.65;
+        cursor: wait;
+    }
+
     @media(max-width: 600px) {
         #order-modal-overlay {
             align-items: center;
@@ -283,9 +310,12 @@
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
                         <label class="light-label" for="order-location" style="margin-bottom:0.5rem;">Lokasi / Kota <span
                                 style="color:#0084ff;">*</span></label>
-                        <button type="button" id="order-gps-btn" onclick="requestOrderGpsLocation(true)"
-                            style="background:none;border:none;padding:0;margin-bottom:0.5rem;font-size:0.72rem;font-weight:700;color:#0084ff;cursor:pointer;text-decoration:underline;">
-                            Deteksi GPS
+                        <button type="button" id="order-gps-btn" class="order-gps-pill" onclick="requestOrderGpsLocation(true)">
+                            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <circle cx="12" cy="11" r="3"/>
+                            </svg>
+                            <span id="order-gps-btn-text">Lokasi via GPS</span>
                         </button>
                     </div>
                     <input class="light-input" type="text" id="order-location" name="location"
@@ -297,13 +327,6 @@
             <div>
                 <label class="light-label" for="order-message">Pesan / Kebutuhan <span
                         style="color:#0084ff;">*</span></label>
-                <div class="order-quick-chips">
-                    <button type="button" class="order-chip-btn" onclick="selectOrderTopic(this, 'Two Post Lift')">Two Post Lift</button>
-                    <button type="button" class="order-chip-btn" onclick="selectOrderTopic(this, 'Spooring 3D')">Spooring 3D</button>
-                    <button type="button" class="order-chip-btn" onclick="selectOrderTopic(this, 'Tyre Changer')">Tyre Changer</button>
-                    <button type="button" class="order-chip-btn" onclick="selectOrderTopic(this, 'Air Compressor')">Kompresor</button>
-                    <button type="button" class="order-chip-btn" onclick="selectOrderTopic(this, 'Paket Alat Bengkel Lengkap')">Paket Bengkel</button>
-                </div>
                 <textarea class="light-input" id="order-message" name="message" rows="3" required
                     placeholder="Contoh: Saya membutuhkan penawaran Two Post Lift / Tyre Changer / Spooring 3D..." style="resize:vertical;min-height:88px;"></textarea>
             </div>
@@ -454,7 +477,8 @@
                 }
                 if (gpsBtn) {
                     gpsBtn.disabled = false;
-                    gpsBtn.textContent = 'Lokasi via GPS';
+                    var gpsTxt = document.getElementById('order-gps-btn-text');
+                    if (gpsTxt) gpsTxt.textContent = 'Lokasi via GPS';
                 }
 
                 // Autotrack resolved GPS city to analytics
