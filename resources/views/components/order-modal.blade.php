@@ -505,14 +505,15 @@
                 }
                 if (gpsBtn) {
                     gpsBtn.disabled = false;
-                    gpsBtn.textContent = 'Deteksi GPS';
+                    var gpsTxtErr = document.getElementById('order-gps-btn-text');
+                    if (gpsTxtErr) gpsTxtErr.textContent = 'Lokasi via GPS';
                 }
             },
             { enableHighAccuracy: true, timeout: 8000, maximumAge: 300000 }
         );
     }
 
-    async function openOrderModal(source = 'Website') {
+    async function openOrderModal(source = 'Website', customMessage = '') {
         trackModalWaClick();
 
         if (CURRENT_LEAD_MODE === 'wa_code') {
@@ -544,7 +545,16 @@
 
         const o = document.getElementById('order-modal-overlay');
         const sourceInput = document.getElementById('order-source');
+        const msgInput = document.getElementById('order-message');
         if (sourceInput) sourceInput.value = source;
+        if (msgInput) {
+            if (customMessage && String(customMessage).trim() !== '') {
+                msgInput.value = String(customMessage).trim();
+            } else if (typeof source === 'string' && source.indexOf('Produk:') === 0) {
+                var prodName = source.replace(/^Produk:\s*/i, '').trim();
+                msgInput.value = 'Halo Panca Jaya Equipment, saya membutuhkan penawaran harga & spesifikasi lengkap untuk produk: ' + prodName + '.';
+            }
+        }
         o.classList.add('active');
         document.body.style.overflow = 'hidden';
         requestOrderGpsLocation(false);
