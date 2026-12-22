@@ -19,8 +19,16 @@ class TrackingController extends Controller
         }
         RateLimiter::hit('ux_step:' . $ip, 60);
 
-        $uid = preg_replace('/[^a-zA-Z0-9_-]/', '', (string) $request->input('visitor_uid', ''));
-        $path = '/' . ltrim(substr((string) $request->input('page_path', '/'), 0, 250), '/');
+        $data = $request->all();
+        if (empty($data)) {
+            $raw = json_decode((string) $request->getContent(), true);
+            if (is_array($raw)) {
+                $data = $raw;
+            }
+        }
+
+        $uid = preg_replace('/[^a-zA-Z0-9_-]/', '', (string) ($data['visitor_uid'] ?? ''));
+        $path = '/' . ltrim(substr((string) ($data['page_path'] ?? '/'), 0, 250), '/');
         if ($uid === '' || str_starts_with($path, '/admin')) {
             return response()->json(['ok' => false], 400);
         }
@@ -30,7 +38,7 @@ class TrackingController extends Controller
         $browser = str_contains($ua, 'edg') ? 'Edge' : (str_contains($ua, 'chrome') ? 'Chrome' : (str_contains($ua, 'safari') ? 'Safari' : (str_contains($ua, 'firefox') ? 'Firefox' : 'Lainnya')));
         $os = str_contains($ua, 'android') ? 'Android' : (preg_match('/iphone|ipad|ios/i', $ua) ? 'iOS' : (str_contains($ua, 'windows') ? 'Windows' : (str_contains($ua, 'mac') ? 'macOS' : 'Lainnya')));
 
-        $refRaw = strtolower((string) $request->input('referrer', ''));
+        $refRaw = strtolower((string) ($data['referrer'] ?? ''));
         $refSource = 'Direct';
         if (str_contains($refRaw, 'google.')) $refSource = 'Google';
         elseif (str_contains($refRaw, 'instagram.') || str_contains($refRaw, 'l.instagram')) $refSource = 'Instagram';
@@ -40,12 +48,12 @@ class TrackingController extends Controller
         elseif ($refRaw !== '' && !str_contains($refRaw, strtolower($request->getHost()))) $refSource = 'Referral';
         elseif (str_contains($refRaw, strtolower($request->getHost()))) $refSource = 'Internal';
 
-        $duration = max(0, min(3600, (int) $request->input('duration_sec', 0)));
-        $scroll   = max(0, min(100, (int) $request->input('scroll_pct', 0)));
-        $action   = $request->input('action_event');
+        $duration = max(0, min(3600, (int) ($data['duration_sec'] ?? 0)));
+        $scroll   = max(0, min(100, (int) ($data['scroll_pct'] ?? 0)));
+        $action   = $data['action_event'] ?? null;
         $action   = in_array($action, ['wa_click', 'form_submit'], true) ? $action : null;
 
-        $screen = preg_replace('/[^0-9x]/', '', (string) $request->input('screen_res', ''));
+        $screen = preg_replace('/[^0-9x]/', '', (string) ($data['screen_res'] ?? ''));
         $ipHash = substr(hash('sha256', (string) $ip . '|' . config('app.key')), 0, 8);
 
         VisitorJourney::create([
@@ -58,7 +66,7 @@ class TrackingController extends Controller
             'referrer_source' => $refSource,
             'city'            => session('detected_city') ?: null,
             'page_path'       => $path,
-            'page_title'      => substr(trim((string) $request->input('page_title', '')), 0, 180) ?: null,
+            'page_title'      => substr(trim((string) ($data['page_title'] ?? '')), 0, 180) ?: null,
             'duration_sec'    => $duration,
             'scroll_pct'      => $scroll,
             'action_event'    => $action,

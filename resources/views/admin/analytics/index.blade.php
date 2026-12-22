@@ -452,17 +452,31 @@
             <table style="width:100%;border-collapse:collapse;font-size:0.74rem;min-width:640px;">
                 <thead>
                     <tr style="background:#F8FAFC;border-bottom:1px solid #E2E8F0;text-align:left;color:#64748B;font-size:0.7rem;">
-                        <th style="padding:0.5rem 0.65rem;">Waktu</th>
+                        <th style="padding:0.5rem 0.65rem;">Waktu &amp; ID</th>
                         <th style="padding:0.5rem 0.65rem;">Device</th>
-                        <th style="padding:0.6rem 0.7rem;">Kota &amp; Sumber</th>
-                        <th style="padding:0.6rem 0.7rem;">Alur Halaman (Entry &rarr; Exit)</th>
-                        <th style="padding:0.6rem 0.7rem;text-align:right;">Total Stay</th>
+                        <th style="padding:0.5rem 0.65rem;">Kota &amp; Sumber</th>
+                        <th style="padding:0.5rem 0.65rem;">Ringkasan Alur</th>
+                        <th style="padding:0.5rem 0.65rem;text-align:right;">Aksi</th>
                     </tr>
                 </thead>
                 <tbody id="ux-journey-tbody">
                     <tr><td colspan="5" style="padding:1rem;text-align:center;color:#94A3B8;">Memuat data UX Journey...</td></tr>
                 </tbody>
             </table>
+        </div>
+    </div>
+
+    {{-- Modal Detail UX Journey --}}
+    <div id="ux-detail-modal" onclick="if(event.target===this)closeUxDetail()" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.45);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:1rem;box-sizing:border-box;">
+        <div style="background:#FFFFFF;width:100%;max-width:620px;max-height:86vh;border-radius:18px;border:1px solid #E2E8F0;box-shadow:0 24px 60px rgba(15,23,42,0.22);display:flex;flex-direction:column;overflow:hidden;">
+            <div style="padding:0.95rem 1.2rem;border-bottom:1px solid #EEF2F6;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
+                <div>
+                    <h3 id="ux-modal-title" style="margin:0;font-size:0.95rem;font-weight:700;color:#0F172A;">Detail Perjalanan Pengunjung</h3>
+                    <div id="ux-modal-sub" style="font-size:0.72rem;color:#64748B;margin-top:0.15rem;"></div>
+                </div>
+                <button type="button" onclick="closeUxDetail()" style="width:30px;height:30px;border-radius:50%;border:none;background:#F1F5F9;color:#475569;cursor:pointer;font-weight:700;">✕</button>
+            </div>
+            <div id="ux-modal-body" style="padding:1rem 1.2rem;overflow-y:auto;display:flex;flex-direction:column;gap:0.55rem;"></div>
         </div>
     </div>
 
@@ -927,22 +941,49 @@
                             return;
                         }
 
-                        tbody.innerHTML = list.map(s => {
-                            const pathHtml = (s.steps || []).map((st, idx) => {
-                                const arrow = idx > 0 ? ' <span style="color:#94A3B8;">&rarr;</span> ' : '';
-                                return `${arrow}<span style="background:#F1F5F9;padding:0.15rem 0.45rem;border-radius:6px;display:inline-block;margin:1px 0;"><strong>${escUx(st.path)}</strong> <span style="color:#64748B;">(${st.sec}s · ${st.scroll}%)</span></span>`;
-                            }).join('');
+                        window.__uxSessionsMap = {};
+                        tbody.innerHTML = list.map((s, idx) => {
+                            window.__uxSessionsMap[idx] = s;
                             const convBadge = s.converted ? ' <span style="background:#ECFDF5;color:#059669;padding:0.12rem 0.45rem;border-radius:999px;font-size:0.68rem;font-weight:700;">Converted</span>' : '';
+                            const flowSummary = s.entry_page === s.exit_page
+                                ? `<strong>${escUx(s.entry_page)}</strong>`
+                                : `<strong>${escUx(s.entry_page)}</strong> <span style="color:#94A3B8;">&rarr;</span> <strong>${escUx(s.exit_page)}</strong>`;
                             return `<tr style="border-bottom:1px solid #F1F5F9;">
-                                <td style="padding:0.6rem 0.7rem;white-space:nowrap;color:#475569;">${escUx(s.started_at)}<div style="font-size:0.66rem;font-family:monospace;color:#64748B;">ID: #${escUx(s.short_id)}</div></td>
-                                <td style="padding:0.6rem 0.7rem;"><strong>${escUx(s.device_type)}</strong> <span style="font-size:0.68rem;color:#64748B;">(${escUx(s.screen_res)})</span><div style="font-size:0.7rem;color:#94A3B8;">${escUx(s.browser)} / ${escUx(s.os)} · IP:${escUx(s.ip_hash)}</div></td>
-                                <td style="padding:0.6rem 0.7rem;">${escUx(s.city)}<div style="font-size:0.7rem;color:#0084FF;font-weight:600;">${escUx(s.source)}${convBadge}</div></td>
-                                <td style="padding:0.6rem 0.7rem;line-height:1.6;">${pathHtml}</td>
-                                <td style="padding:0.6rem 0.7rem;text-align:right;white-space:nowrap;"><strong>${s.total_sec} dtk</strong><div style="font-size:0.7rem;color:#64748B;">${s.steps_count} hal · ${s.max_scroll}%</div></td>
+                                <td style="padding:0.55rem 0.65rem;white-space:nowrap;color:#475569;">${escUx(s.started_at)}<div style="font-size:0.66rem;font-family:monospace;color:#64748B;">ID: #${escUx(s.short_id)}</div></td>
+                                <td style="padding:0.55rem 0.65rem;"><strong>${escUx(s.device_type)}</strong> <span style="font-size:0.68rem;color:#64748B;">(${escUx(s.screen_res)})</span><div style="font-size:0.69rem;color:#94A3B8;">${escUx(s.browser)} / ${escUx(s.os)} · IP:${escUx(s.ip_hash)}</div></td>
+                                <td style="padding:0.55rem 0.65rem;">${escUx(s.city)}<div style="font-size:0.69rem;color:#0084FF;font-weight:600;">${escUx(s.source)}${convBadge}</div></td>
+                                <td style="padding:0.55rem 0.65rem;line-height:1.5;">
+                                    ${flowSummary}
+                                    <div style="font-size:0.69rem;color:#64748B;margin-top:0.15rem;">${s.steps_count} halaman · ${s.total_sec} dtk · max ${s.max_scroll}% scroll</div>
+                                </td>
+                                <td style="padding:0.55rem 0.65rem;text-align:right;white-space:nowrap;">
+                                    <button type="button" onclick="openUxDetail(${idx})" style="padding:0.3rem 0.65rem;font-size:0.71rem;font-weight:600;border:1px solid #BFDBFE;background:#EFF6FF;color:#0084FF;border-radius:7px;cursor:pointer;">Lihat Detail &rarr;</button>
+                                </td>
                             </tr>`;
                         }).join('');
                     })
                     .catch(() => {});
+            }
+
+            function openUxDetail(idx) {
+                const s = (window.__uxSessionsMap || {})[idx];
+                if (!s) return;
+                document.getElementById('ux-modal-title').textContent = `Visitor #${s.short_id} (${s.device_type})`;
+                document.getElementById('ux-modal-sub').textContent = `${s.browser} / ${s.os} · Layar ${s.screen_res} · IP:${s.ip_hash} · ${s.city} (${s.source})`;
+                document.getElementById('ux-modal-body').innerHTML = (s.steps || []).map((st, i) => {
+                    const act = st.action ? ` <span style="background:#ECFDF5;color:#059669;padding:0.1rem 0.45rem;border-radius:999px;font-size:0.66rem;font-weight:700;">${escUx(st.action)}</span>` : '';
+                    return `<div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.6rem 0.8rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;font-size:0.78rem;">
+                        <div style="min-width:0;">
+                            <div style="font-weight:700;color:#0F172A;word-break:break-all;">${i + 1}. ${escUx(st.path)}${act}</div>
+                        </div>
+                        <div style="white-space:nowrap;font-weight:700;color:#0084FF;font-size:0.74rem;">${st.sec} dtk · ${st.scroll}% scroll</div>
+                    </div>`;
+                }).join('');
+                document.getElementById('ux-detail-modal').style.display = 'flex';
+            }
+
+            function closeUxDetail() {
+                document.getElementById('ux-detail-modal').style.display = 'none';
             }
 
             function applyUxPrune(mode) {

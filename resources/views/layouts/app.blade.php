@@ -435,27 +435,38 @@
                     lastVisibleAt = 0;
                 }
                 var sec = Math.max(1, Math.round(activeMs / 1000));
-                var token = document.querySelector('meta[name="csrf-token"]');
+                var payloadStr = JSON.stringify({
+                    visitor_uid: vuid,
+                    screen_res: (window.screen ? (window.screen.width + 'x' + window.screen.height) : ''),
+                    page_path: window.location.pathname || '/',
+                    page_title: (document.title || '').slice(0, 180),
+                    referrer: document.referrer || '',
+                    duration_sec: sec,
+                    scroll_pct: maxScroll,
+                    action_event: window.__pjActionEvent
+                });
+
+                if (navigator.sendBeacon) {
+                    try {
+                        var blob = new Blob([payloadStr], { type: 'application/json' });
+                        if (navigator.sendBeacon('/track/ux-step', blob)) return;
+                    } catch (e) {}
+                }
+
                 fetch('/track/ux-step', {
                     method: 'POST',
                     keepalive: true,
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': token ? token.content : '',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        visitor_uid: vuid,
-                        screen_res: (window.screen ? (window.screen.width + 'x' + window.screen.height) : ''),
-                        page_path: window.location.pathname || '/',
-                        page_title: (document.title || '').slice(0, 180),
-                        referrer: document.referrer || '',
-                        duration_sec: sec,
-                        scroll_pct: maxScroll,
-                        action_event: window.__pjActionEvent
-                    })
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: payloadStr
                 }).catch(function() {});
             }
+
+            document.addEventListener('click', function(e) {
+                var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+                if (link && link.hostname === window.location.hostname && !link.getAttribute('href').startsWith('#')) {
+                    flushStep();
+                }
+            }, { passive: true });
 
             document.addEventListener('visibilitychange', function() {
                 if (document.hidden) {
@@ -469,6 +480,7 @@
                 }
             });
             window.addEventListener('pagehide', flushStep);
+            window.addEventListener('beforeunload', flushStep);
         } catch (e) {}
     })();
     </script>
