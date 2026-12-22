@@ -48,9 +48,8 @@
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
     <link rel="dns-prefetch" href="https://api.whatsapp.com">
 
-    {{-- Google Fonts: Montserrat — Non-blocking (loaded weights match all public CSS: 400, 500, 600, 700, 800) --}}
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800&display=swap" onload="this.rel='stylesheet'" crossorigin>
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800&display=swap" rel="stylesheet"></noscript>
+    {{-- Google Fonts: Montserrat (standard stylesheet with display=swap so iOS Safari always loads it) --}}
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800&display=swap" rel="stylesheet">
 
     {{-- AOS Animate on Scroll — Non-blocking (deferred via media trick, self-hosted) --}}
     <link href="{{ asset('vendor/aos/aos.css') }}" rel="stylesheet" media="print" onload="this.media='all'">
@@ -427,8 +426,12 @@
             window.addEventListener('scroll', updateScroll, { passive: true });
             updateScroll();
 
-            function flushStep() {
-                if (sent) return;
+            function flushStep(forcedAction) {
+                if (forcedAction) {
+                    window.__pjActionEvent = forcedAction;
+                } else if (sent) {
+                    return;
+                }
                 sent = true;
                 if (lastVisibleAt > 0) {
                     activeMs += (Date.now() - lastVisibleAt);
@@ -460,6 +463,7 @@
                     body: payloadStr
                 }).catch(function() {});
             }
+            window.__pjFlushUxStep = flushStep;
 
             document.addEventListener('click', function(e) {
                 var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
@@ -477,10 +481,18 @@
                     flushStep();
                 } else {
                     lastVisibleAt = Date.now();
+                    sent = false;
                 }
             });
-            window.addEventListener('pagehide', flushStep);
-            window.addEventListener('beforeunload', flushStep);
+            window.addEventListener('pageshow', function(e) {
+                if (e.persisted) {
+                    sent = false;
+                    activeMs = 0;
+                    lastVisibleAt = Date.now();
+                }
+            });
+            window.addEventListener('pagehide', function() { flushStep(); });
+            window.addEventListener('beforeunload', function() { flushStep(); });
         } catch (e) {}
     })();
     </script>

@@ -515,6 +515,9 @@
 
     async function openOrderModal(source = 'Website', customMessage = '') {
         trackModalWaClick();
+        if (typeof window.__pjFlushUxStep === 'function') {
+            window.__pjFlushUxStep('wa_click');
+        }
 
         if (CURRENT_LEAD_MODE === 'wa_code') {
             try {
