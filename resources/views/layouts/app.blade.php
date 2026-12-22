@@ -446,6 +446,7 @@
                     },
                     body: JSON.stringify({
                         visitor_uid: vuid,
+                        screen_res: (window.screen ? (window.screen.width + 'x' + window.screen.height) : ''),
                         page_path: window.location.pathname || '/',
                         page_title: (document.title || '').slice(0, 180),
                         referrer: document.referrer || '',

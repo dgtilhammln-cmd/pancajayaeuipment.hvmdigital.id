@@ -45,9 +45,14 @@ class TrackingController extends Controller
         $action   = $request->input('action_event');
         $action   = in_array($action, ['wa_click', 'form_submit'], true) ? $action : null;
 
+        $screen = preg_replace('/[^0-9x]/', '', (string) $request->input('screen_res', ''));
+        $ipHash = substr(hash('sha256', (string) $ip . '|' . config('app.key')), 0, 8);
+
         VisitorJourney::create([
             'visitor_uid'     => substr($uid, 0, 40),
+            'ip_hash'         => $ipHash,
             'device_type'     => $device,
+            'screen_res'      => substr($screen, 0, 20) ?: null,
             'browser'         => $browser,
             'os'              => $os,
             'referrer_source' => $refSource,

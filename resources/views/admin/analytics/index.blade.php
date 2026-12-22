@@ -934,8 +934,8 @@
                             }).join('');
                             const convBadge = s.converted ? ' <span style="background:#ECFDF5;color:#059669;padding:0.12rem 0.45rem;border-radius:999px;font-size:0.68rem;font-weight:700;">Converted</span>' : '';
                             return `<tr style="border-bottom:1px solid #F1F5F9;">
-                                <td style="padding:0.6rem 0.7rem;white-space:nowrap;color:#475569;">${escUx(s.started_at)}</td>
-                                <td style="padding:0.6rem 0.7rem;"><strong>${escUx(s.device_type)}</strong><div style="font-size:0.7rem;color:#94A3B8;">${escUx(s.browser)} / ${escUx(s.os)}</div></td>
+                                <td style="padding:0.6rem 0.7rem;white-space:nowrap;color:#475569;">${escUx(s.started_at)}<div style="font-size:0.66rem;font-family:monospace;color:#64748B;">ID: #${escUx(s.short_id)}</div></td>
+                                <td style="padding:0.6rem 0.7rem;"><strong>${escUx(s.device_type)}</strong> <span style="font-size:0.68rem;color:#64748B;">(${escUx(s.screen_res)})</span><div style="font-size:0.7rem;color:#94A3B8;">${escUx(s.browser)} / ${escUx(s.os)} · IP:${escUx(s.ip_hash)}</div></td>
                                 <td style="padding:0.6rem 0.7rem;">${escUx(s.city)}<div style="font-size:0.7rem;color:#0084FF;font-weight:600;">${escUx(s.source)}${convBadge}</div></td>
                                 <td style="padding:0.6rem 0.7rem;line-height:1.6;">${pathHtml}</td>
                                 <td style="padding:0.6rem 0.7rem;text-align:right;white-space:nowrap;"><strong>${s.total_sec} dtk</strong><div style="font-size:0.7rem;color:#64748B;">${s.steps_count} hal · ${s.max_scroll}%</div></td>

@@ -10,7 +10,9 @@ class VisitorJourney extends Model
 
     protected $fillable = [
         'visitor_uid',
+        'ip_hash',
         'device_type',
+        'screen_res',
         'browser',
         'os',
         'referrer_source',

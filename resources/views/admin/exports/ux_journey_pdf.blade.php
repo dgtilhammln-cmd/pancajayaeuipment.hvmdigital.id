@@ -46,10 +46,13 @@
         <tbody>
             @forelse($summary['sessions'] as $s)
                 <tr>
-                    <td>{{ $s['started_at'] }}</td>
                     <td>
-                        <strong>{{ ucfirst($s['device_type']) }}</strong><br>
-                        <span style="color:#64748b;">{{ $s['browser'] }} / {{ $s['os'] }}</span>
+                        {{ $s['started_at'] }}<br>
+                        <span style="color:#64748b;font-size:8px;">ID: #{{ $s['short_id'] ?? '-' }}</span>
+                    </td>
+                    <td>
+                        <strong>{{ ucfirst($s['device_type']) }}</strong> ({{ $s['screen_res'] ?? '-' }})<br>
+                        <span style="color:#64748b;">{{ $s['browser'] }} / {{ $s['os'] }} &bull; IP:{{ $s['ip_hash'] ?? '-' }}</span>
                     </td>
                     <td>
                         {{ $s['city'] }}<br>

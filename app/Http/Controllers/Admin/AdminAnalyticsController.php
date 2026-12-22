@@ -369,7 +369,10 @@ class AdminAnalyticsController extends Controller
 
             return [
                 'visitor_uid' => $uid,
+                'short_id'    => strtoupper(substr(str_replace(['pj_', '_'], '', $uid), -6)),
+                'ip_hash'     => $first->ip_hash ?: '-',
                 'device_type' => $first->device_type,
+                'screen_res'  => $first->screen_res ?: '-',
                 'browser'     => $first->browser,
                 'os'          => $first->os,
                 'city'        => $steps->pluck('city')->filter()->first() ?: '-',
