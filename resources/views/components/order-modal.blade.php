@@ -509,6 +509,7 @@
                 });
                 const data = await res.json();
                 if (data.success && data.wa_url) {
+                    if (typeof window.__pjTrackConversion === 'function') window.__pjTrackConversion('lead', { content_name: source });
                     window.open(data.wa_url, '_blank') || (window.location.href = data.wa_url);
                     return;
                 }
@@ -581,6 +582,7 @@
             const json = await res.json();
 
             if (json.success && json.wa_url) {
+                if (typeof window.__pjTrackConversion === 'function') window.__pjTrackConversion('lead', { content_name: message || 'Order Modal' });
                 closeOrderModal();
                 this.reset();
 

@@ -599,4 +599,17 @@
         </div>
     </section>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var ctForm = document.querySelector('.ct-form');
+            if (ctForm) {
+                ctForm.addEventListener('submit', function () {
+                    if (typeof window.__pjTrackConversion === 'function') {
+                        window.__pjTrackConversion('lead', { content_name: 'Form Kontak' });
+                    }
+                });
+            }
+        });
+    </script>
+
 @endsection

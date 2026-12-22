@@ -264,12 +264,24 @@
 <link rel="canonical" href="{{ $canonical }}">
 
 @php
-    $gscVal    = trim((string) \App\Models\Setting::get('google_search_console', ''));
-    $rawGa4Id  = trim((string) \App\Models\Setting::get('google_analytics_id', ''));
-    $rawGtmId  = trim((string) \App\Models\Setting::get('google_tag_manager_id', ''));
-    $ga4Id     = preg_match('/^G-[A-Z0-9-]+$/i', $rawGa4Id) ? strtoupper($rawGa4Id) : '';
-    $gtmId     = preg_match('/^GTM-[A-Z0-9]+$/i', $rawGtmId) ? strtoupper($rawGtmId) : '';
-    $customHead = (string) \App\Models\Setting::get('head_scripts', '');
+    $gscVal       = trim((string) \App\Models\Setting::get('google_search_console', ''));
+    $rawGa4Id     = trim((string) \App\Models\Setting::get('google_analytics_id', ''));
+    $rawGtmId     = trim((string) \App\Models\Setting::get('google_tag_manager_id', ''));
+    $rawGadsId    = trim((string) \App\Models\Setting::get('google_ads_id', ''));
+    $rawGadsLbl   = trim((string) \App\Models\Setting::get('google_ads_conversion_label', ''));
+    $rawPixelId   = trim((string) \App\Models\Setting::get('meta_pixel_id', ''));
+
+    $ga4Id        = preg_match('/^G-[A-Z0-9-]+$/i', $rawGa4Id) ? strtoupper($rawGa4Id) : '';
+    $gtmId        = preg_match('/^GTM-[A-Z0-9]+$/i', $rawGtmId) ? strtoupper($rawGtmId) : '';
+    $gadsId       = preg_match('/^AW-[0-9]+$/i', $rawGadsId) ? strtoupper($rawGadsId) : '';
+    $gadsLabel    = preg_replace('/[^A-Za-z0-9_-]/', '', $rawGadsLbl);
+    $metaPixelId  = preg_match('/^[0-9]{10,20}$/', $rawPixelId) ? $rawPixelId : '';
+    $customHead   = (string) \App\Models\Setting::get('head_scripts', '');
+
+    $loadGa4      = $ga4Id !== '' && !str_contains(strtoupper($customHead), $ga4Id);
+    $loadGads     = $gadsId !== '' && !str_contains(strtoupper($customHead), $gadsId);
+    $primaryGtag  = $loadGa4 ? $ga4Id : ($loadGads ? $gadsId : '');
+    $loadPixel    = $metaPixelId !== '' && !str_contains($customHead, $metaPixelId);
 @endphp
 @if($gscVal !== '')
     @if(str_contains($gscVal, '<meta'))
@@ -286,16 +298,57 @@
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','{{ e($gtmId) }}');</script>
 @endif
-@if($ga4Id !== '' && !str_contains(strtoupper($customHead), $ga4Id))
-    {{-- Google Analytics 4 (GA4) --}}
-    <script async src="https://www.googletagmanager.com/gtag/js?id={{ urlencode($ga4Id) }}"></script>
+@if($primaryGtag !== '')
+    {{-- Unified Google Tag (GA4 + Google Ads without duplicate gtag.js) --}}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ urlencode($primaryGtag) }}"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+      @if($loadGa4)
       gtag('config', '{{ e($ga4Id) }}');
+      @endif
+      @if($loadGads)
+      gtag('config', '{{ e($gadsId) }}');
+      @endif
     </script>
 @endif
+@if($loadPixel)
+    {{-- Meta Pixel --}}
+    <script>
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '{{ e($metaPixelId) }}');
+      fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id={{ e($metaPixelId) }}&ev=PageView&noscript=1"/></noscript>
+@endif
+<script>
+  window.__pjTrackConversion = function(eventName, details) {
+    try {
+      var info = details || {};
+      if (typeof window.fbq === 'function') {
+        if (eventName === 'lead') window.fbq('track', 'Lead', info);
+        else if (eventName === 'view_content') window.fbq('track', 'ViewContent', info);
+      }
+      if (typeof window.gtag === 'function') {
+        if (eventName === 'lead') {
+          @if($gadsId !== '' && $gadsLabel !== '')
+          window.gtag('event', 'conversion', { 'send_to': '{{ e($gadsId) }}/{{ e($gadsLabel) }}' });
+          @endif
+          @if($ga4Id !== '')
+          window.gtag('event', 'generate_lead', info);
+          @endif
+        } else if (eventName === 'view_content' && '{{ e($ga4Id) }}' !== '') {
+          window.gtag('event', 'view_item', info);
+        }
+      }
+    } catch (e) {}
+  };
+</script>
 
 {{-- Open Graph --}}
 <meta property="og:type"         content="{{ $seoData['og_type'] ?? 'website' }}">

@@ -695,6 +695,24 @@ TXT;
                     </div>
 
                     <div class="pj-field">
+                        <label class="pj-label" for="meta_pixel_id">Meta Pixel ID (Facebook / IG Ads)</label>
+                        <input class="pj-input" id="meta_pixel_id" type="text" name="meta_pixel_id" value="{{ $g('meta_pixel_id') }}" placeholder="123456789012345">
+                        <span class="pj-hint">Angka 10–20 digit. Otomatis melacak PageView, ViewContent produk &amp; Lead WA/Form.</span>
+                    </div>
+
+                    <div class="pj-field">
+                        <label class="pj-label" for="google_ads_id">Google Ads Tag ID</label>
+                        <input class="pj-input" id="google_ads_id" type="text" name="google_ads_id" value="{{ $g('google_ads_id') }}" placeholder="AW-XXXXXXXXXX">
+                        <span class="pj-hint">Berbagi 1 script <code>gtag.js</code> dengan GA4 tanpa bentrok / double-load.</span>
+                    </div>
+
+                    <div class="pj-field">
+                        <label class="pj-label" for="google_ads_conversion_label">Google Ads Conversion Label (Opsional)</label>
+                        <input class="pj-input" id="google_ads_conversion_label" type="text" name="google_ads_conversion_label" value="{{ $g('google_ads_conversion_label') }}" placeholder="AbCdEfGhIjKlMnOpQr">
+                        <span class="pj-hint">Dipakai saat event konversi Lead (WA / Form Kontak) terkirim.</span>
+                    </div>
+
+                    <div class="pj-field">
                         <label class="pj-label" for="og_image_default">Default OG Image (1200×630 px)</label>
                         <div class="pj-upload-box">
                             <div class="pj-upload-preview">

@@ -1321,6 +1321,14 @@
                         }
                     });
                 });
-                                                                });
+                // Track ViewContent for Meta Pixel / GA4
+                if (typeof window.__pjTrackConversion === 'function') {
+                    window.__pjTrackConversion('view_content', {
+                        content_name: @json($service->name),
+                        content_ids: [@json((string) $service->id)],
+                        content_type: 'product'
+                    });
+                }
+            });
             </script>
 @endsection
