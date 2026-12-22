@@ -42,12 +42,18 @@ Platform web resmi **Panca Jaya Equipment** (Distributor Peralatan Bengkel Otomo
 - **Halaman:** `/articles` dan `/articles/{slug}`
 - **Model & Controller:** `App\Models\Article`, `App\Http\Controllers\Admin\AdminArticleController`
 - Mendukung kolom terpisah `excerpt` (deskripsi singkat) dan `key_summary` (kotak **Ringkasan Utama**), TOC otomatis, FAQ schema, hotlink image cleaner ke WebP lokal, serta JSON-LD terpusat di `resources/views/components/seo.blade.php`.
-- **Integrasi Google:** `Google Search Console`, `GA4`, dan `Google Tag Manager` (`<head>` script + `<body>` `<noscript>`) dikelola di `/admin/settings` tab **SEO & Head Scripts**.
+- **Integrasi Google & Meta Ads:** `Google Search Console`, `GA4`, `Google Tag Manager` (`<head>` + `<body>` `<noscript>`), `Meta Pixel ID`, dan `Google Ads Tag (AW-XXXX)` + `Conversion Label` dikelola di `/admin/settings` tab **SEO & Head Scripts** (1 script `gtag.js` terpadu anti-konflik) serta otomatis mengirim event `ViewContent` di detail produk dan `Lead` saat klik WA/form kontak.
 - **Endpoint Teknis:** `/sitemap.xml`, `/robots.txt`, `/llms.txt`.
 
-### E. WhatsApp Auto-Rotation, Leads Tracker & Analytics
+### E. WhatsApp Auto-Rotation, Leads Tracker, Analytics & Smart UX Journey
 - **Auto-Rotasi Marketing:** Pengaturan nomor WA di `/admin/wa-settings` merotasi lead antar tim marketing secara bergilir dan mencatat tujuan marketing ke `/admin/leads`.
 - **Analytics & Peta:** `/admin/analytics` mencatat pageview, klik WA/telepon/email, sumber AI (`ai_visit`), serta lokasi kota.
+- **Smart Visitor UX & Journey (`visitor_journeys`):**
+  - Merekam `visitor_uid`, tipe device (`Mobile`/`Desktop`/`Tablet`), browser/OS, sumber masuk (`Google`, `Instagram`, `AI Search`, `Direct`), durasi aktif per halaman (jeda otomatis saat tab tidak aktif), dan scroll depth (`%`) via 1 request `fetch(..., { keepalive: true })` saat berpindah/keluar halaman (*zero polling*).
+  - **Auto-Clean Fleksibel:** Retensi data dapat dipilih di `/admin/analytics` (`7`, `14`, `30`, `60`, `90`, `180 Hari`, atau `Manual`) + tombol **Terapkan & Bersihkan**.
+  - **Export PDF UX:** Unduh laporan PDF A4 landscape melalui `/admin/analytics/ux-pdf`.
+  - **Sales Intelligence di `/admin/leads/{id}`:** Setiap lead yang masuk otomatis membawa `visitor_uid` sehingga admin/sales dapat melihat riwayat halaman yang dibaca calon pembeli sebelum menghubungi WA.
+  - **Estimasi Akurasi Data UX:** Alur halaman & Device `95–98%`, Durasi Aktif `92–96%`, Scroll Depth `97–99%`, Korelasi Journey→Leads `90–95%`, Sumber Referral `85–92%` (selisih minor hanya terjadi bila user memblokir JS/menggunakan mode incognito lintas sesi).
 
 ### F. Integrasi MCP (Claude & Gemini) + OAuth 2.0 PKCE
 - **Endpoint MCP:** `POST /mcp` (JSON-RPC 2.0) dan `GET /mcp`

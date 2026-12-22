@@ -366,63 +366,94 @@
     </div>
 
     {{-- User Experience & Visitor Journey --}}
-    <div class="an-card" style="margin-bottom:1.25rem;">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:0.9rem;">
-            <div>
-                <h2 style="font-size:0.98rem;font-weight:700;color:#0F172A;margin:0 0 0.15rem;">User Experience &amp; Visitor Journey</h2>
-                <p style="font-size:0.74rem;color:#64748B;margin:0;">Alur halaman pengunjung (Mobile/Desktop), durasi aktif, scroll depth, dan auto-clean database.</p>
+    <div class="an-card" style="margin-bottom:1.25rem;padding:0.95rem 1.05rem;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.65rem;margin-bottom:0.8rem;">
+            <div style="display:flex;align-items:center;gap:0.55rem;">
+                <div style="width:30px;height:30px;border-radius:9px;background:#EFF6FF;color:#0084FF;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </div>
+                <div>
+                    <h2 style="font-size:0.88rem;font-weight:700;color:#0F172A;margin:0;line-height:1.25;">User Experience &amp; Visitor Journey</h2>
+                    <p style="font-size:0.7rem;color:#64748B;margin:0.1rem 0 0;">Alur halaman, durasi aktif, scroll depth &amp; auto-clean</p>
+                </div>
             </div>
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem;">
-                <select id="ux-filter-device" onchange="loadUxJourney()" style="padding:0.35rem 0.6rem;font-size:0.75rem;border:1px solid #CBD5E1;border-radius:8px;background:#F8FAFC;font-weight:600;color:#0F172A;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem;">
+                <select id="ux-filter-device" onchange="loadUxJourney()" style="padding:0.28rem 0.5rem;font-size:0.71rem;border:1px solid #E2E8F0;border-radius:7px;background:#F8FAFC;font-weight:600;color:#334155;">
                     <option value="all">Semua Device</option>
                     <option value="mobile">Mobile</option>
                     <option value="desktop">Desktop</option>
                     <option value="tablet">Tablet</option>
                 </select>
-                <select id="ux-filter-days" onchange="loadUxJourney()" style="padding:0.35rem 0.6rem;font-size:0.75rem;border:1px solid #CBD5E1;border-radius:8px;background:#F8FAFC;font-weight:600;color:#0F172A;">
+                <select id="ux-filter-days" onchange="loadUxJourney()" style="padding:0.28rem 0.5rem;font-size:0.71rem;border:1px solid #E2E8F0;border-radius:7px;background:#F8FAFC;font-weight:600;color:#334155;">
                     <option value="7">7 Hari</option>
                     <option value="14" selected>14 Hari</option>
                     <option value="30">30 Hari</option>
                     <option value="90">90 Hari</option>
                 </select>
-                <select id="ux-retention-days" title="Jadwal Auto-Clean" style="padding:0.35rem 0.6rem;font-size:0.75rem;border:1px solid #CBD5E1;border-radius:8px;background:#F8FAFC;font-weight:600;color:#0F172A;">
-                    <option value="7">Auto-Clean: 7 Hari</option>
-                    <option value="14">Auto-Clean: 14 Hari</option>
-                    <option value="30">Auto-Clean: 30 Hari</option>
-                    <option value="60">Auto-Clean: 60 Hari</option>
-                    <option value="90">Auto-Clean: 90 Hari</option>
-                    <option value="0">Auto-Clean: Manual</option>
+                <select id="ux-retention-days" title="Jadwal Auto-Clean" style="padding:0.28rem 0.5rem;font-size:0.71rem;border:1px solid #E2E8F0;border-radius:7px;background:#F8FAFC;font-weight:600;color:#334155;">
+                    <option value="7">Clean: 7 Hari</option>
+                    <option value="14">Clean: 14 Hari</option>
+                    <option value="30">Clean: 30 Hari</option>
+                    <option value="60">Clean: 60 Hari</option>
+                    <option value="90">Clean: 90 Hari</option>
+                    <option value="0">Clean: Manual</option>
                 </select>
-                <button type="button" onclick="applyUxPrune('retention')" style="padding:0.36rem 0.72rem;font-size:0.74rem;font-weight:700;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;border-radius:8px;cursor:pointer;">Terapkan &amp; Bersihkan</button>
-                <button type="button" onclick="downloadUxPdf()" style="padding:0.38rem 0.8rem;font-size:0.74rem;font-weight:700;border:none;background:#0084FF;color:#FFFFFF;border-radius:8px;cursor:pointer;">Download PDF UX</button>
+                <button type="button" onclick="applyUxPrune('retention')" style="display:inline-flex;align-items:center;gap:0.3rem;padding:0.29rem 0.6rem;font-size:0.71rem;font-weight:600;border:1px solid #E2E8F0;background:#FFFFFF;color:#0F172A;border-radius:7px;cursor:pointer;">
+                    <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                    Bersihkan
+                </button>
+                <button type="button" onclick="downloadUxPdf()" style="display:inline-flex;align-items:center;gap:0.3rem;padding:0.3rem 0.65rem;font-size:0.71rem;font-weight:600;border:none;background:#0084FF;color:#FFFFFF;border-radius:7px;cursor:pointer;">
+                    <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    PDF UX
+                </button>
             </div>
         </div>
 
-        <div class="an-grid-4" style="margin-bottom:0.9rem;">
-            <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:0.75rem 0.9rem;">
-                <div style="font-size:0.7rem;color:#64748B;font-weight:600;">Total Sesi Terekam</div>
-                <div id="ux-kpi-sessions" style="font-size:1.35rem;font-weight:800;color:#0F172A;">—</div>
+        <div class="an-grid-4" style="gap:0.65rem;margin-bottom:0.8rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;background:#F8FAFC;border:1px solid #EEF2F6;border-radius:10px;padding:0.55rem 0.75rem;">
+                <div>
+                    <div style="font-size:0.67rem;color:#64748B;font-weight:600;">Total Sesi</div>
+                    <div id="ux-kpi-sessions" style="font-size:1.02rem;font-weight:700;color:#0F172A;margin-top:0.1rem;">—</div>
+                </div>
+                <div style="width:28px;height:28px;border-radius:8px;background:#FFFFFF;border:1px solid #E2E8F0;color:#0084FF;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                </div>
             </div>
-            <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:0.75rem 0.9rem;">
-                <div style="font-size:0.7rem;color:#64748B;font-weight:600;">Mobile / Desktop</div>
-                <div id="ux-kpi-device" style="font-size:1.35rem;font-weight:800;color:#0084FF;">—</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;background:#F8FAFC;border:1px solid #EEF2F6;border-radius:10px;padding:0.55rem 0.75rem;">
+                <div>
+                    <div style="font-size:0.67rem;color:#64748B;font-weight:600;">Mobile / Desktop</div>
+                    <div id="ux-kpi-device" style="font-size:1.02rem;font-weight:700;color:#0084FF;margin-top:0.1rem;">—</div>
+                </div>
+                <div style="width:28px;height:28px;border-radius:8px;background:#FFFFFF;border:1px solid #E2E8F0;color:#0084FF;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                </div>
             </div>
-            <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:0.75rem 0.9rem;">
-                <div style="font-size:0.7rem;color:#64748B;font-weight:600;">Rata-rata Durasi / Hal</div>
-                <div id="ux-kpi-duration" style="font-size:1.35rem;font-weight:800;color:#0F172A;">—</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;background:#F8FAFC;border:1px solid #EEF2F6;border-radius:10px;padding:0.55rem 0.75rem;">
+                <div>
+                    <div style="font-size:0.67rem;color:#64748B;font-weight:600;">Rata-rata Durasi</div>
+                    <div id="ux-kpi-duration" style="font-size:1.02rem;font-weight:700;color:#0F172A;margin-top:0.1rem;">—</div>
+                </div>
+                <div style="width:28px;height:28px;border-radius:8px;background:#FFFFFF;border:1px solid #E2E8F0;color:#0084FF;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
             </div>
-            <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:0.75rem 0.9rem;">
-                <div style="font-size:0.7rem;color:#64748B;font-weight:600;">Scroll &amp; Konversi</div>
-                <div id="ux-kpi-scroll" style="font-size:1.35rem;font-weight:800;color:#10B981;">—</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;background:#F8FAFC;border:1px solid #EEF2F6;border-radius:10px;padding:0.55rem 0.75rem;">
+                <div>
+                    <div style="font-size:0.67rem;color:#64748B;font-weight:600;">Scroll &amp; Konversi</div>
+                    <div id="ux-kpi-scroll" style="font-size:1.02rem;font-weight:700;color:#10B981;margin-top:0.1rem;">—</div>
+                </div>
+                <div style="width:28px;height:28px;border-radius:8px;background:#FFFFFF;border:1px solid #E2E8F0;color:#10B981;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
             </div>
         </div>
 
         <div style="overflow-x:auto;">
-            <table style="width:100%;border-collapse:collapse;font-size:0.78rem;min-width:680px;">
+            <table style="width:100%;border-collapse:collapse;font-size:0.74rem;min-width:640px;">
                 <thead>
-                    <tr style="background:#F8FAFC;border-bottom:1px solid #E2E8F0;text-align:left;color:#475569;">
-                        <th style="padding:0.6rem 0.7rem;">Waktu</th>
-                        <th style="padding:0.6rem 0.7rem;">Device</th>
+                    <tr style="background:#F8FAFC;border-bottom:1px solid #E2E8F0;text-align:left;color:#64748B;font-size:0.7rem;">
+                        <th style="padding:0.5rem 0.65rem;">Waktu</th>
+                        <th style="padding:0.5rem 0.65rem;">Device</th>
                         <th style="padding:0.6rem 0.7rem;">Kota &amp; Sumber</th>
                         <th style="padding:0.6rem 0.7rem;">Alur Halaman (Entry &rarr; Exit)</th>
                         <th style="padding:0.6rem 0.7rem;text-align:right;">Total Stay</th>
