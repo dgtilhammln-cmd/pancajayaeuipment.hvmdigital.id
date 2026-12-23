@@ -5,7 +5,8 @@
 {
   "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+    "three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"
   }
 }
 </script>
@@ -798,16 +799,6 @@
         </div>
 
         <div class="sr-toolbar-right">
-            <div class="sr-quality-seg" role="group" aria-label="Mode Kualitas Grafis">
-                <button type="button" class="sr-q-btn" id="srBtnHD" onclick="window.setShowroomQuality && window.setShowroomQuality('hd')" title="Mode HD — Ringan & Responsif">
-                    <span>HD</span>
-                </button>
-                <button type="button" class="sr-q-btn" id="srBtn4K" onclick="window.setShowroomQuality && window.setShowroomQuality('4k')" title="Mode 4K — Realistic Shaders & Detail Maksimal">
-                    <span class="sr-q-dot"></span>
-                    <span>4K Realistic</span>
-                </button>
-            </div>
-
             <a href="{{ route('products') }}" class="sr-action-btn">
                 <span>Katalog Lengkap</span>
                 <span>&rarr;</span>
@@ -834,11 +825,6 @@
         <div id="srHud">
             <b>3D SHOWROOM</b>
             <span id="srHudModeLabel">Katalog Bengkel Interaktif</span>
-        </div>
-
-        <div id="srStageQbox" role="group" aria-label="Mode Kualitas Grafis">
-            <button type="button" class="sr-sqbtn" id="srStageQHD">HD</button>
-            <button type="button" class="sr-sqbtn" id="srStageQ4K"><span class="qdot"></span>4K</button>
         </div>
 
         <div id="srHelp">WASD / Panah: Jalan &nbsp;·&nbsp; Seret: Lihat &nbsp;·&nbsp; Klik Titik Biru untuk Katalog Produk</div>
@@ -921,8 +907,7 @@ const LIFT_MAX = 2.0;
 let HOTSPOTS = Array.isArray(window.__PJE_SHOWROOM_CATALOG) ? window.__PJE_SHOWROOM_CATALOG : [];
 
 const coarse = matchMedia('(pointer:coarse)').matches;
-let qualityMode = coarse ? 'hd' : '4k';
-const uQuality = { value: qualityMode === '4k' ? 1.0 : 0.0 };
+const uQuality = { value: 0.0 };
 
 function stageW() { return Math.max(1, stage.clientWidth || 800); }
 function stageH() { return Math.max(1, stage.clientHeight || 560); }
@@ -933,7 +918,20 @@ R.toneMapping = THREE.ACESFilmicToneMapping;
 R.toneMappingExposure = 1.06;
 R.outputColorSpace = THREE.SRGBColorSpace;
 R.shadowMap.enabled = true;
+// Sun is static: only re-render shadow map when lift moves / quality changes / models load
+R.shadowMap.autoUpdate = false;
 stage.prepend(R.domElement);
+
+// On-demand rendering + adaptive resolution state
+let needsRender = true;
+let stageVisible = true;
+let baseDpr = 1, dprScale = 1;
+function requestRender() { needsRender = true; }
+function applyDpr() {
+  R.setPixelRatio(Math.max(0.6, baseDpr * dprScale));
+  R.setSize(stageW(), stageH());
+  needsRender = true;
+}
 
 const maxAniso = R.capabilities.getMaxAnisotropy ? R.capabilities.getMaxAnisotropy() : 4;
 
@@ -1092,16 +1090,38 @@ function patch(mat, kind) {
 
     let body = '';
 
+    /* Facade paint: PJE workshop (x < 2.5) = navy ACP cladding + PJE blue band + white coping + charcoal plinth.
+       Buildings across the street get a varied soft paint palette per block. */
     if (kind === 'facade') body = `
-      diffuseColor.rgb = vec3(.82,.84,.87);
       vec2 uv_ = abs(vWN.x)>.5 ? vec2(vWP.z,vWP.y) : vec2(vWP.x,vWP.y);
-      float panel = max(ln(uv_.x/1.2,.028), ln(uv_.y/1.2,.028)) * step(abs(vWN.y),.5);
-      float ao_ = mix(1.0, 0.84 + 0.16*smoothstep(0.0, 0.45, vWP.y), uQuality);
+      float vert_ = step(abs(vWN.y), .5);
+      float panel = max(ln(uv_.x/1.2,.028), ln(uv_.y/1.2,.028)) * vert_;
       float nF_ = fbm(uv_*3.2);
-      diffuseColor.rgb *= (0.94+0.09*nF_) * (1.-0.17*panel) * ao_;
+      float isPJE = 1.0 - step(2.5, vWP.x);
+
+      vec3 navy   = vec3(0.010, 0.045, 0.150);
+      vec3 brand  = vec3(0.000, 0.200, 0.950);
+      vec3 coping = vec3(0.800, 0.820, 0.850);
+      vec3 plinth = vec3(0.045, 0.048, 0.055);
+      float band = step(3.32, vWP.y) * step(vWP.y, 3.62);
+      float cop  = step(5.45, vWP.y);
+      float low  = 1.0 - step(0.55, vWP.y);
+      vec3 pje = mix(navy, brand, band);
+      pje = mix(pje, coping, cop);
+      pje = mix(pje, plinth, low);
+      pje = mix(pje, coping * 0.9, 1.0 - vert_);
+
+      float bid = h21(vec2(floor(vWP.z/9.0), floor(vWP.x/11.0)));
+      vec3 other = bid < .25 ? vec3(.86,.84,.80) : (bid < .5 ? vec3(.72,.76,.80) : (bid < .75 ? vec3(.80,.70,.58) : vec3(.62,.70,.74)));
+      other = mix(other, other * 0.55, low);
+
+      diffuseColor.rgb = mix(other, pje, isPJE);
+      float ao_ = mix(1.0, 0.84 + 0.16*smoothstep(0.0, 0.45, vWP.y), uQuality);
+      diffuseColor.rgb *= (0.95 + 0.08*nF_) * (1.0 - mix(0.15, 0.30, isPJE) * panel) * ao_;
+      metalnessFactor_ = isPJE * ((1.0 - band) * (1.0 - cop) * (1.0 - low) * 0.35 + band * 0.15);
+      roughnessFactor_ = mix(0.55 + 0.10*nF_, mix(0.24, 0.32, band) + 0.30*panel, isPJE);
       if(uQuality > 0.5){
-        roughnessFactor_ = clamp(0.32 + 0.14*fbm(uv_*8.0) + 0.25*panel, 0.18, 0.75);
-        bumpH_ = -0.5*panel + 0.08*nF_;
+        bumpH_ = -0.5*panel + 0.06*nF_;
         bumpS_ = 0.014;
       }`;
 
@@ -1320,6 +1340,11 @@ function enhance(root) {
     const m = o.material;
     const mName = m.name || '';
     if (/^BKM_Daun/.test(mName)) m.color.setRGB(0.14, 0.42, 0.17);
+    // Teal accent trim -> PJE brand blue so it matches the facade paint
+    if (mName === 'BKM_Teal') {
+      m.color.setRGB(0.0, 0.18, 0.85);
+      if (m.emissive) m.emissive.setRGB(0.0, 0.06, 0.28);
+    }
 
     for (const tex of [m.map, m.emissiveMap]) {
       if (tex) {
@@ -1363,24 +1388,16 @@ function enhance(root) {
   });
 }
 
-const btnTopHD = document.getElementById('srBtnHD');
-const btnTop4K = document.getElementById('srBtn4K');
-const btnStgHD = document.getElementById('srStageQHD');
-const btnStg4K = document.getElementById('srStageQ4K');
+function applyQuality() {
+  uQuality.value = 0.0;
 
-function applyQuality(mode) {
-  qualityMode = mode === '4k' ? '4k' : 'hd';
-  const is4K = qualityMode === '4k';
-  uQuality.value = is4K ? 1.0 : 0.0;
+  baseDpr = Math.min(devicePixelRatio || 1, coarse ? 1.0 : 1.2);
+  dprScale = 1;
+  applyDpr();
+  R.toneMappingExposure = 1.06;
 
-  const maxDpr = is4K ? (coarse ? 2.0 : 2.25) : (coarse ? 1.1 : 1.25);
-  R.setPixelRatio(Math.min(devicePixelRatio || 1, maxDpr));
-  R.setSize(stageW(), stageH());
-  R.toneMappingExposure = is4K ? 1.08 : 1.04;
-
-  const maxTex = R.capabilities.maxTextureSize || 4096;
-  const targetShadow = is4K ? Math.min(4096, maxTex) : 1024;
-  R.shadowMap.type = is4K ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
+  const targetShadow = coarse ? 1024 : 1536;
+  R.shadowMap.type = THREE.PCFShadowMap;
   if (sun.shadow.mapSize.x !== targetShadow) {
     sun.shadow.mapSize.set(targetShadow, targetShadow);
     if (sun.shadow.map) {
@@ -1390,68 +1407,59 @@ function applyQuality(mode) {
   }
   R.shadowMap.needsUpdate = true;
 
-  scene.environmentIntensity = is4K ? 0.92 : 0.60;
-  sun.intensity = is4K ? 2.85 : 2.55;
-  hemi.intensity = is4K ? 0.68 : 0.62;
-  fillLight.intensity = is4K ? 0.82 : 0.60;
+  scene.environmentIntensity = 0.72;
+  sun.intensity = 2.65;
+  hemi.intensity = 0.65;
+  fillLight.intensity = 0.70;
   ceilingLights.forEach(l => {
     if (l._isDetail) {
-      l.visible = is4K;
-    } else if (is4K) {
-      l.visible = true;
-      l.intensity = 13.5;
+      l.visible = !coarse;
     } else {
       l.visible = !!l._isCore;
-      l.intensity = 22.0;
+      l.intensity = 21.0;
     }
   });
 
   allShadowMeshes.forEach(({ mesh, radius }) => {
-    mesh.castShadow = is4K ? true : (radius > 0.35);
+    mesh.castShadow = radius > 0.35;
   });
 
   reactiveMaterials.forEach(m => {
     if (m._pjeKind === 'floor') {
-      m.envMapIntensity = is4K ? 1.65 : 0.95;
-      m.metalness = is4K ? 0.06 : 0.0;
+      m.envMapIntensity = 1.15;
+      m.metalness = 0.02;
     } else if (m._pjeKind === 'tire') {
-      m.envMapIntensity = is4K ? 1.35 : 0.95;
+      m.envMapIntensity = 1.1;
       m.metalness = 0.04;
     } else if (m._pjeKind === 'brake_disc' || m._pjeKind === 'machined_metal' || m._pjeKind === 'diamond_plate') {
-      m.envMapIntensity = is4K ? 1.75 : 1.1;
+      m.envMapIntensity = 1.35;
     } else if (m._pjeKind === 'machine_coat') {
-      m.envMapIntensity = is4K ? 1.55 : 1.0;
+      m.envMapIntensity = 1.2;
     } else if (m._pjeKind === 'dark_industrial') {
-      m.envMapIntensity = is4K ? 1.35 : 0.95;
+      m.envMapIntensity = 1.05;
     } else if (m._isCarPaint) {
-      m.roughness = is4K ? 0.09 : m._origRough;
-      m.metalness = is4K ? 0.24 : m._origMetal;
-      m.envMapIntensity = is4K ? 1.85 : 1.05;
+      m.roughness = 0.12;
+      m.metalness = 0.18;
+      m.envMapIntensity = 1.35;
     } else if (m._isChrome) {
-      m.roughness = is4K ? Math.max(0.05, m._origRough * 0.65) : m._origRough;
-      m.metalness = is4K ? 0.95 : Math.max(0.8, m._origMetal);
-      m.envMapIntensity = is4K ? 1.85 : 1.1;
+      m.roughness = Math.max(0.06, m._origRough * 0.8);
+      m.metalness = Math.max(0.85, m._origMetal);
+      m.envMapIntensity = 1.35;
     } else if (m._isGlass) {
-      m.envMapIntensity = is4K ? 1.9 : 1.1;
+      m.envMapIntensity = 1.25;
     } else {
-      m.envMapIntensity = is4K ? 1.2 : 0.92;
+      m.envMapIntensity = 1.0;
     }
   });
 
-  if (btnTopHD) btnTopHD.classList.toggle('is-active', !is4K);
-  if (btnTop4K) btnTop4K.classList.toggle('is-active', is4K);
-  if (btnStgHD) btnStgHD.classList.toggle('on', !is4K);
-  if (btnStg4K) btnStg4K.classList.toggle('on', is4K);
+  requestRender();
   const hudLbl = document.getElementById('srHudModeLabel');
   if (hudLbl) {
-    hudLbl.textContent = is4K ? 'Mode 4K • Realistic Shaders' : 'Mode HD • Performa Cepat';
+    hudLbl.textContent = 'Katalog Bengkel Interaktif';
   }
 }
 
-window.setShowroomQuality = applyQuality;
-if (btnStgHD) btnStgHD.onclick = () => applyQuality('hd');
-if (btnStg4K) btnStg4K.onclick = () => applyQuality('4k');
-applyQuality(qualityMode);
+applyQuality();
 
 window.toggleShowroomFullscreen = function() {
   if (!stage) return;
@@ -1466,6 +1474,31 @@ window.toggleShowroomFullscreen = function() {
 
 /* ---- Weighted Model Loader (Served via Laravel Binary Asset Route) ---- */
 const solids = [];
+const solidBoxes = [];
+
+/* BVH-accelerated raycasting (three-mesh-bvh). Loaded non-blocking; falls back to default raycast if CDN fails. */
+let bvhApi = null;
+const bvhQueue = [];
+function scheduleBVHBuild() {
+  if (!bvhApi) return;
+  bvhQueue.length = 0;
+  solids.forEach(m => { if (!m.geometry.boundsTree) bvhQueue.push(m); });
+  const step = () => {
+    const t0 = performance.now();
+    while (bvhQueue.length && performance.now() - t0 < 8) {
+      const m = bvhQueue.shift();
+      if (m.geometry.boundsTree) continue;
+      try { m.geometry.boundsTree = new bvhApi.MeshBVH(m.geometry); } catch (e) { /* keep default raycast */ }
+    }
+    if (bvhQueue.length) setTimeout(step, 0);
+  };
+  step();
+}
+import('three-mesh-bvh').then(mod => {
+  bvhApi = mod;
+  THREE.Mesh.prototype.raycast = mod.acceleratedRaycast;
+  if (loadedCount >= 3) scheduleBVHBuild();
+}).catch(() => {});
 const lifts = {
   A: {h: 1.95, h0: 1.95, to: 1.95, g: null},
   B: {h: 0, h0: 0, to: 0, g: null}
@@ -1490,11 +1523,22 @@ loader.setMeshoptDecoder(MeshoptDecoder);
 let loadedCount = 0;
 const fin = () => {
   if (++loadedCount === 3) {
-    applyQuality(qualityMode);
-    const l = document.getElementById('srLoad');
-    if (l) {
-      l.style.opacity = 0;
-      setTimeout(() => l.remove(), 550);
+    applyQuality();
+    scheduleBVHBuild();
+    // Pre-compile all shaders before revealing so the first look-around doesn't hitch
+    const finishLoad = () => {
+      const l = document.getElementById('srLoad');
+      if (l) {
+        l.style.opacity = 0;
+        setTimeout(() => l.remove(), 550);
+      }
+      R.shadowMap.needsUpdate = true;
+      requestRender();
+    };
+    if (typeof R.compileAsync === 'function') {
+      R.compileAsync(scene, cam).then(finishLoad).catch(finishLoad);
+    } else {
+      finishLoad();
     }
   }
 };
@@ -1505,13 +1549,17 @@ const loadModel = (key, url, done) => loader.load(
     prog[key] = 1;
     upd();
     enhance(g.scene);
+    scene.add(g.scene);
+    g.scene.updateMatrixWorld(true);
+    const liftKey = key === 'liftA' ? 'A' : (key === 'liftB' ? 'B' : null);
     g.scene.traverse(o => {
       if (o.isMesh && o.material && !o.material.transparent && !(o.material.transmission > 0)) {
         solids.push(o);
+        solidBoxes.push({ mesh: o, box: new THREE.Box3().setFromObject(o), lift: liftKey });
       }
     });
-    scene.add(g.scene);
     done(g.scene);
+    requestRender();
   },
   e => {
     if (e.total) {
@@ -1689,6 +1737,7 @@ R.domElement.addEventListener('pointermove', e => {
   yaw += dx * 0.0042;
   pitch = Math.max(-1.18, Math.min(1.18, pitch + dy * 0.0035));
   if (drag.moved > 6) fly = null;
+  requestRender();
 });
 function endDrag(e) {
   if (!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.id)) return;
@@ -1705,6 +1754,7 @@ function pick3D(clientX, clientY) {
   const ndcY = -((clientY - rect.top) / rect.height) * 2 + 1;
   ray.setFromCamera(new THREE.Vector2(ndcX, ndcY), cam);
   ray.far = 24;
+  ray.firstHitOnly = true;
   for (const k of ['A', 'B']) {
     if (lifts[k].g && ray.intersectObject(lifts[k].g, true).length) {
       openSpot(HOTSPOTS.find(h => h.lift === k));
@@ -1755,6 +1805,7 @@ function syncStageSize() {
   R.setSize(w, h);
   cam.aspect = w / h;
   cam.updateProjectionMatrix();
+  requestRender();
 }
 addEventListener('resize', syncStageSize);
 if (typeof ResizeObserver !== 'undefined') {
@@ -1762,23 +1813,39 @@ if (typeof ResizeObserver !== 'undefined') {
 }
 
 const rayW = new THREE.Raycaster();
+rayW.firstHitOnly = true;
 const colOrigin = new THREE.Vector3();
 const colDir = new THREE.Vector3();
+const nearSolids = [];
+
+// Only test meshes whose world bounding box is near the player (body height 0.3–1.2 m)
+function gatherNear(px, pz, r) {
+  nearSolids.length = 0;
+  for (const s of solidBoxes) {
+    const b = s.box;
+    let off = 0;
+    if (s.lift) off = lifts[s.lift].h - lifts[s.lift].h0;
+    if (b.max.x < px - r || b.min.x > px + r || b.max.z < pz - r || b.min.z > pz + r) continue;
+    if (b.max.y + off < 0.3 || b.min.y + off > 1.2) continue;
+    nearSolids.push(s.mesh);
+  }
+}
 
 function blocked(dx, dz) {
   const len = Math.hypot(dx, dz);
-  if (len < 1e-6) return false;
+  if (len < 1e-6 || !nearSolids.length) return false;
   colDir.set(dx / len, 0, dz / len);
   rayW.far = Math.max(0.55, len + 0.42);
   for (const hY of [0.45, 1.05]) {
     colOrigin.set(pos.x, hY, pos.z);
     rayW.set(colOrigin, colDir);
-    if (rayW.intersectObjects(solids, false).length > 0) return true;
+    if (rayW.intersectObjects(nearSolids, false).length > 0) return true;
   }
   return false;
 }
 
 function tryMove(dx, dz) {
+  gatherNear(pos.x, pos.z, 1.3);
   const nx = Math.min(BOUNDS.x1, Math.max(BOUNDS.x0, pos.x + dx));
   const nz = Math.min(BOUNDS.z1, Math.max(BOUNDS.z0, pos.z + dz));
   if (!blocked(nx - pos.x, 0)) pos.x = nx;
@@ -1795,20 +1862,32 @@ if (q.has('x')) {
 for (const k of ['A', 'B']) {
   if (q.has(k.toLowerCase())) lifts[k].to = lifts[k].h = +q.get(k.toLowerCase());
 }
-if (q.get('q') === '4k' || q.get('q') === 'hd') {
-  applyQuality(q.get('q'));
-}
 
 /* ---- Render Loop ---- */
 const clock = new THREE.Clock();
 const projVec = new THREE.Vector3();
+let perfAcc = 0, perfN = 0;
+
+// Pause rendering when the stage is scrolled off-screen or the tab is hidden
+if (typeof IntersectionObserver !== 'undefined') {
+  new IntersectionObserver(entries => {
+    stageVisible = entries[0] ? entries[0].isIntersecting : true;
+    if (stageVisible) requestRender();
+  }, { threshold: 0.01 }).observe(stage);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) requestRender(); });
 
 function loop() {
-  const dt = Math.min(clock.getDelta(), 0.05);
+  requestAnimationFrame(loop);
+  const rawDt = clock.getDelta();
+  const dt = Math.min(rawDt, 0.05);
+  if (!stageVisible || document.hidden) return;
+  let liftMoving = false, moving = false;
 
   for (const k of ['A', 'B']) {
     const L = lifts[k];
     if (Math.abs(L.to - L.h) > 1e-3) {
+      liftMoving = true;
       L.h += Math.sign(L.to - L.h) * Math.min(Math.abs(L.to - L.h), 0.34 * dt);
       if (cur && cur.lift === k) {
         lh.textContent = L.h.toFixed(2).replace('.', ',') + ' m';
@@ -1824,6 +1903,7 @@ function loop() {
     const dy = (((fly.y1 - fly.y0 + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
     yaw = fly.y0 + dy * k;
     pitch += (fly.p1 - pitch) * 0.12;
+    moving = true;
     if (fly.t >= 1) fly = null;
   } else {
     const tag = (document.activeElement && document.activeElement.tagName) || '';
@@ -1835,11 +1915,17 @@ function loop() {
     const m = Math.max(Math.hypot(f, s), 1);
     if (f || s) {
       fadeHelp();
+      moving = true;
       const fx = -Math.sin(yaw), fz = -Math.cos(yaw);
       const rx = Math.cos(yaw), rz = -Math.sin(yaw);
       tryMove(((fx * f + rx * s) / m) * sp, ((fz * f + rz * s) / m) * sp);
     }
   }
+
+  if (liftMoving) R.shadowMap.needsUpdate = true;
+  const active = moving || liftMoving;
+  if (!active && !needsRender) return; // nothing changed -> skip GPU work
+  needsRender = false;
 
   cam.position.copy(pos);
   cam.rotation.set(pitch, yaw, 0, 'YXZ');
@@ -1862,7 +1948,27 @@ function loop() {
   }
 
   R.render(scene, cam);
-  requestAnimationFrame(loop);
+
+  // Adaptive resolution: drop pixel ratio when sustained FPS < ~40, recover when > ~56
+  if (active) {
+    perfAcc += rawDt;
+    perfN++;
+    if (perfN >= 40) {
+      const avg = perfAcc / perfN;
+      if (avg > 1 / 40 && dprScale > 0.6) {
+        dprScale = Math.max(0.6, dprScale - 0.15);
+        applyDpr();
+      } else if (avg < 1 / 56 && dprScale < 1) {
+        dprScale = Math.min(1, dprScale + 0.05);
+        applyDpr();
+      }
+      perfAcc = 0;
+      perfN = 0;
+    }
+  } else {
+    perfAcc = 0;
+    perfN = 0;
+  }
 }
 loop();
 </script>

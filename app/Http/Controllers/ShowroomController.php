@@ -23,7 +23,7 @@ class ShowroomController extends Controller
 
         $seo = [
             'title' => '3D Virtual Showroom & Katalog Alat Bengkel Interaktif | ' . $companyName,
-            'description' => 'Jelajahi 3D Virtual Showroom Panca Jaya Equipment secara interaktif. Uji simulasi Car Lift, Tire Changer, Wheel Balancer, Spooring 3D, dan akses katalog resmi dalam mode HD & 4K.',
+            'description' => 'Jelajahi 3D Virtual Showroom Panca Jaya Equipment secara interaktif. Uji simulasi Car Lift, Tire Changer, Wheel Balancer, Spooring 3D, dan akses katalog resmi secara interaktif.',
             'keywords' => '3d showroom alat bengkel, virtual showroom panca jaya equipment, simulasi bengkel 3d, car lift 3d, tire changer, spooring 3d',
             'canonical' => route('showroom.3d'),
         ];

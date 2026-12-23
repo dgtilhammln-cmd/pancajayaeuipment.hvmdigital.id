@@ -1538,7 +1538,7 @@
                                 </svg>
                                 <span>3D Showroom</span>
                             </span>
-                            <span class="pje-mega-cat-count">HD / 4K</span>
+                            <span class="pje-mega-cat-count">3D</span>
                         </a>
                     </div>
                     <a href="{{ route('products') }}" class="pje-mega-all-btn">
@@ -1568,7 +1568,7 @@
 
                         <div id="pje-tools-pane-showroom" class="pje-mega-pane {{ $isOnShowroom ? 'is-active' : '' }}">
                             <div class="pje-mega-pane-head">
-                                <span class="pje-mega-pane-kicker">Virtual 3D Showroom (Mode HD &amp; 4K)</span>
+                                <span class="pje-mega-pane-kicker">Virtual 3D Showroom</span>
                                 <a href="{{ route('showroom.3d') }}" class="pje-mega-pane-link">Masuk Showroom &rarr;</a>
                             </div>
                             <a href="{{ route('showroom.3d') }}" class="pje-tool-feature-card">
@@ -1577,7 +1577,7 @@
                                 </div>
                                 <div style="min-width:0;flex:1;">
                                     <div style="font-size:0.92rem;font-weight:700;color:#0F172A;margin-bottom:0.28rem;">Simulasi Bengkel 3D &amp; Katalog Interaktif</div>
-                                    <div style="font-size:0.77rem;line-height:1.5;color:#64748B;">Jelajahi ruang bengkel 3D, operasikan car lift naik-turun, cek preview katalog, dengan mode grafis HD &amp; 4K Realistic Shaders.</div>
+                                    <div style="font-size:0.77rem;line-height:1.5;color:#64748B;">Jelajahi ruang bengkel 3D, operasikan car lift naik-turun, dan cek preview katalog produk secara interaktif.</div>
                                     <span class="pje-tool-cta-pill">Masuk 3D Showroom &rarr;</span>
                                 </div>
                             </a>
