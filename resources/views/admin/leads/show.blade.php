@@ -160,7 +160,12 @@
                         $gpsLink = ($isSuperAdmin && $hasGpsCoords)
                             ? ' <span style="font-family:monospace;font-size:0.78rem;color:#0084ff;margin-left:6px;">(' . e(number_format((float)$lead->latitude, 5) . ', ' . number_format((float)$lead->longitude, 5)) . ')</span> <a href="https://maps.google.com/?q='.$lead->latitude.','.$lead->longitude.'" target="_blank" style="color:#0084ff;font-weight:700;text-decoration:underline;margin-left:4px;">Buka Maps</a>'
                             : '';
+                        $mktName = \App\Models\WaSetting::findMarketingNameByNumber($lead->wa_number);
+                        $mktDisplay = $lead->wa_number
+                            ? '<span style="color:#0084ff;font-weight:700;">' . e($mktName ?: 'Marketing') . ' (+' . e($lead->wa_number) . ')</span>'
+                            : '-';
                         $leadRows = [
+                            ['Marketing Tujuan (Rotasi)', $mktDisplay],
                             ['Nomor Telepon / WA', $lead->phone],
                             ['Lokasi / Kota', e($lead->location ?: '-') . $gpsLink],
                             ['Email', $lead->email ?: '-'],

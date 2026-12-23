@@ -551,7 +551,12 @@ class McpController extends Controller
                 if (!empty($args['days'])) {
                     $q->where('created_at', '>=', now()->subDays(max(1, (int) $args['days'])));
                 }
-                return $q->limit($limit)->get(['id', 'ref_code', 'lead_type', 'name', 'company', 'location', 'phone', 'product', 'source', 'device_type', 'wa_number', 'status', 'utm_source', 'utm_campaign', 'created_at']);
+                return $q->limit($limit)->get(['id', 'ref_code', 'lead_type', 'name', 'company', 'location', 'phone', 'product', 'source', 'device_type', 'wa_number', 'status', 'utm_source', 'utm_campaign', 'created_at'])
+                    ->map(function (Lead $l) {
+                        $row = $l->toArray();
+                        $row['marketing_name'] = \App\Models\WaSetting::findMarketingNameByNumber($l->wa_number);
+                        return $row;
+                    });
 
             case 'get_lead':
                 $this->requireAccess($token, $user, 'read', 'leads');
@@ -559,7 +564,11 @@ class McpController extends Controller
                 $journey = !empty($lead->visitor_uid)
                     ? VisitorJourney::where('visitor_uid', $lead->visitor_uid)->orderBy('id')->get(['page_path', 'duration_sec', 'scroll_pct', 'action_event', 'created_at'])
                     : [];
-                return ['lead' => $lead, 'ux_journey' => $journey];
+                return [
+                    'lead'           => $lead,
+                    'marketing_name' => \App\Models\WaSetting::findMarketingNameByNumber($lead->wa_number),
+                    'ux_journey'     => $journey,
+                ];
 
             case 'list_search_logs':
                 $this->requireAccess($token, $user, 'read', 'analytics');

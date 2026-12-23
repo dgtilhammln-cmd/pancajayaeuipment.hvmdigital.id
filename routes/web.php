@@ -8,6 +8,7 @@ use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\WorkshopConsultantController;
+use App\Http\Controllers\ShowroomController;
 use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\SitemapController;
@@ -79,8 +80,12 @@ Route::middleware(['track.pageview'])->group(function () {
     Route::get('/articles', [ArticleController::class, 'index'])->name('articles');
     Route::get('/articles/{slug}', [ArticleController::class, 'show'])->name('articles.show');
     Route::get('/konsultan-bengkel', [WorkshopConsultantController::class, 'index'])->name('workshop.consultant');
-Route::get('/konsultan-bengkel/rekomendasi', [WorkshopConsultantController::class, 'recommend'])->name('workshop.consultant.recommend');
-Route::get('/kalkulator-bengkel', function () { return redirect()->route('workshop.consultant', [], 301); });
+    Route::get('/konsultan-bengkel/rekomendasi', [WorkshopConsultantController::class, 'recommend'])->name('workshop.consultant.recommend');
+    Route::get('/kalkulator-bengkel', function () { return redirect()->route('workshop.consultant', [], 301); });
+
+    Route::get('/3d-showroom', [ShowroomController::class, 'index'])->name('showroom.3d');
+    Route::get('/api/showroom/catalog', [ShowroomController::class, 'catalogJson'])->name('api.showroom.catalog');
+    Route::get('/virtual-showroom', function () { return redirect()->route('showroom.3d', [], 301); });
 
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
     Route::post('/contact', [ContactController::class, 'send'])->name('contact.send');

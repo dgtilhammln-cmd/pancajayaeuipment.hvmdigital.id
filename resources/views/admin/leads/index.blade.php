@@ -309,6 +309,12 @@
             <td class="td-cell">
               <div style="font-size:.85rem;color:#334155;font-weight:600;white-space:nowrap;">{{ $lead->phone ?: ($lead->wa_number ? '+'.$lead->wa_number : '-') }}</div>
               @if($lead->email)<div style="font-size:.75rem;color:#3B82F6;">{{ $lead->email }}</div>@endif
+              @if($lead->wa_number)
+                @php $mktName = \App\Models\WaSetting::findMarketingNameByNumber($lead->wa_number); @endphp
+                <div style="font-size:.7rem;color:#0084FF;font-weight:700;margin-top:3px;">
+                  &rarr; {{ $mktName ? ($mktName . ' ') : '' }}(+{{ $lead->wa_number }})
+                </div>
+              @endif
             </td>
             <td class="td-cell" style="font-size:.85rem;color:#475569;max-width:140px;">
               <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;">{{ $lead->product ?: ($lead->message ?: '—') }}</span>

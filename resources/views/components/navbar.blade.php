@@ -96,7 +96,15 @@
         ['label' => 'Beranda', 'url' => route('home'), 'show' => '1'],
         ['label' => 'Tentang', 'url' => route('about'), 'show' => '1'],
         ['label' => 'Produk', 'url' => route('products'), 'show' => '1'],
-        ['label' => 'Konsultan Bengkel', 'url' => route('workshop.consultant'), 'show' => '1'],
+        [
+            'label' => 'Tools',
+            'url' => '#',
+            'show' => '1',
+            'children' => [
+                ['label' => 'Konsultan Produk', 'url' => route('workshop.consultant')],
+                ['label' => '3D Showroom', 'url' => route('showroom.3d')],
+            ],
+        ],
         ['label' => 'Galeri', 'url' => route('gallery'), 'show' => '1'],
         ['label' => 'Equipment', 'url' => route('equipment'), 'show' => '1'],
         ['label' => 'Artikel', 'url' => route('articles'), 'show' => '1'],
@@ -169,26 +177,48 @@
         $headerMenus = $updatedNavList;
     }
 
-    // Ensure Konsultan Bengkel is present right after Produk in header menus
-    $hasConsultantMenu = false;
-    foreach ($headerMenus as $m) {
-        if (str_contains(strtolower($m['url'] ?? ''), 'konsultan-bengkel') || str_contains(strtolower($m['label'] ?? ''), 'konsultan')) {
-            $hasConsultantMenu = true;
+    // Ensure Tools dropdown (Konsultan Produk + 3D Showroom) replaces Konsultan Bengkel right after Produk
+    $toolsChildren = [
+        ['label' => 'Konsultan Produk', 'url' => route('workshop.consultant')],
+        ['label' => '3D Showroom', 'url' => route('showroom.3d')],
+    ];
+    $hasToolsMenu = false;
+    foreach ($headerMenus as &$mItem) {
+        $mLbl = strtolower(trim((string) ($mItem['label'] ?? '')));
+        $mUrl = strtolower(trim((string) ($mItem['url'] ?? '')));
+        if ($mLbl === 'tools' || str_contains($mLbl, 'konsultan') || str_contains($mUrl, 'konsultan-bengkel') || str_contains($mUrl, '3d-showroom')) {
+            $mItem['label'] = 'Tools';
+            $mItem['url'] = '#';
+            $mItem['show'] = $mItem['show'] ?? '1';
+            $mItem['children'] = $toolsChildren;
+            $hasToolsMenu = true;
             break;
         }
     }
-    if (!$hasConsultantMenu) {
-        $insertedCons = false;
+    unset($mItem);
+
+    if (!$hasToolsMenu) {
+        $insertedTools = false;
         $updatedNavList = [];
         foreach ($headerMenus as $m) {
             $updatedNavList[] = $m;
             if (strtolower($m['label'] ?? '') === 'produk' || str_contains(strtolower($m['url'] ?? ''), 'product')) {
-                $updatedNavList[] = ['label' => 'Konsultan Bengkel', 'url' => route('workshop.consultant'), 'show' => '1'];
-                $insertedCons = true;
+                $updatedNavList[] = [
+                    'label' => 'Tools',
+                    'url' => '#',
+                    'show' => '1',
+                    'children' => $toolsChildren,
+                ];
+                $insertedTools = true;
             }
         }
-        if (!$insertedCons) {
-            $updatedNavList[] = ['label' => 'Konsultan Bengkel', 'url' => route('workshop.consultant'), 'show' => '1'];
+        if (!$insertedTools) {
+            $updatedNavList[] = [
+                'label' => 'Tools',
+                'url' => '#',
+                'show' => '1',
+                'children' => $toolsChildren,
+            ];
         }
         $headerMenus = $updatedNavList;
     }
@@ -976,6 +1006,7 @@
                                 @php
                                     $isProductMenu = strtolower(trim((string)($link['label'] ?? ''))) === 'produk'
                                         || str_contains(strtolower($targetUrl), '/product');
+                                    $isToolsMenu = strtolower(trim((string)($link['label'] ?? ''))) === 'tools';
                                 @endphp
                                 @if($isProductMenu)
                                     @php
@@ -991,6 +1022,17 @@
                                             class="corp-nav-link pje-mega-trigger {{ $isActive ? 'active' : '' }}"
                                             aria-haspopup="true" aria-expanded="false">
                                             {{ $link['label'] ?? 'Produk' }}
+                                            <svg class="pje-mega-chev" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" style="margin-left:3px;transition:transform 0.2s;">
+                                                <polyline points="6 9 12 15 18 9"/>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                @elseif($isToolsMenu)
+                                    <div class="corp-nav-item pje-mega-item {{ $isActive ? 'active' : '' }}" id="pjeToolsMegaItem">
+                                        <a href="{{ route('workshop.consultant') }}"
+                                            class="corp-nav-link pje-tools-trigger {{ $isActive ? 'active' : '' }}"
+                                            aria-haspopup="true" aria-expanded="false">
+                                            Tools
                                             <svg class="pje-mega-chev" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" style="margin-left:3px;transition:transform 0.2s;">
                                                 <polyline points="6 9 12 15 18 9"/>
                                             </svg>
@@ -1167,249 +1209,394 @@
             </div>
         </div>
 
+        {{-- Shared Mega Panel Styles (Produk, Tools & Search) --}}
+        <style>
+            .pje-mega-panel {
+                display: none;
+            }
+            @media (min-width: 1024px) {
+                .pje-mega-panel {
+                    display: block;
+                    position: fixed;
+                    top: 74px;
+                    left: 0;
+                    right: 0;
+                    z-index: 9998;
+                    padding: 0.45rem 1.5rem 0;
+                    opacity: 0;
+                    visibility: hidden;
+                    transform: translateY(8px);
+                    pointer-events: none;
+                    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+                    font-family: 'Montserrat', sans-serif;
+                }
+                .pje-mega-panel.is-open {
+                    opacity: 1;
+                    visibility: visible;
+                    transform: translateY(0);
+                    pointer-events: auto;
+                }
+                .pje-mega-item.is-open .pje-mega-chev {
+                    transform: rotate(180deg);
+                }
+                .pje-mega-card {
+                    max-width: 1140px;
+                    margin: 0 auto;
+                    background: #FFFFFF;
+                    border: 1px solid #EEF2F6;
+                    border-radius: 22px;
+                    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+                    display: grid;
+                    grid-template-columns: 270px minmax(0, 1fr);
+                    overflow: hidden;
+                }
+                .pje-mega-card.pje-tools-mega-card {
+                    max-width: 820px;
+                    grid-template-columns: 255px minmax(0, 1fr);
+                }
+                .pje-mega-left {
+                    border-right: 1px solid #EEF2F6;
+                    padding: 1.15rem 0.9rem;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                    background: #FFFFFF;
+                }
+                .pje-mega-cats {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.3rem;
+                    max-height: 360px;
+                    overflow-y: auto;
+                    padding-right: 0.25rem;
+                    scrollbar-width: thin;
+                    scrollbar-color: #CBD5E1 transparent;
+                }
+                .pje-mega-cat-btn {
+                    width: 100%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 0.65rem;
+                    padding: 0.68rem 0.9rem;
+                    border-radius: 12px;
+                    border: none;
+                    background: transparent;
+                    color: #334155;
+                    font-size: 0.82rem;
+                    font-weight: 600;
+                    font-family: 'Montserrat', sans-serif;
+                    text-align: left;
+                    text-decoration: none !important;
+                    box-sizing: border-box;
+                    cursor: pointer;
+                    transition: background 0.18s, color 0.18s;
+                }
+                .pje-mega-cat-btn:hover {
+                    background: #F8FAFC;
+                    color: #0F172A;
+                }
+                .pje-mega-cat-btn.is-active {
+                    background: linear-gradient(135deg, #0084FF 0%, #0066CC 100%);
+                    color: #FFFFFF;
+                    box-shadow: 0 6px 16px rgba(0, 132, 255, 0.25);
+                }
+                .pje-mega-cat-count {
+                    font-size: 0.7rem;
+                    font-weight: 700;
+                    color: #64748B;
+                    flex-shrink: 0;
+                }
+                .pje-mega-cat-btn.is-active .pje-mega-cat-count {
+                    color: rgba(255, 255, 255, 0.92);
+                }
+                .pje-mega-all-btn {
+                    margin-top: 0.85rem;
+                    padding-top: 0.85rem;
+                    border-top: 1px solid #F1F5F9;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding-left: 0.5rem;
+                    padding-right: 0.5rem;
+                    font-size: 0.82rem;
+                    font-weight: 600;
+                    color: #0F172A;
+                    text-decoration: none !important;
+                    transition: color 0.18s;
+                }
+                .pje-mega-all-btn:hover {
+                    color: #0084FF;
+                }
+                .pje-mega-right {
+                    padding: 1.35rem 1.75rem 1.15rem;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                    min-width: 0;
+                }
+                .pje-mega-pane {
+                    display: none;
+                }
+                .pje-mega-pane.is-active {
+                    display: block;
+                }
+                .pje-mega-pane-head {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 1rem;
+                    margin-bottom: 1.1rem;
+                }
+                .pje-mega-pane-kicker {
+                    font-size: 0.72rem;
+                    font-weight: 700;
+                    letter-spacing: 0.08em;
+                    text-transform: uppercase;
+                    color: #64748B;
+                }
+                .pje-mega-pane-link {
+                    font-size: 0.8rem;
+                    font-weight: 600;
+                    color: #0084FF;
+                    text-decoration: none !important;
+                    transition: opacity 0.18s;
+                }
+                .pje-mega-pane-link:hover {
+                    opacity: 0.8;
+                }
+                .pje-mega-grid {
+                    display: grid;
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    gap: 1rem 1.45rem;
+                }
+                .pje-mega-prod {
+                    display: flex;
+                    align-items: flex-start;
+                    gap: 0.75rem;
+                    text-decoration: none !important;
+                    padding: 0.45rem 0.5rem;
+                    margin: -0.45rem -0.5rem;
+                    border-radius: 12px;
+                    transition: background 0.18s;
+                }
+                .pje-mega-prod:hover {
+                    background: #F8FAFC;
+                }
+                .pje-mega-prod-thumb {
+                    width: 48px;
+                    height: 48px;
+                    border-radius: 10px;
+                    background: #F8FAFC;
+                    border: 1px solid #EEF2F6;
+                    overflow: hidden;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 3px;
+                    flex-shrink: 0;
+                }
+                .pje-mega-prod-thumb img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: contain;
+                }
+                .pje-mega-prod-body {
+                    min-width: 0;
+                    flex: 1;
+                }
+                .pje-mega-prod-title {
+                    font-size: 0.84rem;
+                    font-weight: 700;
+                    color: #0F172A;
+                    line-height: 1.35;
+                    margin-bottom: 0.25rem;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 1;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                    transition: color 0.18s;
+                }
+                .pje-mega-prod:hover .pje-mega-prod-title {
+                    color: #0084FF;
+                }
+                .pje-mega-prod-desc {
+                    font-size: 0.75rem;
+                    line-height: 1.48;
+                    color: #64748B;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 2;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                }
+                .pje-mega-foot {
+                    margin-top: 1.25rem;
+                    padding-top: 0.9rem;
+                    border-top: 1px solid #F1F5F9;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 1rem;
+                    font-size: 0.78rem;
+                    color: #64748B;
+                }
+                .pje-mega-consult {
+                    font-weight: 600;
+                    color: #0F172A;
+                    background: none;
+                    border: none;
+                    padding: 0;
+                    font-family: 'Montserrat', sans-serif;
+                    font-size: 0.8rem;
+                    cursor: pointer;
+                    transition: color 0.18s;
+                }
+                .pje-mega-consult:hover {
+                    color: #0084FF;
+                }
+                .pje-tool-feature-card {
+                    display: flex;
+                    align-items: center;
+                    gap: 1.1rem;
+                    padding: 1rem 1.15rem;
+                    border-radius: 16px;
+                    background: #F8FAFC;
+                    border: 1px solid #EEF2F6;
+                    text-decoration: none !important;
+                    transition: all 0.2s ease;
+                }
+                .pje-tool-feature-card:hover {
+                    background: #FFFFFF;
+                    border-color: #BFDBFE;
+                    box-shadow: 0 10px 26px rgba(0, 132, 255, 0.09);
+                }
+                .pje-tool-preview-box {
+                    width: 84px;
+                    height: 84px;
+                    border-radius: 14px;
+                    background: #FFFFFF;
+                    border: 1px solid #E2E8F0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 8px;
+                    flex-shrink: 0;
+                    position: relative;
+                    overflow: hidden;
+                }
+                .pje-tool-preview-box img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: contain;
+                }
+                .pje-tool-cta-pill {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.35rem;
+                    margin-top: 0.65rem;
+                    padding: 0.42rem 0.9rem;
+                    border-radius: 999px;
+                    background: #0084FF;
+                    color: #FFFFFF;
+                    font-size: 0.76rem;
+                    font-weight: 700;
+                    transition: background 0.18s;
+                }
+                .pje-tool-feature-card:hover .pje-tool-cta-pill {
+                    background: #0066CC;
+                }
+            }
+        </style>
+
+        {{-- Desktop & Tablet Landscape Mega Menu for Tools (Matches Produk Mega Menu) --}}
+        @php
+            $isOnShowroom = request()->routeIs('showroom.3d');
+        @endphp
+        <div id="pjeToolsMegaPanel" class="pje-mega-panel" aria-hidden="true">
+            <div class="pje-mega-card pje-tools-mega-card">
+                <div class="pje-mega-left">
+                    <div class="pje-mega-cats">
+                        <a href="{{ route('workshop.consultant') }}"
+                            class="pje-mega-cat-btn pje-tools-cat-btn {{ !$isOnShowroom ? 'is-active' : '' }}"
+                            data-tools-target="pje-tools-pane-consultant">
+                            <span style="display:inline-flex;align-items:center;gap:0.5rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" style="flex-shrink:0;">
+                                    <rect x="3" y="3" width="18" height="18" rx="4"/>
+                                    <path d="M8 12h8M12 8v8"/>
+                                </svg>
+                                <span>Konsultan Produk</span>
+                            </span>
+                            <span class="pje-mega-cat-count">Smart</span>
+                        </a>
+                        <a href="{{ route('showroom.3d') }}"
+                            class="pje-mega-cat-btn pje-tools-cat-btn {{ $isOnShowroom ? 'is-active' : '' }}"
+                            data-tools-target="pje-tools-pane-showroom">
+                            <span style="display:inline-flex;align-items:center;gap:0.5rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" style="flex-shrink:0;">
+                                    <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+                                    <path d="M3 7l9 5 9-5M12 12v10"/>
+                                </svg>
+                                <span>3D Showroom</span>
+                            </span>
+                            <span class="pje-mega-cat-count">HD / 4K</span>
+                        </a>
+                    </div>
+                    <a href="{{ route('products') }}" class="pje-mega-all-btn">
+                        <span>Lihat Katalog Produk</span>
+                        <span>&rsaquo;</span>
+                    </a>
+                </div>
+
+                <div class="pje-mega-right">
+                    <div>
+                        <div id="pje-tools-pane-consultant" class="pje-mega-pane {{ !$isOnShowroom ? 'is-active' : '' }}">
+                            <div class="pje-mega-pane-head">
+                                <span class="pje-mega-pane-kicker">Konsultan Produk &amp; Paket Bengkel</span>
+                                <a href="{{ route('workshop.consultant') }}" class="pje-mega-pane-link">Buka Tools &rarr;</a>
+                            </div>
+                            <a href="{{ route('workshop.consultant') }}" class="pje-tool-feature-card">
+                                <div class="pje-tool-preview-box">
+                                    <img src="{{ asset('images/prod-spooring.png') }}" alt="Konsultan Produk" width="68" height="68" data-no-blur>
+                                </div>
+                                <div style="min-width:0;flex:1;">
+                                    <div style="font-size:0.92rem;font-weight:700;color:#0F172A;margin-bottom:0.28rem;">Rekomendasi Alat Sesuai Spesifikasi Bengkel</div>
+                                    <div style="font-size:0.77rem;line-height:1.5;color:#64748B;">Filter otomatis berdasarkan skenario usaha, tinggi plafon, listrik 1/3 Phase, dan jumlah stall servis.</div>
+                                    <span class="pje-tool-cta-pill">Buka Konsultan Produk &rarr;</span>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div id="pje-tools-pane-showroom" class="pje-mega-pane {{ $isOnShowroom ? 'is-active' : '' }}">
+                            <div class="pje-mega-pane-head">
+                                <span class="pje-mega-pane-kicker">Virtual 3D Showroom (Mode HD &amp; 4K)</span>
+                                <a href="{{ route('showroom.3d') }}" class="pje-mega-pane-link">Masuk Showroom &rarr;</a>
+                            </div>
+                            <a href="{{ route('showroom.3d') }}" class="pje-tool-feature-card">
+                                <div class="pje-tool-preview-box">
+                                    <img src="{{ asset('images/cat-four-post-lift.png') }}" alt="3D Showroom" width="68" height="68" data-no-blur>
+                                </div>
+                                <div style="min-width:0;flex:1;">
+                                    <div style="font-size:0.92rem;font-weight:700;color:#0F172A;margin-bottom:0.28rem;">Simulasi Bengkel 3D &amp; Katalog Interaktif</div>
+                                    <div style="font-size:0.77rem;line-height:1.5;color:#64748B;">Jelajahi ruang bengkel 3D, operasikan car lift naik-turun, cek preview katalog, dengan mode grafis HD &amp; 4K Realistic Shaders.</div>
+                                    <span class="pje-tool-cta-pill">Masuk 3D Showroom &rarr;</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="pje-mega-foot">
+                        <span>Terintegrasi langsung dengan katalog resmi Panca Jaya Equipment</span>
+                        <button type="button" onclick="if(typeof openOrderModal==='function'){openOrderModal('Konsultasi Tools & Showroom');}" class="pje-mega-consult">
+                            Tanya Tim Teknis &rsaquo;
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         {{-- Desktop & Tablet Landscape Mega Menu for Produk --}}
         @if(isset($megaCategories) && $megaCategories->count() > 0)
             <div id="pjeMegaPanel" class="pje-mega-panel" aria-hidden="true">
-                <style>
-                    .pje-mega-panel {
-                        display: none;
-                    }
-                    @media (min-width: 1024px) {
-                        .pje-mega-panel {
-                            display: block;
-                            position: fixed;
-                            top: 74px;
-                            left: 0;
-                            right: 0;
-                            z-index: 9998;
-                            padding: 0.45rem 1.5rem 0;
-                            opacity: 0;
-                            visibility: hidden;
-                            transform: translateY(8px);
-                            pointer-events: none;
-                            transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
-                            font-family: 'Montserrat', sans-serif;
-                        }
-                        .pje-mega-panel.is-open {
-                            opacity: 1;
-                            visibility: visible;
-                            transform: translateY(0);
-                            pointer-events: auto;
-                        }
-                        .pje-mega-item.is-open .pje-mega-chev {
-                            transform: rotate(180deg);
-                        }
-                        .pje-mega-card {
-                            max-width: 1140px;
-                            margin: 0 auto;
-                            background: #FFFFFF;
-                            border: 1px solid #EEF2F6;
-                            border-radius: 22px;
-                            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
-                            display: grid;
-                            grid-template-columns: 270px minmax(0, 1fr);
-                            overflow: hidden;
-                        }
-                        .pje-mega-left {
-                            border-right: 1px solid #EEF2F6;
-                            padding: 1.15rem 0.9rem;
-                            display: flex;
-                            flex-direction: column;
-                            justify-content: space-between;
-                            background: #FFFFFF;
-                        }
-                        .pje-mega-cats {
-                            display: flex;
-                            flex-direction: column;
-                            gap: 0.3rem;
-                            max-height: 360px;
-                            overflow-y: auto;
-                            padding-right: 0.25rem;
-                            scrollbar-width: thin;
-                            scrollbar-color: #CBD5E1 transparent;
-                        }
-                        .pje-mega-cat-btn {
-                            width: 100%;
-                            display: flex;
-                            align-items: center;
-                            justify-content: space-between;
-                            gap: 0.65rem;
-                            padding: 0.68rem 0.9rem;
-                            border-radius: 12px;
-                            border: none;
-                            background: transparent;
-                            color: #334155;
-                            font-size: 0.82rem;
-                            font-weight: 600;
-                            font-family: 'Montserrat', sans-serif;
-                            text-align: left;
-                            cursor: pointer;
-                            transition: background 0.18s, color 0.18s;
-                        }
-                        .pje-mega-cat-btn:hover {
-                            background: #F8FAFC;
-                            color: #0F172A;
-                        }
-                        .pje-mega-cat-btn.is-active {
-                            background: linear-gradient(135deg, #0084FF 0%, #0066CC 100%);
-                            color: #FFFFFF;
-                            box-shadow: 0 6px 16px rgba(0, 132, 255, 0.25);
-                        }
-                        .pje-mega-cat-count {
-                            font-size: 0.72rem;
-                            font-weight: 700;
-                            color: #64748B;
-                            flex-shrink: 0;
-                        }
-                        .pje-mega-cat-btn.is-active .pje-mega-cat-count {
-                            color: rgba(255, 255, 255, 0.92);
-                        }
-                        .pje-mega-all-btn {
-                            margin-top: 0.85rem;
-                            padding-top: 0.85rem;
-                            border-top: 1px solid #F1F5F9;
-                            display: flex;
-                            align-items: center;
-                            justify-content: space-between;
-                            padding-left: 0.5rem;
-                            padding-right: 0.5rem;
-                            font-size: 0.82rem;
-                            font-weight: 600;
-                            color: #0F172A;
-                            text-decoration: none !important;
-                            transition: color 0.18s;
-                        }
-                        .pje-mega-all-btn:hover {
-                            color: #0084FF;
-                        }
-                        .pje-mega-right {
-                            padding: 1.35rem 1.75rem 1.15rem;
-                            display: flex;
-                            flex-direction: column;
-                            justify-content: space-between;
-                            min-width: 0;
-                        }
-                        .pje-mega-pane {
-                            display: none;
-                        }
-                        .pje-mega-pane.is-active {
-                            display: block;
-                        }
-                        .pje-mega-pane-head {
-                            display: flex;
-                            align-items: center;
-                            justify-content: space-between;
-                            gap: 1rem;
-                            margin-bottom: 1.1rem;
-                        }
-                        .pje-mega-pane-kicker {
-                            font-size: 0.72rem;
-                            font-weight: 700;
-                            letter-spacing: 0.08em;
-                            text-transform: uppercase;
-                            color: #64748B;
-                        }
-                        .pje-mega-pane-link {
-                            font-size: 0.8rem;
-                            font-weight: 600;
-                            color: #0084FF;
-                            text-decoration: none !important;
-                            transition: opacity 0.18s;
-                        }
-                        .pje-mega-pane-link:hover {
-                            opacity: 0.8;
-                        }
-                        .pje-mega-grid {
-                            display: grid;
-                            grid-template-columns: repeat(3, minmax(0, 1fr));
-                            gap: 1rem 1.45rem;
-                        }
-                        .pje-mega-prod {
-                            display: flex;
-                            align-items: flex-start;
-                            gap: 0.75rem;
-                            text-decoration: none !important;
-                            padding: 0.45rem 0.5rem;
-                            margin: -0.45rem -0.5rem;
-                            border-radius: 12px;
-                            transition: background 0.18s;
-                        }
-                        .pje-mega-prod:hover {
-                            background: #F8FAFC;
-                        }
-                        .pje-mega-prod-thumb {
-                            width: 48px;
-                            height: 48px;
-                            border-radius: 10px;
-                            background: #F8FAFC;
-                            border: 1px solid #EEF2F6;
-                            overflow: hidden;
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            padding: 3px;
-                            flex-shrink: 0;
-                        }
-                        .pje-mega-prod-thumb img {
-                            width: 100%;
-                            height: 100%;
-                            object-fit: contain;
-                        }
-                        .pje-mega-prod-body {
-                            min-width: 0;
-                            flex: 1;
-                        }
-                        .pje-mega-prod-title {
-                            font-size: 0.84rem;
-                            font-weight: 700;
-                            color: #0F172A;
-                            line-height: 1.35;
-                            margin-bottom: 0.25rem;
-                            display: -webkit-box;
-                            -webkit-line-clamp: 1;
-                            -webkit-box-orient: vertical;
-                            overflow: hidden;
-                            transition: color 0.18s;
-                        }
-                        .pje-mega-prod:hover .pje-mega-prod-title {
-                            color: #0084FF;
-                        }
-                        .pje-mega-prod-desc {
-                            font-size: 0.75rem;
-                            line-height: 1.48;
-                            color: #64748B;
-                            display: -webkit-box;
-                            -webkit-line-clamp: 2;
-                            -webkit-box-orient: vertical;
-                            overflow: hidden;
-                        }
-                        .pje-mega-foot {
-                            margin-top: 1.25rem;
-                            padding-top: 0.9rem;
-                            border-top: 1px solid #F1F5F9;
-                            display: flex;
-                            align-items: center;
-                            justify-content: space-between;
-                            gap: 1rem;
-                            font-size: 0.78rem;
-                            color: #64748B;
-                        }
-                        .pje-mega-consult {
-                            font-weight: 600;
-                            color: #0F172A;
-                            background: none;
-                            border: none;
-                            padding: 0;
-                            font-family: 'Montserrat', sans-serif;
-                            font-size: 0.8rem;
-                            cursor: pointer;
-                            transition: color 0.18s;
-                        }
-                        .pje-mega-consult:hover {
-                            color: #0084FF;
-                        }
-                    }
-                </style>
 
                 <div class="pje-mega-card">
                     <div class="pje-mega-left">
@@ -2445,7 +2632,13 @@
                 function openSearchDropdown() {
                     if (window.innerWidth < 1024) return;
                     var prodMega = document.getElementById('pjeMegaPanel');
+                    var prodItem = document.getElementById('pjeMegaItem');
+                    var toolsMega = document.getElementById('pjeToolsMegaPanel');
+                    var toolsItem = document.getElementById('pjeToolsMegaItem');
                     if (prodMega) prodMega.classList.remove('is-open');
+                    if (prodItem) prodItem.classList.remove('is-open');
+                    if (toolsMega) toolsMega.classList.remove('is-open');
+                    if (toolsItem) toolsItem.classList.remove('is-open');
                     syncDropTop();
                     syncDropMode();
                     wrap.classList.add('is-open');
@@ -2578,6 +2771,12 @@
             function openMega() {
                 if (!isDesktopOrTabLandscape()) return;
                 clearTimeout(closeTimer);
+                var toolsMega = document.getElementById('pjeToolsMegaPanel');
+                var toolsItem = document.getElementById('pjeToolsMegaItem');
+                var searchMega = document.getElementById('pjeSearchMegaPanel');
+                if (toolsMega) toolsMega.classList.remove('is-open');
+                if (toolsItem) toolsItem.classList.remove('is-open');
+                if (searchMega) searchMega.classList.remove('is-open');
                 syncMegaTop();
                 item.classList.add('is-open');
                 panel.classList.add('is-open');
@@ -2635,6 +2834,94 @@
                 };
                 btn.addEventListener('mouseenter', activateCat);
                 btn.addEventListener('click', activateCat);
+            });
+        })();
+
+        // Desktop & Tablet Landscape Mega Menu for Tools (Konsultan Produk & 3D Showroom)
+        (function() {
+            var item = document.getElementById('pjeToolsMegaItem');
+            var panel = document.getElementById('pjeToolsMegaPanel');
+            if (!item || !panel) return;
+            var trigger = item.querySelector('.pje-tools-trigger');
+            var mainNavEl = document.querySelector('.corp-main-nav');
+            var closeTimer = null;
+
+            function isDesktopOrTabLandscape() {
+                return window.innerWidth >= 1024;
+            }
+
+            function syncToolsTop() {
+                if (!mainNavEl) return;
+                var rect = mainNavEl.getBoundingClientRect();
+                panel.style.top = Math.max(0, Math.round(rect.bottom)) + 'px';
+            }
+
+            function openToolsMega() {
+                if (!isDesktopOrTabLandscape()) return;
+                clearTimeout(closeTimer);
+                var prodMega = document.getElementById('pjeMegaPanel');
+                var prodItem = document.getElementById('pjeMegaItem');
+                var searchMega = document.getElementById('pjeSearchMegaPanel');
+                if (prodMega) prodMega.classList.remove('is-open');
+                if (prodItem) prodItem.classList.remove('is-open');
+                if (searchMega) searchMega.classList.remove('is-open');
+                syncToolsTop();
+                item.classList.add('is-open');
+                panel.classList.add('is-open');
+                panel.setAttribute('aria-hidden', 'false');
+                if (trigger) trigger.setAttribute('aria-expanded', 'true');
+            }
+
+            function scheduleToolsClose() {
+                clearTimeout(closeTimer);
+                closeTimer = setTimeout(function() {
+                    item.classList.remove('is-open');
+                    panel.classList.remove('is-open');
+                    panel.setAttribute('aria-hidden', 'true');
+                    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+                }, 140);
+            }
+
+            window.addEventListener('scroll', function() {
+                if (panel.classList.contains('is-open')) syncToolsTop();
+            }, { passive: true });
+            window.addEventListener('resize', function() {
+                if (panel.classList.contains('is-open')) syncToolsTop();
+            });
+
+            item.addEventListener('mouseenter', openToolsMega);
+            item.addEventListener('mouseleave', scheduleToolsClose);
+            panel.addEventListener('mouseenter', openToolsMega);
+            panel.addEventListener('mouseleave', scheduleToolsClose);
+
+            if (trigger) {
+                trigger.addEventListener('click', function(e) {
+                    if (!isDesktopOrTabLandscape()) return;
+                    e.preventDefault();
+                    if (panel.classList.contains('is-open')) {
+                        scheduleToolsClose();
+                    } else {
+                        openToolsMega();
+                    }
+                });
+            }
+
+            document.addEventListener('click', function(e) {
+                if (!item.contains(e.target) && !panel.contains(e.target)) {
+                    scheduleToolsClose();
+                }
+            });
+
+            panel.querySelectorAll('.pje-tools-cat-btn').forEach(function(btn) {
+                btn.addEventListener('mouseenter', function() {
+                    var targetId = btn.getAttribute('data-tools-target');
+                    panel.querySelectorAll('.pje-tools-cat-btn').forEach(function(b) {
+                        b.classList.toggle('is-active', b === btn);
+                    });
+                    panel.querySelectorAll('.pje-mega-pane').forEach(function(p) {
+                        p.classList.toggle('is-active', p.id === targetId);
+                    });
+                });
             });
         })();
 

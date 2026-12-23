@@ -37,12 +37,14 @@ class SitemapController extends Controller
 
         // Format: [$loc, $lastmod, $changefreq, $priority]
         $entries = [
-            [$base,               $fileModDate('home/index.blade.php'),     'daily',   '1.0'],
-            [$base . '/about',    $fileModDate('about/index.blade.php'),    'monthly', '0.8'],
-            [$base . '/product',  $fileModDate('services/index.blade.php'), 'daily',   '0.9'],
-            [$base . '/gallery',  $fileModDate('gallery/index.blade.php'),  'weekly',  '0.8'],
-            [$base . '/articles', $fileModDate('articles/index.blade.php'), 'daily',   '0.8'],
-            [$base . '/contact',  $fileModDate('contact/index.blade.php'),  'monthly', '0.7'],
+            [$base,                       $fileModDate('home/index.blade.php'),       'daily',   '1.0'],
+            [$base . '/about',            $fileModDate('about/index.blade.php'),      'monthly', '0.8'],
+            [$base . '/product',          $fileModDate('services/index.blade.php'),   'daily',   '0.9'],
+            [$base . '/konsultan-bengkel',$fileModDate('consultant/index.blade.php'), 'weekly',  '0.8'],
+            [$base . '/3d-showroom',      $fileModDate('showroom/index.blade.php'),   'weekly',  '0.8'],
+            [$base . '/gallery',          $fileModDate('gallery/index.blade.php'),    'weekly',  '0.8'],
+            [$base . '/articles',         $fileModDate('articles/index.blade.php'),   'daily',   '0.8'],
+            [$base . '/contact',          $fileModDate('contact/index.blade.php'),    'monthly', '0.7'],
         ];
 
         // ── Dynamic pages from DB ────────────────────────────────────────────

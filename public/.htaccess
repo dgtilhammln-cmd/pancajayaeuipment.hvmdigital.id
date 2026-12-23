@@ -12,6 +12,12 @@
     php_value max_input_time 300
 </IfModule>
 
+# ── MIME Types for 3D GLTF Binary (.glb) ─────────────────────────────────────
+<IfModule mod_mime.c>
+    AddType model/gltf-binary .glb
+    AddType model/gltf+json .gltf
+</IfModule>
+
 # ── GZIP Compression ──────────────────────────────────────────────────────────
 <IfModule mod_deflate.c>
     AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css
@@ -26,7 +32,7 @@
     BrowserMatch \bMSIE !no-gzip !gzip-only-text/html
 
     # Don't compress already-compressed formats
-    SetEnvIfNoCase Request_URI \.(?:gif|jpe?g|png|webp|avif|woff2?|mp4|mkv|avi|mov)$ no-gzip dont-vary
+    SetEnvIfNoCase Request_URI \.(?:gif|jpe?g|png|webp|avif|woff2?|mp4|mkv|avi|mov|glb)$ no-gzip dont-vary
 </IfModule>
 
 # ── Brotli Compression (Hostinger/LiteSpeed) ──────────────────────────────────
@@ -65,8 +71,9 @@
     ExpiresByType application/x-font-ttf   "access plus 6 months"
     ExpiresByType application/vnd.ms-fontobject "access plus 6 months"
 
-    # Video / Audio
+    # Video / Audio / 3D Models
     ExpiresByType video/mp4                 "access plus 1 year"
+    ExpiresByType model/gltf-binary         "access plus 1 year"
 
     # Data
     ExpiresByType application/json          "access plus 0 seconds"
@@ -77,8 +84,8 @@
 
 # ── Cache-Control Headers ──────────────────────────────────────────────────────
 <IfModule mod_headers.c>
-    # Immutable assets (hashed filenames)
-    <FilesMatch "\.(webp|jpe?g|png|gif|avif|svg|ico|woff2?|ttf|eot)$">
+    # Immutable assets (hashed filenames & 3D binary GLB models)
+    <FilesMatch "\.(webp|jpe?g|png|gif|avif|svg|ico|woff2?|ttf|eot|glb)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
 
