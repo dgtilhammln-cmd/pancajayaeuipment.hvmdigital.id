@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Service;
 use App\Models\Setting;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class ShowroomController extends Controller
 {
@@ -34,6 +36,56 @@ class ShowroomController extends Controller
         return response()->json([
             'items' => $this->buildShowroomCatalog(),
         ]);
+    }
+
+    /**
+     * Stream 3D GLB assets reliably even when Hostinger public_html is separate from base_path('public').
+     */
+    public function asset(Request $request, string $file): BinaryFileResponse
+    {
+        $allowed = [
+            'static.glb' => 'model/gltf-binary',
+            'liftA.glb'  => 'model/gltf-binary',
+            'liftB.glb'  => 'model/gltf-binary',
+        ];
+
+        if (!isset($allowed[$file])) {
+            abort(404);
+        }
+
+        $candidates = [
+            public_path('showroom/' . $file),
+            base_path('public/showroom/' . $file),
+        ];
+
+        $resolvedPath = null;
+        foreach ($candidates as $path) {
+            if (is_file($path) && is_readable($path)) {
+                $resolvedPath = $path;
+                break;
+            }
+        }
+
+        if (!$resolvedPath) {
+            abort(404);
+        }
+
+        $mtime = filemtime($resolvedPath) ?: time();
+        $size = filesize($resolvedPath) ?: 0;
+        $etag = '"' . md5($file . ':' . $mtime . ':' . $size) . '"';
+
+        $response = response()->file($resolvedPath, [
+            'Content-Type' => $allowed[$file],
+            'Cache-Control' => 'public, max-age=31536000, immutable',
+            'ETag' => $etag,
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+
+        if (trim((string) $request->header('If-None-Match', '')) === $etag) {
+            $response->setNotModified();
+        }
+
+        return $response;
     }
 
     private function buildShowroomCatalog(): array

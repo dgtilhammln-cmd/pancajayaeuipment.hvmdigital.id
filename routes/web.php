@@ -86,6 +86,8 @@ Route::middleware(['track.pageview'])->group(function () {
     Route::get('/3d-showroom', [ShowroomController::class, 'index'])->name('showroom.3d');
     Route::get('/api/showroom/catalog', [ShowroomController::class, 'catalogJson'])->name('api.showroom.catalog');
     Route::get('/virtual-showroom', function () { return redirect()->route('showroom.3d', [], 301); });
+    Route::get('/showroom', function () { return redirect()->route('showroom.3d', [], 301); });
+    Route::get('/showroom/index.html', function () { return redirect()->route('showroom.3d', [], 301); });
 
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
     Route::post('/contact', [ContactController::class, 'send'])->name('contact.send');
@@ -96,6 +98,13 @@ Route::get('/contact', [ContactController::class, 'index'])->name('contact');
     Route::get('/privacy-policy', [LegalController::class, 'privacy'])->name('legal.privacy');
     Route::get('/privacy', function() { return redirect()->route('legal.privacy', [], 301); });
 });
+
+// 3D Showroom Binary GLB Asset Streaming (works both locally and when Hostinger public_html is separate from base_path('public'))
+Route::get('/3d-showroom/assets/{file}', [ShowroomController::class, 'asset'])
+    ->where('file', '[A-Za-z0-9._-]+')
+    ->name('showroom.asset');
+Route::get('/showroom/{file}', [ShowroomController::class, 'asset'])
+    ->where('file', '[A-Za-z0-9._-]+\.glb');
 
 // Lead / Request Order (AJAX - no page tracking)
 Route::post('/request-order', [LeadController::class, 'store'])->name('lead.store');
